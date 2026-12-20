@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays I: Whole-Array Programming · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class="active"><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="05-arrays-whole-array-programming">
+  <div class="module-hero">
+    <div class="kicker">Module 05 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 10 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Arrays I: Whole-Array Programming</h1>
+    <p class="lede">Declaring arrays of any rank with any bounds; rank, shape, size, lbound and ubound; column-major storage and why loop order matters; array constructors, implied do loops and reshape; whole-array expressions, conformance and scalar broadcasting; array sections with strides, and sections as views that can be assigned; where/elsewhere and logical masks; reduction intrinsics (sum, product, maxval, minloc, count, any, all) with dim and mask; matmul, dot_product, transpose; spread, pack, merge, cshift and eoshift. Project: Conway&#x27;s Game of Life on a torus, written entirely with whole-array operations.</p>
+    <div class="mod-score" data-mod="05-arrays-whole-array-programming"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#5-1-declaring-arrays">5.1 Declaring arrays</a></li><li><a href="#5-2-column-major-order">5.2 Column-major order</a></li><li><a href="#5-3-array-constructors-and-reshape">5.3 Array constructors and reshape</a></li><li><a href="#5-4-whole-array-expressions">5.4 Whole-array expressions</a></li><li><a href="#5-5-array-sections">5.5 Array sections</a></li><li><a href="#5-6-masks-and-where">5.6 Masks and where</a></li><li><a href="#5-7-reductions-and-matrix-intrinsics">5.7 Reductions and matrix intrinsics</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-the-game-of-life">Module project: the Game of Life</a></li></ol></details>
+  <p>Arrays are why Fortran exists. Most languages treat an array as a container you loop over; Fortran treats it as a <strong>mathematical object</strong> you can add, multiply, slice, mask and reduce in single statements, with the compiler turning those statements into tight, vectorised loops. Code written this way is shorter, closer to the equations, and usually as fast as hand-written loops. This module covers fixed-size arrays and the whole-array toolkit; Module 6 adds dynamic (allocatable) arrays and passing arrays to procedures.</p>
+<h2 id="5-1-declaring-arrays"><a class="anchor" href="#5-1-declaring-arrays">#</a>5.1 Declaring arrays</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">declare</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">temperature</span><span class="p">(</span><span class="mi">24</span><span class="p">)</span><span class="w">           </span><span class="c">! 24 elements, indices 1..24 (the default lower bound is 1)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">offset</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">:</span><span class="mi">5</span><span class="p">)</span><span class="w">              </span><span class="c">! 11 elements, indices -5..5</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">grid</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w">                 </span><span class="c">! rank 2: 3 rows x 4 columns</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">dimension</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">field</span><span class="w">   </span><span class="c">! rank 3, declared with the dimension attribute</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0_dp</span><span class="w">                 </span><span class="c">! a scalar assigned to every element</span>
+</span><span class="ln"><span class="w">    </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'rank(grid) = '</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span><span class="w"> </span><span class="s1">', size(grid) = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shape(grid) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">shape</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'offset bounds: '</span><span class="p">,</span><span class="w"> </span><span class="nb">lbound</span><span class="p">(</span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s1">' to '</span><span class="p">,</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'size(field) = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">field</span><span class="p">),</span><span class="w"> </span><span class="s1">', extent along dim 2 = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'temperature(13) = '</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">declare</span>
+</span></code></pre><textarea class="raw" hidden>program declare
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: temperature(24)           ! 24 elements, indices 1..24 (the default lower bound is 1)
+    real(dp) :: offset(-5:5)              ! 11 elements, indices -5..5
+    integer :: grid(3, 4)                 ! rank 2: 3 rows x 4 columns
+    real(dp), dimension(10, 10, 10) :: field   ! rank 3, declared with the dimension attribute
+
+    temperature = 15.0_dp                 ! a scalar assigned to every element
+    offset = 0.0_dp
+    grid = 0
+    field = 1.0_dp
+
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;rank(grid) = &#x27;, rank(grid), &#x27;, size(grid) = &#x27;, size(grid)
+    print &#x27;(a, 2i3)&#x27;, &#x27;shape(grid) = &#x27;, shape(grid)
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;offset bounds: &#x27;, lbound(offset, 1), &#x27; to &#x27;, ubound(offset, 1)
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;size(field) = &#x27;, size(field), &#x27;, extent along dim 2 = &#x27;, size(field, 2)
+    print &#x27;(a, f6.1)&#x27;, &#x27;temperature(13) = &#x27;, temperature(13)
+end program declare</textarea></div>
+<p>Terminology:</p>
+<ul>
+<li><strong>rank</strong>: the number of dimensions (up to 15);</li>
+<li><strong>extent</strong>: the number of elements along one dimension;</li>
+<li><strong>shape</strong>: the list of extents, <code>[3, 4]</code> for <code>grid</code>;</li>
+<li><strong>size</strong>: the total number of elements;</li>
+<li><strong>bounds</strong>: the lowest and highest index in each dimension (any integers, even negative; useful for grids centred on 0 or for ghost cells).</li>
+</ul>
+<h2 id="5-2-column-major-order"><a class="anchor" href="#5-2-column-major-order">#</a>5.2 Column-major order</h2>
+<p>Memory is one-dimensional, so a 2-D array must be laid out in a line. Fortran stores arrays <strong>column by column</strong>: <code>a(1,1), a(2,1), a(3,1), a(1,2), …</code>. The <strong>first index varies fastest</strong>. (C and Python/NumPy, by default, do the opposite.)</p>
+<p>This matters for speed. The CPU loads memory in cache lines of 64 bytes (8 doubles); touching neighbouring addresses one after another is fast, jumping around is slow. So <strong>make the first index the innermost loop</strong>. Step through both loop orders in the widget and watch the cache misses:</p>
+<div class="widget" data-widget="colmajor" data-args="m=4 n=5"><div class="widget-loading muted">Loading interactive widget…</div></div>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">loop_order</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">             </span><span class="c">! columns outside</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">         </span><span class="c">! rows inside: consecutive memory, fast</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.1, a, f0.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'column-major order (i inner): '</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="mf">0.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="s1">' ms, sum = '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">             </span><span class="c">! rows outside</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">         </span><span class="c">! columns inside: stride of n elements, slow</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.1, a, f0.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row-major order (j inner):    '</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="mf">0.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="s1">' ms, sum = '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">loop_order</span>
+</span></code></pre><textarea class="raw" hidden>program loop_order
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64, int64
+    implicit none
+    integer, parameter :: n = 2000
+    real(dp), allocatable :: a(:, :)
+    real(dp) :: s
+    integer :: i, j
+    integer(int64) :: t0, t1, rate
+
+    allocate (a(n, n))
+    a = 1.0_dp
+
+    call system_clock(t0, rate)
+    s = 0.0_dp
+    do j = 1, n             ! columns outside
+        do i = 1, n         ! rows inside: consecutive memory, fast
+            s = s + a(i, j)
+        end do
+    end do
+    call system_clock(t1)
+    print &#x27;(a, f8.1, a, f0.0)&#x27;, &#x27;column-major order (i inner): &#x27;, 1000.0 * (t1 - t0) / rate, &#x27; ms, sum = &#x27;, s
+
+    call system_clock(t0)
+    s = 0.0_dp
+    do i = 1, n             ! rows outside
+        do j = 1, n         ! columns inside: stride of n elements, slow
+            s = s + a(i, j)
+        end do
+    end do
+    call system_clock(t1)
+    print &#x27;(a, f8.1, a, f0.0)&#x27;, &#x27;row-major order (j inner):    &#x27;, 1000.0 * (t1 - t0) / rate, &#x27; ms, sum = &#x27;, s
+end program loop_order</textarea></div>
+<p>(<code>allocatable</code> arrays, used here so the 32 MB array isn't on the stack, are explained in Module 6; <code>system_clock</code> reads a timer.) Expect the wrong order to be several times slower; the gap grows with the array size and with optimisation. Whole-array operations such as <code>s = sum(a)</code> always use the right order automatically.</p>
+<div class="quiz" data-qid="05-arrays-whole-array-programming-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>For <code>real :: t(100, 50)</code>, which element is stored immediately after <code>t(100, 7)</code> in memory?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="05-arrays-whole-array-programming-q1"><span class="opt-text"><code>t(1, 7)</code></span></label><label class="opt" data-correct="1"><input type="radio" name="05-arrays-whole-array-programming-q1"><span class="opt-text"><code>t(1, 8)</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-arrays-whole-array-programming-q1"><span class="opt-text"><code>t(100, 8)</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-arrays-whole-array-programming-q1"><span class="opt-text"><code>t(99, 7)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Column-major: within column 7 the first index runs 1..100; after <code>t(100,7)</code> comes the start of column 8, <code>t(1,8)</code>.</p></div></div>
+<h2 id="5-3-array-constructors-and-reshape"><a class="anchor" href="#5-3-array-constructors-and-reshape">#</a>5.3 Array constructors and reshape</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">constructors</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">squares</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">squares</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)]</span><span class="w">                </span><span class="c">! implied do loop inside an array constructor</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]</span><span class="w">              </span><span class="c">! square brackets (old code uses (/ ... /))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">])</span><span class="w">      </span><span class="c">! filled column by column</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(10i4)'</span><span class="p">,</span><span class="w"> </span><span class="n">squares</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(5f6.2)'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3i3)'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">       </span><span class="c">! print row i: an implied do in an I/O list</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, 6i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'m in memory order: '</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'reshape with order=[2,1] (row by row): '</span><span class="p">,</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">order</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">constructors</span>
+</span></code></pre><textarea class="raw" hidden>program constructors
+    implicit none
+    integer :: i, j
+    integer :: squares(10), m(2, 3)
+    real :: x(5)
+
+    squares = [(i**2, i = 1, 10)]                ! implied do loop inside an array constructor
+    x = [0.0, 0.25, 0.5, 0.75, 1.0]              ! square brackets (old code uses (/ ... /))
+    m = reshape([1, 2, 3, 4, 5, 6], [2, 3])      ! filled column by column
+    print &#x27;(10i4)&#x27;, squares
+    print &#x27;(5f6.2)&#x27;, x
+    do i = 1, 2
+        print &#x27;(3i3)&#x27;, (m(i, j), j = 1, 3)       ! print row i: an implied do in an I/O list
+    end do
+    print &#x27;(a, 6i3)&#x27;, &#x27;m in memory order: &#x27;, m
+    print &#x27;(a, 6i3)&#x27;, &#x27;reshape with order=[2,1] (row by row): &#x27;, reshape([1, 2, 3, 4, 5, 6], [2, 3], order=[2, 1])
+end program constructors</textarea></div>
+<p><code>reshape(source, shape)</code> pours the source elements into the new shape in column-major order. Printing a whole 2-D array with <code>print *, m</code> also uses memory order, so to show a matrix row by row, print one row at a time (or print <code>transpose(m)</code> with a format of <code>n</code> items per line).</p>
+<h2 id="5-4-whole-array-expressions"><a class="anchor" href="#5-4-whole-array-expressions">#</a>5.4 Whole-array expressions</h2>
+<p>Arithmetic operators and elemental functions work <strong>element by element</strong> on arrays of the same shape (<strong>conformable</strong> arrays); a scalar is combined with every element:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">whole_array</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">energy</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)]</span><span class="w">   </span><span class="c">! n times from 0 to pi</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="n">omega</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w">                                 </span><span class="c">! elemental intrinsic on a whole array</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">omega</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">omega</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'t      = '</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'x      = '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'energy = '</span><span class="p">,</span><span class="w"> </span><span class="n">energy</span><span class="w">        </span><span class="c">! constant: energy is conserved</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es9.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max deviation from mean energy: '</span><span class="p">,</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">energy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">whole_array</span>
+</span></code></pre><textarea class="raw" hidden>program whole_array
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 6
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    real(dp) :: t(n), x(n), v(n), energy(n)
+    integer :: i
+    real(dp), parameter :: omega = 2.0_dp, mass = 0.5_dp
+
+    t = [(real(i - 1, dp) * pi / (n - 1), i = 1, n)]   ! n times from 0 to pi
+    x = cos(omega * t)                                 ! elemental intrinsic on a whole array
+    v = -omega * sin(omega * t)
+    energy = 0.5_dp * mass * v**2 + 0.5_dp * mass * omega**2 * x**2
+
+    print &#x27;(a, 6f8.4)&#x27;, &#x27;t      = &#x27;, t
+    print &#x27;(a, 6f8.4)&#x27;, &#x27;x      = &#x27;, x
+    print &#x27;(a, 6f8.4)&#x27;, &#x27;energy = &#x27;, energy        ! constant: energy is conserved
+    print &#x27;(a, es9.2)&#x27;, &#x27;max deviation from mean energy: &#x27;, maxval(abs(energy - sum(energy) / n))
+end program whole_array</textarea></div>
+<p>Every line is one array statement with no loop in sight, and reads like the physics: <code>x = cos(ωt)</code>, <code>E = ½mv² + ½mω²x²</code>. Arrays in one expression must have the <strong>same shape</strong>: adding a 5-element array to a 6-element one is a compile-time error (or, for dynamic sizes, a run-time error caught by <code>-fcheck=bounds</code>).</p>
+<p>One subtle rule: in an array assignment, the <strong>entire right-hand side is evaluated before anything is stored</strong>, as if into a temporary. So <code>a(2:n) = a(1:n-1)</code> correctly shifts the array, even though the sections overlap.</p>
+<h2 id="5-5-array-sections"><a class="anchor" href="#5-5-array-sections">#</a>5.5 Array sections</h2>
+<p>A <strong>section</strong> <code>a(lo:hi:stride)</code> selects part of an array; it's itself an array and can be used anywhere an array can, including on the left of an assignment. Try sections in the widget:</p>
+<div class="widget" data-widget="slicer" data-args="expr=b(2:5, 1:6:2)"><div class="widget-loading muted">Loading interactive widget…</div></div>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">sections</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 10i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'v          = '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 10i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'v(3:7)     = '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="mi">7</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 10i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'v(::2)     = '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="kd">::</span><span class="mi">2</span><span class="p">)</span><span class="w">          </span><span class="c">! odd elements</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 10i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'v(10:1:-3) = '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">10</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span><span class="w">      </span><span class="c">! backwards with stride 3</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">10</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                                        </span><span class="c">! assign through a section: even elements become 0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 10i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after v(2:10:2) = 0: '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row 2:          '</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">:)</span><span class="w">         </span><span class="c">! rank reduced to 1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 4i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'column 3:       '</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 4i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b(2:3, 4:5) =   '</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">:</span><span class="mi">5</span><span class="p">)</span><span class="w">     </span><span class="c">! a 2x2 block, printed in memory order</span>
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="w">                              </span><span class="c">! modify a whole column</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(5i5)'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">sections</span>
+</span></code></pre><textarea class="raw" hidden>program sections
+    implicit none
+    integer :: v(10), b(4, 5), i, j
+
+    v = [(i, i = 1, 10)]
+    print &#x27;(a, 10i3)&#x27;, &#x27;v          = &#x27;, v
+    print &#x27;(a, 10i3)&#x27;, &#x27;v(3:7)     = &#x27;, v(3:7)
+    print &#x27;(a, 10i3)&#x27;, &#x27;v(::2)     = &#x27;, v(::2)          ! odd elements
+    print &#x27;(a, 10i3)&#x27;, &#x27;v(10:1:-3) = &#x27;, v(10:1:-3)      ! backwards with stride 3
+    v(2:10:2) = 0                                        ! assign through a section: even elements become 0
+    print &#x27;(a, 10i3)&#x27;, &#x27;after v(2:10:2) = 0: &#x27;, v
+
+    b = reshape([(i, i = 1, 20)], [4, 5])
+    print &#x27;(a, 5i3)&#x27;, &#x27;row 2:          &#x27;, b(2, :)         ! rank reduced to 1
+    print &#x27;(a, 4i3)&#x27;, &#x27;column 3:       &#x27;, b(:, 3)
+    print &#x27;(a, 4i3)&#x27;, &#x27;b(2:3, 4:5) =   &#x27;, b(2:3, 4:5)     ! a 2x2 block, printed in memory order
+    b(:, 1) = b(:, 1) + 100                              ! modify a whole column
+    do i = 1, 4
+        print &#x27;(5i5)&#x27;, (b(i, j), j = 1, 5)
+    end do
+end program sections</textarea></div>
+<ul>
+<li>Omitted bounds default to the array's bounds: <code>v(:5)</code>, <code>v(6:)</code>, <code>v(:)</code>.</li>
+<li>A single index in one dimension (<code>b(2, :)</code>) reduces the rank: the result is a rank-1 array.</li>
+<li>Sections are <strong>views</strong>, not copies: assigning to <code>v(2:10:2)</code> changes <code>v</code>.</li>
+<li><strong>Vector subscripts</strong> select arbitrary elements: <code>v([1, 4, 9])</code>. Unlike sections, they may repeat elements, so a vector-subscripted section can't be assigned to if it repeats.</li>
+</ul>
+<div class="exercise" data-eid="05-arrays-whole-array-programming-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Finite differences with sections</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>finite_diff</code>, write a pure function <code>gradient(f, h)</code> taking <code>real(dp), intent(in) :: f(:)</code> (samples of a function at spacing <code>h</code>) and returning an array of the same size with the derivative: central differences <code>(f(i+1) − f(i−1))/(2h)</code> in the interior, and one-sided second-order formulas at the ends: <code>(−3f(1) + 4f(2) − f(3))/(2h)</code> and <code>(3f(n) − 4f(n−1) + f(n−2))/(2h)</code>. Use <strong>array sections, not loops</strong>, for the interior. Assume <code>size(f) ≥ 3</code>.</p></div><textarea class="ex-starter" hidden>module finite_diff
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function gradient(f, h) result(df)
+        real(dp), intent(in) :: f(:), h
+        real(dp) :: df(size(f))
+        df = f / h
+    end function gradient
+end module finite_diff</textarea><textarea class="ex-tests" hidden>program test_finite_diff
+    use finite_diff
+    use check_mod
+    implicit none
+    integer, parameter :: n = 101
+    real(dp) :: x(n), h, df(n)
+    integer :: i
+    h = 0.01_dp
+    x = [(real(i - 1, dp) * h, i = 1, n)]
+
+    df = gradient(x**2, h)                                  ! exact for quadratics
+    call check_close(&#x27;d/dx x^2 = 2x (whole array)&#x27;, df, 2.0_dp * x, 1.0e-10_dp)
+    call check_close(&#x27;left end&#x27;, df(1), 0.0_dp, 1.0e-10_dp)
+    call check_close(&#x27;right end&#x27;, df(n), 2.0_dp, 1.0e-10_dp)
+    df = gradient(sin(x), h)
+    call check_close(&#x27;d/dx sin = cos (second order)&#x27;, df, cos(x), 1.0e-4_dp)
+    call check_close(&#x27;constant has zero derivative&#x27;, gradient([5.0_dp, 5.0_dp, 5.0_dp], 0.1_dp), &amp;
+                     [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call check_done()
+end program test_finite_diff</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;d/dx x^2 = 2x (whole array)&#x27;, df, 2.0_dp * x, 1.0e-10_dp)</code></li><li><code>call check_close(&#x27;left end&#x27;, df(1), 0.0_dp, 1.0e-10_dp)</code></li><li><code>call check_close(&#x27;right end&#x27;, df(n), 2.0_dp, 1.0e-10_dp)</code></li><li><code>call check_close(&#x27;d/dx sin = cos (second order)&#x27;, df, cos(x), 1.0e-4_dp)</code></li><li><code>call check_close(&#x27;constant has zero derivative&#x27;, gradient([5.0_dp, 5.0_dp, 5.0_dp], 0.1_dp), &amp;</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_finite_diff</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">finite_diff</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gradient</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w">                                  </span><span class="c">! exact for quadratics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'d/dx x^2 = 2x (whole array)'</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'left end'</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'right end'</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gradient</span><span class="p">(</span><span class="nb">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'d/dx sin = cos (second order)'</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">,</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-4_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'constant has zero derivative'</span><span class="p">,</span><span class="w"> </span><span class="n">gradient</span><span class="p">([</span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">0.1_dp</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_finite_diff</span>
+</span></code></pre><textarea class="raw" hidden>program test_finite_diff
+    use finite_diff
+    use check_mod
+    implicit none
+    integer, parameter :: n = 101
+    real(dp) :: x(n), h, df(n)
+    integer :: i
+    h = 0.01_dp
+    x = [(real(i - 1, dp) * h, i = 1, n)]
+
+    df = gradient(x**2, h)                                  ! exact for quadratics
+    call check_close(&#x27;d/dx x^2 = 2x (whole array)&#x27;, df, 2.0_dp * x, 1.0e-10_dp)
+    call check_close(&#x27;left end&#x27;, df(1), 0.0_dp, 1.0e-10_dp)
+    call check_close(&#x27;right end&#x27;, df(n), 2.0_dp, 1.0e-10_dp)
+    df = gradient(sin(x), h)
+    call check_close(&#x27;d/dx sin = cos (second order)&#x27;, df, cos(x), 1.0e-4_dp)
+    call check_close(&#x27;constant has zero derivative&#x27;, gradient([5.0_dp, 5.0_dp, 5.0_dp], 0.1_dp), &amp;
+                     [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call check_done()
+end program test_finite_diff</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">finite_diff</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">gradient</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:),</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">df</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">df</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">df</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">df</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">gradient</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">finite_diff</span>
+</span></code></pre><textarea class="raw" hidden>module finite_diff
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function gradient(f, h) result(df)
+        real(dp), intent(in) :: f(:), h
+        real(dp) :: df(size(f))
+        integer :: n
+        n = size(f)
+        df(2:n-1) = (f(3:n) - f(1:n-2)) / (2.0_dp * h)
+        df(1) = (-3.0_dp * f(1) + 4.0_dp * f(2) - f(3)) / (2.0_dp * h)
+        df(n) = (3.0_dp * f(n) - 4.0_dp * f(n-1) + f(n-2)) / (2.0_dp * h)
+    end function gradient
+end module finite_diff</textarea></div><p><strong>Line by line.</strong> The result array is declared <code>df(size(f))</code>, an <em>automatic</em> result whose size depends on the argument. <code>f(3:n) − f(1:n−2)</code> lines up <code>f(i+1)</code> with <code>f(i−1)</code> for every interior <code>i</code> at once: element <code>k</code> of the first section is <code>f(k+2)</code>, of the second <code>f(k)</code>, and they're stored into <code>df(k+1)</code>. The one-sided formulas come from fitting a parabola through three points; like the central difference they are exact for quadratics, which is why the first test can demand 10⁻¹⁰. For <code>sin</code>, the error is O(h²) ≈ 10⁻⁵.</p></div></details></div>
+<h2 id="5-6-masks-and-where"><a class="anchor" href="#5-6-masks-and-where">#</a>5.6 Masks and where</h2>
+<p>Comparisons on arrays give <strong>logical arrays</strong> (masks). <code>where</code> assigns only where a mask is true:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">masks</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">signal</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.2_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.4_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.1_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.2_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">3.3_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">log_mag</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 8l3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'signal &gt; 0:  '</span><span class="p">,</span><span class="w"> </span><span class="nb">signal</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'count(&gt; 0) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="nb">signal</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1, a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'any(&lt; -3) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">any</span><span class="p">(</span><span class="nb">signal</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="mf">3.0_dp</span><span class="p">),</span><span class="w"> </span><span class="s1">',  all(abs &lt; 5) = '</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">signal</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">signal</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">log_mag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log10</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">signal</span><span class="p">))</span><span class="w">           </span><span class="c">! computed only where the mask is true</span>
+</span><span class="ln"><span class="w">    </span><span class="n">elsewhere</span>
+</span><span class="ln"><span class="w">        </span><span class="n">log_mag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w">                </span><span class="c">! a sentinel for zero</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end where</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, 8f7.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'log10|signal| (where nonzero): '</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="n">log_mag</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">log_mag</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0e300_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="p">(</span><span class="nb">signal</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="nb">signal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w">     </span><span class="c">! single-statement form: clip negative values</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 8f6.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'clipped: '</span><span class="p">,</span><span class="w"> </span><span class="nb">signal</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">masks</span>
+</span></code></pre><textarea class="raw" hidden>program masks
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: signal(8) = [0.5_dp, -1.2_dp, 3.4_dp, 0.0_dp, -0.1_dp, 2.2_dp, -3.3_dp, 1.0_dp]
+    real(dp) :: log_mag(8)
+
+    print &#x27;(a, 8l3)&#x27;, &#x27;signal &gt; 0:  &#x27;, signal &gt; 0.0_dp
+    print &#x27;(a, i0)&#x27;, &#x27;count(&gt; 0) = &#x27;, count(signal &gt; 0.0_dp)
+    print &#x27;(a, l1, a, l1)&#x27;, &#x27;any(&lt; -3) = &#x27;, any(signal &lt; -3.0_dp), &#x27;,  all(abs &lt; 5) = &#x27;, all(abs(signal) &lt; 5.0_dp)
+
+    where (abs(signal) &gt; 0.0_dp)
+        log_mag = log10(abs(signal))           ! computed only where the mask is true
+    elsewhere
+        log_mag = -huge(1.0_dp)                ! a sentinel for zero
+    end where
+    print &#x27;(a, 8f7.2)&#x27;, &#x27;log10|signal| (where nonzero): &#x27;, merge(log_mag, 0.0_dp, log_mag &gt; -1.0e300_dp)
+
+    where (signal &lt; 0.0_dp) signal = 0.0_dp     ! single-statement form: clip negative values
+    print &#x27;(a, 8f6.2)&#x27;, &#x27;clipped: &#x27;, signal
+end program masks</textarea></div>
+<p>Inside <code>where</code>, an elemental function like <code>log10</code> is evaluated only for elements where the mask is true, so it never sees a zero. <code>merge(a, b, mask)</code> picks <code>a</code> where <code>mask</code> is true and <code>b</code> elsewhere, element by element (both <code>a</code> and <code>b</code> are evaluated).</p>
+<h2 id="5-7-reductions-and-matrix-intrinsics"><a class="anchor" href="#5-7-reductions-and-matrix-intrinsics">#</a>5.7 Reductions and matrix intrinsics</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">reductions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">scores</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! 3 students (rows) x 4 tests (columns)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">92</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">,</span><span class="w"> </span><span class="mi">79</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">72</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sum of all scores: '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3i5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'total per student (sum over dim 2): '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 4i5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'best per test (maxval over dim 1):  '</span><span class="p">,</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'position of the overall minimum:    '</span><span class="p">,</span><span class="w"> </span><span class="nb">minloc</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3i5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'number of scores &gt;= 80 per student: '</span><span class="p">,</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="n">scores</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of scores &gt;= 80: '</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="n">mask</span><span class="o">=</span><span class="n">scores</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">80</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="n">scores</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">])</span><span class="w">     </span><span class="c">! [[1 2 3],[4 5 6]]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'matmul(a, transpose(a)) ='</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2f8.1)'</span><span class="p">,</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">                </span><span class="c">! row i of the product</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">];</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dot_product(u, w) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">dot_product</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f6.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'product of elements: '</span><span class="p">,</span><span class="w"> </span><span class="nb">product</span><span class="p">(</span><span class="n">u</span><span class="p">),</span><span class="w"> </span><span class="nb">product</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="nb">product</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">])</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">reductions</span>
+</span></code></pre><textarea class="raw" hidden>program reductions
+    implicit none
+    integer :: scores(3, 4), i
+    real :: a(2, 3), b(3, 2), u(3), w(3)
+
+    ! 3 students (rows) x 4 tests (columns)
+    scores = reshape([70, 85, 92, 64, 90, 88, 75, 79, 95, 80, 72, 99], [3, 4])
+    print &#x27;(a, i0)&#x27;, &#x27;sum of all scores: &#x27;, sum(scores)
+    print &#x27;(a, 3i5)&#x27;, &#x27;total per student (sum over dim 2): &#x27;, sum(scores, dim=2)
+    print &#x27;(a, 4i5)&#x27;, &#x27;best per test (maxval over dim 1):  &#x27;, maxval(scores, dim=1)
+    print &#x27;(a, 2i3)&#x27;, &#x27;position of the overall minimum:    &#x27;, minloc(scores)
+    print &#x27;(a, 3i5)&#x27;, &#x27;number of scores &gt;= 80 per student: &#x27;, count(scores &gt;= 80, dim=2)
+    print &#x27;(a, f6.2)&#x27;, &#x27;mean of scores &gt;= 80: &#x27;, real(sum(scores, mask=scores &gt;= 80)) / count(scores &gt;= 80)
+
+    a = reshape([1.0, 4.0, 2.0, 5.0, 3.0, 6.0], [2, 3])     ! [[1 2 3],[4 5 6]]
+    b = transpose(a)
+    print &#x27;(a)&#x27;, &#x27;matmul(a, transpose(a)) =&#x27;
+    do i = 1, 2
+        print &#x27;(2f8.1)&#x27;, matmul(a(i:i, :), b)                ! row i of the product
+    end do
+    u = [1.0, 2.0, 3.0]; w = [4.0, 5.0, 6.0]
+    print &#x27;(a, f6.1)&#x27;, &#x27;dot_product(u, w) = &#x27;, dot_product(u, w)
+    print &#x27;(a, 3f6.1)&#x27;, &#x27;product of elements: &#x27;, product(u), product(w), product([2.0, 0.5])
+end program reductions</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Intrinsic</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sum</code>, <code>product</code></td>
+<td>sum / product of elements (optionally along <code>dim</code>, only where <code>mask</code>)</td>
+</tr>
+<tr>
+<td><code>maxval</code>, <code>minval</code></td>
+<td>largest / smallest element</td>
+</tr>
+<tr>
+<td><code>maxloc</code>, <code>minloc</code></td>
+<td><strong>index</strong> (array of indices, one per dimension) of the largest / smallest</td>
+</tr>
+<tr>
+<td><code>count</code>, <code>any</code>, <code>all</code></td>
+<td>how many / whether any / whether all elements of a logical array are true</td>
+</tr>
+<tr>
+<td><code>matmul(a, b)</code></td>
+<td>matrix product (also matrix–vector)</td>
+</tr>
+<tr>
+<td><code>dot_product(u, v)</code></td>
+<td>Σ uᵢvᵢ (with conjugation of <code>u</code> for complex)</td>
+</tr>
+<tr>
+<td><code>transpose(a)</code></td>
+<td>transpose of a rank-2 array</td>
+</tr>
+<tr>
+<td><code>spread(a, dim, n)</code></td>
+<td>copy <code>a</code> n times along a new dimension</td>
+</tr>
+<tr>
+<td><code>pack(a, mask)</code></td>
+<td>rank-1 array of the elements where <code>mask</code> is true</td>
+</tr>
+<tr>
+<td><code>cshift(a, shift, dim)</code> / <code>eoshift</code></td>
+<td>circular / end-off shift</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>dim=k</code>, a reduction collapses dimension <code>k</code>: <code>sum(scores, dim=2)</code> adds across columns, leaving one value per row.</p>
+<div class="quiz" data-qid="05-arrays-whole-array-programming-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>For <code>integer :: m(2, 3) = reshape([1, 2, 3, 4, 5, 6], [2, 3])</code>, which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-arrays-whole-array-programming-q2"><span class="opt-text"><code>sum(m, dim=1)</code> is <code>[3, 7, 11]</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-arrays-whole-array-programming-q2"><span class="opt-text"><code>sum(m, dim=2)</code> is <code>[6, 15]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-arrays-whole-array-programming-q2"><span class="opt-text"><code>maxloc(m)</code> is <code>[2, 3]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-arrays-whole-array-programming-q2"><span class="opt-text"><code>m(2, :)</code> is <code>[2, 4, 6]</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-arrays-whole-array-programming-q2"><span class="opt-text"><code>count(m &gt; 2)</code> is 3</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Column-major filling gives rows <code>[1 3 5]</code> and <code>[2 4 6]</code>. Summing over dim 1 adds down each column: 3, 7, 11. Over dim 2: 9 and 12. The maximum 6 is at row 2, column 3. Four elements exceed 2.</p></div></div>
+<div class="exercise" data-eid="05-arrays-whole-array-programming-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Sieve of Eratosthenes</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>sieve</code>, write a pure function <code>primes_up_to(n)</code> returning an integer array of all primes ≤ <code>n</code> (empty for <code>n &lt; 2</code>). Use a logical array <code>is_p(2:n)</code>, mark multiples with <strong>sections</strong> <code>is_p(p*p:n:p) = .false.</code> for each <code>p</code> with <code>p*p ≤ n</code>, and return <code>pack</code> of the indices. Declare the result as <code>integer, allocatable :: primes(:)</code> (an allocatable result can have any size; Module 6 explains).</p></div><textarea class="ex-starter" hidden>module sieve
+    implicit none
+contains
+    pure function primes_up_to(n) result(primes)
+        integer, intent(in) :: n
+        integer, allocatable :: primes(:)
+        primes = [2, 3, 5]
+        if (n &lt; 0) primes = [integer ::]
+    end function primes_up_to
+end module sieve</textarea><textarea class="ex-tests" hidden>program test_sieve
+    use sieve
+    use check_mod
+    implicit none
+    integer, allocatable :: p(:)
+    call check_eq(&#x27;primes up to 30&#x27;, primes_up_to(30), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
+    call check_eq(&#x27;none below 2&#x27;, size(primes_up_to(1)), 0)
+    call check_eq(&#x27;just 2&#x27;, primes_up_to(2), [2])
+    p = primes_up_to(100000)
+    call check_eq(&#x27;9592 primes below 100000&#x27;, size(p), 9592)
+    call check_eq(&#x27;largest prime below 100000&#x27;, p(size(p)), 99991)
+    call check_done()
+end program test_sieve</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;primes up to 30&#x27;, primes_up_to(30), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])</code></li><li><code>call check_eq(&#x27;none below 2&#x27;, size(primes_up_to(1)), 0)</code></li><li><code>call check_eq(&#x27;just 2&#x27;, primes_up_to(2), [2])</code></li><li><code>call check_eq(&#x27;9592 primes below 100000&#x27;, size(p), 9592)</code></li><li><code>call check_eq(&#x27;largest prime below 100000&#x27;, p(size(p)), 99991)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_sieve</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">sieve</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'primes up to 30'</span><span class="p">,</span><span class="w"> </span><span class="n">primes_up_to</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">29</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'none below 2'</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">primes_up_to</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'just 2'</span><span class="p">,</span><span class="w"> </span><span class="n">primes_up_to</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">primes_up_to</span><span class="p">(</span><span class="mi">100000</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'9592 primes below 100000'</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="mi">9592</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'largest prime below 100000'</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">p</span><span class="p">)),</span><span class="w"> </span><span class="mi">99991</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_sieve</span>
+</span></code></pre><textarea class="raw" hidden>program test_sieve
+    use sieve
+    use check_mod
+    implicit none
+    integer, allocatable :: p(:)
+    call check_eq(&#x27;primes up to 30&#x27;, primes_up_to(30), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
+    call check_eq(&#x27;none below 2&#x27;, size(primes_up_to(1)), 0)
+    call check_eq(&#x27;just 2&#x27;, primes_up_to(2), [2])
+    p = primes_up_to(100000)
+    call check_eq(&#x27;9592 primes below 100000&#x27;, size(p), 9592)
+    call check_eq(&#x27;largest prime below 100000&#x27;, p(size(p)), 99991)
+    call check_done()
+end program test_sieve</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">sieve</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">primes_up_to</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">primes</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">is_p</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="nb">max</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="p">]</span><span class="w">                 </span><span class="c">! an empty integer array</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">is_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_p</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="w"> </span><span class="n">is_p</span><span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">p</span><span class="p">:</span><span class="n">n</span><span class="p">:</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w">  </span><span class="c">! cross out multiples from p^2 on</span>
+</span><span class="ln"><span class="w">            </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pack</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)],</span><span class="w"> </span><span class="n">is_p</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">primes_up_to</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">sieve</span>
+</span></code></pre><textarea class="raw" hidden>module sieve
+    implicit none
+contains
+    pure function primes_up_to(n) result(primes)
+        integer, intent(in) :: n
+        integer, allocatable :: primes(:)
+        logical :: is_p(2:max(n, 2))
+        integer :: p, i
+        if (n &lt; 2) then
+            primes = [integer ::]                 ! an empty integer array
+            return
+        end if
+        is_p = .true.
+        p = 2
+        do while (p * p &lt;= n)
+            if (is_p(p)) is_p(p*p:n:p) = .false.  ! cross out multiples from p^2 on
+            p = p + 1
+        end do
+        primes = pack([(i, i = 2, n)], is_p(2:n))
+    end function primes_up_to
+end module sieve</textarea></div><p><strong>Line by line.</strong> The logical array has custom bounds <code>2:n</code>, so <code>is_p(k)</code> answers "is k prime?" directly (<code>max(n, 2)</code> keeps the declaration valid when <code>n &lt; 2</code>). For each prime <code>p</code>, the section <code>p*p:n:p</code> addresses every multiple of <code>p</code> from p² upwards in one statement; smaller multiples were already crossed out by smaller primes. Finally, <code>pack</code> keeps the numbers <code>2..n</code> where the mask is true. <code>[integer ::]</code> is a zero-size array constructor with an explicit type. The sieve finds all 9592 primes below 100 000 far faster than trial division (Module 3).</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> <code>a(2:n) = a(1:n-1)</code> and the loop <code>do i = 2, n; a(i) = a(i-1); end do</code> look equivalent. What does each produce for <code>a = [1, 2, 3, 4]</code>?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The array assignment evaluates the whole right-hand side first: <code>a</code> becomes <code>[1, 1, 2, 3]</code> (a shift). The loop runs in order, so each element copies the <em>already updated</em> previous one: <code>a(2)=1</code>, then <code>a(3)=a(2)=1</code>, <code>a(4)=1</code>, giving <code>[1, 1, 1, 1]</code>. Array semantics are "as if all at once"; to get the shift with a loop, iterate backwards (<code>do i = n, 2, -1</code>).</p></div></details>
+<p><strong>2.</strong> A NumPy user ports <code>for i in range(n): for j in range(n): s += a[i, j]</code> to Fortran literally, with <code>i</code> outer and <code>j</code> inner. Why is the Fortran version slow, and what are two fixes?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>NumPy arrays are row-major by default, so the last index is contiguous and <code>j</code> inner is right there. Fortran is column-major: with <code>j</code> inner, consecutive accesses are <code>n</code> elements apart, so nearly every access touches a new cache line. Fixes: swap the loops (<code>j</code> outer, <code>i</code> inner), or use the whole-array intrinsic <code>s = sum(a)</code>, which the compiler implements in memory order. When interfacing with C or NumPy, remember that a C array <code>x[n][m]</code> corresponds to a Fortran <code>x(m, n)</code>.</p></div></details>
+<p><strong>3.</strong> Why does <code>where (x &gt; 0.0) y = log(x)</code> never produce a NaN, while <code>y = merge(log(x), 0.0, x &gt; 0.0)</code> may raise floating-point exceptions?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>In a <code>where</code> statement, elemental operations on the right-hand side are evaluated only for elements where the mask is true. <code>merge</code> is an ordinary function: both its arguments are evaluated in full before it chooses, so <code>log(x)</code> is computed for every element, including zero and negative ones (producing −∞ or NaN and setting IEEE exception flags, or stopping the program with FP traps enabled), even though those values are then discarded.</p></div></details>
+<h2 id="module-project-the-game-of-life"><a class="anchor" href="#module-project-the-game-of-life">#</a>Module project: the Game of Life</h2>
+<p><strong>Goal.</strong> Conway's Game of Life is a cellular automaton on a grid of live and dead cells. Each generation, a live cell with 2 or 3 live neighbours survives, a dead cell with exactly 3 live neighbours comes alive, and all other cells die or stay dead. Write it on a <strong>torus</strong> (the grid wraps around at the edges) using only whole-array operations:</p>
+<ul>
+<li>count each cell's eight neighbours with <code>cshift</code>;</li>
+<li>apply the rules with a single logical expression;</li>
+<li>start from a glider and an R-pentomino, run 100 generations, print the grid at a few times, and report the population;</li>
+<li>verify that the glider moves one cell diagonally every 4 generations.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">life</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">population</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; One generation on a torus: count neighbours by summing eight shifted copies.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">step</span><span class="p">(</span><span class="n">alive</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">next</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alive</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)),</span><span class="w"> </span><span class="n">cells</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">di</span><span class="p">,</span><span class="w"> </span><span class="n">dj</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">alive</span><span class="p">)</span><span class="w">                 </span><span class="c">! logical -&gt; 0/1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">dj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">di</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">dj</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">                </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">cshift</span><span class="p">(</span><span class="nb">cshift</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">dj</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">alive</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">alive</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">step</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">show</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alive</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">title</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">title</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(*(a))'</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="s1">'#'</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">,</span><span class="w"> </span><span class="n">alive</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">:))</span><span class="w">       </span><span class="c">! one row; (*(a)) repeats the descriptor</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">show</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">population</span><span class="p">(</span><span class="n">alive</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alive</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">population</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="n">alive</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">population</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">life</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">game_of_life</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">life</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">board</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">),</span><span class="w"> </span><span class="n">glider_board</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">),</span><span class="w"> </span><span class="n">moved</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">gen</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! A glider in the top-left corner and an R-pentomino further right</span>
+</span><span class="ln"><span class="w">    </span><span class="n">board</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="n">board</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">board</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">board</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">          </span><span class="c">! glider</span>
+</span><span class="ln"><span class="w">    </span><span class="n">board</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">:</span><span class="mi">22</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">board</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">:</span><span class="mi">21</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">board</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">   </span><span class="c">! R-pentomino</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">show</span><span class="p">(</span><span class="n">board</span><span class="p">,</span><span class="w"> </span><span class="s1">'generation 0'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">gen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span>
+</span><span class="ln"><span class="w">        </span><span class="n">board</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">step</span><span class="p">(</span><span class="n">board</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">gen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">gen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">show</span><span class="p">(</span><span class="n">board</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'generation '</span><span class="p">,</span><span class="w"> </span><span class="n">gen</span><span class="p">,</span><span class="w"> </span><span class="s1">': population '</span><span class="p">,</span><span class="w"> </span><span class="n">population</span><span class="p">(</span><span class="n">board</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! Check: after 4 generations a glider is the same shape moved one cell down and right</span>
+</span><span class="ln"><span class="w">    </span><span class="n">glider_board</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="n">glider_board</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">glider_board</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.;</span><span class="w"> </span><span class="n">glider_board</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="n">moved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">glider_board</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">gen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+</span><span class="ln"><span class="w">        </span><span class="n">moved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">step</span><span class="p">(</span><span class="n">moved</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'glider moved by (+1, +1) after 4 generations: '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">all</span><span class="p">(</span><span class="n">moved</span><span class="w"> </span><span class="p">.</span><span class="n">eqv</span><span class="p">.</span><span class="w"> </span><span class="nb">cshift</span><span class="p">(</span><span class="nb">cshift</span><span class="p">(</span><span class="n">glider_board</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">game_of_life</span>
+</span></code></pre><textarea class="raw" hidden>module life
+    implicit none
+    private
+    public :: step, show, population
+
+contains
+
+    !&gt; One generation on a torus: count neighbours by summing eight shifted copies.
+    function step(alive) result(next)
+        logical, intent(in) :: alive(:, :)
+        logical :: next(size(alive, 1), size(alive, 2))
+        integer :: n(size(alive, 1), size(alive, 2)), cells(size(alive, 1), size(alive, 2))
+        integer :: di, dj
+
+        cells = merge(1, 0, alive)                 ! logical -&gt; 0/1
+        n = 0
+        do dj = -1, 1
+            do di = -1, 1
+                if (di == 0 .and. dj == 0) cycle
+                n = n + cshift(cshift(cells, di, dim=1), dj, dim=2)
+            end do
+        end do
+        next = (alive .and. (n == 2 .or. n == 3)) .or. (.not. alive .and. n == 3)
+    end function step
+
+    subroutine show(alive, title)
+        logical, intent(in) :: alive(:, :)
+        character(*), intent(in) :: title
+        integer :: i
+        print &#x27;(a)&#x27;, title
+        do i = 1, size(alive, 1)
+            print &#x27;(*(a))&#x27;, merge(&#x27;#&#x27;, &#x27;.&#x27;, alive(i, :))       ! one row; (*(a)) repeats the descriptor
+        end do
+    end subroutine show
+
+    integer function population(alive)
+        logical, intent(in) :: alive(:, :)
+        population = count(alive)
+    end function population
+
+end module life
+
+program game_of_life
+    use life
+    implicit none
+    integer, parameter :: rows = 12, cols = 30
+    logical :: board(rows, cols), glider_board(rows, cols), moved(rows, cols)
+    integer :: gen
+
+    ! A glider in the top-left corner and an R-pentomino further right
+    board = .false.
+    board(1, 2) = .true.; board(2, 3) = .true.; board(3, 1:3) = .true.          ! glider
+    board(5, 21:22) = .true.; board(6, 20:21) = .true.; board(7, 21) = .true.   ! R-pentomino
+
+    call show(board, &#x27;generation 0&#x27;)
+    do gen = 1, 100
+        board = step(board)
+        if (gen == 4 .or. gen == 30 .or. gen == 100) then
+            call show(board, &#x27;&#x27;)
+            print &#x27;(a, i0, a, i0)&#x27;, &#x27;generation &#x27;, gen, &#x27;: population &#x27;, population(board)
+        end if
+    end do
+
+    ! Check: after 4 generations a glider is the same shape moved one cell down and right
+    glider_board = .false.
+    glider_board(1, 2) = .true.; glider_board(2, 3) = .true.; glider_board(3, 1:3) = .true.
+    moved = glider_board
+    do gen = 1, 4
+        moved = step(moved)
+    end do
+    print &#x27;(/, a, l1)&#x27;, &#x27;glider moved by (+1, +1) after 4 generations: &#x27;, &amp;
+        all(moved .eqv. cshift(cshift(glider_board, -1, dim=1), -1, dim=2))
+end program game_of_life</textarea></div>
+<p><strong>Counting neighbours without loops over cells.</strong> <code>cshift(a, s, dim)</code> shifts an array circularly along one dimension: element <code>i</code> of the result is element <code>i + s</code> of the input, wrapping around at the ends, which is exactly what a torus needs. Shifting the 0/1 grid by every <code>(di, dj)</code> except <code>(0, 0)</code> and adding the eight shifted copies gives, for every cell at once, its number of live neighbours. The only loops are over the 8 directions, not over the cells.</p>
+<p><strong>The rules</strong> become one logical expression on whole arrays: survive with 2 or 3 neighbours, be born with exactly 3. <code>next</code> is computed from <code>alive</code> without modifying it, so every cell sees the <em>old</em> generation, which is essential; updating cells in place one at a time would be a bug.</p>
+<p><strong>Printing</strong> uses <code>merge('#', '.', row)</code> to turn a logical row into characters, and the format <code>(*(a))</code>, whose <code>*</code> repeats the edit descriptor as often as needed.</p>
+<p><strong>The glider test</strong> compares the board after 4 steps with the original shifted one cell down and right. <code>cshift(…, -1, dim=1)</code> moves the contents one place towards higher row indices. <code>.eqv.</code> compares logicals element by element, and <code>all</code> reduces the result.</p>
+<p><strong>The R-pentomino</strong> is a famous five-cell pattern that grows chaotically for over 1000 generations on an infinite grid; on this small torus it soon interacts with its own wrapped-around debris and with the glider.</p>
+<p><strong>Extensions.</strong> Read an initial pattern from a file in the standard RLE or plain-text format; use a fixed (non-wrapping) boundary with <code>eoshift</code>; detect when the board reaches a still life or a cycle by remembering previous boards; time the whole-array version against a double loop over cells, then against a version that counts neighbours with array sections instead of <code>cshift</code>.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="05-arrays-whole-array-programming">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="04-procedures.html">← 04. Procedures: Functions and Subroutines</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
