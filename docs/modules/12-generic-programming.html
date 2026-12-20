@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generic Programming · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class="active"><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="12-generic-programming">
+  <div class="module-hero">
+    <div class="kicker">Module 12 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 6 h</span><span class="pill">1 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Generic Programming</h1>
+    <p class="lede">Writing code once for many types, kinds and ranks. Generic interfaces revisited and their resolution rules; elemental procedures for rank genericity; assumed-rank arrays with select rank; kind-generic code with a single working-precision parameter; templates by preprocessor and include files (cpp, fypp) as used by the Fortran standard library; unlimited polymorphism as run-time genericity; where the language is going (Fortran 2023 typeof, the planned templates). Project: a string-keyed hash table storing integers, reals and strings, with a generic set/get interface, open addressing and automatic resizing.</p>
+    <div class="mod-score" data-mod="12-generic-programming"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#12-1-generic-interfaces-the-resolution-rules">12.1 Generic interfaces: the resolution rules</a></li><li><a href="#12-2-rank-genericity-elemental-procedures">12.2 Rank genericity: elemental procedures</a></li><li><a href="#12-3-assumed-rank-arrays-and-select-rank">12.3 Assumed-rank arrays and select rank</a></li><li><a href="#12-4-kind-genericity">12.4 Kind genericity</a></li><li><a href="#12-5-templates-by-preprocessing">12.5 Templates by preprocessing</a></li><li><a href="#12-6-run-time-genericity-class">12.6 Run-time genericity: class(*)</a></li><li><a href="#12-7-where-fortran-is-going">12.7 Where Fortran is going</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-string-keyed-hash-table">Module project: a string-keyed hash table</a></li></ol></details>
+  <p>C++ has templates and Julia has multiple dispatch; Fortran's generic programming tools are more modest but cover most needs of numerical code. This module surveys them, from compile-time generic interfaces to run-time polymorphism, and shows the techniques that real libraries use to avoid writing the same routine twelve times.</p>
+<h2 id="12-1-generic-interfaces-the-resolution-rules"><a class="anchor" href="#12-1-generic-interfaces-the-resolution-rules">#</a>12.1 Generic interfaces: the resolution rules</h2>
+<p>A generic name or operator (Modules 8 and 9) can have any number of specific procedures. A call is resolved <strong>at compile time</strong> using the <strong>type, kind and rank</strong> of the actual arguments (and, for keyword arguments, their names). Two specifics are ambiguous, and rejected, if some call could match both. In practice:</p>
+<ul>
+<li>Specifics may differ in the type, kind or rank of at least one non-optional argument in the same position, or by having a required argument with a name the other lacks.</li>
+<li>Return type alone <strong>can't</strong> distinguish specifics: <code>function f(x) result(r)</code> returning <code>real</code> and another returning <code>integer</code> for the same argument types are ambiguous.</li>
+<li>A <code>class(parent)</code> argument matches all extensions, so a specific for <code>class(shape_t)</code> and one for <code>class(circle_t)</code> are ambiguous. (<code>type(circle_t)</code> vs <code>type(rectangle_t)</code> is fine.)</li>
+</ul>
+<h2 id="12-2-rank-genericity-elemental-procedures"><a class="anchor" href="#12-2-rank-genericity-elemental-procedures">#</a>12.2 Rank genericity: elemental procedures</h2>
+<p>The simplest generic programming in Fortran is free: an <strong>elemental</strong> procedure written for scalars works on arrays of any rank and shape (Module 4). Whenever an operation is element-by-element, write it as <code>elemental</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">smooth_step</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    elemental </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">smoothstep</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span><span class="p">)</span><span class="w">       </span><span class="c">! 0 below x0, 1 above x1, smooth between</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">x1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">smoothstep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">smoothstep</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">smooth_step</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">elemental_ranks</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">smooth_step</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">grid</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'scalar: '</span><span class="p">,</span><span class="w"> </span><span class="n">smoothstep</span><span class="p">(</span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f7.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vector: '</span><span class="p">,</span><span class="w"> </span><span class="n">smoothstep</span><span class="p">([(</span><span class="mf">0.25_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)],</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([(</span><span class="mf">0.2_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">smoothstep</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8_dp</span><span class="p">)</span><span class="w">                   </span><span class="c">! rank 2, with scalar arguments broadcast</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f7.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'matrix: '</span><span class="p">,</span><span class="w"> </span><span class="n">grid</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">elemental_ranks</span>
+</span></code></pre><textarea class="raw" hidden>module smooth_step
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    elemental real(dp) function smoothstep(x, x0, x1)       ! 0 below x0, 1 above x1, smooth between
+        real(dp), intent(in) :: x, x0, x1
+        real(dp) :: t
+        t = min(max((x - x0) / (x1 - x0), 0.0_dp), 1.0_dp)
+        smoothstep = t * t * (3.0_dp - 2.0_dp * t)
+    end function smoothstep
+end module smooth_step
+
+program elemental_ranks
+    use smooth_step
+    implicit none
+    real(dp) :: grid(2, 3)
+    integer :: i
+    print &#x27;(a, f6.3)&#x27;, &#x27;scalar: &#x27;, smoothstep(0.5_dp, 0.0_dp, 1.0_dp)
+    print &#x27;(a, 5f7.3)&#x27;, &#x27;vector: &#x27;, smoothstep([(0.25_dp * i, i = 0, 4)], 0.0_dp, 1.0_dp)
+    grid = reshape([(0.2_dp * i, i = 0, 5)], [2, 3])
+    grid = smoothstep(grid, 0.2_dp, 0.8_dp)                   ! rank 2, with scalar arguments broadcast
+    print &#x27;(a, 6f7.3)&#x27;, &#x27;matrix: &#x27;, grid
+end program elemental_ranks</textarea></div>
+<h2 id="12-3-assumed-rank-arrays-and-select-rank"><a class="anchor" href="#12-3-assumed-rank-arrays-and-select-rank">#</a>12.3 Assumed-rank arrays and select rank</h2>
+<p>Some operations aren't element-wise but still make sense for any rank: printing a summary, writing an array to a file, passing to C. An <strong>assumed-rank</strong> dummy argument, <code>dimension(..)</code>, accepts arrays of any rank (and scalars). Inside, <code>rank(x)</code> and <code>shape(x)</code> are available, and <code>select rank</code> gives access to the elements:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">summaries</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">summarise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(..)</span><span class="w">                 </span><span class="c">! any rank, including a scalar (rank 0)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">label</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="s1">': rank '</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="s1">', shape ['</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(*(i0, :, ", "))'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="nb">shape</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="s1">']'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">select </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">', value '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">', sum '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.3, a, f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">', sum '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="s1">', trace '</span><span class="p">,</span><span class="w"> </span><span class="n">trace</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">', (no summary for this rank)'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">summarise</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">trace</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">trace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">([(</span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)))])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">trace</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">summaries</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">assumed_rank</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">summaries</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5_dp</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">summarise</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s1">'s'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">summarise</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s1">'v'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">summarise</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="s1">'m'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">summarise</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'t'</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">assumed_rank</span>
+</span></code></pre><textarea class="raw" hidden>module summaries
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine summarise(x, label)
+        real(dp), intent(in) :: x(..)                 ! any rank, including a scalar (rank 0)
+        character(len=*), intent(in) :: label
+        write (*, &#x27;(a, a, i0, a)&#x27;, advance=&#x27;no&#x27;) label, &#x27;: rank &#x27;, rank(x), &#x27;, shape [&#x27;
+        if (rank(x) &gt; 0) write (*, &#x27;(*(i0, :, &quot;, &quot;))&#x27;, advance=&#x27;no&#x27;) shape(x)
+        write (*, &#x27;(a)&#x27;, advance=&#x27;no&#x27;) &#x27;]&#x27;
+        select rank (x)
+        rank (0)
+            print &#x27;(a, f8.3)&#x27;, &#x27;, value &#x27;, x
+        rank (1)
+            print &#x27;(a, f8.3)&#x27;, &#x27;, sum &#x27;, sum(x)
+        rank (2)
+            print &#x27;(a, f8.3, a, f8.3)&#x27;, &#x27;, sum &#x27;, sum(x), &#x27;, trace &#x27;, trace(x)
+        rank default
+            print &#x27;(a)&#x27;, &#x27;, (no summary for this rank)&#x27;
+        end select
+    end subroutine summarise
+
+    pure real(dp) function trace(a)
+        real(dp), intent(in) :: a(:, :)
+        integer :: i
+        trace = sum([(a(i, i), i = 1, min(size(a, 1), size(a, 2)))])
+    end function trace
+end module summaries
+
+program assumed_rank
+    use summaries
+    implicit none
+    real(dp) :: s = 2.5_dp, v(4) = 1.0_dp, m(3, 3) = 2.0_dp, t(2, 2, 2) = 0.0_dp
+    call summarise(s, &#x27;s&#x27;)
+    call summarise(v, &#x27;v&#x27;)
+    call summarise(m, &#x27;m&#x27;)
+    call summarise(t, &#x27;t&#x27;)
+end program assumed_rank</textarea></div>
+<p>Assumed-rank arrays were introduced mainly for C interoperability (Module 20), where a C function receives a descriptor for an array of any rank, but they're also useful for rank-agnostic utilities like this one. The <code>'(*(i0, :, ", "))'</code> format repeats its group as often as needed (<code>*</code>), and the colon stops output when the data run out, so no trailing comma is printed.</p>
+<h2 id="12-4-kind-genericity"><a class="anchor" href="#12-4-kind-genericity">#</a>12.4 Kind genericity</h2>
+<p>Most numerical codes pick <strong>one</strong> working precision and write every literal and declaration in terms of it:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">kinds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">real128</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">wp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">real64</span><span class="w">        </span><span class="c">! change here to run the whole code in another precision</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">kinds</span>
+</span></code></pre><textarea class="raw" hidden>module kinds
+    use, intrinsic :: iso_fortran_env, only: real32, real64, real128
+    implicit none
+    integer, parameter :: wp = real64        ! change here to run the whole code in another precision
+end module kinds</textarea></div>
+<p>That's genericity over kind by <strong>recompilation</strong>, and it covers most needs. When a library must offer several precisions at once (like LAPACK's <code>s</code>, <code>d</code>, <code>c</code> and <code>z</code> routines), it needs one specific per kind behind a generic name, and the bodies are usually identical except for the kind. Writing them by hand invites copy-paste errors, so libraries generate them.</p>
+<h2 id="12-5-templates-by-preprocessing"><a class="anchor" href="#12-5-templates-by-preprocessing">#</a>12.5 Templates by preprocessing</h2>
+<p>The standard way to write a routine once for many kinds is a <strong>preprocessor</strong>:</p>
+<ul>
+<li><strong>cpp/fpp</strong>: compile with <code>-cpp</code> (or name files <code>.F90</code> with a capital F), and <code>#include</code> the same body several times with different <code>#define</code>s.</li>
+<li><strong>fypp</strong>: a Python-powered Fortran preprocessor used by the Fortran standard library (stdlib), with loops over kinds and types.</li>
+</ul>
+<p>A fypp template for a <code>mean</code> function over several real kinds looks like this:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="cp">#:set KINDS = ['sp', 'dp', 'qp']</span>
+</span><span class="ln"><span class="k">module </span><span class="n">stats_mean</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">kinds</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">qp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface </span><span class="n">mean</span>
+</span><span class="ln"><span class="w">    </span><span class="err">#</span><span class="p">:</span><span class="n">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">KINDS</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">mean_$</span><span class="err">{</span><span class="n">k</span><span class="err">}$</span>
+</span><span class="ln"><span class="w">    </span><span class="err">#</span><span class="p">:</span><span class="n">endfor</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="cp">#:for k in KINDS</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="err">${</span><span class="n">k</span><span class="err">}$</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mean_$</span><span class="err">{</span><span class="n">k</span><span class="err">}$</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="err">${</span><span class="n">k</span><span class="err">}$</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean_$</span><span class="err">{</span><span class="n">k</span><span class="err">}$</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean_$</span><span class="err">{</span><span class="n">k</span><span class="err">}$</span>
+</span><span class="ln"><span class="cp">#:endfor</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">stats_mean</span>
+</span></code></pre><textarea class="raw" hidden>#:set KINDS = [&#x27;sp&#x27;, &#x27;dp&#x27;, &#x27;qp&#x27;]
+module stats_mean
+    use kinds, only: sp, dp, qp
+    implicit none
+    interface mean
+    #:for k in KINDS
+        module procedure mean_${k}$
+    #:endfor
+    end interface
+contains
+#:for k in KINDS
+    pure real(${k}$) function mean_${k}$(x)
+        real(${k}$), intent(in) :: x(:)
+        mean_${k}$ = sum(x) / size(x)
+    end function mean_${k}$
+#:endfor
+end module stats_mean</textarea></div>
+<p>Running <code>fypp stats_mean.fypp stats_mean.f90</code> expands this into three specifics and the generic interface. The build tools of Module 19 (fpm, CMake) can run fypp automatically. The browser runner compiles a single file without a preprocessor, so the examples here write the specifics out.</p>
+<div class="quiz" data-qid="12-generic-programming-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A generic interface <code>norm</code> has two specifics, <code>norm_sp(x)</code> with <code>real(real32) :: x(:)</code> and <code>norm_dp(x)</code> with <code>real(real64) :: x(:)</code>. Which call is ambiguous?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-generic-programming-q1"><span class="opt-text"><code>norm([1.0, 2.0])</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-generic-programming-q1"><span class="opt-text"><code>norm([1.0d0, 2.0d0])</code></span></label><label class="opt" data-correct="1"><input type="radio" name="12-generic-programming-q1"><span class="opt-text">None of them: the kinds of the arguments always determine the specific</span></label><label class="opt" data-correct="0"><input type="radio" name="12-generic-programming-q1"><span class="opt-text">Any call, because both specifics return a real</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Kind is part of the resolution rules, so specifics differing only in argument kind are distinguishable. Return types play no role in resolution.</p></div></div>
+<h2 id="12-6-run-time-genericity-class"><a class="anchor" href="#12-6-run-time-genericity-class">#</a>12.6 Run-time genericity: class(*)</h2>
+<p>Generic interfaces pick an implementation at <strong>compile time</strong>. When the type isn't known until run time (a container of mixed values, a configuration entry that may be a number or a string), use unlimited polymorphism, <code>class(*)</code>, with <code>select type</code> (Module 10). The module project combines both: a generic <code>set</code>/<code>get</code> interface for convenience at compile time, and <code>class(*)</code> storage inside.</p>
+<h2 id="12-7-where-fortran-is-going"><a class="anchor" href="#12-7-where-fortran-is-going">#</a>12.7 Where Fortran is going</h2>
+<ul>
+<li><strong>Fortran 2023</strong> adds <code>typeof</code> and <code>classof</code>, to declare a variable with the same type as another (<code>typeof(x) :: tmp</code>), which helps write type-agnostic code inside generic bodies.</li>
+<li>The next standard (informally Fortran 202Y) is planned to include <strong>templates</strong>: true compile-time generic programming with <code>template</code>/<code>instantiate</code>, much like C++ templates or Ada generics. Until compilers implement it, preprocessors remain the practical solution.</li>
+</ul>
+<div class="exercise" data-eid="12-generic-programming-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A kind-generic mean and variance</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>stats</code>, provide generic functions <code>mean(x)</code> and <code>variance(x)</code> (sample variance, divide by n − 1; 0 for n &lt; 2) that work for <code>real(real32)</code>, <code>real(real64)</code> and <strong>default integer</strong> arrays. The real versions return a real of the same kind; the integer versions return <code>real(real64)</code>. Compute the variance with the two-pass formula Σ(xᵢ − x̄)²/(n − 1).</p></div><textarea class="ex-starter" hidden>module stats
+    use, intrinsic :: iso_fortran_env, only: real32, real64
+    implicit none
+    private
+    public :: mean, variance, real32, real64
+contains
+    pure real(real64) function mean(x)
+        real(real64), intent(in) :: x(:)
+        mean = x(1)
+    end function mean
+
+    pure real(real64) function variance(x)
+        real(real64), intent(in) :: x(:)
+        variance = x(1)
+    end function variance
+end module stats</textarea><textarea class="ex-tests" hidden>program test_stats
+    use stats
+    use check_mod
+    implicit none
+    real(real32) :: m32
+    m32 = mean([1.0_real32, 2.0_real32, 6.0_real32])
+    call check_close(&#x27;mean, real32&#x27;, m32, 3.0_real32, 1.0e-6_real32)
+    call check_eq(&#x27;mean of real32 is real32&#x27;, kind(mean([1.0_real32])), real32)
+    call check_close(&#x27;mean, real64&#x27;, mean([0.5_real64, 1.5_real64]), 1.0_real64, 1.0e-15_real64)
+    call check_close(&#x27;mean, integers&#x27;, mean([1, 2, 3, 4]), 2.5_real64, 1.0e-15_real64)
+    call check_close(&#x27;variance, integers 2,4,4,4,5,5,7,9&#x27;, variance([2, 4, 4, 4, 5, 5, 7, 9]), &amp;
+                     32.0_real64 / 7.0_real64, 1.0e-12_real64)
+    call check_close(&#x27;variance, real32&#x27;, variance([1.0_real32, 3.0_real32]), 2.0_real32, 1.0e-6_real32)
+    call check_close(&#x27;variance of one value is 0&#x27;, variance([4.2_real64]), 0.0_real64, 0.0_real64)
+    call check_done()
+end program test_stats</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;mean, real32&#x27;, m32, 3.0_real32, 1.0e-6_real32)</code></li><li><code>call check_eq(&#x27;mean of real32 is real32&#x27;, kind(mean([1.0_real32])), real32)</code></li><li><code>call check_close(&#x27;mean, real64&#x27;, mean([0.5_real64, 1.5_real64]), 1.0_real64, 1.0e-15_real64)</code></li><li><code>call check_close(&#x27;mean, integers&#x27;, mean([1, 2, 3, 4]), 2.5_real64, 1.0e-15_real64)</code></li><li><code>call check_close(&#x27;variance, integers 2,4,4,4,5,5,7,9&#x27;, variance([2, 4, 4, 4, 5, 5, 7, 9]), &amp;</code></li><li><code>call check_close(&#x27;variance, real32&#x27;, variance([1.0_real32, 3.0_real32]), 2.0_real32, 1.0e-6_real32)</code></li><li><code>call check_close(&#x27;variance of one value is 0&#x27;, variance([4.2_real64]), 0.0_real64, 0.0_real64)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m32</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mean</span><span class="p">([</span><span class="mf">1.0_real32</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_real32</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0_real32</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'mean, real32'</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_real32</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-6_real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'mean of real32 is real32'</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="p">(</span><span class="n">mean</span><span class="p">([</span><span class="mf">1.0_real32</span><span class="p">])),</span><span class="w"> </span><span class="n">real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'mean, real64'</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">([</span><span class="mf">0.5_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5_real64</span><span class="p">]),</span><span class="w"> </span><span class="mf">1.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'mean, integers'</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]),</span><span class="w"> </span><span class="mf">2.5_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'variance, integers 2,4,4,4,5,5,7,9'</span><span class="p">,</span><span class="w"> </span><span class="n">variance</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">]),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="mi">3</span><span class="mf">2.0_real64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">7.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'variance, real32'</span><span class="p">,</span><span class="w"> </span><span class="n">variance</span><span class="p">([</span><span class="mf">1.0_real32</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_real32</span><span class="p">]),</span><span class="w"> </span><span class="mf">2.0_real32</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-6_real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'variance of one value is 0'</span><span class="p">,</span><span class="w"> </span><span class="n">variance</span><span class="p">([</span><span class="mf">4.2_real64</span><span class="p">]),</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_stats</span>
+</span></code></pre><textarea class="raw" hidden>program test_stats
+    use stats
+    use check_mod
+    implicit none
+    real(real32) :: m32
+    m32 = mean([1.0_real32, 2.0_real32, 6.0_real32])
+    call check_close(&#x27;mean, real32&#x27;, m32, 3.0_real32, 1.0e-6_real32)
+    call check_eq(&#x27;mean of real32 is real32&#x27;, kind(mean([1.0_real32])), real32)
+    call check_close(&#x27;mean, real64&#x27;, mean([0.5_real64, 1.5_real64]), 1.0_real64, 1.0e-15_real64)
+    call check_close(&#x27;mean, integers&#x27;, mean([1, 2, 3, 4]), 2.5_real64, 1.0e-15_real64)
+    call check_close(&#x27;variance, integers 2,4,4,4,5,5,7,9&#x27;, variance([2, 4, 4, 4, 5, 5, 7, 9]), &amp;
+                     32.0_real64 / 7.0_real64, 1.0e-12_real64)
+    call check_close(&#x27;variance, real32&#x27;, variance([1.0_real32, 3.0_real32]), 2.0_real32, 1.0e-6_real32)
+    call check_close(&#x27;variance of one value is 0&#x27;, variance([4.2_real64]), 0.0_real64, 0.0_real64)
+    call check_done()
+end program test_stats</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">variance</span><span class="p">,</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface </span><span class="n">mean</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">mean_r32</span><span class="p">,</span><span class="w"> </span><span class="n">mean_r64</span><span class="p">,</span><span class="w"> </span><span class="n">mean_int</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">    interface </span><span class="n">variance</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">var_r32</span><span class="p">,</span><span class="w"> </span><span class="n">var_r64</span><span class="p">,</span><span class="w"> </span><span class="n">var_int</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mean_r32</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean_r32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean_r32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mean_r64</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean_r64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean_r64</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mean_int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean_int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mean_r64</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">var_r32</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">var_r32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_real32</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">var_r32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean_r32</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">var_r32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">var_r64</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">var_r64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_real64</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">var_r64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean_r64</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">var_r64</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">var_int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">var_int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">var_r64</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">var_int</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">stats</span>
+</span></code></pre><textarea class="raw" hidden>module stats
+    use, intrinsic :: iso_fortran_env, only: real32, real64
+    implicit none
+    private
+    public :: mean, variance, real32, real64
+
+    interface mean
+        module procedure mean_r32, mean_r64, mean_int
+    end interface
+    interface variance
+        module procedure var_r32, var_r64, var_int
+    end interface
+
+contains
+    pure real(real32) function mean_r32(x)
+        real(real32), intent(in) :: x(:)
+        mean_r32 = sum(x) / real(size(x), real32)
+    end function mean_r32
+
+    pure real(real64) function mean_r64(x)
+        real(real64), intent(in) :: x(:)
+        mean_r64 = sum(x) / real(size(x), real64)
+    end function mean_r64
+
+    pure real(real64) function mean_int(x)
+        integer, intent(in) :: x(:)
+        mean_int = mean_r64(real(x, real64))
+    end function mean_int
+
+    pure real(real32) function var_r32(x)
+        real(real32), intent(in) :: x(:)
+        var_r32 = 0.0_real32
+        if (size(x) &gt; 1) var_r32 = sum((x - mean_r32(x))**2) / real(size(x) - 1, real32)
+    end function var_r32
+
+    pure real(real64) function var_r64(x)
+        real(real64), intent(in) :: x(:)
+        var_r64 = 0.0_real64
+        if (size(x) &gt; 1) var_r64 = sum((x - mean_r64(x))**2) / real(size(x) - 1, real64)
+    end function var_r64
+
+    pure real(real64) function var_int(x)
+        integer, intent(in) :: x(:)
+        var_int = var_r64(real(x, real64))
+    end function var_int
+end module stats</textarea></div><p><strong>Line by line.</strong> Three specifics per generic name, distinguished by type and kind. The real versions keep the caller's precision, so the result kind matches the input kind (the test checks <code>kind(mean(…))</code>). The integer versions convert once with <code>real(x, real64)</code> and reuse the real64 code, which avoids integer division and integer overflow in the sums. The two-pass variance subtracts the mean before squaring, avoiding the catastrophic cancellation of Σx² − n x̄² (Module 14). With fypp, the two real specifics would be one template.</p></div></details></div>
+<div class="exercise" data-eid="12-generic-programming-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Count elements of any rank</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a subroutine <code>count_nonzero(x, n)</code> in a module <code>counting</code> that takes an assumed-rank <code>real(real64), intent(in) :: x(..)</code> and returns in <code>n</code> the number of elements that are not zero. Support ranks 0, 1, 2 and 3 with <code>select rank</code>, and set <code>n = -1</code> for any other rank.</p></div><textarea class="ex-starter" hidden>module counting
+    use, intrinsic :: iso_fortran_env, only: real64
+    implicit none
+contains
+    subroutine count_nonzero(x, n)
+        real(real64), intent(in) :: x(..)
+        integer, intent(out) :: n
+        n = rank(x)
+    end subroutine count_nonzero
+end module counting</textarea><textarea class="ex-tests" hidden>program test_counting
+    use counting
+    use check_mod
+    implicit none
+    real(real64) :: s, v(5), m(3, 4), t(2, 2, 2), q(1, 1, 1, 1)
+    integer :: n
+    s = 3.0_real64
+    v = [0.0_real64, 1.0_real64, 0.0_real64, -2.0_real64, 0.5_real64]
+    m = 0.0_real64
+    m(2, :) = 1.0_real64
+    t = 7.0_real64
+    q = 1.0_real64
+    call count_nonzero(s, n)
+    call check_eq(&#x27;scalar&#x27;, n, 1)
+    call count_nonzero(v, n)
+    call check_eq(&#x27;vector&#x27;, n, 3)
+    call count_nonzero(m, n)
+    call check_eq(&#x27;matrix&#x27;, n, 4)
+    call count_nonzero(t, n)
+    call check_eq(&#x27;rank 3&#x27;, n, 8)
+    call count_nonzero(q, n)
+    call check_eq(&#x27;rank 4 is unsupported&#x27;, n, -1)
+    call check_done()
+end program test_counting</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;scalar&#x27;, n, 1)</code></li><li><code>call check_eq(&#x27;vector&#x27;, n, 3)</code></li><li><code>call check_eq(&#x27;matrix&#x27;, n, 4)</code></li><li><code>call check_eq(&#x27;rank 3&#x27;, n, 8)</code></li><li><code>call check_eq(&#x27;rank 4 is unsupported&#x27;, n, -1)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_counting</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">counting</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">q</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">2.0_real64</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_real64</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">:)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'scalar'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'vector'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'matrix'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'rank 3'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'rank 4 is unsupported'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_counting</span>
+</span></code></pre><textarea class="raw" hidden>program test_counting
+    use counting
+    use check_mod
+    implicit none
+    real(real64) :: s, v(5), m(3, 4), t(2, 2, 2), q(1, 1, 1, 1)
+    integer :: n
+    s = 3.0_real64
+    v = [0.0_real64, 1.0_real64, 0.0_real64, -2.0_real64, 0.5_real64]
+    m = 0.0_real64
+    m(2, :) = 1.0_real64
+    t = 7.0_real64
+    q = 1.0_real64
+    call count_nonzero(s, n)
+    call check_eq(&#x27;scalar&#x27;, n, 1)
+    call count_nonzero(v, n)
+    call check_eq(&#x27;vector&#x27;, n, 3)
+    call count_nonzero(m, n)
+    call check_eq(&#x27;matrix&#x27;, n, 4)
+    call count_nonzero(t, n)
+    call check_eq(&#x27;rank 3&#x27;, n, 8)
+    call count_nonzero(q, n)
+    call check_eq(&#x27;rank 4 is unsupported&#x27;, n, -1)
+    call check_done()
+end program test_counting</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">counting</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(..)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">select </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rank</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">count_nonzero</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">counting</span>
+</span></code></pre><textarea class="raw" hidden>module counting
+    use, intrinsic :: iso_fortran_env, only: real64
+    implicit none
+contains
+    subroutine count_nonzero(x, n)
+        real(real64), intent(in) :: x(..)
+        integer, intent(out) :: n
+        select rank (x)
+        rank (0)
+            n = merge(1, 0, abs(x) &gt; 0.0_real64)
+        rank (1)
+            n = count(abs(x) &gt; 0.0_real64)
+        rank (2)
+            n = count(abs(x) &gt; 0.0_real64)
+        rank (3)
+            n = count(abs(x) &gt; 0.0_real64)
+        rank default
+            n = -1
+        end select
+    end subroutine count_nonzero
+end module counting</textarea></div><p><strong>Line by line.</strong> Inside each <code>rank (k)</code> block, <code>x</code> behaves as an ordinary rank-k array, so whole-array intrinsics like <code>count</code> work. The bodies are textually identical for ranks 1 to 3; that's the price of <code>select rank</code> (a preprocessor loop would generate them). Comparing <code>abs(x) &gt; 0</code> rather than <code>x /= 0</code> avoids gfortran's <code>-Wcompare-reals</code> warning and treats −0.0 as zero.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Why can't a generic interface contain two functions that differ only in their result type, for example <code>parse(text)</code> returning an integer and <code>parse(text)</code> returning a real?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Generic resolution looks only at the actual arguments of the call, not at how the result is used, so <code>parse('3')</code> would match both and the compiler can't choose. (Expressions in Fortran are typed bottom-up; the context doesn't influence them.) Solutions: different names (<code>parse_int</code>, <code>parse_real</code>); a subroutine with an <code>intent(out)</code> argument whose type selects the specific (<code>call parse(text, value)</code>); or a <code>mold</code> argument (<code>parse(text, mold=0.0_dp)</code>), as the intrinsic <code>transfer</code> does.</p></div></details>
+<p><strong>2.</strong> A library supports <code>real32</code>, <code>real64</code> and <code>real128</code>, and <code>complex</code> of each, for 40 routines. How many specifics are needed, and what's the practical way to maintain them?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Six type/kind combinations × 40 routines = 240 specific procedures, plus 40 generic interfaces. Writing them by hand would make every bug fix a 6-way edit. In practice, each routine is written once as a template (fypp or cpp with <code>#include</code>) and the specifics are generated at build time; stdlib and many other libraries do exactly this. Some codes avoid the problem by supporting one precision chosen at compile time through a single <code>wp</code> parameter.</p></div></details>
+<p><strong>3.</strong> When is <code>class(*)</code> the right tool, and when is a generic interface better?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A generic interface resolves at compile time with full type checking and no run-time cost, and each specific is ordinary, optimisable code: use it when the types are known where the call is written (numerical kernels, utilities). <code>class(*)</code> defers the type to run time: use it when values of different types must live in the same container or flow through the same interface (heterogeneous lists, configuration values, message passing between components), accepting the <code>select type</code> and the loss of compile-time checking. A good pattern combines them: a generic front end (<code>set(key, 3)</code>, <code>set(key, 'x')</code>) storing into <code>class(*)</code> internally, as in the project.</p></div></details>
+<h2 id="module-project-a-string-keyed-hash-table"><a class="anchor" href="#module-project-a-string-keyed-hash-table">#</a>Module project: a string-keyed hash table</h2>
+<p><strong>Goal.</strong> Write a dictionary <code>dict_t</code> mapping string keys to values that may be integers, reals or strings, using <strong>open addressing with linear probing</strong> and automatic resizing when the table is 70% full. Provide:</p>
+<ul>
+<li>a generic <code>set(key, value)</code> with specifics for <code>integer</code>, <code>real(dp)</code> and <code>character(*)</code>, storing the value as <code>class(*)</code>;</li>
+<li><code>get_int</code>, <code>get_real</code> and <code>get_str</code> with a <code>found</code> flag (and a type check);</li>
+<li><code>has(key)</code>, <code>remove(key)</code> (with <strong>tombstones</strong>, so probing still works after deletions) and <code>size()</code>;</li>
+<li>a test driver that inserts many entries, forces several resizes, and verifies every value.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">dictionary</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">dict_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">slot_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">empty</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end type </span><span class="n">slot_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dict_t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">private</span>
+</span><span class="ln"><span class="k">        type</span><span class="p">(</span><span class="n">slot_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">slots</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n_deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">set_int</span><span class="p">,</span><span class="w"> </span><span class="n">set_real</span><span class="p">,</span><span class="w"> </span><span class="n">set_str</span>
+</span><span class="ln"><span class="w">        </span><span class="k">generic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">set_int</span><span class="p">,</span><span class="w"> </span><span class="n">set_real</span><span class="p">,</span><span class="w"> </span><span class="n">set_str</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">get_int</span><span class="p">,</span><span class="w"> </span><span class="n">get_real</span><span class="p">,</span><span class="w"> </span><span class="n">get_str</span><span class="p">,</span><span class="w"> </span><span class="n">has</span><span class="p">,</span><span class="w"> </span><span class="n">remove</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">dict_size</span><span class="p">,</span><span class="w"> </span><span class="n">capacity</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">find_slot</span><span class="p">,</span><span class="w"> </span><span class="n">insert_value</span><span class="p">,</span><span class="w"> </span><span class="n">grow</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">dict_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; FNV-1a hash of a string, reduced to a table index in 1..n.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">integer </span><span class="k">function </span><span class="n">hash_index</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2166136261_int64</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ieor</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">iachar</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)),</span><span class="w"> </span><span class="n">int64</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16777619_int64</span><span class="p">,</span><span class="w"> </span><span class="mi">4294967295_int64</span><span class="p">)</span><span class="w">       </span><span class="c">! keep 32 bits: no overflow in int64</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">hash_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">modulo</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">hash_index</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Position of key, or (if absent) the slot where it should be inserted; found tells which.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">find_slot</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">first_free</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="n">first_free</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hash_index</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                                     </span><span class="c">! at most one full sweep</span>
+</span><span class="ln"><span class="w">            </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">state</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">empty</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">first_free</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">first_free</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">                </span><span class="k">exit</span><span class="w">                                    </span><span class="c">! key can't be further along</span>
+</span><span class="ln"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">deleted</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">first_free</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">first_free</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span><span class="w">   </span><span class="c">! reusable, but keep probing for the key</span>
+</span><span class="ln"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">used</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">return</span>
+</span><span class="ln"><span class="k">                end if</span>
+</span><span class="ln"><span class="k">            end select</span>
+</span><span class="ln"><span class="k">            </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                    </span><span class="c">! linear probing with wrap-around</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_free</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">find_slot</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">recursive subroutine </span><span class="n">insert_value</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">grow</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">deleted</span><span class="p">)</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">used</span>
+</span><span class="ln"><span class="w">            </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">            </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">))</span><span class="w"> </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">store</span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">insert_value</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">store</span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">slot_value</span><span class="p">)</span><span class="w">                 </span><span class="c">! a helper keeps class(*) copies simple</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        class</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">slot_value</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">slot_value</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">store</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Double the capacity and re-insert every live entry (this also discards tombstones).</span>
+</span><span class="ln"><span class="w">    </span><span class="k">recursive subroutine </span><span class="n">grow</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">slot_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">old</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">old</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span><span class="w">                               </span><span class="c">! (silences a spurious gfortran warning)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">,</span><span class="w"> </span><span class="n">old</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">old</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">used</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">insert_value</span><span class="p">(</span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">grow</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">set_int</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">insert_value</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">set_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">set_real</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">insert_value</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">set_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">set_str</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">insert_value</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">set_str</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">get_int</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        select type</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type is</span><span class="w"> </span><span class="p">(</span><span class="kt">integer</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w">                             </span><span class="c">! present, but not an integer</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">get_real</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        select type</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type is</span><span class="w"> </span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type is</span><span class="w"> </span><span class="p">(</span><span class="kt">integer</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w">                             </span><span class="c">! integers are acceptable as reals</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">get_str</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        select type</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type is</span><span class="w"> </span><span class="p">(</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_str</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">has</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="n">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">has</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">has</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">remove</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">self</span><span class="p">%</span><span class="n">find_slot</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deleted</span><span class="w">                 </span><span class="c">! a tombstone: probing continues past it</span>
+</span><span class="ln"><span class="w">        </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_deleted</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">remove</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">dict_size</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">dict_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_used</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">dict_size</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">capacity</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">dict_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">))</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">slots</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">capacity</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">dictionary</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">hash_table_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">dictionary</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">dict_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">errors</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'n_atoms'</span><span class="p">,</span><span class="w"> </span><span class="mi">864</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'temperature'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'output'</span><span class="p">,</span><span class="w"> </span><span class="s1">'traj.xyz'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'n_atoms'</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w">                         </span><span class="c">! overwrite</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'n_atoms     = '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">get_int</span><span class="p">(</span><span class="s1">'n_atoms'</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'temperature = '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">get_real</span><span class="p">(</span><span class="s1">'temperature'</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'output      = '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">get_str</span><span class="p">(</span><span class="s1">'output'</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">get_real</span><span class="p">(</span><span class="s1">'output'</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'output as a real found? '</span><span class="p">,</span><span class="w"> </span><span class="n">found</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                                          </span><span class="c">! stress test: 5000 keys, many resizes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'key_'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">key</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w">                                   </span><span class="c">! delete the odd keys</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'key_'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">d</span><span class="p">%</span><span class="n">remove</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'key_'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">get_int</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">key</span><span class="p">),</span><span class="w"> </span><span class="n">found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="n">errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">errors</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="n">errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">errors</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, i0, a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'entries: '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="s1">', capacity: '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">capacity</span><span class="p">(),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">', errors: '</span><span class="p">,</span><span class="w"> </span><span class="n">errors</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1, a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'has key_42: '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">has</span><span class="p">(</span><span class="s1">'key_42'</span><span class="p">),</span><span class="w"> </span><span class="s1">', has key_43: '</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">%</span><span class="n">has</span><span class="p">(</span><span class="s1">'key_43'</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">hash_table_demo</span>
+</span></code></pre><textarea class="raw" hidden>module dictionary
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64, int64
+    implicit none
+    private
+    public :: dp, dict_t
+
+    integer, parameter :: empty = 0, used = 1, deleted = 2
+
+    type :: slot_t
+        integer :: state = empty
+        character(len=:), allocatable :: key
+        class(*), allocatable :: value
+    end type slot_t
+
+    type :: dict_t
+        private
+        type(slot_t), allocatable :: slots(:)
+        integer :: n_used = 0, n_deleted = 0
+    contains
+        procedure, private :: set_int, set_real, set_str
+        generic :: set =&gt; set_int, set_real, set_str
+        procedure :: get_int, get_real, get_str, has, remove, size =&gt; dict_size, capacity
+        procedure, private :: find_slot, insert_value, grow
+    end type dict_t
+
+contains
+
+    !&gt; FNV-1a hash of a string, reduced to a table index in 1..n.
+    pure integer function hash_index(key, n)
+        character(len=*), intent(in) :: key
+        integer, intent(in) :: n
+        integer(int64) :: h
+        integer :: i
+        h = 2166136261_int64
+        do i = 1, len(key)
+            h = ieor(h, int(iachar(key(i:i)), int64))
+            h = iand(h * 16777619_int64, 4294967295_int64)       ! keep 32 bits: no overflow in int64
+        end do
+        hash_index = int(modulo(h, int(n, int64))) + 1
+    end function hash_index
+
+    !&gt; Position of key, or (if absent) the slot where it should be inserted; found tells which.
+    subroutine find_slot(self, key, pos, found)
+        class(dict_t), intent(in) :: self
+        character(len=*), intent(in) :: key
+        integer, intent(out) :: pos
+        logical, intent(out) :: found
+        integer :: i, first_free, n
+        n = size(self%slots)
+        found = .false.
+        first_free = 0
+        pos = hash_index(key, n)
+        do i = 1, n                                     ! at most one full sweep
+            select case (self%slots(pos)%state)
+            case (empty)
+                if (first_free == 0) first_free = pos
+                exit                                    ! key can&#x27;t be further along
+            case (deleted)
+                if (first_free == 0) first_free = pos   ! reusable, but keep probing for the key
+            case (used)
+                if (self%slots(pos)%key == key .and. len(self%slots(pos)%key) == len(key)) then
+                    found = .true.
+                    return
+                end if
+            end select
+            pos = modulo(pos, n) + 1                    ! linear probing with wrap-around
+        end do
+        pos = first_free
+    end subroutine find_slot
+
+    recursive subroutine insert_value(self, key, value)
+        class(dict_t), intent(inout) :: self
+        character(len=*), intent(in) :: key
+        class(*), intent(in) :: value
+        integer :: pos
+        logical :: found
+        if (.not. allocated(self%slots)) allocate (self%slots(8))
+        if (10 * (self%n_used + self%n_deleted + 1) &gt; 7 * size(self%slots)) call self%grow()
+        call self%find_slot(key, pos, found)
+        if (.not. found) then
+            if (self%slots(pos)%state == deleted) self%n_deleted = self%n_deleted - 1
+            self%slots(pos)%state = used
+            self%slots(pos)%key = key
+            self%n_used = self%n_used + 1
+        end if
+        if (allocated(self%slots(pos)%value)) deallocate (self%slots(pos)%value)
+        call store(value, self%slots(pos)%value)
+    end subroutine insert_value
+
+    subroutine store(value, slot_value)                 ! a helper keeps class(*) copies simple
+        class(*), intent(in) :: value
+        class(*), allocatable, intent(out) :: slot_value
+        allocate (slot_value, source=value)
+    end subroutine store
+
+    !&gt; Double the capacity and re-insert every live entry (this also discards tombstones).
+    recursive subroutine grow(self)
+        class(dict_t), intent(inout) :: self
+        type(slot_t), allocatable :: old(:)
+        integer :: i
+        allocate (old(0))                               ! (silences a spurious gfortran warning)
+        call move_alloc(self%slots, old)
+        allocate (self%slots(2 * size(old)))
+        self%n_used = 0
+        self%n_deleted = 0
+        do i = 1, size(old)
+            if (old(i)%state == used) call self%insert_value(old(i)%key, old(i)%value)
+        end do
+    end subroutine grow
+
+    subroutine set_int(self, key, value)
+        class(dict_t), intent(inout) :: self
+        character(len=*), intent(in) :: key
+        integer, intent(in) :: value
+        call self%insert_value(key, value)
+    end subroutine set_int
+
+    subroutine set_real(self, key, value)
+        class(dict_t), intent(inout) :: self
+        character(len=*), intent(in) :: key
+        real(dp), intent(in) :: value
+        call self%insert_value(key, value)
+    end subroutine set_real
+
+    subroutine set_str(self, key, value)
+        class(dict_t), intent(inout) :: self
+        character(len=*), intent(in) :: key, value
+        call self%insert_value(key, value)
+    end subroutine set_str
+
+    integer function get_int(self, key, found) result(v)
+        class(dict_t), intent(in) :: self
+        character(len=*), intent(in) :: key
+        logical, intent(out) :: found
+        integer :: pos
+        v = 0
+        if (.not. allocated(self%slots)) then
+            found = .false.
+            return
+        end if
+        call self%find_slot(key, pos, found)
+        if (.not. found) return
+        select type (x =&gt; self%slots(pos)%value)
+        type is (integer)
+            v = x
+        class default
+            found = .false.                             ! present, but not an integer
+        end select
+    end function get_int
+
+    real(dp) function get_real(self, key, found) result(v)
+        class(dict_t), intent(in) :: self
+        character(len=*), intent(in) :: key
+        logical, intent(out) :: found
+        integer :: pos
+        v = 0.0_dp
+        if (.not. allocated(self%slots)) then
+            found = .false.
+            return
+        end if
+        call self%find_slot(key, pos, found)
+        if (.not. found) return
+        select type (x =&gt; self%slots(pos)%value)
+        type is (real(dp))
+            v = x
+        type is (integer)
+            v = real(x, dp)                             ! integers are acceptable as reals
+        class default
+            found = .false.
+        end select
+    end function get_real
+
+    function get_str(self, key, found) result(v)
+        class(dict_t), intent(in) :: self
+        character(len=*), intent(in) :: key
+        logical, intent(out) :: found
+        character(len=:), allocatable :: v
+        integer :: pos
+        v = &#x27;&#x27;
+        if (.not. allocated(self%slots)) then
+            found = .false.
+            return
+        end if
+        call self%find_slot(key, pos, found)
+        if (.not. found) return
+        select type (x =&gt; self%slots(pos)%value)
+        type is (character(len=*))
+            v = x
+        class default
+            found = .false.
+        end select
+    end function get_str
+
+    logical function has(self, key)
+        class(dict_t), intent(in) :: self
+        character(len=*), intent(in) :: key
+        integer :: pos
+        has = .false.
+        if (allocated(self%slots)) call self%find_slot(key, pos, has)
+    end function has
+
+    subroutine remove(self, key)
+        class(dict_t), intent(inout) :: self
+        character(len=*), intent(in) :: key
+        integer :: pos
+        logical :: found
+        if (.not. allocated(self%slots)) return
+        call self%find_slot(key, pos, found)
+        if (.not. found) return
+        self%slots(pos)%state = deleted                 ! a tombstone: probing continues past it
+        deallocate (self%slots(pos)%key, self%slots(pos)%value)
+        self%n_used = self%n_used - 1
+        self%n_deleted = self%n_deleted + 1
+    end subroutine remove
+
+    integer function dict_size(self)
+        class(dict_t), intent(in) :: self
+        dict_size = self%n_used
+    end function dict_size
+
+    integer function capacity(self)
+        class(dict_t), intent(in) :: self
+        capacity = 0
+        if (allocated(self%slots)) capacity = size(self%slots)
+    end function capacity
+
+end module dictionary
+
+program hash_table_demo
+    use dictionary
+    implicit none
+    type(dict_t) :: d
+    character(len=16) :: key
+    integer :: i, errors, v
+    logical :: found
+    real(dp) :: x
+
+    call d%set(&#x27;n_atoms&#x27;, 864)
+    call d%set(&#x27;temperature&#x27;, 1.2_dp)
+    call d%set(&#x27;output&#x27;, &#x27;traj.xyz&#x27;)
+    call d%set(&#x27;n_atoms&#x27;, 1000)                         ! overwrite
+    print &#x27;(a, i0)&#x27;, &#x27;n_atoms     = &#x27;, d%get_int(&#x27;n_atoms&#x27;, found)
+    print &#x27;(a, f0.2)&#x27;, &#x27;temperature = &#x27;, d%get_real(&#x27;temperature&#x27;, found)
+    print &#x27;(2a)&#x27;, &#x27;output      = &#x27;, d%get_str(&#x27;output&#x27;, found)
+    x = d%get_real(&#x27;output&#x27;, found)
+    print &#x27;(a, l1)&#x27;, &#x27;output as a real found? &#x27;, found
+
+    errors = 0                                          ! stress test: 5000 keys, many resizes
+    do i = 1, 5000
+        write (key, &#x27;(a, i0)&#x27;) &#x27;key_&#x27;, i
+        call d%set(trim(key), i * i)
+    end do
+    do i = 1, 5000, 2                                   ! delete the odd keys
+        write (key, &#x27;(a, i0)&#x27;) &#x27;key_&#x27;, i
+        call d%remove(trim(key))
+    end do
+    do i = 1, 5000
+        write (key, &#x27;(a, i0)&#x27;) &#x27;key_&#x27;, i
+        v = d%get_int(trim(key), found)
+        if (mod(i, 2) == 1 .and. found) errors = errors + 1
+        if (mod(i, 2) == 0 .and. (.not. found .or. v /= i * i)) errors = errors + 1
+    end do
+    print &#x27;(/, a, i0, a, i0, a, i0)&#x27;, &#x27;entries: &#x27;, d%size(), &#x27;, capacity: &#x27;, d%capacity(), &amp;
+          &#x27;, errors: &#x27;, errors
+    print &#x27;(a, l1, a, l1)&#x27;, &#x27;has key_42: &#x27;, d%has(&#x27;key_42&#x27;), &#x27;, has key_43: &#x27;, d%has(&#x27;key_43&#x27;)
+end program hash_table_demo</textarea></div>
+<p><strong>Hashing.</strong> FNV-1a mixes each character into a running hash with an XOR and a multiplication by a prime. Fortran has no unsigned integers, so the hash is kept to 32 bits inside a 64-bit integer with <code>iand</code>, which keeps every product below 2⁶³ and avoids overflow. <code>modulo</code> (not <code>mod</code>) maps it into 1..n.</p>
+<p><strong>Open addressing.</strong> Every entry lives directly in the <code>slots</code> array. To find a key, start at its hash position and step forward (wrapping around) until you find the key or an <strong>empty</strong> slot. Deleted entries become <strong>tombstones</strong>, not empty slots: otherwise a later key that had probed past the deleted one would become unreachable. <code>find_slot</code> remembers the first reusable slot (empty or tombstone) so inserts can fill tombstones.</p>
+<p><strong>Load factor and resizing.</strong> Linear probing slows sharply as the table fills, so <code>insert_value</code> doubles the capacity once used + deleted slots would exceed 70%. <code>grow</code> moves the old array out with <code>move_alloc</code> and re-inserts the live entries, which also discards all tombstones. Because <code>insert_value</code> calls <code>grow</code>, which calls <code>insert_value</code>, both must be declared <code>recursive</code>: without it, gfortran's <code>-fcheck=all</code> stops the program with "Recursive call to nonrecursive procedure". (Fortran 2018 made procedures recursive by default, but compilers still follow the older rule unless told otherwise, so mark recursion explicitly.)</p>
+<p><strong>Generic front end, polymorphic storage.</strong> <code>set</code> is a generic type-bound name with three specifics, so calls are checked at compile time, but all three store into a <code>class(*)</code> component via one routine. The typed getters use <code>select type</code> and report a type mismatch through <code>found</code> (with one deliberate conversion: an integer value is accepted by <code>get_real</code>). The <code>store</code> helper isolates the <code>allocate (…, source=…)</code> of a <code>class(*)</code> value, the same defensive pattern as in Module 10.</p>
+<p><strong>Extensions.</strong> Add <code>keys()</code> returning all keys as an array of a string type; support real arrays as values; replace linear probing with Robin Hood hashing and measure average probe lengths; compare speed with the binary tree of Module 11 on 10⁶ keys.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="12-generic-programming">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="11-pointers-and-dynamic-data-structures.html">← 11. Pointers and Dynamic Data Structures</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
