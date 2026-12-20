@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedures: Functions and Subroutines · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class="active"><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="04-procedures">
+  <div class="module-hero">
+    <div class="kicker">Module 04 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">1 memory diagrams</span></div>
+    <h1>Procedures: Functions and Subroutines</h1>
+    <p class="lede">Splitting programs into functions and subroutines; the result clause; argument association (Fortran passes by reference) and what it means for aliasing; intent(in), intent(out) and intent(inout); explicit interfaces through modules and the dangers of implicit interfaces; optional and keyword arguments; pure and elemental procedures; recursion; internal procedures and host association; the implicit save trap of initialised local variables; passing procedures as arguments with abstract interfaces. Project: a numerical calculus toolkit with central differences, Richardson extrapolation and recursive adaptive Simpson integration.</p>
+    <div class="mod-score" data-mod="04-procedures"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#4-1-functions-and-subroutines">4.1 Functions and subroutines</a></li><li><a href="#4-2-arguments-are-passed-by-reference">4.2 Arguments are passed by reference</a></li><li><a href="#4-3-intent">4.3 intent</a></li><li><a href="#4-4-explicit-interfaces-and-why-modules-matter">4.4 Explicit interfaces and why modules matter</a></li><li><a href="#4-5-optional-and-keyword-arguments">4.5 Optional and keyword arguments</a></li><li><a href="#4-6-pure-and-elemental-procedures">4.6 pure and elemental procedures</a></li><li><a href="#4-7-recursion-internal-procedures-and-save">4.7 Recursion, internal procedures and save</a></li><li><a href="#4-8-procedures-as-arguments">4.8 Procedures as arguments</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-numerical-calculus-toolkit">Module project: a numerical calculus toolkit</a></li></ol></details>
+  <p>A <strong>procedure</strong> is a named piece of code that you can call: a <strong>function</strong> returns a value and is used inside expressions (<code>y = f(x)</code>), a <strong>subroutine</strong> performs an action and is invoked with <code>call</code> (<code>call solve(a, b, x)</code>). Good programs are built from small, well-named procedures with clear inputs and outputs. Fortran gives you unusually precise tools for describing those inputs and outputs (<code>intent</code>, <code>pure</code>, <code>elemental</code>, <code>optional</code>), and the compiler uses them to catch mistakes and to optimise.</p>
+<h2 id="4-1-functions-and-subroutines"><a class="anchor" href="#4-1-functions-and-subroutines">#</a>4.1 Functions and subroutines</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">shapes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">sphere_volume</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w">          </span><span class="c">! a function: returns one value</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="o">**</span><span class="mi">3</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">sphere_volume</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">box_properties</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">volume</span><span class="p">,</span><span class="w"> </span><span class="n">area</span><span class="p">)</span><span class="w">   </span><span class="c">! a subroutine: several outputs through arguments</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">volume</span><span class="p">,</span><span class="w"> </span><span class="n">area</span>
+</span><span class="ln"><span class="w">        </span><span class="n">volume</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="n">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="o">*</span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="o">*</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">box_properties</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">shapes</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_shapes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">shapes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f10.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sphere of radius 2: V = '</span><span class="p">,</span><span class="w"> </span><span class="n">sphere_volume</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">box_properties</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.2, a, f6.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'box 1 x 2 x 3: V = '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s1">', surface = '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_shapes</span>
+</span></code></pre><textarea class="raw" hidden>module shapes
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+contains
+
+    function sphere_volume(r) result(v)          ! a function: returns one value
+        real(dp), intent(in) :: r
+        real(dp) :: v
+        v = 4.0_dp / 3.0_dp * pi * r**3
+    end function sphere_volume
+
+    subroutine box_properties(a, b, c, volume, area)   ! a subroutine: several outputs through arguments
+        real(dp), intent(in) :: a, b, c
+        real(dp), intent(out) :: volume, area
+        volume = a * b * c
+        area = 2.0_dp * (a*b + b*c + a*c)
+    end subroutine box_properties
+
+end module shapes
+
+program use_shapes
+    use shapes
+    implicit none
+    real(dp) :: v, s
+
+    print &#x27;(a, f10.4)&#x27;, &#x27;sphere of radius 2: V = &#x27;, sphere_volume(2.0_dp)
+    call box_properties(1.0_dp, 2.0_dp, 3.0_dp, v, s)
+    print &#x27;(a, f6.2, a, f6.2)&#x27;, &#x27;box 1 x 2 x 3: V = &#x27;, v, &#x27;, surface = &#x27;, s
+end program use_shapes</textarea></div>
+<p>Use a <strong>function</strong> when there is one result and no side effects, so it reads like mathematics; use a <strong>subroutine</strong> when there are several outputs, when the main purpose is a side effect (printing, writing a file, updating state), or when the "result" is a big array updated in place. The <code>result(v)</code> clause names the function's result variable; without it, the result variable has the function's own name (old style).</p>
+<h2 id="4-2-arguments-are-passed-by-reference"><a class="anchor" href="#4-2-arguments-are-passed-by-reference">#</a>4.2 Arguments are passed by reference</h2>
+<p>When you call a procedure, each <strong>dummy argument</strong> (the name in the procedure) becomes another name for the <strong>actual argument</strong> (the variable you passed). Nothing is copied, as a rule: the procedure works on the caller's variable directly. This is called <em>argument association</em>:</p>
+<div class="memviz" data-title="Calling swap(a, b): the dummy arguments are other names for the caller&#x27;s variables"><script type="application/json">{"code": ["subroutine swap(x, y)", "    real, intent(inout) :: x, y", "    real :: tmp", "    tmp = x", "    x = y", "    y = tmp", "end subroutine swap", "! in the main program: a = 1.0; b = 2.0; call swap(a, b)"], "steps": [{"line": 1, "caption": "Before the call: the main program's variables a and b", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "changed": true, "v": "1.0"}, {"name": "b", "type": "real", "changed": true, "v": "2.0"}]}], "heap": [], "static": []}, {"line": 2, "caption": "Entering swap: x is associated with main's a, y with main's b. No values are copied.", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "v": "1.0"}, {"name": "b", "type": "real", "v": "2.0"}]}, {"name": "swap", "vars": [{"name": "x", "type": "real", "changed": true, "to": "main.a", "dangling": false, "ptr": true}, {"name": "y", "type": "real", "changed": true, "to": "main.b", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real", "changed": true, "v": "?"}]}], "heap": [], "static": []}, {"line": 4, "caption": "tmp = x reads main's a through x", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "v": "1.0"}, {"name": "b", "type": "real", "v": "2.0"}]}, {"name": "swap", "vars": [{"name": "x", "type": "real", "to": "main.a", "dangling": false, "ptr": true}, {"name": "y", "type": "real", "to": "main.b", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real", "changed": true, "v": "1.0"}]}], "heap": [], "static": []}, {"line": 5, "caption": "x = y writes main's a", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "changed": true, "v": "2.0"}, {"name": "b", "type": "real", "v": "2.0"}]}, {"name": "swap", "vars": [{"name": "x", "type": "real", "to": "main.a", "dangling": false, "ptr": true}, {"name": "y", "type": "real", "to": "main.b", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real", "v": "1.0"}]}], "heap": [], "static": []}, {"line": 6, "caption": "y = tmp writes main's b", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "v": "2.0"}, {"name": "b", "type": "real", "changed": true, "v": "1.0"}]}, {"name": "swap", "vars": [{"name": "x", "type": "real", "to": "main.a", "dangling": false, "ptr": true}, {"name": "y", "type": "real", "to": "main.b", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real", "v": "1.0"}]}], "heap": [], "static": []}, {"line": 7, "caption": "After return, swap's frame is gone; main's variables have been swapped", "stack": [{"name": "main", "vars": [{"name": "a", "type": "real", "v": "2.0"}, {"name": "b", "type": "real", "v": "1.0"}]}], "heap": [], "static": []}]}</script><div class="memviz-loading muted">Loading memory diagram…</div></div>
+<p>Two consequences:</p>
+<ul>
+<li><strong>Large arrays cost nothing to pass</strong>: no copying, just a reference (with some exceptions for non-contiguous array sections, Module 6).</li>
+<li><strong>Aliasing is forbidden</strong>: if two dummy arguments refer to the same variable (<code>call swap(a, a)</code>) and the procedure modifies either, the program is not standard-conforming and may give wrong results. This rule lets Fortran compilers optimise more aggressively than C compilers can, one reason Fortran is fast.</li>
+</ul>
+<h2 id="4-3-intent"><a class="anchor" href="#4-3-intent">#</a>4.3 intent</h2>
+<p>Declare the <strong>intent</strong> of every dummy argument:</p>
+<table>
+<thead>
+<tr>
+<th>Intent</th>
+<th>Meaning</th>
+<th>The compiler stops you from…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intent(in)</code></td>
+<td>input only</td>
+<td>modifying it</td>
+</tr>
+<tr>
+<td><code>intent(out)</code></td>
+<td>output only; <strong>undefined on entry</strong></td>
+<td>(warns if you read it before setting it)</td>
+</tr>
+<tr>
+<td><code>intent(inout)</code></td>
+<td>read and modified</td>
+<td>passing a constant or expression</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="fortran" data-mode="error" data-flags=""><div class="code-head"><span class="code-label">Fortran · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">bank</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">apply_interest</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">balance</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="w">                    </span><span class="c">! error: rate is intent(in)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">apply_interest</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">bank</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_bank</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">bank</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">savings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="mf">0.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">apply_interest</span><span class="p">(</span><span class="n">savings</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">savings</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_bank</span>
+</span></code></pre><textarea class="raw" hidden>module bank
+    implicit none
+contains
+    subroutine apply_interest(balance, rate)
+        real, intent(inout) :: balance
+        real, intent(in) :: rate
+        balance = balance * (1.0 + rate)
+        rate = 0.0                    ! error: rate is intent(in)
+    end subroutine apply_interest
+end module bank
+
+program use_bank
+    use bank
+    implicit none
+    real :: savings = 100.0
+    call apply_interest(savings, 0.05)
+    print *, savings
+end program use_bank</textarea></div>
+<p>Remove the offending line and it works. Also try <code>call apply_interest(100.0, 0.05)</code>: passing a constant to an <code>intent(inout)</code> argument is an error, because a constant can't be modified.</p>
+<aside class="callout warn"><div class="callout-title">Watch out</div><p><code>intent(out)</code> means the dummy is <strong>undefined on entry</strong>, even if the caller's variable had a value. Never use <code>intent(out)</code> for something you need to read first, such as a counter you increment; that needs <code>intent(inout)</code>. For allocatable arrays (Module 6), <code>intent(out)</code> even deallocates the caller's array on entry.</p></aside>
+<h2 id="4-4-explicit-interfaces-and-why-modules-matter"><a class="anchor" href="#4-4-explicit-interfaces-and-why-modules-matter">#</a>4.4 Explicit interfaces and why modules matter</h2>
+<p>When a procedure lives in a <strong>module</strong> that the caller <code>use</code>s, the caller has an <strong>explicit interface</strong>: the compiler knows the number, types, kinds and intents of the arguments and checks every call. A procedure written <em>outside</em> any module (an "external procedure", the FORTRAN 77 style) has an <strong>implicit interface</strong>: the compiler knows only its name, so mistakes go unchecked:</p>
+<div class="code runnable" data-lang="fortran" data-mode="error" data-flags=""><div class="code-head"><span class="code-label">Fortran · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">implicit_interface</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">result</span>
+</span><span class="ln"><span class="k">    external</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">double_it</span><span class="w">               </span><span class="c">! an external procedure: no interface known here</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">double_it</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="k">result</span><span class="p">)</span><span class="w">            </span><span class="c">! wrong: passes an INTEGER where a REAL is expected</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'result ='</span><span class="p">,</span><span class="w"> </span><span class="k">result</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">implicit_interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">subroutine </span><span class="n">double_it</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="k">end subroutine </span><span class="n">double_it</span>
+</span></code></pre><textarea class="raw" hidden>program implicit_interface
+    implicit none
+    real :: result
+    external :: double_it               ! an external procedure: no interface known here
+    call double_it(3, result)            ! wrong: passes an INTEGER where a REAL is expected
+    print *, &#x27;result =&#x27;, result
+end program implicit_interface
+
+subroutine double_it(x, y)
+    implicit none
+    real, intent(in) :: x
+    real, intent(out) :: y
+    y = 2.0 * x
+end subroutine double_it</textarea></div>
+<p>gfortran rejects this one (<code>Type mismatch in argument 'x'</code>), but only because both program units are in the same file, so it can compare them. Put <code>double_it</code> in a separate file, compile the two files separately, and the program compiles without a word and prints a nonsense number: the bits of the integer 3 read as if they were a real. <strong>Put every procedure in a module</strong> (or, for libraries you can't change, write an <code>interface</code> block describing it, Module 8). This single habit eliminates a whole class of bugs that plagued older Fortran.</p>
+<div class="quiz" data-qid="04-procedures-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does putting procedures in modules make programs safer?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q1"><span class="opt-text">Module procedures run faster because they are inlined</span></label><label class="opt" data-correct="1"><input type="radio" name="04-procedures-q1"><span class="opt-text">Callers get an explicit interface, so the compiler checks the number, type, kind and intent of every argument</span></label><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q1"><span class="opt-text">Module procedures can't modify their arguments</span></label><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q1"><span class="opt-text">Modules hide procedures from the linker</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>With an explicit interface, a wrong argument is a compile-time error. Optional arguments, keyword arguments, assumed-shape arrays, allocatable and pointer dummies all <em>require</em> an explicit interface.</p></div></div>
+<h2 id="4-5-optional-and-keyword-arguments"><a class="anchor" href="#4-5-optional-and-keyword-arguments">#</a>4.5 Optional and keyword arguments</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">solver_options</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">root_sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">,</span><span class="w"> </span><span class="n">max_iter</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tol</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">max_iter</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">verbose</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x_new</span><span class="p">,</span><span class="w"> </span><span class="n">tol_</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_max</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">talk</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">tol_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">;</span><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">tol</span><span class="p">))</span><span class="w"> </span><span class="n">tol_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tol</span><span class="w">          </span><span class="c">! defaults for missing arguments</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">max_iter</span><span class="p">))</span><span class="w"> </span><span class="n">n_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max_iter</span>
+</span><span class="ln"><span class="w">        </span><span class="n">talk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.;</span><span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">verbose</span><span class="p">))</span><span class="w"> </span><span class="n">talk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">verbose</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_max</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">talk</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i2, a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  iteration '</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="p">,</span><span class="w"> </span><span class="s1">': '</span><span class="p">,</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x_new</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">root_sqrt</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">solver_options</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">optional_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">solver_options</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">root_sqrt</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">)</span><span class="w">                                  </span><span class="c">! all defaults</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">root_sqrt</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="o">=</span><span class="mf">1.0e-3_dp</span><span class="p">)</span><span class="w">                   </span><span class="c">! keyword argument</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">root_sqrt</span><span class="p">(</span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">max_iter</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">          </span><span class="c">! keywords in any order</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">optional_demo</span>
+</span></code></pre><textarea class="raw" hidden>module solver_options
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    function root_sqrt(a, tol, max_iter, verbose) result(x)
+        real(dp), intent(in) :: a
+        real(dp), intent(in), optional :: tol
+        integer, intent(in), optional :: max_iter
+        logical, intent(in), optional :: verbose
+        real(dp) :: x, x_new, tol_
+        integer :: n_max, iter
+        logical :: talk
+
+        tol_ = 1.0e-12_dp;  if (present(tol)) tol_ = tol          ! defaults for missing arguments
+        n_max = 100;        if (present(max_iter)) n_max = max_iter
+        talk = .false.;     if (present(verbose)) talk = verbose
+
+        x = max(a, 1.0_dp)
+        do iter = 1, n_max
+            x_new = 0.5_dp * (x + a / x)
+            if (talk) print &#x27;(a, i2, a, f20.15)&#x27;, &#x27;  iteration &#x27;, iter, &#x27;: &#x27;, x_new
+            if (abs(x_new - x) &lt;= tol_ * x_new) exit
+            x = x_new
+        end do
+        x = x_new
+    end function root_sqrt
+end module solver_options
+
+program optional_demo
+    use solver_options
+    implicit none
+    real(dp) :: r
+    print *, root_sqrt(2.0_dp)                                  ! all defaults
+    print *, root_sqrt(2.0_dp, tol=1.0e-3_dp)                   ! keyword argument
+    r = root_sqrt(10.0_dp, verbose=.true., max_iter=4)          ! keywords in any order
+    print *, r
+end program optional_demo</textarea></div>
+<ul>
+<li><code>present(arg)</code> tells whether an optional argument was passed. <strong>Never touch an absent argument</strong>: reading it is an error. Copy it into a local variable with a default, as above (the trailing <code>_</code> in <code>tol_</code> is a common naming convention).</li>
+<li><strong>Keyword arguments</strong> (<code>tol=1.0e-3_dp</code>) make calls self-documenting and let you skip optional arguments in the middle. After the first keyword argument, all following ones must be keywords.</li>
+<li>The verbose call is assigned to <code>r</code> first and printed afterwards. Writing <code>print *, root_sqrt(10.0_dp, verbose=.true.)</code> would start a <code>print</code> on the screen and then, inside the function, start another one: <strong>recursive I/O on the same unit</strong>, which the standard forbids. gfortran's run-time library then hangs or stops with an error. Never call a function that does I/O from inside an I/O statement.</li>
+</ul>
+<h2 id="4-6-pure-and-elemental-procedures"><a class="anchor" href="#4-6-pure-and-elemental-procedures">#</a>4.6 pure and elemental procedures</h2>
+<p>A <strong>pure</strong> procedure has no side effects: it doesn't modify global variables, do I/O, or modify its arguments (functions) except <code>intent(out)</code>/<code>intent(inout)</code> ones (subroutines). The compiler checks this. Pure procedures are safe to call in parallel and in <code>do concurrent</code> loops (Module 6), and the optimiser can reorder or skip calls freely.</p>
+<p>An <strong>elemental</strong> procedure is written for scalars but can be applied to arrays of any shape, element by element, like the intrinsic <code>sin</code> or <code>sqrt</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">special_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    elemental function </span><span class="n">sinc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w">          </span><span class="c">! elemental implies pure</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0e-8_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">6.0_dp</span><span class="w">             </span><span class="c">! Taylor series near zero avoids 0/0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">sinc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">gaussian</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">mu</span><span class="p">,</span><span class="w"> </span><span class="n">sigma</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">mu</span><span class="p">,</span><span class="w"> </span><span class="n">sigma</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">        </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mu</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sigma</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">sigma</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">gaussian</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">special_functions</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">elemental_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">special_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159265358979_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'x       = '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sinc(x) = '</span><span class="p">,</span><span class="w"> </span><span class="n">sinc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">          </span><span class="c">! applied to the whole array</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gaussian(0; 0, 1) = '</span><span class="p">,</span><span class="w"> </span><span class="n">gaussian</span><span class="p">(</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">elemental_demo</span>
+</span></code></pre><textarea class="raw" hidden>module special_functions
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    elemental function sinc(x) result(y)          ! elemental implies pure
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        if (abs(x) &lt; 1.0e-8_dp) then
+            y = 1.0_dp - x**2 / 6.0_dp             ! Taylor series near zero avoids 0/0
+        else
+            y = sin(x) / x
+        end if
+    end function sinc
+
+    pure function gaussian(x, mu, sigma) result(g)
+        real(dp), intent(in) :: x, mu, sigma
+        real(dp) :: g
+        g = exp(-0.5_dp * ((x - mu) / sigma)**2) / (sigma * sqrt(2.0_dp * acos(-1.0_dp)))
+    end function gaussian
+end module special_functions
+
+program elemental_demo
+    use special_functions
+    implicit none
+    real(dp) :: x(5) = [0.0_dp, 0.5_dp, 1.0_dp, 2.0_dp, 3.14159265358979_dp]
+    print &#x27;(a, 5f9.5)&#x27;, &#x27;x       = &#x27;, x
+    print &#x27;(a, 5f9.5)&#x27;, &#x27;sinc(x) = &#x27;, sinc(x)          ! applied to the whole array
+    print &#x27;(a, f9.5)&#x27;, &#x27;gaussian(0; 0, 1) = &#x27;, gaussian(0.0_dp, 0.0_dp, 1.0_dp)
+end program elemental_demo</textarea></div>
+<p>Make numerical helper functions <code>pure</code> (or <code>elemental</code> when they take scalars) by default; it costs nothing and documents and enforces that they are mathematical functions.</p>
+<div class="exercise" data-eid="04-procedures-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">An elemental function with a removable singularity</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>functions</code>, write an <strong>elemental</strong> function <code>expm1_over_x(x)</code> (with <code>dp = real64</code>) returning <code>(eˣ − 1)/x</code>, and its limit 1 at <code>x = 0</code>. Near zero the direct formula suffers cancellation, so for <code>|x| &lt; 1e-5</code> use the Taylor series <code>1 + x/2 + x²/6</code>. Then write a <strong>pure</strong> function <code>mean_value(x)</code> taking an array <code>real(dp), intent(in) :: x(:)</code> and returning <code>sum(expm1_over_x(x)) / size(x)</code>.</p></div><textarea class="ex-starter" hidden>module functions
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    elemental function expm1_over_x(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = (exp(x) - 1.0_dp) / x
+    end function expm1_over_x
+
+    pure function mean_value(x) result(m)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: m
+        m = 0.0_dp * size(x)
+    end function mean_value
+end module functions</textarea><textarea class="ex-tests" hidden>program test_functions
+    use functions
+    use check_mod
+    implicit none
+    real(dp) :: v(3)
+    call check_close(&#x27;limit at 0 is 1&#x27;, expm1_over_x(0.0_dp), 1.0_dp, 1.0e-15_dp)
+    call check_close(&#x27;x = 1: e - 1&#x27;, expm1_over_x(1.0_dp), exp(1.0_dp) - 1.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;tiny x accurate&#x27;, expm1_over_x(1.0e-10_dp), 1.0_dp + 5.0e-11_dp, 1.0e-15_dp)
+    call check_close(&#x27;x = -2&#x27;, expm1_over_x(-2.0_dp), (exp(-2.0_dp) - 1.0_dp) / (-2.0_dp), 1.0e-15_dp)
+    v = expm1_over_x([0.0_dp, 1.0_dp, -1.0_dp])
+    call check_close(&#x27;elemental on an array&#x27;, v(3), 1.0_dp - exp(-1.0_dp), 1.0e-14_dp)
+    call check_close(&#x27;mean value&#x27;, mean_value([0.0_dp, 1.0_dp]), (1.0_dp + exp(1.0_dp) - 1.0_dp) / 2.0_dp, 1.0e-14_dp)
+    call check_done()
+end program test_functions</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;limit at 0 is 1&#x27;, expm1_over_x(0.0_dp), 1.0_dp, 1.0e-15_dp)</code></li><li><code>call check_close(&#x27;x = 1: e - 1&#x27;, expm1_over_x(1.0_dp), exp(1.0_dp) - 1.0_dp, 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;tiny x accurate&#x27;, expm1_over_x(1.0e-10_dp), 1.0_dp + 5.0e-11_dp, 1.0e-15_dp)</code></li><li><code>call check_close(&#x27;x = -2&#x27;, expm1_over_x(-2.0_dp), (exp(-2.0_dp) - 1.0_dp) / (-2.0_dp), 1.0e-15_dp)</code></li><li><code>call check_close(&#x27;elemental on an array&#x27;, v(3), 1.0_dp - exp(-1.0_dp), 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;mean value&#x27;, mean_value([0.0_dp, 1.0_dp]), (1.0_dp + exp(1.0_dp) - 1.0_dp) / 2.0_dp, 1.0e-14_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'limit at 0 is 1'</span><span class="p">,</span><span class="w"> </span><span class="n">expm1_over_x</span><span class="p">(</span><span class="mf">0.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'x = 1: e - 1'</span><span class="p">,</span><span class="w"> </span><span class="n">expm1_over_x</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'tiny x accurate'</span><span class="p">,</span><span class="w"> </span><span class="n">expm1_over_x</span><span class="p">(</span><span class="mf">1.0e-10_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">5.0e-11_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'x = -2'</span><span class="p">,</span><span class="w"> </span><span class="n">expm1_over_x</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0_dp</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">2.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expm1_over_x</span><span class="p">([</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'elemental on an array'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'mean value'</span><span class="p">,</span><span class="w"> </span><span class="n">mean_value</span><span class="p">([</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">]),</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_functions</span>
+</span></code></pre><textarea class="raw" hidden>program test_functions
+    use functions
+    use check_mod
+    implicit none
+    real(dp) :: v(3)
+    call check_close(&#x27;limit at 0 is 1&#x27;, expm1_over_x(0.0_dp), 1.0_dp, 1.0e-15_dp)
+    call check_close(&#x27;x = 1: e - 1&#x27;, expm1_over_x(1.0_dp), exp(1.0_dp) - 1.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;tiny x accurate&#x27;, expm1_over_x(1.0e-10_dp), 1.0_dp + 5.0e-11_dp, 1.0e-15_dp)
+    call check_close(&#x27;x = -2&#x27;, expm1_over_x(-2.0_dp), (exp(-2.0_dp) - 1.0_dp) / (-2.0_dp), 1.0e-15_dp)
+    v = expm1_over_x([0.0_dp, 1.0_dp, -1.0_dp])
+    call check_close(&#x27;elemental on an array&#x27;, v(3), 1.0_dp - exp(-1.0_dp), 1.0e-14_dp)
+    call check_close(&#x27;mean value&#x27;, mean_value([0.0_dp, 1.0_dp]), (1.0_dp + exp(1.0_dp) - 1.0_dp) / 2.0_dp, 1.0e-14_dp)
+    call check_done()
+end program test_functions</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    elemental function </span><span class="n">expm1_over_x</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0e-5_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">6.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">expm1_over_x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">mean_value</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">expm1_over_x</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean_value</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">functions</span>
+</span></code></pre><textarea class="raw" hidden>module functions
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    elemental function expm1_over_x(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        if (abs(x) &lt; 1.0e-5_dp) then
+            y = 1.0_dp + x / 2.0_dp + x**2 / 6.0_dp
+        else
+            y = (exp(x) - 1.0_dp) / x
+        end if
+    end function expm1_over_x
+
+    pure function mean_value(x) result(m)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: m
+        m = sum(expm1_over_x(x)) / size(x)
+    end function mean_value
+end module functions</textarea></div><p><strong>Line by line.</strong> For <code>x = 10⁻¹⁰</code>, <code>exp(x) − 1</code> subtracts two numbers that agree in their first 10 digits, leaving only about 6 correct digits; divided by <code>x</code>, the result is off by about 10⁻⁷ relative. The Taylor series has no cancellation, and with <code>|x| &lt; 10⁻⁵</code> the neglected term <code>x³/24</code> is below 10⁻¹⁶. (Fortran has no intrinsic <code>expm1</code>; in C there is one for exactly this reason.) Because <code>expm1_over_x</code> is elemental, <code>mean_value</code> applies it to the whole array in one expression. A pure function may call only pure procedures, and elemental ones are pure.</p></div></details></div>
+<h2 id="4-7-recursion-internal-procedures-and-save"><a class="anchor" href="#4-7-recursion-internal-procedures-and-save">#</a>4.7 Recursion, internal procedures and save</h2>
+<p>A <strong>recursive</strong> procedure calls itself. In Fortran 2018, procedures are recursive unless declared <code>non_recursive</code>, but write <code>recursive</code> explicitly for clarity and older compilers:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">recursion</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    recursive function </span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gcd</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">))</span><span class="w">         </span><span class="c">! Euclid: gcd(a, b) = gcd(b, a mod b)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">gcd</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">recursion</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">internal_and_save</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">recursion</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gcd(1071, 462) = '</span><span class="p">,</span><span class="w"> </span><span class="n">gcd</span><span class="p">(</span><span class="mi">1071</span><span class="p">,</span><span class="w"> </span><span class="mi">462</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">counter_demo</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f0.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hypotenuse via an internal function: '</span><span class="p">,</span><span class="w"> </span><span class="n">hyp</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">hyp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w">      </span><span class="c">! an internal procedure: visible only inside this program</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">hyp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">counter_demo</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">          </span><span class="c">! TRAP: initialising in the declaration implies SAVE</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fresh</span>
+</span><span class="ln"><span class="w">        </span><span class="n">fresh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                     </span><span class="c">! an assignment statement runs on every call</span>
+</span><span class="ln"><span class="w">        </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">fresh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fresh</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'calls = '</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">,</span><span class="w"> </span><span class="s1">', fresh = '</span><span class="p">,</span><span class="w"> </span><span class="n">fresh</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">counter_demo</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end program </span><span class="n">internal_and_save</span>
+</span></code></pre><textarea class="raw" hidden>module recursion
+    implicit none
+contains
+    recursive function gcd(a, b) result(g)
+        integer, intent(in) :: a, b
+        integer :: g
+        if (b == 0) then
+            g = abs(a)
+        else
+            g = gcd(b, mod(a, b))         ! Euclid: gcd(a, b) = gcd(b, a mod b)
+        end if
+    end function gcd
+end module recursion
+
+program internal_and_save
+    use recursion
+    implicit none
+    integer :: i
+
+    print &#x27;(a, i0)&#x27;, &#x27;gcd(1071, 462) = &#x27;, gcd(1071, 462)
+    do i = 1, 3
+        call counter_demo()
+    end do
+    print &#x27;(a, f0.3)&#x27;, &#x27;hypotenuse via an internal function: &#x27;, hyp(3.0, 4.0)
+
+contains
+
+    function hyp(a, b) result(c)      ! an internal procedure: visible only inside this program
+        real, intent(in) :: a, b
+        real :: c
+        c = sqrt(a**2 + b**2)
+    end function hyp
+
+    subroutine counter_demo()
+        integer :: calls = 0          ! TRAP: initialising in the declaration implies SAVE
+        integer :: fresh
+        fresh = 0                     ! an assignment statement runs on every call
+        calls = calls + 1
+        fresh = fresh + 1
+        print &#x27;(a, i0, a, i0)&#x27;, &#x27;calls = &#x27;, calls, &#x27;, fresh = &#x27;, fresh
+    end subroutine counter_demo
+
+end program internal_and_save</textarea></div>
+<p>Look at <code>counter_demo</code>'s output: <code>calls</code> counts 1, 2, 3, but <code>fresh</code> is 1 every time. <strong>Initialising a local variable in its declaration (<code>integer :: calls = 0</code>) gives it the <code>save</code> attribute</strong>: it is initialised once, when the program starts, and keeps its value between calls. This surprises almost everyone who comes from C or Python, and it causes real bugs (a sum that keeps growing across calls). To reset a local variable on every call, <strong>assign</strong> it in an executable statement. If you <em>want</em> a persistent variable, say so with <code>integer, save :: calls = 0</code>.</p>
+<p><strong>Internal procedures</strong> (after <code>contains</code> in a program or procedure) can see the host's variables (<em>host association</em>). They're handy for small helpers, but a helper that silently modifies a host variable is hard to follow; pass data as arguments.</p>
+<div class="quiz" data-qid="04-procedures-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A subroutine has the local declaration <code>real :: total = 0.0</code> and adds to <code>total</code> on each call. What happens on the second call?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q2"><span class="opt-text"><code>total</code> starts again at 0.0</span></label><label class="opt" data-correct="1"><input type="radio" name="04-procedures-q2"><span class="opt-text"><code>total</code> starts with the value it had at the end of the first call</span></label><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q2"><span class="opt-text"><code>total</code> is undefined, so the result is unpredictable</span></label><label class="opt" data-correct="0"><input type="radio" name="04-procedures-q2"><span class="opt-text">It's a compile-time error to initialise local variables</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Initialisation in a declaration implies <code>save</code>: it happens once, before the program runs, not on every call. Use <code>real :: total</code> followed by the statement <code>total = 0.0</code> to reset it each call.</p></div></div>
+<h2 id="4-8-procedures-as-arguments"><a class="anchor" href="#4-8-procedures-as-arguments">#</a>4.8 Procedures as arguments</h2>
+<p>Numerical methods (integration, root finding, ODE solvers, optimisers) need to receive the <em>function</em> to work on. Describe the required function with an <strong>abstract interface</strong>, and declare the dummy argument as <code>procedure(...)</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">calculus</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    abstract interface</span>
+</span><span class="ln"><span class="k">        pure function </span><span class="n">real_function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="w">                      </span><span class="c">! make dp visible inside the interface</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">real_function</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">trapezoid</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">integral</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">real_function</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w">         </span><span class="c">! any function matching the interface</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">integral</span><span class="p">,</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">integral</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">integral</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">trapezoid</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">parabola</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">parabola</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">bell</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">bell</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">calculus</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">integrate</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">calculus</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">990</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i4, a, f14.10, a, f14.10)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'n = '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">':  int x^2 on [0,1] = '</span><span class="p">,</span><span class="w"> </span><span class="n">trapezoid</span><span class="p">(</span><span class="n">parabola</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">              </span><span class="s1">'   int exp(-x^2) on [-5,5] = '</span><span class="p">,</span><span class="w"> </span><span class="n">trapezoid</span><span class="p">(</span><span class="n">bell</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f14.10, a, f14.10)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'exact:                       '</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'   sqrt(pi)                = '</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">integrate</span>
+</span></code></pre><textarea class="raw" hidden>module calculus
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+
+    abstract interface
+        pure function real_function(x) result(y)
+            import :: dp                      ! make dp visible inside the interface
+            real(dp), intent(in) :: x
+            real(dp) :: y
+        end function real_function
+    end interface
+
+contains
+
+    function trapezoid(f, a, b, n) result(integral)
+        procedure(real_function) :: f         ! any function matching the interface
+        real(dp), intent(in) :: a, b
+        integer, intent(in) :: n
+        real(dp) :: integral, h
+        integer :: i
+        h = (b - a) / n
+        integral = 0.5_dp * (f(a) + f(b))
+        do i = 1, n - 1
+            integral = integral + f(a + i * h)
+        end do
+        integral = integral * h
+    end function trapezoid
+
+    pure function parabola(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = x**2
+    end function parabola
+
+    pure function bell(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = exp(-x**2)
+    end function bell
+
+end module calculus
+
+program integrate
+    use calculus
+    implicit none
+    integer :: n
+    do n = 10, 1000, 990
+        print &#x27;(a, i4, a, f14.10, a, f14.10)&#x27;, &#x27;n = &#x27;, n, &#x27;:  int x^2 on [0,1] = &#x27;, trapezoid(parabola, 0.0_dp, 1.0_dp, n), &amp;
+              &#x27;   int exp(-x^2) on [-5,5] = &#x27;, trapezoid(bell, -5.0_dp, 5.0_dp, n)
+    end do
+    print &#x27;(a, f14.10, a, f14.10)&#x27;, &#x27;exact:                       &#x27;, 1.0_dp / 3.0_dp, &#x27;   sqrt(pi)                = &#x27;, sqrt(acos(-1.0_dp))
+end program integrate</textarea></div>
+<p>The error in ∫x² falls by a factor of 10⁴ (from 1.7×10⁻³ to 1.7×10⁻⁷) when <code>n</code> grows 100-fold: the trapezoid rule is second order. For the Gaussian, the same rule with n = 1000 is correct to all 10 printed digits, far better than for x², because the trapezoid rule converges exponentially fast for smooth functions that decay to zero at both ends of the interval. Module 16 explains both behaviours.</p>
+<div class="exercise" data-eid="04-procedures-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Trapezoid integration with optional step count</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>integration</code>, define an abstract interface <code>integrand</code> for a pure function of one <code>real(dp)</code> returning <code>real(dp)</code>, and write <code>integrate(f, a, b, n)</code> using the composite trapezoid rule with an <strong>optional</strong> <code>n</code> (default 1000). Also provide pure test functions <code>square(x) = x²</code> and <code>cosine(x) = cos(x)</code> in the module.</p></div><textarea class="ex-starter" hidden>module integration
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function square(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = x
+    end function square
+
+    pure function cosine(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = x
+    end function cosine
+
+    function integrate(f, a, b, n) result(s)
+        real(dp), external :: f
+        real(dp), intent(in) :: a, b
+        integer, intent(in), optional :: n
+        real(dp) :: s
+        s = f(a) * (b - a) * 0.0_dp
+        if (present(n)) s = 0.0_dp
+    end function integrate
+end module integration</textarea><textarea class="ex-tests" hidden>program test_integration
+    use integration
+    use check_mod
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    call check_close(&#x27;int x^2 on [0,3] = 9 (default n)&#x27;, integrate(square, 0.0_dp, 3.0_dp), 9.0_dp, 1.0e-4_dp)
+    call check_close(&#x27;int cos on [0,pi/2] = 1&#x27;, integrate(cosine, 0.0_dp, pi / 2, n=2000), 1.0_dp, 1.0e-6_dp)
+    call check_close(&#x27;n = 1 is one trapezoid&#x27;, integrate(square, 0.0_dp, 2.0_dp, 1), 4.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;reversed limits change sign&#x27;, integrate(square, 3.0_dp, 0.0_dp), -9.0_dp, 1.0e-4_dp)
+    call check_done()
+end program test_integration</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;int x^2 on [0,3] = 9 (default n)&#x27;, integrate(square, 0.0_dp, 3.0_dp), 9.0_dp, 1.0e-4_dp)</code></li><li><code>call check_close(&#x27;int cos on [0,pi/2] = 1&#x27;, integrate(cosine, 0.0_dp, pi / 2, n=2000), 1.0_dp, 1.0e-6_dp)</code></li><li><code>call check_close(&#x27;n = 1 is one trapezoid&#x27;, integrate(square, 0.0_dp, 2.0_dp, 1), 4.0_dp, 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;reversed limits change sign&#x27;, integrate(square, 3.0_dp, 0.0_dp), -9.0_dp, 1.0e-4_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_integration</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">integration</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'int x^2 on [0,3] = 9 (default n)'</span><span class="p">,</span><span class="w"> </span><span class="n">integrate</span><span class="p">(</span><span class="n">square</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">9.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'int cos on [0,pi/2] = 1'</span><span class="p">,</span><span class="w"> </span><span class="n">integrate</span><span class="p">(</span><span class="n">cosine</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="mi">2000</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-6_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'n = 1 is one trapezoid'</span><span class="p">,</span><span class="w"> </span><span class="n">integrate</span><span class="p">(</span><span class="n">square</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'reversed limits change sign'</span><span class="p">,</span><span class="w"> </span><span class="n">integrate</span><span class="p">(</span><span class="n">square</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mf">9.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_integration</span>
+</span></code></pre><textarea class="raw" hidden>program test_integration
+    use integration
+    use check_mod
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    call check_close(&#x27;int x^2 on [0,3] = 9 (default n)&#x27;, integrate(square, 0.0_dp, 3.0_dp), 9.0_dp, 1.0e-4_dp)
+    call check_close(&#x27;int cos on [0,pi/2] = 1&#x27;, integrate(cosine, 0.0_dp, pi / 2, n=2000), 1.0_dp, 1.0e-6_dp)
+    call check_close(&#x27;n = 1 is one trapezoid&#x27;, integrate(square, 0.0_dp, 2.0_dp, 1), 4.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;reversed limits change sign&#x27;, integrate(square, 3.0_dp, 0.0_dp), -9.0_dp, 1.0e-4_dp)
+    call check_done()
+end program test_integration</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">integration</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    abstract interface</span>
+</span><span class="ln"><span class="k">        pure function </span><span class="n">integrand</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">integrand</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">square</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">square</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">cosine</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">cosine</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">integrate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">integrand</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">integrate</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">integration</span>
+</span></code></pre><textarea class="raw" hidden>module integration
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+
+    abstract interface
+        pure function integrand(x) result(y)
+            import :: dp
+            real(dp), intent(in) :: x
+            real(dp) :: y
+        end function integrand
+    end interface
+
+contains
+    pure function square(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = x**2
+    end function square
+
+    pure function cosine(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = cos(x)
+    end function cosine
+
+    function integrate(f, a, b, n) result(s)
+        procedure(integrand) :: f
+        real(dp), intent(in) :: a, b
+        integer, intent(in), optional :: n
+        real(dp) :: s, h
+        integer :: i, m
+        m = 1000
+        if (present(n)) m = n
+        h = (b - a) / m
+        s = 0.5_dp * (f(a) + f(b))
+        do i = 1, m - 1
+            s = s + f(a + i * h)
+        end do
+        s = s * h
+    end function integrate
+end module integration</textarea></div><p><strong>Line by line.</strong> The abstract interface describes what any integrand must look like; <code>import :: dp</code> brings the kind parameter from the module into the interface's own scope (interfaces don't see their host's names otherwise). <code>procedure(integrand) :: f</code> gives the dummy an explicit interface, so passing a function with the wrong signature is a compile-time error (unlike <code>real(dp), external :: f</code> in the starter, which has none). The optional <code>n</code> is copied into <code>m</code> with a default. With <code>n = 1</code> the rule is a single trapezoid: <code>(2 − 0) × (0 + 4)/2 = 4</code>. Reversing <code>a</code> and <code>b</code> makes <code>h</code> negative, which correctly negates the integral.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> <code>call update(x, x)</code> where <code>subroutine update(a, b)</code> sets <code>a = 2*b; b = b + 1</code>. Why might different compilers or optimisation levels give different answers?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The call aliases <code>a</code> and <code>b</code> (both are <code>x</code>) while the procedure modifies them, which violates the standard's no-aliasing rule; the program is non-conforming, so any result is "allowed". The compiler assumes <code>a</code> and <code>b</code> are distinct, so it may keep <code>b</code> in a register after writing <code>a</code>, or reorder the two assignments. Depending on these choices, <code>x</code> may end as <code>2x+1</code>, <code>x+1</code> or <code>2x</code>. Fix: pass distinct variables, or copy one argument (<code>call update(x, (x))</code> makes the second argument an expression, a temporary copy).</p></div></details>
+<p><strong>2.</strong> A function <code>energy(state)</code> returns correct results the first time it's called in a test, but wrong results in a loop. It contains <code>real(dp) :: e_sum = 0.0_dp</code>. Explain.</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The declaration initialisation gives <code>e_sum</code> the save attribute: it starts at 0 only once, and each later call keeps adding to the previous total. Replace it with <code>real(dp) :: e_sum</code> and the executable statement <code>e_sum = 0.0_dp</code> at the start of the function. (Such a function is also impure; a <code>pure</code> function can't have saved variables, so declaring it <code>pure</code> would have made the compiler reject the bug.)</p></div></details>
+<p><strong>3.</strong> Why can a numerical library promise better performance for <code>pure</code> functions passed to it, for example in a parallel integrator?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A pure function has no side effects: no I/O, no modification of global or saved state, no hidden dependencies. Calls can therefore run in any order, concurrently on many threads, be vectorised, cached or eliminated when repeated, without changing results. Without that guarantee, the library must assume each call could depend on and change shared state, which forces sequential evaluation. The compiler enforces purity, so the promise is checked rather than trusted.</p></div></details>
+<h2 id="module-project-a-numerical-calculus-toolkit"><a class="anchor" href="#module-project-a-numerical-calculus-toolkit">#</a>Module project: a numerical calculus toolkit</h2>
+<p><strong>Goal.</strong> Build a module <code>calc</code> with:</p>
+<ul>
+<li>an abstract interface for real functions;</li>
+<li><code>derivative(f, x, h)</code>: the central difference <code>(f(x+h) − f(x−h))/(2h)</code>, with an optional step <code>h</code> chosen automatically as <code>ε^(1/3)·max(1, |x|)</code> when absent;</li>
+<li><code>richardson(f, x, h)</code>: Richardson extrapolation <code>(4D(h/2) − D(h))/3</code>, which cancels the leading error term;</li>
+<li><code>adaptive_simpson(f, a, b, tol)</code>: a <strong>recursive</strong> integrator that splits an interval in two until the Simpson estimates agree to the tolerance;</li>
+<li>a driver that tests them on <code>sin</code>, <code>exp</code> and <code>√x</code>, printing errors and the number of function evaluations.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">calc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">real_fn</span><span class="p">,</span><span class="w"> </span><span class="n">derivative</span><span class="p">,</span><span class="w"> </span><span class="n">richardson</span><span class="p">,</span><span class="w"> </span><span class="n">adaptive_simpson</span><span class="p">,</span><span class="w"> </span><span class="n">n_evals</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">abstract interface</span>
+</span><span class="ln"><span class="k">        function </span><span class="n">real_fn</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">real_fn</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">save</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">          </span><span class="c">! function-evaluation counter, reset by the caller</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">derivative</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">real_fn</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">step</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">h</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">step</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">step</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">derivative</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">richardson</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">real_fn</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span>
+</span><span class="ln"><span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">derivative</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">derivative</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">richardson</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">adaptive_simpson</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">integral</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">real_fn</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">integral</span><span class="p">,</span><span class="w"> </span><span class="n">fa</span><span class="p">,</span><span class="w"> </span><span class="n">fb</span><span class="p">,</span><span class="w"> </span><span class="n">fm</span><span class="p">,</span><span class="w"> </span><span class="n">whole</span>
+</span><span class="ln"><span class="w">        </span><span class="n">fa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"> </span><span class="n">fb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">);</span><span class="w"> </span><span class="n">fm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_evals</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span>
+</span><span class="ln"><span class="w">        </span><span class="n">whole</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">6.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">fa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fb</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">refine</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">fa</span><span class="p">,</span><span class="w"> </span><span class="n">fm</span><span class="p">,</span><span class="w"> </span><span class="n">fb</span><span class="p">,</span><span class="w"> </span><span class="n">whole</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        recursive function </span><span class="n">refine</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">flo</span><span class="p">,</span><span class="w"> </span><span class="n">fmid</span><span class="p">,</span><span class="w"> </span><span class="n">fhi</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="n">depth</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">flo</span><span class="p">,</span><span class="w"> </span><span class="n">fmid</span><span class="p">,</span><span class="w"> </span><span class="n">fhi</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">depth</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">lm</span><span class="p">,</span><span class="w"> </span><span class="n">rm</span><span class="p">,</span><span class="w"> </span><span class="n">flm</span><span class="p">,</span><span class="w"> </span><span class="n">frm</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span>
+</span><span class="ln"><span class="w">            </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">lm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mid</span><span class="p">);</span><span class="w"> </span><span class="n">rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">flm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">lm</span><span class="p">);</span><span class="w"> </span><span class="n">frm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">rm</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_evals</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">mid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">6.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">flo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">flm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fmid</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mid</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">6.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">fmid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fhi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">depth</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">eps</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0_dp</span><span class="w">      </span><span class="c">! Richardson correction</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">refine</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">flo</span><span class="p">,</span><span class="w"> </span><span class="n">flm</span><span class="p">,</span><span class="w"> </span><span class="n">fmid</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">refine</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">fmid</span><span class="p">,</span><span class="w"> </span><span class="n">frm</span><span class="p">,</span><span class="w"> </span><span class="n">fhi</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end function </span><span class="n">refine</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">adaptive_simpson</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">calc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">test_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">calc</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">f_sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">f_sin</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">f_exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">f_exp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">f_sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">f_sqrt</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">test_functions</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">calculus_toolkit</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">calc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">test_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">approx</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'d/dx sin(x) at x = 1: error of central difference vs Richardson'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'       h        central      Richardson'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(es10.1, 2es14.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">derivative</span><span class="p">(</span><span class="n">f_sin</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                     </span><span class="nb">abs</span><span class="p">(</span><span class="n">richardson</span><span class="p">(</span><span class="n">f_sin</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, es10.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'automatic step: error = '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">derivative</span><span class="p">(</span><span class="n">f_sin</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Adaptive Simpson'</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">approx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adaptive_simpson</span><span class="p">(</span><span class="n">f_exp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.3, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  int exp on [0,1]:  error '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">approx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nb">exp</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">' with '</span><span class="p">,</span><span class="w"> </span><span class="n">n_evals</span><span class="p">,</span><span class="w"> </span><span class="s1">' evaluations'</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">approx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adaptive_simpson</span><span class="p">(</span><span class="n">f_sqrt</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.3, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  int sqrt on [0,1]: error '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">approx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">' with '</span><span class="p">,</span><span class="w"> </span><span class="n">n_evals</span><span class="p">,</span><span class="w"> </span><span class="s1">' evaluations'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">calculus_toolkit</span>
+</span></code></pre><textarea class="raw" hidden>module calc
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, real_fn, derivative, richardson, adaptive_simpson, n_evals
+
+    abstract interface
+        function real_fn(x) result(y)
+            import :: dp
+            real(dp), intent(in) :: x
+            real(dp) :: y
+        end function real_fn
+    end interface
+
+    integer, save :: n_evals = 0          ! function-evaluation counter, reset by the caller
+
+contains
+
+    function derivative(f, x, h) result(d)
+        procedure(real_fn) :: f
+        real(dp), intent(in) :: x
+        real(dp), intent(in), optional :: h
+        real(dp) :: d, step
+        if (present(h)) then
+            step = h
+        else
+            step = epsilon(1.0_dp)**(1.0_dp / 3.0_dp) * max(1.0_dp, abs(x))
+        end if
+        d = (f(x + step) - f(x - step)) / (2.0_dp * step)
+    end function derivative
+
+    function richardson(f, x, h) result(d)
+        procedure(real_fn) :: f
+        real(dp), intent(in) :: x, h
+        real(dp) :: d
+        d = (4.0_dp * derivative(f, x, h / 2) - derivative(f, x, h)) / 3.0_dp
+    end function richardson
+
+    function adaptive_simpson(f, a, b, tol) result(integral)
+        procedure(real_fn) :: f
+        real(dp), intent(in) :: a, b, tol
+        real(dp) :: integral, fa, fb, fm, whole
+        fa = f(a); fb = f(b); fm = f(0.5_dp * (a + b))
+        n_evals = n_evals + 3
+        whole = (b - a) / 6.0_dp * (fa + 4.0_dp * fm + fb)
+        integral = refine(a, b, fa, fm, fb, whole, tol, 50)
+    contains
+        recursive function refine(lo, hi, flo, fmid, fhi, s, eps, depth) result(r)
+            real(dp), intent(in) :: lo, hi, flo, fmid, fhi, s, eps
+            integer, intent(in) :: depth
+            real(dp) :: r, mid, lm, rm, flm, frm, left, right
+            mid = 0.5_dp * (lo + hi)
+            lm = 0.5_dp * (lo + mid); rm = 0.5_dp * (mid + hi)
+            flm = f(lm); frm = f(rm)
+            n_evals = n_evals + 2
+            left = (mid - lo) / 6.0_dp * (flo + 4.0_dp * flm + fmid)
+            right = (hi - mid) / 6.0_dp * (fmid + 4.0_dp * frm + fhi)
+            if (depth &lt;= 0 .or. abs(left + right - s) &lt;= 15.0_dp * eps) then
+                r = left + right + (left + right - s) / 15.0_dp      ! Richardson correction
+            else
+                r = refine(lo, mid, flo, flm, fmid, left, eps / 2, depth - 1) + &amp;
+                    refine(mid, hi, fmid, frm, fhi, right, eps / 2, depth - 1)
+            end if
+        end function refine
+    end function adaptive_simpson
+
+end module calc
+
+module test_functions
+    use calc, only: dp
+    implicit none
+contains
+    function f_sin(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = sin(x)
+    end function f_sin
+    function f_exp(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = exp(x)
+    end function f_exp
+    function f_sqrt(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = sqrt(x)
+    end function f_sqrt
+end module test_functions
+
+program calculus_toolkit
+    use calc
+    use test_functions
+    implicit none
+    real(dp) :: h, approx
+    integer :: k
+
+    print &#x27;(a)&#x27;, &#x27;d/dx sin(x) at x = 1: error of central difference vs Richardson&#x27;
+    print &#x27;(a)&#x27;, &#x27;       h        central      Richardson&#x27;
+    do k = 1, 6
+        h = 10.0_dp**(-k)
+        print &#x27;(es10.1, 2es14.3)&#x27;, h, abs(derivative(f_sin, 1.0_dp, h) - cos(1.0_dp)), &amp;
+                                     abs(richardson(f_sin, 1.0_dp, h) - cos(1.0_dp))
+    end do
+    print &#x27;(a, es10.3)&#x27;, &#x27;automatic step: error = &#x27;, abs(derivative(f_sin, 1.0_dp) - cos(1.0_dp))
+
+    print &#x27;(/, a)&#x27;, &#x27;Adaptive Simpson&#x27;
+    n_evals = 0
+    approx = adaptive_simpson(f_exp, 0.0_dp, 1.0_dp, 1.0e-10_dp)
+    print &#x27;(a, es10.3, a, i0, a)&#x27;, &#x27;  int exp on [0,1]:  error &#x27;, abs(approx - (exp(1.0_dp) - 1.0_dp)), &amp;
+          &#x27; with &#x27;, n_evals, &#x27; evaluations&#x27;
+    n_evals = 0
+    approx = adaptive_simpson(f_sqrt, 0.0_dp, 1.0_dp, 1.0e-10_dp)
+    print &#x27;(a, es10.3, a, i0, a)&#x27;, &#x27;  int sqrt on [0,1]: error &#x27;, abs(approx - 2.0_dp / 3.0_dp), &amp;
+          &#x27; with &#x27;, n_evals, &#x27; evaluations&#x27;
+end program calculus_toolkit</textarea></div>
+<p><strong>Central differences.</strong> The error of <code>(f(x+h) − f(x−h))/2h</code> has two parts: truncation <code>≈ h²f'''/6</code>, which shrinks with <code>h</code>, and rounding <code>≈ ε|f|/h</code>, which <em>grows</em> as <code>h</code> shrinks, because the two function values become nearly equal and their difference is dominated by rounding. The table shows the error falling as h² until about h = 10⁻⁵, then rising again. Minimising the sum gives the optimal <code>h ≈ ε^(1/3)</code> ≈ 6×10⁻⁶, which the automatic step uses (scaled by |x| so it works for large x).</p>
+<p><strong>Richardson extrapolation</strong> combines two estimates whose errors are <code>c·h²</code> and <code>c·h²/4</code> so that the h² terms cancel, leaving an O(h⁴) error. It reaches about 10⁻¹¹ accuracy with h = 10⁻², where the plain central difference has 10⁻⁵, and 4×10⁻¹⁴ with h = 10⁻³; for smaller steps rounding takes over, exactly as for the plain formula.</p>
+<p><strong>Adaptive Simpson</strong> applies Simpson's rule to an interval and to its two halves. If they agree within <code>15·tol</code> (15 comes from the error analysis: halving the interval reduces Simpson's error by 2⁴ = 16), it accepts the more accurate estimate plus a correction; otherwise it recurses on each half with half the tolerance. The internal recursive function <code>refine</code> sees <code>f</code> through host association, and function values are passed down so that none is computed twice. For the smooth <code>exp</code>, about 130 evaluations reach full double precision; for <code>√x</code>, whose derivative is infinite at 0, the recursion automatically concentrates points near 0. The <code>depth</code> limit guarantees termination.</p>
+<p><strong><code>n_evals</code></strong> is a module variable with <code>save</code>, counting function evaluations: a legitimate use of saved state (and the reason these procedures aren't <code>pure</code>).</p>
+<p><strong>Extensions.</strong> Add a <code>second_derivative</code> with the step <code>ε^(1/4)</code>; use complex-step differentiation <code>Im(f(x + ih))/h</code> (exact to rounding for analytic functions) with a complex version of the interface; replace Simpson with Gauss–Kronrod rules (Module 16).</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="04-procedures">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="03-control-flow.html">← 03. Control Flow</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
