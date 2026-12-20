@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing, Debugging and Build Tools · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class="active"><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="19-testing-debugging-and-build-tools">
+  <div class="module-hero">
+    <div class="kicker">Module 19 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Testing, Debugging and Build Tools</h1>
+    <p class="lede">Why scientific code needs tests and what to test (known solutions, invariants, convergence rates, regression values); unit-testing frameworks (test-drive, pFUnit, veggies) and the structure of a test; assertions and design by contract with error stop; the compiler as your first debugger (-Wall -Wextra -fcheck=all -ffpe-trap -finit-real=snan); backtraces, gdb, Valgrind and AddressSanitizer; a debugging method; building multi-file programs: compilation order and module dependencies, Makefiles, the Fortran Package Manager (fpm) and CMake; continuous integration. Project: a small unit-testing framework in pure Fortran, with test registration, fixtures, approximate comparisons and a summary report, used to test a statistics module.</p>
+    <div class="mod-score" data-mod="19-testing-debugging-and-build-tools"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#19-1-what-to-test-in-scientific-code">19.1 What to test in scientific code</a></li><li><a href="#19-2-unit-testing-frameworks">19.2 Unit-testing frameworks</a></li><li><a href="#19-3-assertions-and-contracts">19.3 Assertions and contracts</a></li><li><a href="#19-4-the-compiler-as-debugger">19.4 The compiler as debugger</a></li><li><a href="#19-5-debuggers-and-memory-checkers">19.5 Debuggers and memory checkers</a></li><li><a href="#19-6-building-multi-file-programs">19.6 Building multi-file programs</a></li><li><a href="#19-7-continuous-integration">19.7 Continuous integration</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-unit-testing-framework">Module project: a unit-testing framework</a></li></ol></details>
+  <p>A simulation that runs and prints numbers isn't necessarily right. Scientific code is notoriously hard to check, because the correct answer is usually unknown; that's why we compute it. Good practice compensates with tests that check what <em>can</em> be known, compilers set to catch mistakes, and builds that are reproducible. This module covers those habits and the tools of the modern Fortran ecosystem.</p>
+<h2 id="19-1-what-to-test-in-scientific-code"><a class="anchor" href="#19-1-what-to-test-in-scientific-code">#</a>19.1 What to test in scientific code</h2>
+<p>You rarely know the exact answer to the problem you care about, but you can almost always test:</p>
+<ul>
+<li><strong>Known solutions</strong>: special cases with analytic answers (a harmonic oscillator, a 1-D Poisson problem with a quadratic solution, a matrix with known eigenvalues).</li>
+<li><strong>Invariants and conservation laws</strong>: energy, momentum, mass, symmetry of a matrix, normalisation of a probability.</li>
+<li><strong>Convergence rates</strong>: halving the step must reduce the error by 2ᵖ for an order-p method (Module 16). A method that converges at the wrong rate has a bug, even if its answers look plausible.</li>
+<li><strong>Consistency</strong>: two different methods, or a fast and a slow implementation, agree; a parallel run matches a serial one.</li>
+<li><strong>Edge cases</strong>: empty arrays, a single element, zero, negative values, values near overflow.</li>
+<li><strong>Regression values</strong>: results from a trusted earlier version, to detect unintended changes.</li>
+</ul>
+<p><strong>Unit tests</strong> check one procedure in isolation; <strong>integration tests</strong> check that components work together; <strong>regression tests</strong> compare whole runs with stored results. Every bug you fix should get a test that would have caught it.</p>
+<h2 id="19-2-unit-testing-frameworks"><a class="anchor" href="#19-2-unit-testing-frameworks">#</a>19.2 Unit-testing frameworks</h2>
+<p>Every exercise in this course is graded by a tiny framework, <code>check_mod</code>, with <code>check</code>, <code>check_eq</code>, <code>check_close</code> and <code>check_done</code>. Real projects use one of:</p>
+<ul>
+<li><strong>test-drive</strong>: a lightweight framework used by the Fortran standard library; tests are procedures collected into suites, run by <code>fpm test</code>.</li>
+<li><strong>pFUnit</strong>: a full-featured framework (used by NASA and climate models) with a preprocessor for <code>@test</code> annotations, parameterised tests and MPI support.</li>
+<li><strong>veggies/garden</strong>: specification-style tests ("describe … it …").</li>
+</ul>
+<p>A test-drive test looks like this:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">test_stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">testdrive</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">new_unittest</span><span class="p">,</span><span class="w"> </span><span class="n">unittest_type</span><span class="p">,</span><span class="w"> </span><span class="n">error_type</span><span class="p">,</span><span class="w"> </span><span class="n">check</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">stats</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">mean</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">collect_stats</span><span class="p">(</span><span class="n">testsuite</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">unittest_type</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">testsuite</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">testsuite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">new_unittest</span><span class="p">(</span><span class="s2">"mean of a constant"</span><span class="p">,</span><span class="w"> </span><span class="n">test_mean_constant</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="n">new_unittest</span><span class="p">(</span><span class="s2">"mean of an empty array"</span><span class="p">,</span><span class="w"> </span><span class="n">test_mean_empty</span><span class="p">,</span><span class="w"> </span><span class="n">should_fail</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">collect_stats</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_mean_constant</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">error_type</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">error</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">]),</span><span class="w"> </span><span class="mf">2.0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_mean_constant</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_mean_empty</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">error_type</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">error</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">([</span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="p">]),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_mean_empty</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">test_stats</span>
+</span></code></pre><textarea class="raw" hidden>module test_stats
+    use testdrive, only: new_unittest, unittest_type, error_type, check
+    use stats, only: mean
+    implicit none
+contains
+    subroutine collect_stats(testsuite)
+        type(unittest_type), allocatable, intent(out) :: testsuite(:)
+        testsuite = [new_unittest(&quot;mean of a constant&quot;, test_mean_constant), &amp;
+                     new_unittest(&quot;mean of an empty array&quot;, test_mean_empty, should_fail=.true.)]
+    end subroutine collect_stats
+
+    subroutine test_mean_constant(error)
+        type(error_type), allocatable, intent(out) :: error
+        call check(error, mean([2.0, 2.0, 2.0]), 2.0)
+    end subroutine test_mean_constant
+
+    subroutine test_mean_empty(error)
+        type(error_type), allocatable, intent(out) :: error
+        call check(error, mean([real ::]), 0.0)
+    end subroutine test_mean_empty
+end module test_stats</textarea></div>
+<p>The pattern is the same in every framework: small, independent test procedures, each checking one behaviour with a descriptive name, collected and run by a driver that reports failures and sets a non-zero exit status (so build systems and CI notice). The module project builds such a framework from scratch.</p>
+<h2 id="19-3-assertions-and-contracts"><a class="anchor" href="#19-3-assertions-and-contracts">#</a>19.3 Assertions and contracts</h2>
+<p>A test checks code from the outside; an <strong>assertion</strong> checks it from the inside, stopping the program the moment an assumption is violated:</p>
+<div class="code runnable" data-lang="fortran" data-mode="exit" data-flags=""><div class="code-head"><span class="code-label">Fortran · exits with an error status on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">checked_math</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">safe_log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'safe_log: argument must be positive'</span><span class="w">   </span><span class="c">! precondition</span>
+</span><span class="ln"><span class="w">        </span><span class="n">safe_log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">safe_log</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">normalise</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">q</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">))</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'normalise: negative probability'</span><span class="w">        </span><span class="c">! precondition</span>
+</span><span class="ln"><span class="w">        </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'normalise: postcondition failed'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">normalise</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">checked_math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">contracts</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">checked_math</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(4f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="n">normalise</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="n">safe_log</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="n">safe_log</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w">        </span><span class="c">! stops here with the precondition message</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">contracts</span>
+</span></code></pre><textarea class="raw" hidden>module checked_math
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure real(dp) function safe_log(x)
+        real(dp), intent(in) :: x
+        if (.not. x &gt; 0.0_dp) error stop &#x27;safe_log: argument must be positive&#x27;   ! precondition
+        safe_log = log(x)
+    end function safe_log
+
+    function normalise(p) result(q)
+        real(dp), intent(in) :: p(:)
+        real(dp) :: q(size(p))
+        if (any(p &lt; 0.0_dp)) error stop &#x27;normalise: negative probability&#x27;        ! precondition
+        q = p / sum(p)
+        if (abs(sum(q) - 1.0_dp) &gt; 1.0e-12_dp) error stop &#x27;normalise: postcondition failed&#x27;
+    end function normalise
+end module checked_math
+
+program contracts
+    use checked_math
+    implicit none
+    print &#x27;(4f8.4)&#x27;, normalise([1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp])
+    print &#x27;(f8.4)&#x27;, safe_log(2.0_dp)
+    print &#x27;(f8.4)&#x27;, safe_log(-1.0_dp)        ! stops here with the precondition message
+end program contracts</textarea></div>
+<p>Since Fortran 2008, <code>error stop</code> is allowed in <strong>pure</strong> procedures, so even <code>pure</code> and <code>elemental</code> code can check its arguments. Checking <strong>preconditions</strong> (what the caller must guarantee), <strong>postconditions</strong> (what the procedure guarantees) and <strong>invariants</strong> (what a type always satisfies) is called <em>design by contract</em>. Expensive checks can be guarded by a module-level logical constant (<code>logical, parameter :: debug = .true.</code>), which the compiler removes entirely when it's <code>.false.</code>.</p>
+<h2 id="19-4-the-compiler-as-debugger"><a class="anchor" href="#19-4-the-compiler-as-debugger">#</a>19.4 The compiler as debugger</h2>
+<p>The cheapest bugs to fix are the ones the compiler finds. Use two sets of flags: one for development, one for production.</p>
+<table>
+<thead>
+<tr>
+<th>Flag (gfortran)</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-std=f2018</code></td>
+<td>non-standard extensions that won't port</td>
+</tr>
+<tr>
+<td><code>-Wall -Wextra</code></td>
+<td>unused and uninitialised variables, conversions, suspicious comparisons, …</td>
+</tr>
+<tr>
+<td><code>-Wimplicit-interface</code></td>
+<td>calls to procedures without explicit interfaces</td>
+</tr>
+<tr>
+<td><code>-fcheck=all</code></td>
+<td>array bounds, unallocated arrays, pointer errors, recursion, string lengths, at run time</td>
+</tr>
+<tr>
+<td><code>-ffpe-trap=invalid,zero,overflow</code></td>
+<td>the first NaN-producing, division-by-zero or overflowing operation</td>
+</tr>
+<tr>
+<td><code>-finit-real=snan -finit-integer=-99999999</code></td>
+<td>use of uninitialised variables (they start as signalling NaN or a weird value)</td>
+</tr>
+<tr>
+<td><code>-g -fbacktrace</code></td>
+<td>line numbers and a call stack in error messages</td>
+</tr>
+<tr>
+<td><code>-O0</code></td>
+<td>no optimisation: the debugger sees every variable</td>
+</tr>
+</tbody>
+</table>
+<p>With Intel's <code>ifx</code> the equivalents are <code>-warn all -check all -fpe0 -traceback -g</code>. Every runnable example in this course is compiled with <code>-std=f2018 -Wall -Wextra -fcheck=all -g</code>. Here is what <code>-fcheck=all</code> reports for an off-by-one error:</p>
+<div class="code runnable" data-lang="fortran" data-mode="error" data-flags=""><div class="code-head"><span class="code-label">Fortran · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">off_by_one</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">          </span><span class="c">! reads x(11) when i = 10</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">off_by_one</span>
+</span></code></pre><textarea class="raw" hidden>program off_by_one
+    implicit none
+    real :: x(10)
+    integer :: i
+    x = 1.0
+    do i = 1, 10
+        x(i) = x(i) + x(i + 1)          ! reads x(11) when i = 10
+    end do
+    print *, sum(x)
+end program off_by_one</textarea></div>
+<p>The message names the file, line, array, index and bounds. Without <code>-fcheck=bounds</code> the program silently reads whatever lies after <code>x</code> in memory and prints a plausible-looking wrong answer, the worst kind of bug. Production builds drop the checks for speed (<code>-O2</code> or <code>-O3</code>, often <code>-march=native</code>), but <strong>run your test suite with the checks on</strong>.</p>
+<div class="quiz" data-qid="19-testing-debugging-and-build-tools-q1" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which compile-time or run-time options would catch these bugs?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="19-testing-debugging-and-build-tools-q1"><span class="opt-text"><code>-fcheck=bounds</code>: writing to <code>a(n+1)</code> in an array of size n</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-testing-debugging-and-build-tools-q1"><span class="opt-text"><code>-Wall</code>: a variable that is used before it's given a value (often, not always)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-testing-debugging-and-build-tools-q1"><span class="opt-text"><code>-ffpe-trap=invalid</code>: a computation that produces NaN deep inside a long loop</span></label><label class="opt" data-correct="0"><input type="checkbox" name="19-testing-debugging-and-build-tools-q1"><span class="opt-text"><code>-O3</code>: an argument passed in the wrong order</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-testing-debugging-and-build-tools-q1"><span class="opt-text">An explicit interface (a module): calling a procedure with the wrong number of arguments</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Optimisation finds no bugs (it can make undefined behaviour stranger). Arguments in the wrong order but of matching types can only be caught by keyword arguments or tests.</p></div></div>
+<h2 id="19-5-debuggers-and-memory-checkers"><a class="anchor" href="#19-5-debuggers-and-memory-checkers">#</a>19.5 Debuggers and memory checkers</h2>
+<ul>
+<li><strong>Backtraces</strong>: with <code>-g -fbacktrace</code>, a crash prints the chain of procedure calls with line numbers. Read it from the top frame of <em>your</em> code.</li>
+<li><strong>gdb</strong> (or <code>lldb</code>, or a graphical front end in VS Code): run <code>gdb ./prog</code>, then <code>break solver.f90:42</code>, <code>run</code>, <code>print x(3:5)</code>, <code>next</code>, <code>step</code>, <code>backtrace</code>, <code>watch residual</code>. Fortran arrays and derived types can be printed; <code>print *a@10</code> shows ten elements behind a pointer. For crashes in parallel programs, run under gdb per process or use a parallel debugger (DDT, TotalView).</li>
+<li><strong>Valgrind</strong> (<code>valgrind ./prog</code>) detects reads of uninitialised memory, invalid accesses outside heap blocks and memory leaks (pointer memory never deallocated, Module 11), at a 20–50× slowdown.</li>
+<li><strong>AddressSanitizer</strong> (<code>-fsanitize=address -g</code>, supported by gfortran) finds the same kinds of errors much faster, plus stack-buffer overflows; <code>-fsanitize=undefined</code> catches some undefined behaviour (such as integer overflow).</li>
+</ul>
+<p><strong>A debugging method</strong> that works:</p>
+<ol>
+<li><strong>Reproduce</strong> the bug reliably, with the smallest input you can.</li>
+<li><strong>Recompile with all checks</strong> (the table above). Many bugs end here.</li>
+<li><strong>Bisect</strong>: find the first place where values become wrong (print or assert intermediate results, or <code>git bisect</code> to find the commit that introduced it).</li>
+<li><strong>Form a hypothesis</strong>, change one thing, test it. Don't change several things at once.</li>
+<li><strong>Fix, then add a test</strong> that fails without the fix.</li>
+</ol>
+<div class="exercise" data-eid="19-testing-debugging-and-build-tools-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Find and fix the bugs</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The <code>moving_average</code> function below should return the centred average of each element and its neighbours within distance <code>w</code> (fewer neighbours near the ends, so every average uses only existing elements). For example, with w = 1 the first result is (x₁ + x₂)/2 and the second (x₁ + x₂ + x₃)/3. The starter has <strong>three</strong> bugs. Run the tests, read the failures (and the run-time error), and fix them.</p></div><textarea class="ex-starter" hidden>module smoothing
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function moving_average(x, w) result(y)
+        real(dp), intent(in) :: x(:)
+        integer, intent(in) :: w
+        real(dp) :: y(size(x))
+        integer :: i, lo, hi
+        do i = 1, size(x)
+            lo = max(0, i - w)
+            hi = min(size(x) + 1, i + w)
+            y(i) = sum(x(lo:hi)) / (hi - lo)
+        end do
+    end function moving_average
+end module smoothing</textarea><textarea class="ex-tests" hidden>program test_smoothing
+    use smoothing
+    use check_mod
+    implicit none
+    real(dp) :: x(5), y(5)
+    integer :: i
+    x = [1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp, 5.0_dp]
+    y = moving_average(x, 1)
+    call check_close(&#x27;w = 1, interior&#x27;, y(2:4), [2.0_dp, 3.0_dp, 4.0_dp], 1.0e-14_dp)
+    call check_close(&#x27;w = 1, ends&#x27;, [y(1), y(5)], [1.5_dp, 4.5_dp], 1.0e-14_dp)
+    call check_close(&#x27;w = 0 is the identity&#x27;, moving_average(x, 0), x, 0.0_dp)
+    call check_close(&#x27;constant data stay constant&#x27;, moving_average([(7.0_dp, i = 1, 9)], 3), &amp;
+                     [(7.0_dp, i = 1, 9)], 1.0e-14_dp)
+    call check_close(&#x27;w larger than the array&#x27;, moving_average(x, 10), [(3.0_dp, i = 1, 5)], 1.0e-14_dp)
+    call check_done()
+end program test_smoothing</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;w = 1, interior&#x27;, y(2:4), [2.0_dp, 3.0_dp, 4.0_dp], 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;w = 1, ends&#x27;, [y(1), y(5)], [1.5_dp, 4.5_dp], 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;w = 0 is the identity&#x27;, moving_average(x, 0), x, 0.0_dp)</code></li><li><code>call check_close(&#x27;constant data stay constant&#x27;, moving_average([(7.0_dp, i = 1, 9)], 3), &amp;</code></li><li><code>call check_close(&#x27;w larger than the array&#x27;, moving_average(x, 10), [(3.0_dp, i = 1, 5)], 1.0e-14_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_smoothing</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">smoothing</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">moving_average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'w = 1, interior'</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'w = 1, ends'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">y</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="mf">1.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.5_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'w = 0 is the identity'</span><span class="p">,</span><span class="w"> </span><span class="n">moving_average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'constant data stay constant'</span><span class="p">,</span><span class="w"> </span><span class="n">moving_average</span><span class="p">([(</span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)],</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="p">[(</span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)],</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'w larger than the array'</span><span class="p">,</span><span class="w"> </span><span class="n">moving_average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="p">[(</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)],</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_smoothing</span>
+</span></code></pre><textarea class="raw" hidden>program test_smoothing
+    use smoothing
+    use check_mod
+    implicit none
+    real(dp) :: x(5), y(5)
+    integer :: i
+    x = [1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp, 5.0_dp]
+    y = moving_average(x, 1)
+    call check_close(&#x27;w = 1, interior&#x27;, y(2:4), [2.0_dp, 3.0_dp, 4.0_dp], 1.0e-14_dp)
+    call check_close(&#x27;w = 1, ends&#x27;, [y(1), y(5)], [1.5_dp, 4.5_dp], 1.0e-14_dp)
+    call check_close(&#x27;w = 0 is the identity&#x27;, moving_average(x, 0), x, 0.0_dp)
+    call check_close(&#x27;constant data stay constant&#x27;, moving_average([(7.0_dp, i = 1, 9)], 3), &amp;
+                     [(7.0_dp, i = 1, 9)], 1.0e-14_dp)
+    call check_close(&#x27;w larger than the array&#x27;, moving_average(x, 10), [(3.0_dp, i = 1, 5)], 1.0e-14_dp)
+    call check_done()
+end program test_smoothing</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">smoothing</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">moving_average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">w</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w">                       </span><span class="c">! bug 1: arrays start at 1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w">                 </span><span class="c">! bug 2: the last element is size(x)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">     </span><span class="c">! bug 3: lo:hi holds hi - lo + 1 elements</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">moving_average</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">smoothing</span>
+</span></code></pre><textarea class="raw" hidden>module smoothing
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function moving_average(x, w) result(y)
+        real(dp), intent(in) :: x(:)
+        integer, intent(in) :: w
+        real(dp) :: y(size(x))
+        integer :: i, lo, hi
+        do i = 1, size(x)
+            lo = max(1, i - w)                       ! bug 1: arrays start at 1
+            hi = min(size(x), i + w)                 ! bug 2: the last element is size(x)
+            y(i) = sum(x(lo:hi)) / (hi - lo + 1)     ! bug 3: lo:hi holds hi - lo + 1 elements
+        end do
+    end function moving_average
+end module smoothing</textarea></div><p><strong>Line by line.</strong> Bug 1, <code>max(0, …)</code>, reads <code>x(0)</code>, which <code>-fcheck=bounds</code> reports immediately as a run-time error with the line number. Bug 2, <code>min(size(x) + 1, …)</code>, reads one past the end, also caught by bounds checking, but only once bug 1 is fixed: fix the first error first, because later ones may be consequences. Bug 3 is silent: the section <code>x(lo:hi)</code> contains hi − lo + 1 elements, and dividing by hi − lo gives averages that are slightly too large. Only a test with a known answer catches that kind of bug, which is why the tests include constant data (the average of a constant must be the constant) and the identity case w = 0 (which, with bug 3, divides by zero).</p></div></details></div>
+<div class="exercise" data-eid="19-testing-debugging-and-build-tools-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Property checks for a sort routine</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>When the exact output is tedious to write down, test <strong>properties</strong> that every correct output must have. For a sorting routine: the output is in non-decreasing order, and it is a permutation of the input (same values, same multiplicities). In a module <code>properties</code>, write:</p>
+<ul>
+<li><code>logical function is_sorted(x)</code> for a real array (empty and single-element arrays are sorted);</li>
+<li><code>logical function is_permutation_of(a, b)</code>: true if the integer arrays a and b contain the same values with the same counts. Sort copies of both with any simple method and compare, or count occurrences.</li>
+</ul>
+<p>The tests use them to check a sort routine on random data.</p></div><textarea class="ex-starter" hidden>module properties
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure logical function is_sorted(x)
+        real(dp), intent(in) :: x(:)
+        is_sorted = size(x) &gt;= 0
+    end function is_sorted
+
+    pure logical function is_permutation_of(a, b)
+        integer, intent(in) :: a(:), b(:)
+        is_permutation_of = size(a) == size(b)
+    end function is_permutation_of
+end module properties</textarea><textarea class="ex-tests" hidden>program test_properties
+    use properties
+    use check_mod
+    implicit none
+    real(dp) :: r(200)
+    integer :: k(200), sorted_k(200), i, j, t
+    call check(&#x27;empty array is sorted&#x27;, is_sorted([real(dp) ::]))
+    call check(&#x27;sorted example&#x27;, is_sorted([1.0_dp, 2.0_dp, 2.0_dp, 5.0_dp]))
+    call check(&#x27;unsorted example&#x27;, .not. is_sorted([1.0_dp, 3.0_dp, 2.0_dp]))
+    call check(&#x27;permutation&#x27;, is_permutation_of([3, 1, 2, 1], [1, 1, 2, 3]))
+    call check(&#x27;different multiplicities&#x27;, .not. is_permutation_of([1, 1, 2], [1, 2, 2]))
+    call check(&#x27;different sizes&#x27;, .not. is_permutation_of([1, 2], [1, 2, 2]))
+    call random_number(r)
+    k = int(r * 20)                                  ! many repeated values
+    sorted_k = k
+    do i = 2, size(sorted_k)                         ! the routine under test: insertion sort
+        t = sorted_k(i)
+        j = i - 1
+        do while (j &gt;= 1)
+            if (sorted_k(j) &lt;= t) exit
+            sorted_k(j + 1) = sorted_k(j)
+            j = j - 1
+        end do
+        sorted_k(j + 1) = t
+    end do
+    call check(&#x27;sort output is sorted&#x27;, is_sorted(real(sorted_k, dp)))
+    call check(&#x27;sort output is a permutation of the input&#x27;, is_permutation_of(sorted_k, k))
+    call check_done()
+end program test_properties</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 8 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check(&#x27;empty array is sorted&#x27;, is_sorted([real(dp) ::]))</code></li><li><code>call check(&#x27;sorted example&#x27;, is_sorted([1.0_dp, 2.0_dp, 2.0_dp, 5.0_dp]))</code></li><li><code>call check(&#x27;unsorted example&#x27;, .not. is_sorted([1.0_dp, 3.0_dp, 2.0_dp]))</code></li><li><code>call check(&#x27;permutation&#x27;, is_permutation_of([3, 1, 2, 1], [1, 1, 2, 3]))</code></li><li><code>call check(&#x27;different multiplicities&#x27;, .not. is_permutation_of([1, 1, 2], [1, 2, 2]))</code></li><li><code>call check(&#x27;different sizes&#x27;, .not. is_permutation_of([1, 2], [1, 2, 2]))</code></li><li><code>call check(&#x27;sort output is sorted&#x27;, is_sorted(real(sorted_k, dp)))</code></li><li><code>call check(&#x27;sort output is a permutation of the input&#x27;, is_permutation_of(sorted_k, k))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_properties</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">properties</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="n">sorted_k</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'empty array is sorted'</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted</span><span class="p">([</span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'sorted example'</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'unsorted example'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_sorted</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'permutation'</span><span class="p">,</span><span class="w"> </span><span class="n">is_permutation_of</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'different multiplicities'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_permutation_of</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'different sizes'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_permutation_of</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w">                                  </span><span class="c">! many repeated values</span>
+</span><span class="ln"><span class="w">    </span><span class="n">sorted_k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">sorted_k</span><span class="p">)</span><span class="w">                         </span><span class="c">! the routine under test: insertion sort</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sorted_k</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sorted_k</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            </span><span class="n">sorted_k</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sorted_k</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">sorted_k</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check</span><span class="p">(</span><span class="s1">'sort output is sorted'</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">sorted_k</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'sort output is a permutation of the input'</span><span class="p">,</span><span class="w"> </span><span class="n">is_permutation_of</span><span class="p">(</span><span class="n">sorted_k</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_properties</span>
+</span></code></pre><textarea class="raw" hidden>program test_properties
+    use properties
+    use check_mod
+    implicit none
+    real(dp) :: r(200)
+    integer :: k(200), sorted_k(200), i, j, t
+    call check(&#x27;empty array is sorted&#x27;, is_sorted([real(dp) ::]))
+    call check(&#x27;sorted example&#x27;, is_sorted([1.0_dp, 2.0_dp, 2.0_dp, 5.0_dp]))
+    call check(&#x27;unsorted example&#x27;, .not. is_sorted([1.0_dp, 3.0_dp, 2.0_dp]))
+    call check(&#x27;permutation&#x27;, is_permutation_of([3, 1, 2, 1], [1, 1, 2, 3]))
+    call check(&#x27;different multiplicities&#x27;, .not. is_permutation_of([1, 1, 2], [1, 2, 2]))
+    call check(&#x27;different sizes&#x27;, .not. is_permutation_of([1, 2], [1, 2, 2]))
+    call random_number(r)
+    k = int(r * 20)                                  ! many repeated values
+    sorted_k = k
+    do i = 2, size(sorted_k)                         ! the routine under test: insertion sort
+        t = sorted_k(i)
+        j = i - 1
+        do while (j &gt;= 1)
+            if (sorted_k(j) &lt;= t) exit
+            sorted_k(j + 1) = sorted_k(j)
+            j = j - 1
+        end do
+        sorted_k(j + 1) = t
+    end do
+    call check(&#x27;sort output is sorted&#x27;, is_sorted(real(sorted_k, dp)))
+    call check(&#x27;sort output is a permutation of the input&#x27;, is_permutation_of(sorted_k, k))
+    call check_done()
+end program test_properties</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">properties</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">logical </span><span class="k">function </span><span class="n">is_sorted</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">is_sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">is_sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">is_sorted</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">logical </span><span class="k">function </span><span class="n">is_permutation_of</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:),</span><span class="w"> </span><span class="n">b</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">is_permutation_of</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_permutation_of</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w">                            </span><span class="c">! every value occurs equally often in both</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">is_permutation_of</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">is_permutation_of</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">properties</span>
+</span></code></pre><textarea class="raw" hidden>module properties
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure logical function is_sorted(x)
+        real(dp), intent(in) :: x(:)
+        integer :: n
+        n = size(x)
+        is_sorted = .true.
+        if (n &gt; 1) is_sorted = all(x(2:n) &gt;= x(1:n - 1))
+    end function is_sorted
+
+    pure logical function is_permutation_of(a, b)
+        integer, intent(in) :: a(:), b(:)
+        integer :: i
+        is_permutation_of = size(a) == size(b)
+        if (.not. is_permutation_of) return
+        do i = 1, size(a)                            ! every value occurs equally often in both
+            if (count(a == a(i)) /= count(b == a(i))) then
+                is_permutation_of = .false.
+                return
+            end if
+        end do
+    end function is_permutation_of
+end module properties</textarea></div><p><strong>Line by line.</strong> <code>is_sorted</code> compares each element with its predecessor in one whole-array expression; the <code>if (n &gt; 1)</code> guard handles empty and single-element arrays (for them the sections would be empty and <code>all</code> of an empty array is <code>.true.</code> anyway, but the guard states the intent). <code>is_permutation_of</code> checks that every value of <code>a</code> occurs as often in <code>b</code> as in <code>a</code>; with equal sizes, that's enough. It's O(n²), fine for test data. Together the two properties pin down a sort completely: a sorted permutation of the input <em>is</em> the sorted input. <strong>Property-based testing</strong> generalises this idea, running such checks on many random inputs, which is how the test exercises the sort here.</p></div></details></div>
+<h2 id="19-6-building-multi-file-programs"><a class="anchor" href="#19-6-building-multi-file-programs">#</a>19.6 Building multi-file programs</h2>
+<p>Real programs live in many files, and Fortran modules impose an <strong>order</strong>: a module must be compiled (producing its <code>.mod</code> file) before any file that <code>use</code>s it.</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">gfortran -c constants.f90           # -&gt; constants.o, constants.mod
+</span><span class="ln">gfortran -c physics.f90             # uses constants: needs constants.mod
+</span><span class="ln">gfortran -c main.f90                # uses physics
+</span><span class="ln">gfortran constants.o physics.o main.o -o sim   # link
+</span></code></pre><textarea class="raw" hidden>gfortran -c constants.f90           # -&gt; constants.o, constants.mod
+gfortran -c physics.f90             # uses constants: needs constants.mod
+gfortran -c main.f90                # uses physics
+gfortran constants.o physics.o main.o -o sim   # link</textarea></div>
+<div class="quiz" data-qid="19-testing-debugging-and-build-tools-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>main.f90</code> uses module <code>solver</code>, which is in <code>solver.f90</code> and uses module <code>grid</code> in <code>grid.f90</code>. In which order must they be compiled?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="19-testing-debugging-and-build-tools-q2"><span class="opt-text"><code>main.f90</code>, then <code>solver.f90</code>, then <code>grid.f90</code></span></label><label class="opt" data-correct="1"><input type="radio" name="19-testing-debugging-and-build-tools-q2"><span class="opt-text"><code>grid.f90</code>, then <code>solver.f90</code>, then <code>main.f90</code></span></label><label class="opt" data-correct="0"><input type="radio" name="19-testing-debugging-and-build-tools-q2"><span class="opt-text">Any order, as long as they're linked together at the end</span></label><label class="opt" data-correct="0"><input type="radio" name="19-testing-debugging-and-build-tools-q2"><span class="opt-text"><code>solver.f90</code> first, because it's in the middle of the dependency chain</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Compiling a file that <code>use</code>s a module needs that module's <code>.mod</code> file, which only exists after the module's own file has been compiled. So the order follows the dependency chain from the bottom: grid, solver, main. Linking order doesn't matter for this.</p></div></div>
+<h3 id="make"><a class="anchor" href="#make">#</a>Make</h3>
+<p>A Makefile records the dependencies so that only what changed is recompiled:</p>
+<div class="code" data-lang="make" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Makefile</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nv">FC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>gfortran
+</span><span class="ln"><span class="nv">FFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-std<span class="o">=</span>f2018<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-O2
+</span><span class="ln"><span class="nv">OBJS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>constants.o<span class="w"> </span>physics.o<span class="w"> </span>main.o
+</span><span class="ln">
+</span><span class="ln"><span class="nf">sim</span><span class="o">:</span><span class="w"> </span><span class="k">$(</span><span class="nv">OBJS</span><span class="k">)</span>
+</span><span class="ln"><span class="w">	</span><span class="k">$(</span>FC<span class="k">)</span><span class="w"> </span><span class="k">$(</span>FFLAGS<span class="k">)</span><span class="w"> </span>$^<span class="w"> </span>-o<span class="w"> </span><span class="nv">$@</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nf">%.o</span><span class="o">:</span><span class="w"> </span>%.<span class="n">f</span>90
+</span><span class="ln"><span class="w">	</span><span class="k">$(</span>FC<span class="k">)</span><span class="w"> </span><span class="k">$(</span>FFLAGS<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span>$&lt;
+</span><span class="ln">
+</span><span class="ln"><span class="nf">physics.o</span><span class="o">:</span><span class="w"> </span><span class="n">constants</span>.<span class="n">o</span>          <span class="c"># module dependencies must be listed by hand</span>
+</span><span class="ln"><span class="nf">main.o</span><span class="o">:</span><span class="w"> </span><span class="n">physics</span>.<span class="n">o</span> <span class="n">constants</span>.<span class="n">o</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nf">clean</span><span class="o">:</span>
+</span><span class="ln"><span class="w">	</span>rm<span class="w"> </span>-f<span class="w"> </span>*.o<span class="w"> </span>*.mod<span class="w"> </span>sim
+</span></code></pre><textarea class="raw" hidden>FC = gfortran
+FFLAGS = -std=f2018 -Wall -Wextra -O2
+OBJS = constants.o physics.o main.o
+
+sim: $(OBJS)
+	$(FC) $(FFLAGS) $^ -o $@
+
+%.o: %.f90
+	$(FC) $(FFLAGS) -c $&lt;
+
+physics.o: constants.o          # module dependencies must be listed by hand
+main.o: physics.o constants.o
+
+clean:
+	rm -f *.o *.mod sim</textarea></div>
+<p>The hand-written module dependencies are the weak point: forget one and the build uses a stale <code>.mod</code>. Tools such as <code>makedepf90</code> or <code>fortdepend</code> generate them.</p>
+<h3 id="fpm-the-fortran-package-manager"><a class="anchor" href="#fpm-the-fortran-package-manager">#</a>fpm: the Fortran Package Manager</h3>
+<p><strong>fpm</strong> (<code>fpm new</code>, <code>fpm build</code>, <code>fpm run</code>, <code>fpm test</code>) works out the module dependencies itself, fetches dependencies from git, and follows a conventional layout, much like Rust's cargo:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">my_project/
+</span><span class="ln">├── fpm.toml            # name, version, dependencies, compiler settings
+</span><span class="ln">├── src/                # library modules
+</span><span class="ln">├── app/                # main programs
+</span><span class="ln">└── test/               # test programs, run by "fpm test"
+</span></code></pre><textarea class="raw" hidden>my_project/
+├── fpm.toml            # name, version, dependencies, compiler settings
+├── src/                # library modules
+├── app/                # main programs
+└── test/               # test programs, run by &quot;fpm test&quot;</textarea></div>
+<div class="code" data-lang="toml" data-mode="" data-flags=""><div class="code-head"><span class="code-label">fpm.toml</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_project"</span>
+</span><span class="ln"><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[build]</span>
+</span><span class="ln"><span class="n">auto-executables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span class="ln"><span class="n">auto-tests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[dependencies]</span>
+</span><span class="ln"><span class="n">stdlib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"*"</span><span class="w">                                      </span><span class="c1"># the Fortran standard library</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[dev-dependencies]</span>
+</span><span class="ln"><span class="n">test-drive</span><span class="p">.</span><span class="n">git</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://github.com/fortran-lang/test-drive"</span>
+</span></code></pre><textarea class="raw" hidden>name = &quot;my_project&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+auto-executables = true
+auto-tests = true
+
+[dependencies]
+stdlib = &quot;*&quot;                                      # the Fortran standard library
+
+[dev-dependencies]
+test-drive.git = &quot;https://github.com/fortran-lang/test-drive&quot;</textarea></div>
+<p>For new projects, fpm is the easiest start. The Fortran-lang community (fortran-lang.org) also maintains <strong>stdlib</strong>, a growing standard library (sorting, statistics, linear algebra, strings, hash maps), and a package index.</p>
+<h3 id="cmake"><a class="anchor" href="#cmake">#</a>CMake</h3>
+<p>Large and mixed-language projects (Fortran with C, C++, CUDA, MPI, HDF5) mostly use <strong>CMake</strong>, which understands Fortran module dependencies natively:</p>
+<div class="code" data-lang="cmake" data-mode="" data-flags=""><div class="code-head"><span class="code-label">CMake</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.20</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">project</span><span class="p">(</span><span class="s">sim</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">Fortran</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_Fortran_MODULE_DIRECTORY</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_BINARY_DIR</span><span class="o">}</span><span class="s">/modules</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">add_library</span><span class="p">(</span><span class="s">physics</span><span class="w"> </span><span class="s">src/constants.f90</span><span class="w"> </span><span class="s">src/physics.f90</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">add_executable</span><span class="p">(</span><span class="s">sim</span><span class="w"> </span><span class="s">app/main.f90</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">sim</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">physics</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">find_package</span><span class="p">(</span><span class="s">OpenMP</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">physics</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">OpenMP::OpenMP_Fortran</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">enable_testing</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">add_test</span><span class="p">(</span><span class="s">NAME</span><span class="w"> </span><span class="s">physics_tests</span><span class="w"> </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">test_physics</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>cmake_minimum_required(VERSION 3.20)
+project(sim LANGUAGES Fortran)
+set(CMAKE_Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR}/modules)
+add_library(physics src/constants.f90 src/physics.f90)
+add_executable(sim app/main.f90)
+target_link_libraries(sim PRIVATE physics)
+find_package(OpenMP REQUIRED)
+target_link_libraries(physics PUBLIC OpenMP::OpenMP_Fortran)
+enable_testing()
+add_test(NAME physics_tests COMMAND test_physics)</textarea></div>
+<h2 id="19-7-continuous-integration"><a class="anchor" href="#19-7-continuous-integration">#</a>19.7 Continuous integration</h2>
+<p><strong>Continuous integration</strong> (CI) runs the build and the test suite automatically on every push, on several compilers and platforms. With GitHub Actions, a workflow file <code>.github/workflows/ci.yml</code> like this tests a project with gfortran on every commit:</p>
+<div class="code" data-lang="yaml" data-mode="" data-flags=""><div class="code-head"><span class="code-label">yaml</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CI</span>
+</span><span class="ln"><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">push</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pull_request</span><span class="p p-Indicator">]</span>
+</span><span class="ln"><span class="nt">jobs</span><span class="p">:</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
+</span><span class="ln"><span class="w">        </span><span class="nt">gcc</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">13</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">14</span><span class="p p-Indicator">]</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+</span><span class="ln"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+</span><span class="ln"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fortran-lang/setup-fortran@v1</span>
+</span><span class="ln"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> compiler</span><span class="p">:</span><span class="w"> </span><span class="nv">gcc</span><span class="p p-Indicator">,</span><span class="nt"> version</span><span class="p">:</span><span class="w"> </span><span class="s">"${{</span><span class="nv"> </span><span class="s">matrix.gcc</span><span class="nv"> </span><span class="s">}}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span class="ln"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fortran-lang/setup-fpm@v7</span>
+</span><span class="ln"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fpm test --flag "-fcheck=all -Wall"</span>
+</span></code></pre><textarea class="raw" hidden>name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        gcc: [12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fortran-lang/setup-fortran@v1
+        with: { compiler: gcc, version: &quot;${{ matrix.gcc }}&quot; }
+      - uses: fortran-lang/setup-fpm@v7
+      - run: fpm test --flag &quot;-fcheck=all -Wall&quot;</textarea></div>
+<p>Testing on several compilers (gfortran, ifx, flang) catches non-portable code early; each compiler finds different problems.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A simulation gives slightly different answers with <code>-O0</code> and <code>-O3</code>. Is that a bug?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Not necessarily. Optimisation may reorder floating-point operations (vectorised reductions, fused multiply-add instructions), which changes rounding; differences at the level of the method's rounding error are expected (Module 14). Large differences, or differences that grow with run time beyond what chaos explains, usually point to real bugs: uninitialised variables (whose garbage values change with the optimisation level), out-of-bounds accesses, or code that depends on undefined behaviour. Run with <code>-O0 -fcheck=all -finit-real=snan -ffpe-trap=invalid</code> to expose them, and compare results within a tolerance justified by error analysis, not bit for bit.</p></div></details>
+<p><strong>2.</strong> Why is "the result looks reasonable" a poor test for scientific code?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Many bugs produce results that are plausible but wrong: an off-by-one error in a stencil changes the order of convergence but still gives smooth fields; a factor of 2 in a force rescales time; a missing term may only matter in some regimes. Plausibility checks catch gross errors only. Quantitative tests are needed: comparison with analytic solutions, measured convergence rates, conservation laws to a stated tolerance, and agreement between independent methods. A test should specify what result is expected and how closely.</p></div></details>
+<p><strong>3.</strong> After adding a new module, <code>make</code> reports "Cannot open module file 'grid.mod'" only sometimes, depending on the order of the files or on <code>make -j</code>. Why?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Some object file that uses module <code>grid</code> doesn't list <code>grid.o</code> as a prerequisite in the Makefile. In a serial build it may still work if the files happen to be compiled in the right order; with <code>make -j</code> (parallel build) the dependent file may be compiled before <code>grid.mod</code> exists. Fix the dependency list (or generate it automatically), or switch to a build system that analyses module dependencies itself: fpm or CMake.</p></div></details>
+<h2 id="module-project-a-unit-testing-framework"><a class="anchor" href="#module-project-a-unit-testing-framework">#</a>Module project: a unit-testing framework</h2>
+<p><strong>Goal.</strong> Build a small but complete unit-testing framework in one module, <code>minitest</code>, and use it to test a statistics module. Features:</p>
+<ul>
+<li>tests are subroutines with a common interface, <strong>registered</strong> with a name in a test suite (procedure pointers);</li>
+<li>assertions <code>assert_true</code>, <code>assert_equal</code> (integers) and <code>assert_close</code> (reals, with a relative and absolute tolerance), which record failures with a message instead of stopping;</li>
+<li>a <strong>fixture</strong>: a setup routine run before each test;</li>
+<li>a runner that executes every test, catches failures, prints a plain-text report with timings, and returns a non-zero exit status if any test failed.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="exit" data-flags=""><div class="code-head"><span class="code-label">Fortran · exits with an error status on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">minitest</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ieee_arithmetic</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">ieee_is_nan</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">suite_t</span><span class="p">,</span><span class="w"> </span><span class="n">test_context_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">test_context_t</span><span class="w">                              </span><span class="c">! passed to every test; collects failures</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n_failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">first_failure</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">assert_true</span><span class="p">,</span><span class="w"> </span><span class="n">assert_equal</span><span class="p">,</span><span class="w"> </span><span class="n">assert_close</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fail</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">test_context_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">abstract interface</span>
+</span><span class="ln"><span class="k">        subroutine </span><span class="n">test_iface</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">test_context_t</span>
+</span><span class="ln"><span class="w">            </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">test_iface</span>
+</span><span class="ln"><span class="w">        </span><span class="k">subroutine </span><span class="n">setup_iface</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">setup_iface</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">test_entry_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">test_iface</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">nopass</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">test_entry_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">suite_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">test_entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tests</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">setup_iface</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">nopass</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">setup</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">add</span><span class="p">,</span><span class="w"> </span><span class="n">run_all</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">suite_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">fail</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_failed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">first_failure</span><span class="p">))</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">first_failure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">fail</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">assert_true</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">cond</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cond</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">what</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">cond</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">fail</span><span class="p">(</span><span class="n">what</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">' is false'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">assert_true</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">assert_equal</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">what</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buf</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">got</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            write</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">)</span><span class="w"> </span><span class="s1">': got '</span><span class="p">,</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="s1">', expected '</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">fail</span><span class="p">(</span><span class="n">what</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">assert_equal</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">assert_close</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">,</span><span class="w"> </span><span class="n">rtol</span><span class="p">,</span><span class="w"> </span><span class="n">atol</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">what</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rtol</span><span class="p">,</span><span class="w"> </span><span class="n">atol</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buf</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-12_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">rtol</span><span class="p">))</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtol</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">atol</span><span class="p">))</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atol</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_checks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ieee_is_nan</span><span class="p">(</span><span class="n">got</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">got</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">got</span><span class="p">),</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">expected</span><span class="p">)),</span><span class="w"> </span><span class="n">a</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            write</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, es23.15, a, es23.15)'</span><span class="p">)</span><span class="w"> </span><span class="s1">': got '</span><span class="p">,</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="s1">', expected '</span><span class="p">,</span><span class="w"> </span><span class="n">expected</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">fail</span><span class="p">(</span><span class="n">what</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">assert_close</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">add</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">suite_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">test_iface</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">test</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">test_entry_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">entry</span>
+</span><span class="ln"><span class="k">        entry</span><span class="p">%</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="k">entry</span><span class="p">%</span><span class="n">run</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">test</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">))</span><span class="w"> </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">,</span><span class="w"> </span><span class="k">entry</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">add</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">run_all</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">n_failed_tests</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">suite_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n_checks</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">label</span><span class="w">                          </span><span class="c">! fixed length: left-justified in a40</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_failed_tests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'suite '</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s1">': '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">),</span><span class="w"> </span><span class="s1">' tests'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">test_context_t</span><span class="p">()</span><span class="w">                              </span><span class="c">! a fresh context for every test</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">setup</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">setup</span><span class="p">()</span><span class="w">        </span><span class="c">! fixture</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_checks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ctx</span><span class="p">%</span><span class="n">n_checks</span>
+</span><span class="ln"><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">name</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="p">%</span><span class="n">n_failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                print</span><span class="w"> </span><span class="s1">'(a, a40, i4, a, f8.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  PASS  '</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">%</span><span class="n">n_checks</span><span class="p">,</span><span class="w"> </span><span class="s1">' checks'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                      </span><span class="mi">100</span><span class="mf">0.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="s1">' ms'</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">n_failed_tests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_failed_tests</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, a40, i4, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  FAIL  '</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">%</span><span class="n">n_failed</span><span class="p">,</span><span class="w"> </span><span class="s1">' of '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                      </span><span class="n">ctx</span><span class="p">%</span><span class="n">n_checks</span><span class="p">,</span><span class="w"> </span><span class="s1">' checks failed'</span>
+</span><span class="ln"><span class="w">                </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'        first failure: '</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">%</span><span class="n">first_failure</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'summary: '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">tests</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n_failed_tests</span><span class="p">,</span><span class="w"> </span><span class="s1">' passed, '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">              </span><span class="n">n_failed_tests</span><span class="p">,</span><span class="w"> </span><span class="s1">' failed, '</span><span class="p">,</span><span class="w"> </span><span class="n">n_checks</span><span class="p">,</span><span class="w"> </span><span class="s1">' checks'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">run_all</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">minitest</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">stats</span><span class="w">                                         </span><span class="c">! the code under test</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mean</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">variance</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">variance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">variance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">variance</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                                  </span><span class="c">! insertion sort</span>
+</span><span class="ln"><span class="w">            </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">                </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">median</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">median</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">median</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">stats</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">stats_tests</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">minitest</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sample</span><span class="p">(:)</span><span class="w">               </span><span class="c">! shared fixture data</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">make_sample</span><span class="p">()</span><span class="w">                         </span><span class="c">! the fixture: runs before every test</span>
+</span><span class="ln"><span class="w">        </span><span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">9.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">make_sample</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_mean</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of the sample'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">mean</span><span class="p">([</span><span class="mf">3.5_dp</span><span class="p">]),</span><span class="w"> </span><span class="mf">3.5_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of one value'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">mean</span><span class="p">([</span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="p">]),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of nothing'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_mean</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_variance</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">variance</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'sample variance'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">variance</span><span class="p">(</span><span class="n">sample</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0e9_dp</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift invariance'</span><span class="p">,</span><span class="w"> </span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.0e-6_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">variance</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">]),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'variance of one value'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_variance</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_median</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">median</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="mf">4.5_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'median, even count'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">median</span><span class="p">([</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">]),</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'median, odd count'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_true</span><span class="p">(</span><span class="n">median</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="s1">'median &lt;= max'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_median</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">test_deliberate_failure</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span><span class="w">          </span><span class="c">! shows what a failure report looks like</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">test_context_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctx</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_equal</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s1">'sample size'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ctx</span><span class="p">%</span><span class="n">assert_close</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span><span class="w"> </span><span class="mf">5.1_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean (wrong expectation on purpose)'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">test_deliberate_failure</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">stats_tests</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">run_tests</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">minitest</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">stats_tests</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">suite_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">suite</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_failed</span>
+</span><span class="ln"><span class="w">    </span><span class="n">suite</span><span class="p">%</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'stats'</span>
+</span><span class="ln"><span class="w">    </span><span class="n">suite</span><span class="p">%</span><span class="n">setup</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">make_sample</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">suite</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">'mean'</span><span class="p">,</span><span class="w"> </span><span class="n">test_mean</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">suite</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">'variance'</span><span class="p">,</span><span class="w"> </span><span class="n">test_variance</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">suite</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">'median'</span><span class="p">,</span><span class="w"> </span><span class="n">test_median</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">suite</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">'deliberately failing test'</span><span class="p">,</span><span class="w"> </span><span class="n">test_deliberate_failure</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">suite</span><span class="p">%</span><span class="n">run_all</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n_failed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop </span><span class="mi">1</span><span class="w">                   </span><span class="c">! non-zero exit status for CI</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">run_tests</span>
+</span></code></pre><textarea class="raw" hidden>module minitest
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64, int64
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_nan
+    implicit none
+    private
+    public :: dp, suite_t, test_context_t
+
+    type :: test_context_t                              ! passed to every test; collects failures
+        integer :: n_checks = 0, n_failed = 0
+        character(len=:), allocatable :: first_failure
+    contains
+        procedure :: assert_true, assert_equal, assert_close
+        procedure, private :: fail
+    end type test_context_t
+
+    abstract interface
+        subroutine test_iface(ctx)
+            import :: test_context_t
+            class(test_context_t), intent(inout) :: ctx
+        end subroutine test_iface
+        subroutine setup_iface()
+        end subroutine setup_iface
+    end interface
+
+    type :: test_entry_t
+        character(len=:), allocatable :: name
+        procedure(test_iface), pointer, nopass :: run =&gt; null()
+    end type test_entry_t
+
+    type :: suite_t
+        character(len=:), allocatable :: name
+        type(test_entry_t), allocatable :: tests(:)
+        procedure(setup_iface), pointer, nopass :: setup =&gt; null()
+    contains
+        procedure :: add, run_all
+    end type suite_t
+
+contains
+
+    subroutine fail(self, msg)
+        class(test_context_t), intent(inout) :: self
+        character(len=*), intent(in) :: msg
+        self%n_failed = self%n_failed + 1
+        if (.not. allocated(self%first_failure)) self%first_failure = msg
+    end subroutine fail
+
+    subroutine assert_true(self, cond, what)
+        class(test_context_t), intent(inout) :: self
+        logical, intent(in) :: cond
+        character(len=*), intent(in) :: what
+        self%n_checks = self%n_checks + 1
+        if (.not. cond) call self%fail(what // &#x27; is false&#x27;)
+    end subroutine assert_true
+
+    subroutine assert_equal(self, got, expected, what)
+        class(test_context_t), intent(inout) :: self
+        integer, intent(in) :: got, expected
+        character(len=*), intent(in) :: what
+        character(len=80) :: buf
+        self%n_checks = self%n_checks + 1
+        if (got /= expected) then
+            write (buf, &#x27;(a, i0, a, i0)&#x27;) &#x27;: got &#x27;, got, &#x27;, expected &#x27;, expected
+            call self%fail(what // trim(buf))
+        end if
+    end subroutine assert_equal
+
+    subroutine assert_close(self, got, expected, what, rtol, atol)
+        class(test_context_t), intent(inout) :: self
+        real(dp), intent(in) :: got, expected
+        character(len=*), intent(in) :: what
+        real(dp), intent(in), optional :: rtol, atol
+        real(dp) :: r, a
+        character(len=120) :: buf
+        r = 1.0e-12_dp
+        a = 0.0_dp
+        if (present(rtol)) r = rtol
+        if (present(atol)) a = atol
+        self%n_checks = self%n_checks + 1
+        if (ieee_is_nan(got) .or. .not. abs(got - expected) &lt;= max(r * max(abs(got), abs(expected)), a)) then
+            write (buf, &#x27;(a, es23.15, a, es23.15)&#x27;) &#x27;: got &#x27;, got, &#x27;, expected &#x27;, expected
+            call self%fail(what // trim(buf))
+        end if
+    end subroutine assert_close
+
+    subroutine add(self, name, test)
+        class(suite_t), intent(inout) :: self
+        character(len=*), intent(in) :: name
+        procedure(test_iface) :: test
+        type(test_entry_t) :: entry
+        entry%name = name
+        entry%run =&gt; test
+        if (.not. allocated(self%tests)) allocate (self%tests(0))
+        self%tests = [self%tests, entry]
+    end subroutine add
+
+    integer function run_all(self) result(n_failed_tests)
+        class(suite_t), intent(inout) :: self
+        type(test_context_t) :: ctx
+        integer :: i, n_checks
+        integer(int64) :: t0, t1, rate
+        character(len=40) :: label                          ! fixed length: left-justified in a40
+        n_failed_tests = 0
+        n_checks = 0
+        print &#x27;(3a, i0, a)&#x27;, &#x27;suite &#x27;, self%name, &#x27;: &#x27;, size(self%tests), &#x27; tests&#x27;
+        do i = 1, size(self%tests)
+            ctx = test_context_t()                              ! a fresh context for every test
+            if (associated(self%setup)) call self%setup()        ! fixture
+            call system_clock(t0, rate)
+            call self%tests(i)%run(ctx)
+            call system_clock(t1)
+            n_checks = n_checks + ctx%n_checks
+            label = self%tests(i)%name
+            if (ctx%n_failed == 0) then
+                print &#x27;(a, a40, i4, a, f8.3, a)&#x27;, &#x27;  PASS  &#x27;, label, ctx%n_checks, &#x27; checks&#x27;, &amp;
+                      1000.0_dp * real(t1 - t0, dp) / rate, &#x27; ms&#x27;
+            else
+                n_failed_tests = n_failed_tests + 1
+                print &#x27;(a, a40, i4, a, i0, a)&#x27;, &#x27;  FAIL  &#x27;, label, ctx%n_failed, &#x27; of &#x27;, &amp;
+                      ctx%n_checks, &#x27; checks failed&#x27;
+                print &#x27;(2a)&#x27;, &#x27;        first failure: &#x27;, ctx%first_failure
+            end if
+        end do
+        print &#x27;(a, i0, a, i0, a, i0, a)&#x27;, &#x27;summary: &#x27;, size(self%tests) - n_failed_tests, &#x27; passed, &#x27;, &amp;
+              n_failed_tests, &#x27; failed, &#x27;, n_checks, &#x27; checks&#x27;
+    end function run_all
+end module minitest
+
+module stats                                         ! the code under test
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure real(dp) function mean(x)
+        real(dp), intent(in) :: x(:)
+        mean = 0.0_dp
+        if (size(x) &gt; 0) mean = sum(x) / size(x)
+    end function mean
+
+    pure real(dp) function variance(x)
+        real(dp), intent(in) :: x(:)
+        variance = 0.0_dp
+        if (size(x) &gt; 1) variance = sum((x - mean(x))**2) / (size(x) - 1)
+    end function variance
+
+    pure real(dp) function median(x)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: s(size(x)), t
+        integer :: i, j, n
+        n = size(x)
+        s = x
+        do i = 2, n                                  ! insertion sort
+            t = s(i)
+            j = i - 1
+            do while (j &gt;= 1)
+                if (s(j) &lt;= t) exit
+                s(j + 1) = s(j)
+                j = j - 1
+            end do
+            s(j + 1) = t
+        end do
+        if (mod(n, 2) == 1) then
+            median = s((n + 1) / 2)
+        else
+            median = 0.5_dp * (s(n / 2) + s(n / 2 + 1))
+        end if
+    end function median
+end module stats
+
+module stats_tests
+    use minitest
+    use stats
+    implicit none
+    real(dp), allocatable :: sample(:)               ! shared fixture data
+contains
+    subroutine make_sample()                         ! the fixture: runs before every test
+        sample = [2.0_dp, 4.0_dp, 4.0_dp, 4.0_dp, 5.0_dp, 5.0_dp, 7.0_dp, 9.0_dp]
+    end subroutine make_sample
+
+    subroutine test_mean(ctx)
+        class(test_context_t), intent(inout) :: ctx
+        call ctx%assert_close(mean(sample), 5.0_dp, &#x27;mean of the sample&#x27;)
+        call ctx%assert_close(mean([3.5_dp]), 3.5_dp, &#x27;mean of one value&#x27;)
+        call ctx%assert_close(mean([real(dp) ::]), 0.0_dp, &#x27;mean of nothing&#x27;)
+    end subroutine test_mean
+
+    subroutine test_variance(ctx)
+        class(test_context_t), intent(inout) :: ctx
+        call ctx%assert_close(variance(sample), 32.0_dp / 7.0_dp, &#x27;sample variance&#x27;)
+        call ctx%assert_close(variance(sample + 1.0e9_dp), 32.0_dp / 7.0_dp, &#x27;shift invariance&#x27;, rtol=1.0e-6_dp)
+        call ctx%assert_close(variance([1.0_dp]), 0.0_dp, &#x27;variance of one value&#x27;)
+    end subroutine test_variance
+
+    subroutine test_median(ctx)
+        class(test_context_t), intent(inout) :: ctx
+        call ctx%assert_close(median(sample), 4.5_dp, &#x27;median, even count&#x27;)
+        call ctx%assert_close(median([3.0_dp, 1.0_dp, 2.0_dp]), 2.0_dp, &#x27;median, odd count&#x27;)
+        call ctx%assert_true(median(sample) &lt;= maxval(sample), &#x27;median &lt;= max&#x27;)
+    end subroutine test_median
+
+    subroutine test_deliberate_failure(ctx)          ! shows what a failure report looks like
+        class(test_context_t), intent(inout) :: ctx
+        call ctx%assert_equal(size(sample), 8, &#x27;sample size&#x27;)
+        call ctx%assert_close(mean(sample), 5.1_dp, &#x27;mean (wrong expectation on purpose)&#x27;)
+    end subroutine test_deliberate_failure
+end module stats_tests
+
+program run_tests
+    use minitest
+    use stats_tests
+    implicit none
+    type(suite_t) :: suite
+    integer :: n_failed
+    suite%name = &#x27;stats&#x27;
+    suite%setup =&gt; make_sample
+    call suite%add(&#x27;mean&#x27;, test_mean)
+    call suite%add(&#x27;variance&#x27;, test_variance)
+    call suite%add(&#x27;median&#x27;, test_median)
+    call suite%add(&#x27;deliberately failing test&#x27;, test_deliberate_failure)
+    n_failed = suite%run_all()
+    if (n_failed &gt; 0) error stop 1                   ! non-zero exit status for CI
+end program run_tests</textarea></div>
+<p>This program fails on purpose (one deliberately wrong expectation), so it ends with a non-zero exit status, just as a CI run with a failing test would.</p>
+<p><strong>Design.</strong> Three types do the work. <code>test_context_t</code> is handed to each test and records the number of checks and failures, keeping the first failure message. <code>test_entry_t</code> pairs a name with a <strong>procedure pointer</strong> to the test subroutine (with <code>nopass</code>, because the pointer is called directly, not as a type-bound procedure). <code>suite_t</code> holds the list of tests and an optional fixture (also a procedure pointer).</p>
+<p><strong>Assertions don't stop.</strong> Unlike <code>check_done</code> in the course harness, an assertion records the failure and returns, so the rest of the test, and all other tests, still run: one run reports every failure. A fresh context per test keeps failures from leaking between tests.</p>
+<p><strong>Approximate comparison.</strong> <code>assert_close</code> uses the combined relative/absolute tolerance of Module 14 and treats NaN as a failure. The messages print values with 16 significant digits, so the report shows exactly how far off a result was.</p>
+<p><strong>Fixture.</strong> <code>make_sample</code> restores the shared data before every test, so a test that modifies <code>sample</code> can't affect the next one: tests must be independent and order-insensitive.</p>
+<p><strong>Registration.</strong> <code>add</code> appends to an allocatable array with an array constructor (simple; fine for dozens of tests). The procedure argument <code>procedure(test_iface) :: test</code> accepts any subroutine with the right interface, which is checked at compile time.</p>
+<p><strong>Exit status.</strong> <code>error stop 1</code> makes the process fail, which is how build tools, <code>fpm test</code>, CTest and CI decide whether the tests passed.</p>
+<p><strong>Extensions.</strong> Add <code>assert_close</code> for arrays with a report of the worst element; catch tests that crash (impossible in pure Fortran: a crash ends the process, which is why real frameworks can run each test in a separate process); add command-line filtering of tests by name with <code>get_command_argument</code>; write the results in JUnit XML so CI services can display them.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="19-testing-debugging-and-build-tools">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="18-random-numbers-and-monte-carlo.html">← 18. Random Numbers and Monte Carlo</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
