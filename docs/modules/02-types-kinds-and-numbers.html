@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types, Kinds and Numbers · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class="active"><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="02-types-kinds-and-numbers">
+  <div class="module-hero">
+    <div class="kicker">Module 02 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">3 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Types, Kinds and Numbers</h1>
+    <p class="lede">The five intrinsic types (integer, real, complex, logical, character); kinds and why every serious program defines a double-precision kind; iso_fortran_env and selected_real_kind; literal constants with kind suffixes and the 0.1 vs 0.1_dp trap; ranges and precision (huge, tiny, epsilon, precision, range, digits); integer overflow; mixed-mode arithmetic, integer division and type conversion functions; operator precedence and the -2**2 surprise; named constants; complex arithmetic. Project: a numerical-precision explorer that measures machine epsilon, overflow and cancellation errors for every available kind.</p>
+    <div class="mod-score" data-mod="02-types-kinds-and-numbers"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#2-1-the-intrinsic-types">2.1 The intrinsic types</a></li><li><a href="#2-2-kinds">2.2 Kinds</a></li><li><a href="#2-3-the-0-1-versus-0-1_dp-trap">2.3 The 0.1 versus 0.1_dp trap</a></li><li><a href="#2-4-range-and-precision">2.4 Range and precision</a></li><li><a href="#2-5-integers-and-overflow">2.5 Integers and overflow</a></li><li><a href="#2-6-arithmetic-rules">2.6 Arithmetic rules</a></li><li><a href="#2-7-named-constants-and-complex-numbers">2.7 Named constants and complex numbers</a></li><li><a href="#2-8-logical-values">2.8 Logical values</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-numerical-precision-explorer">Module project: a numerical-precision explorer</a></li></ol></details>
+  <p>Every value in Fortran has a <strong>type</strong> (what kind of thing it is) and a <strong>kind</strong> (which hardware representation, and therefore how much range and precision). Getting kinds right is the single most important habit in numerical Fortran: a simulation silently running in single precision, or a constant typed with seven digits when sixteen were meant, can ruin results in ways that look perfectly plausible. This module makes you fluent in the types and kinds, and in the arithmetic rules that convert between them.</p>
+<h2 id="2-1-the-intrinsic-types"><a class="anchor" href="#2-1-the-intrinsic-types">#</a>2.1 The intrinsic types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+<th>Examples of constants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>integer</code></td>
+<td>whole numbers</td>
+<td><code>42</code>, <code>-7</code>, <code>1000000</code></td>
+</tr>
+<tr>
+<td><code>real</code></td>
+<td>floating-point numbers</td>
+<td><code>3.14</code>, <code>-2.5e-3</code>, <code>1.0e10</code></td>
+</tr>
+<tr>
+<td><code>complex</code></td>
+<td>pairs of reals: re + i·im</td>
+<td><code>(1.0, -2.0)</code></td>
+</tr>
+<tr>
+<td><code>logical</code></td>
+<td>truth values</td>
+<td><code>.true.</code>, <code>.false.</code></td>
+</tr>
+<tr>
+<td><code>character</code></td>
+<td>text</td>
+<td><code>'hello'</code>, <code>"it's"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">types</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">29</span><span class="mf">3.15</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">complex</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">impedance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="mf">0.0</span><span class="p">)</span><span class="w">       </span><span class="c">! 50 - 30i ohms</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">converged</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">material</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'silicon'</span><span class="w">  </span><span class="c">! a fixed-length string of 20 characters</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">impedance</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">impedance</span><span class="p">)</span><span class="w">          </span><span class="c">! abs of a complex number is its modulus</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">converged</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">converged</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="n">material</span><span class="p">,</span><span class="w"> </span><span class="s1">']'</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">material</span><span class="p">),</span><span class="w"> </span><span class="nb">len_trim</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">types</span>
+</span></code></pre><textarea class="raw" hidden>program types
+    implicit none
+    integer :: n_steps = 1000
+    real :: temperature = 293.15
+    complex :: impedance = (50.0, -30.0)       ! 50 - 30i ohms
+    logical :: converged = .false.
+    character(len=20) :: material = &#x27;silicon&#x27;  ! a fixed-length string of 20 characters
+
+    print *, n_steps, temperature
+    print *, impedance, abs(impedance)          ! abs of a complex number is its modulus
+    print *, converged, .not. converged
+    print *, &#x27;[&#x27;, material, &#x27;]&#x27;, len(material), len_trim(material)
+end program types</textarea></div>
+<p><code>character(len=20)</code> is padded with blanks to 20 characters; <code>len_trim</code> ignores the trailing blanks. Strings get a whole module of their own (Module 7).</p>
+<h2 id="2-2-kinds"><a class="anchor" href="#2-2-kinds">#</a>2.2 Kinds</h2>
+<p><code>real</code> on its own is <strong>default real</strong>, almost always 32-bit IEEE single precision: about 7 significant decimal digits, range about 10⁻³⁸ to 10³⁸. That's too little for most science. A variable's <strong>kind</strong> chooses a different representation:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">kinds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int8</span><span class="p">,</span><span class="w"> </span><span class="n">int16</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">real128</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">atoms_in_a_mole</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">602214076000000000_int64</span><span class="w">     </span><span class="c">! too big for 32 bits</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">real32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_real32</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_real32</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_real64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_real64</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">real128</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x128</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_real128</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_real128</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'int64:'</span><span class="p">,</span><span class="w"> </span><span class="n">atoms_in_a_mole</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'real32: '</span><span class="p">,</span><span class="w"> </span><span class="n">x32</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'real64: '</span><span class="p">,</span><span class="w"> </span><span class="n">x64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'real128:'</span><span class="p">,</span><span class="w"> </span><span class="n">x128</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'kind values:'</span><span class="p">,</span><span class="w"> </span><span class="n">int8</span><span class="p">,</span><span class="w"> </span><span class="n">int16</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">real128</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">kinds</span>
+</span></code></pre><textarea class="raw" hidden>program kinds
+    use, intrinsic :: iso_fortran_env, only: int8, int16, int32, int64, real32, real64, real128
+    implicit none
+    integer(int64) :: atoms_in_a_mole = 602214076000000000_int64     ! too big for 32 bits
+    real(real32) :: x32 = 1.0_real32 / 3.0_real32
+    real(real64) :: x64 = 1.0_real64 / 3.0_real64
+    real(real128) :: x128 = 1.0_real128 / 3.0_real128
+
+    print *, &#x27;int64:&#x27;, atoms_in_a_mole
+    print *, &#x27;real32: &#x27;, x32
+    print *, &#x27;real64: &#x27;, x64
+    print *, &#x27;real128:&#x27;, x128
+    print *, &#x27;kind values:&#x27;, int8, int16, int32, int64, real32, real64, real128
+end program kinds</textarea></div>
+<p>The intrinsic module <code>iso_fortran_env</code> names kinds by their storage size: <code>int8</code>…<code>int64</code>, <code>real32</code>, <code>real64</code>, <code>real128</code>. (The numbers they hold, such as 4 and 8 with gfortran, are compiler-specific; never write <code>real(8)</code> in new code, which isn't portable.) An alternative asks for what you need and lets the compiler choose:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">select_kind</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">selected_real_kind</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="o">=</span><span class="mi">307</span><span class="p">)</span><span class="w">  </span><span class="c">! at least 15 digits, exponent range 10^±307</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">qp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">selected_real_kind</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="w">         </span><span class="c">! at least 30 digits</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">selected_int_kind</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span><span class="w">            </span><span class="c">! integers up to 10^18</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_qp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'dp kind:'</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="s1">' sqrt(2) ='</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'qp kind:'</span><span class="p">,</span><span class="w"> </span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="s1">' sqrt(2) ='</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'i8 kind:'</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s1">' largest ='</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1_i8</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">select_kind</span>
+</span></code></pre><textarea class="raw" hidden>program select_kind
+    implicit none
+    integer, parameter :: dp = selected_real_kind(p=15, r=307)  ! at least 15 digits, exponent range 10^±307
+    integer, parameter :: qp = selected_real_kind(p=30)         ! at least 30 digits
+    integer, parameter :: i8 = selected_int_kind(18)            ! integers up to 10^18
+    real(dp) :: a = 2.0_dp
+    real(qp) :: b = 2.0_qp
+
+    print *, &#x27;dp kind:&#x27;, dp, &#x27; sqrt(2) =&#x27;, sqrt(a)
+    print *, &#x27;qp kind:&#x27;, qp, &#x27; sqrt(2) =&#x27;, sqrt(b)
+    print *, &#x27;i8 kind:&#x27;, i8, &#x27; largest =&#x27;, huge(1_i8)
+end program select_kind</textarea></div>
+<p><strong>The convention used in this course</strong> (and in most modern codes): define the working precision once, in a module, and use it everywhere:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">kinds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">real64</span><span class="w">          </span><span class="c">! working precision for the whole program</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">kinds</span>
+</span></code></pre><textarea class="raw" hidden>module kinds
+    use, intrinsic :: iso_fortran_env, only: real64, int64
+    implicit none
+    integer, parameter :: dp = real64          ! working precision for the whole program
+    integer, parameter :: i8 = int64
+end module kinds</textarea></div>
+<p>Then every declaration is <code>real(dp) :: x</code> and every literal is <code>1.5_dp</code>. Switching the whole program to quad precision means changing one line.</p>
+<h2 id="2-3-the-0-1-versus-0-1_dp-trap"><a class="anchor" href="#2-3-the-0-1-versus-0-1_dp-trap">#</a>2.3 The 0.1 versus 0.1_dp trap</h2>
+<p>A literal constant has a kind too. <strong><code>0.1</code> is a default (single-precision) real</strong>, whatever variable you assign it to:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">literal_trap</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="w">           </span><span class="c">! single-precision 0.1, converted to double AFTER being rounded to 7 digits</span>
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1_dp</span><span class="w">        </span><span class="c">! double-precision 0.1</span>
+</span><span class="ln"><span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="w">   </span><span class="c">! also correct: the arithmetic is done in double</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f22.18)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'a = 0.1      '</span><span class="p">,</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f22.18)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b = 0.1_dp   '</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f22.18)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c = 1.0_dp/10'</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'relative error of a:'</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">literal_trap</span>
+</span></code></pre><textarea class="raw" hidden>program literal_trap
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: a, b, c
+
+    a = 0.1           ! single-precision 0.1, converted to double AFTER being rounded to 7 digits
+    b = 0.1_dp        ! double-precision 0.1
+    c = 1.0_dp / 10   ! also correct: the arithmetic is done in double
+
+    print &#x27;(a, f22.18)&#x27;, &#x27;a = 0.1      &#x27;, a
+    print &#x27;(a, f22.18)&#x27;, &#x27;b = 0.1_dp   &#x27;, b
+    print &#x27;(a, f22.18)&#x27;, &#x27;c = 1.0_dp/10&#x27;, c
+    print &#x27;(a, es10.2)&#x27;, &#x27;relative error of a:&#x27;, abs(a - b) / b
+end program literal_trap</textarea></div>
+<p><code>a</code> is wrong in the 8th significant digit: a relative error of about 10⁻⁸, a hundred million times worse than double precision promises. In a constant such as <code>h = 6.62607015e-34</code> (Planck's constant) inside a double-precision code, the same thing happens. The same goes for mathematical constants: write <code>pi = 4 * atan(1.0_dp)</code> or <code>acos(-1.0_dp)</code>, not <code>3.14159265358979</code>, which is single precision unless it ends in <code>_dp</code>.</p>
+<aside class="callout warn"><div class="callout-title">Watch out</div><p>The compiler <strong>does not warn</strong> about <code>a = 0.1</code> with <code>-Wall</code> (gfortran's <code>-Wconversion-extra</code> would). It's legal, common in old code, and wrong. Train your eye: in double-precision code, every real literal needs <code>_dp</code> (or <code>d0</code> in older code: <code>0.1d0</code> is double precision).</p></aside>
+<div class="quiz" data-qid="02-types-kinds-and-numbers-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In <code>real(real64) :: x;  x = 2.0 / 3.0</code>, how precise is <code>x</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q1"><span class="opt-text">Double precision, because <code>x</code> is real64</span></label><label class="opt" data-correct="1"><input type="radio" name="02-types-kinds-and-numbers-q1"><span class="opt-text">Single precision: <code>2.0 / 3.0</code> is computed in default real, then converted</span></label><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q1"><span class="opt-text">It depends on the optimisation level</span></label><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q1"><span class="opt-text">It's a compile-time error to mix kinds</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The right-hand side is evaluated using its own operands' kinds, without looking at the variable it's assigned to. Write <code>2.0_real64 / 3.0_real64</code> (or <code>2.0_dp / 3</code>).</p></div></div>
+<h2 id="2-4-range-and-precision"><a class="anchor" href="#2-4-range-and-precision">#</a>2.4 Range and precision</h2>
+<p>Inquiry functions describe a kind without needing a value:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">limits</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int32</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'huge(int32)      = '</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1_int32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'huge(int64)      = '</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.4e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'huge(real32)     = '</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_real32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.4e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'tiny(real32)     = '</span><span class="p">,</span><span class="w"> </span><span class="nb">tiny</span><span class="p">(</span><span class="mf">1.0_real32</span><span class="p">)</span><span class="w">       </span><span class="c">! smallest normal positive value</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.4e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'epsilon(real32)  = '</span><span class="p">,</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_real32</span><span class="p">)</span><span class="w">    </span><span class="c">! gap between 1 and the next real</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'precision(real32) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">precision</span><span class="p">(</span><span class="mf">1.0_real32</span><span class="p">)</span><span class="w">  </span><span class="c">! decimal digits</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.4e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'huge(real64)     = '</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.4e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'epsilon(real64)  = '</span><span class="p">,</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'precision(real64) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">precision</span><span class="p">(</span><span class="mf">1.0_real64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'range(real64)     = '</span><span class="p">,</span><span class="w"> </span><span class="nb">range</span><span class="p">(</span><span class="mf">1.0_real64</span><span class="p">)</span><span class="w">      </span><span class="c">! decimal exponent range</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w">   </span><span class="s1">'digits(real64)    = '</span><span class="p">,</span><span class="w"> </span><span class="nb">digits</span><span class="p">(</span><span class="mf">1.0_real64</span><span class="p">)</span><span class="w">     </span><span class="c">! binary digits in the significand</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">limits</span>
+</span></code></pre><textarea class="raw" hidden>program limits
+    use, intrinsic :: iso_fortran_env, only: int32, int64, real32, real64
+    implicit none
+    print &#x27;(a, i0)&#x27;,   &#x27;huge(int32)      = &#x27;, huge(1_int32)
+    print &#x27;(a, i0)&#x27;,   &#x27;huge(int64)      = &#x27;, huge(1_int64)
+    print &#x27;(a, es13.4e3)&#x27;, &#x27;huge(real32)     = &#x27;, huge(1.0_real32)
+    print &#x27;(a, es13.4e3)&#x27;, &#x27;tiny(real32)     = &#x27;, tiny(1.0_real32)       ! smallest normal positive value
+    print &#x27;(a, es13.4e3)&#x27;, &#x27;epsilon(real32)  = &#x27;, epsilon(1.0_real32)    ! gap between 1 and the next real
+    print &#x27;(a, i0)&#x27;,   &#x27;precision(real32) = &#x27;, precision(1.0_real32)  ! decimal digits
+    print &#x27;(a, es13.4e3)&#x27;, &#x27;huge(real64)     = &#x27;, huge(1.0_real64)
+    print &#x27;(a, es13.4e3)&#x27;, &#x27;epsilon(real64)  = &#x27;, epsilon(1.0_real64)
+    print &#x27;(a, i0)&#x27;,   &#x27;precision(real64) = &#x27;, precision(1.0_real64)
+    print &#x27;(a, i0)&#x27;,   &#x27;range(real64)     = &#x27;, range(1.0_real64)      ! decimal exponent range
+    print &#x27;(a, i0)&#x27;,   &#x27;digits(real64)    = &#x27;, digits(1.0_real64)     ! binary digits in the significand
+end program limits</textarea></div>
+<p><strong>Machine epsilon</strong> (<code>epsilon</code>) is the key number: about 1.2×10⁻⁷ in single and 2.2×10⁻¹⁶ in double precision. Every arithmetic operation may introduce a relative error of up to half of it. Module 14 shows how these errors accumulate and how to keep them small. The widget shows how a 32-bit real is stored: a sign bit, 8 exponent bits and 23 fraction bits.</p>
+<div class="widget" data-widget="floatbits" data-args="value=0.1"><div class="widget-loading muted">Loading interactive widget…</div></div>
+<h2 id="2-5-integers-and-overflow"><a class="anchor" href="#2-5-integers-and-overflow">#</a>2.5 Integers and overflow</h2>
+<p>Integers are exact, but limited: <code>huge(1)</code> is 2,147,483,647 for default 32-bit integers. Going past it is an error the program usually <strong>doesn't detect</strong>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">overflow</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int32</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n32</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n64</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">n32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n32</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'20! with int32: '</span><span class="p">,</span><span class="w"> </span><span class="n">n32</span><span class="w">       </span><span class="c">! garbage: the product overflowed at 13!</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'20! with int64: '</span><span class="p">,</span><span class="w"> </span><span class="n">n64</span><span class="w">       </span><span class="c">! 2432902008176640000, correct</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'huge(int64):    '</span><span class="p">,</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="n">n64</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">overflow</span>
+</span></code></pre><textarea class="raw" hidden>program overflow
+    use, intrinsic :: iso_fortran_env, only: int32, int64
+    implicit none
+    integer(int32) :: n32
+    integer(int64) :: n64
+    integer :: i
+
+    n32 = 1
+    n64 = 1
+    do i = 1, 20
+        n32 = n32 * i
+        n64 = n64 * i
+    end do
+    print &#x27;(a, i0)&#x27;, &#x27;20! with int32: &#x27;, n32       ! garbage: the product overflowed at 13!
+    print &#x27;(a, i0)&#x27;, &#x27;20! with int64: &#x27;, n64       ! 2432902008176640000, correct
+    print &#x27;(a, i0)&#x27;, &#x27;huge(int64):    &#x27;, huge(n64)
+end program overflow</textarea></div>
+<p>Integer overflow is not allowed by the standard, but gfortran doesn't check it at run time; on today's hardware the result wraps around. Count particles, grid points and loop iterations in <code>int64</code> when they could exceed two billion (a 1300³ grid already does), and use real arithmetic or <code>int64</code> for factorials and combinatorics.</p>
+<div class="widget" data-widget="intbits" data-args="bits=8 value=127"><div class="widget-loading muted">Loading interactive widget…</div></div>
+<div class="exercise" data-eid="02-types-kinds-and-numbers-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Safe factorial</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>combinatorics</code>, write <code>factorial(n)</code> returning an <code>integer(int64)</code>, and <code>binomial(n, k)</code> returning the binomial coefficient C(n, k) as <code>integer(int64)</code>. <code>factorial</code> must call <code>error stop</code> for <code>n &lt; 0</code> or <code>n &gt; 20</code> (21! overflows int64). <code>binomial</code> must work for every <code>0 ≤ k ≤ n ≤ 60</code> without overflow: compute it as a running product <code>c = c * (n − k + i) / i</code> for <code>i = 1..k</code>, which stays an integer at every step. Use <code>k = min(k, n − k)</code> to shorten the loop.</p></div><textarea class="ex-starter" hidden>module combinatorics
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+contains
+    function factorial(n) result(f)
+        integer, intent(in) :: n
+        integer(int64) :: f
+        f = n
+    end function factorial
+
+    function binomial(n, k) result(c)
+        integer, intent(in) :: n, k
+        integer(int64) :: c
+        c = n * k
+    end function binomial
+end module combinatorics</textarea><textarea class="ex-tests" hidden>program test_combinatorics
+    use, intrinsic :: iso_fortran_env, only: int64
+    use combinatorics
+    use check_mod
+    implicit none
+    call check_eq(&#x27;0! = 1&#x27;, factorial(0), 1_int64)
+    call check_eq(&#x27;10! = 3628800&#x27;, factorial(10), 3628800_int64)
+    call check_eq(&#x27;20! fits in int64&#x27;, factorial(20), 2432902008176640000_int64)
+    call check_eq(&#x27;C(5,2) = 10&#x27;, binomial(5, 2), 10_int64)
+    call check_eq(&#x27;C(10,0) = 1&#x27;, binomial(10, 0), 1_int64)
+    call check_eq(&#x27;C(10,10) = 1&#x27;, binomial(10, 10), 1_int64)
+    call check_eq(&#x27;C(52,5) poker hands&#x27;, binomial(52, 5), 2598960_int64)
+    call check_eq(&#x27;C(60,30) without overflow&#x27;, binomial(60, 30), 118264581564861424_int64)
+    call check_eq(&#x27;C(4,7) = 0&#x27;, binomial(4, 7), 0_int64)
+    call check_done()
+end program test_combinatorics</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 9 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;0! = 1&#x27;, factorial(0), 1_int64)</code></li><li><code>call check_eq(&#x27;10! = 3628800&#x27;, factorial(10), 3628800_int64)</code></li><li><code>call check_eq(&#x27;20! fits in int64&#x27;, factorial(20), 2432902008176640000_int64)</code></li><li><code>call check_eq(&#x27;C(5,2) = 10&#x27;, binomial(5, 2), 10_int64)</code></li><li><code>call check_eq(&#x27;C(10,0) = 1&#x27;, binomial(10, 0), 1_int64)</code></li><li><code>call check_eq(&#x27;C(10,10) = 1&#x27;, binomial(10, 10), 1_int64)</code></li><li><code>call check_eq(&#x27;C(52,5) poker hands&#x27;, binomial(52, 5), 2598960_int64)</code></li><li><code>call check_eq(&#x27;C(60,30) without overflow&#x27;, binomial(60, 30), 118264581564861424_int64)</code></li><li><code>call check_eq(&#x27;C(4,7) = 0&#x27;, binomial(4, 7), 0_int64)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_combinatorics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">combinatorics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'0! = 1'</span><span class="p">,</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">1_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'10! = 3628800'</span><span class="p">,</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="mi">3628800_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'20! fits in int64'</span><span class="p">,</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span><span class="w"> </span><span class="mi">2432902008176640000_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(5,2) = 10'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">10_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(10,0) = 1'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">1_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(10,10) = 1'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="mi">1_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(52,5) poker hands'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">52</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="mi">2598960_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(60,30) without overflow'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="mi">118264581564861424_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'C(4,7) = 0'</span><span class="p">,</span><span class="w"> </span><span class="n">binomial</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="mi">0_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_combinatorics</span>
+</span></code></pre><textarea class="raw" hidden>program test_combinatorics
+    use, intrinsic :: iso_fortran_env, only: int64
+    use combinatorics
+    use check_mod
+    implicit none
+    call check_eq(&#x27;0! = 1&#x27;, factorial(0), 1_int64)
+    call check_eq(&#x27;10! = 3628800&#x27;, factorial(10), 3628800_int64)
+    call check_eq(&#x27;20! fits in int64&#x27;, factorial(20), 2432902008176640000_int64)
+    call check_eq(&#x27;C(5,2) = 10&#x27;, binomial(5, 2), 10_int64)
+    call check_eq(&#x27;C(10,0) = 1&#x27;, binomial(10, 0), 1_int64)
+    call check_eq(&#x27;C(10,10) = 1&#x27;, binomial(10, 10), 1_int64)
+    call check_eq(&#x27;C(52,5) poker hands&#x27;, binomial(52, 5), 2598960_int64)
+    call check_eq(&#x27;C(60,30) without overflow&#x27;, binomial(60, 30), 118264581564861424_int64)
+    call check_eq(&#x27;C(4,7) = 0&#x27;, binomial(4, 7), 0_int64)
+    call check_done()
+end program test_combinatorics</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">combinatorics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'factorial: n must be in 0..20 for int64'</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_int64</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">factorial</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">binomial</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">kk</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_int64</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">kk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_int64</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">kk</span>
+</span><span class="ln"><span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">kk</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">i</span><span class="w">      </span><span class="c">! exact: c * (n-kk+i) is always divisible by i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">binomial</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">combinatorics</span>
+</span></code></pre><textarea class="raw" hidden>module combinatorics
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+contains
+    function factorial(n) result(f)
+        integer, intent(in) :: n
+        integer(int64) :: f
+        integer :: i
+        if (n &lt; 0 .or. n &gt; 20) error stop &#x27;factorial: n must be in 0..20 for int64&#x27;
+        f = 1_int64
+        do i = 2, n
+            f = f * i
+        end do
+    end function factorial
+
+    function binomial(n, k) result(c)
+        integer, intent(in) :: n, k
+        integer(int64) :: c
+        integer :: i, kk
+        if (k &lt; 0 .or. k &gt; n) then
+            c = 0_int64
+            return
+        end if
+        kk = min(k, n - k)
+        c = 1_int64
+        do i = 1, kk
+            c = c * (n - kk + i) / i      ! exact: c * (n-kk+i) is always divisible by i
+        end do
+    end function binomial
+end module combinatorics</textarea></div><p><strong>Line by line.</strong> <code>factorial</code> starts from <code>1_int64</code>, so every multiplication happens in 64-bit arithmetic (<code>f * i</code> converts the default integer <code>i</code> to int64). The guard turns an overflow, which would otherwise give silent garbage, into a clear error. <code>binomial</code> never computes a factorial: after step <code>i</code>, <code>c</code> equals C(n−kk+i, i), an integer, and multiplying before dividing keeps the division exact. Choosing <code>kk = min(k, n−k)</code> uses the symmetry C(n,k) = C(n,n−k) and keeps intermediate values small; C(60,30) ≈ 1.2×10¹⁷ works, while 60! would need 82 digits.</p></div></details></div>
+<h2 id="2-6-arithmetic-rules"><a class="anchor" href="#2-6-arithmetic-rules">#</a>2.6 Arithmetic rules</h2>
+<p><strong>Operators and precedence</strong> (highest first):</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**</code></td>
+<td>exponentiation</td>
+<td><strong>right to left</strong>: <code>2**3**2</code> is <code>2**9</code></td>
+</tr>
+<tr>
+<td><code>*</code>, <code>/</code></td>
+<td>multiply, divide</td>
+<td>left to right</td>
+</tr>
+<tr>
+<td>unary <code>+</code>, <code>-</code></td>
+<td>sign</td>
+<td></td>
+</tr>
+<tr>
+<td><code>+</code>, <code>-</code></td>
+<td>add, subtract</td>
+<td>left to right</td>
+</tr>
+<tr>
+<td><code>==</code>, <code>/=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+<td>comparison</td>
+<td></td>
+</tr>
+<tr>
+<td><code>.not.</code>, <code>.and.</code>, <code>.or.</code>, <code>.eqv.</code>, <code>.neqv.</code></td>
+<td>logical</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Because unary minus binds less tightly than <code>**</code>, <strong><code>-2**2</code> is <code>-4</code></strong>, as in mathematics (−2²).</p>
+<p><strong>Mixed-mode expressions</strong> convert the "weaker" operand: integer → real → complex, and lower kind → higher kind, <em>for each operation separately</em>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags=""><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">mixed</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'i / j          ='</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">j</span><span class="w">                 </span><span class="c">! 3: integer division truncates toward zero</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'-7 / 2         ='</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w">                </span><span class="c">! -3, not -4</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'mod(-7, 2)     ='</span><span class="p">,</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="s1">'  modulo(-7, 2) ='</span><span class="p">,</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">j</span><span class="w">                                          </span><span class="c">! still 3: the division happened before conversion</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'x = i / j      ='</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">j</span><span class="w">                                </span><span class="c">! 3.5</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'x = real(i)/j  ='</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'-2**2          ='</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'2**3**2        ='</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="mi">3</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'2.0_dp**0.5_dp ='</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="o">**</span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">' 2**(-1) ='</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">   </span><span class="c">! integer 2**(-1) is 0!</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">mixed</span>
+</span></code></pre><textarea class="raw" hidden>program mixed
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer :: i = 7, j = 2
+    real(dp) :: x
+
+    print *, &#x27;i / j          =&#x27;, i / j                 ! 3: integer division truncates toward zero
+    print *, &#x27;-7 / 2         =&#x27;, -7 / 2                ! -3, not -4
+    print *, &#x27;mod(-7, 2)     =&#x27;, mod(-7, 2), &#x27;  modulo(-7, 2) =&#x27;, modulo(-7, 2)
+    x = i / j                                          ! still 3: the division happened before conversion
+    print *, &#x27;x = i / j      =&#x27;, x
+    x = real(i, dp) / j                                ! 3.5
+    print *, &#x27;x = real(i)/j  =&#x27;, x
+    print *, &#x27;-2**2          =&#x27;, -2**2
+    print *, &#x27;2**3**2        =&#x27;, 2**3**2
+    print *, &#x27;2.0_dp**0.5_dp =&#x27;, 2.0_dp**0.5_dp, &#x27; 2**(-1) =&#x27;, 2**(-1)   ! integer 2**(-1) is 0!
+end program mixed</textarea></div>
+<p>Note the last line: <code>2**(-1)</code> is an integer expression equal to 1/2, which truncates to <strong>0</strong>. gfortran warns (<code>-Winteger-division</code>) about the two cases where <em>both</em> operands are constants, because it can compute them at compile time. It says nothing about <code>i / j</code> with variables, which is where real programs get bitten.</p>
+<p><strong>Conversion functions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int(x)</code></td>
+<td>truncate toward zero</td>
+<td><code>int(-3.7)</code> = −3</td>
+</tr>
+<tr>
+<td><code>nint(x)</code></td>
+<td>round to nearest integer</td>
+<td><code>nint(-3.7)</code> = −4, <code>nint(2.5)</code> = 3</td>
+</tr>
+<tr>
+<td><code>floor(x)</code>, <code>ceiling(x)</code></td>
+<td>round down / up</td>
+<td><code>floor(-3.2)</code> = −4</td>
+</tr>
+<tr>
+<td><code>real(i, kind)</code></td>
+<td>convert to real of that kind</td>
+<td><code>real(n, dp)</code></td>
+</tr>
+<tr>
+<td><code>cmplx(x, y, kind)</code></td>
+<td>build a complex</td>
+<td><code>cmplx(1, 2, dp)</code> (always give the kind!)</td>
+</tr>
+<tr>
+<td><code>int(x, int64)</code></td>
+<td>convert to a given integer kind</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>x**2</code> with an <strong>integer</strong> exponent is computed by multiplication (fast and exact for integers); <code>x**2.0</code> calls the general power function, which is slower. Always write integer exponents when the exponent is a whole number.</p>
+<div class="quiz" data-qid="02-types-kinds-and-numbers-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which expressions have the value 3?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>7 / 2</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>nint(3.5)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>int(3.99)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>floor(3.5)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>-7 / -2 + 1</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-types-kinds-and-numbers-q2"><span class="opt-text"><code>ceiling(2.01)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>7/2</code> truncates to 3; <code>nint(3.5)</code> rounds half away from zero to 4; <code>int(3.99)</code> truncates to 3; <code>floor(3.5)</code> is 3; <code>-7/-2</code> is 3 (truncation toward zero of 3.5), plus 1 makes 4; <code>ceiling(2.01)</code> is 3.</p></div></div>
+<h2 id="2-7-named-constants-and-complex-numbers"><a class="anchor" href="#2-7-named-constants-and-complex-numbers">#</a>2.7 Named constants and complex numbers</h2>
+<p>A <code>parameter</code> is a named constant: its value is fixed at compile time and can't be changed. Use them for physical constants, sizes and tolerances:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">constants_and_complex</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.054571817e-34_dp</span><span class="w">     </span><span class="c">! J s</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">complex</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">complex</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">roots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="n">i_unit</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="p">)</span><span class="w">                      </span><span class="c">! Euler: e^(i pi) = -1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2f10.6)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'exp(i*pi) = '</span><span class="p">,</span><span class="w"> </span><span class="n">z</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hbar = '</span><span class="p">,</span><span class="w"> </span><span class="n">hbar</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! roots of x^2 + 2x + 5 = 0 (complex, because b^2 - 4ac &lt; 0)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">cmplx</span><span class="p">(</span><span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">roots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">cmplx</span><span class="p">(</span><span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2f8.3, a, 2f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'roots: '</span><span class="p">,</span><span class="w"> </span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s1">'  and '</span><span class="p">,</span><span class="w"> </span><span class="n">roots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.3, a, f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'modulus '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="s1">', argument '</span><span class="p">,</span><span class="w"> </span><span class="n">atan2</span><span class="p">(</span><span class="nb">aimag</span><span class="p">(</span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'conjugate of root 1: '</span><span class="p">,</span><span class="w"> </span><span class="nb">conjg</span><span class="p">(</span><span class="n">roots</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">constants_and_complex</span>
+</span></code></pre><textarea class="raw" hidden>program constants_and_complex
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    real(dp), parameter :: hbar = 1.054571817e-34_dp     ! J s
+    complex(dp), parameter :: i_unit = (0.0_dp, 1.0_dp)
+    complex(dp) :: z, roots(2)
+    real(dp) :: a, b, c
+
+    z = exp(i_unit * pi)                      ! Euler: e^(i pi) = -1
+    print &#x27;(a, 2f10.6)&#x27;, &#x27;exp(i*pi) = &#x27;, z
+    print &#x27;(a, es12.5)&#x27;, &#x27;hbar = &#x27;, hbar
+
+    ! roots of x^2 + 2x + 5 = 0 (complex, because b^2 - 4ac &lt; 0)
+    a = 1.0_dp; b = 2.0_dp; c = 5.0_dp
+    roots(1) = (-b + sqrt(cmplx(b**2 - 4*a*c, 0.0_dp, dp))) / (2*a)
+    roots(2) = (-b - sqrt(cmplx(b**2 - 4*a*c, 0.0_dp, dp))) / (2*a)
+    print &#x27;(a, 2f8.3, a, 2f8.3)&#x27;, &#x27;roots: &#x27;, roots(1), &#x27;  and &#x27;, roots(2)
+    print &#x27;(a, f8.3, a, f8.3)&#x27;, &#x27;modulus &#x27;, abs(roots(1)), &#x27;, argument &#x27;, atan2(aimag(roots(1)), real(roots(1)))
+    print &#x27;(a, 2f8.3)&#x27;, &#x27;conjugate of root 1: &#x27;, conjg(roots(1))
+end program constants_and_complex</textarea></div>
+<p><code>sqrt</code> of a <strong>negative real</strong> is an error (NaN), but <code>sqrt</code> of a <strong>complex</strong> number with negative real part is fine; that's why the discriminant is wrapped in <code>cmplx(…, 0.0_dp, dp)</code>. Always give <code>cmplx</code> its kind argument: <code>cmplx(x, y)</code> without it returns a <em>default</em> (single-precision) complex even if <code>x</code> and <code>y</code> are double.</p>
+<div class="exercise" data-eid="02-types-kinds-and-numbers-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Quadratic roots, done properly</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>quadratic</code>, write <code>subroutine solve_quadratic(a, b, c, x1, x2)</code> with <code>real(dp)</code> inputs and <code>complex(dp)</code> outputs <code>x1</code>, <code>x2</code>, the roots of <code>a x² + b x + c = 0</code> (assume <code>a ≠ 0</code>). Use <code>dp = real64</code>. For real roots, avoid <strong>cancellation</strong>: compute <code>q = −(b + sign(√D, b))/2</code> with <code>D = b² − 4ac</code>, then <code>x1 = q/a</code> and <code>x2 = c/q</code> (and <code>x2 = 0</code> if <code>q = 0</code>). For complex roots (<code>D &lt; 0</code>), return <code>(−b ± i√−D)/(2a)</code> with <code>x1</code> having the positive imaginary part.</p></div><textarea class="ex-starter" hidden>module quadratic
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine solve_quadratic(a, b, c, x1, x2)
+        real(dp), intent(in) :: a, b, c
+        complex(dp), intent(out) :: x1, x2
+        x1 = (0.0_dp, 0.0_dp)
+        x2 = (0.0_dp, 0.0_dp)
+    end subroutine solve_quadratic
+end module quadratic</textarea><textarea class="ex-tests" hidden>program test_quadratic
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use quadratic
+    use check_mod
+    implicit none
+    complex(dp) :: r1, r2
+
+    call solve_quadratic(1.0_dp, -3.0_dp, 2.0_dp, r1, r2)          ! (x-1)(x-2)
+    call check_close(&#x27;x^2-3x+2: larger root 2&#x27;, real(r1), 2.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;x^2-3x+2: smaller root 1&#x27;, real(r2), 1.0_dp, 1.0e-12_dp)
+
+    call solve_quadratic(1.0_dp, 2.0_dp, 5.0_dp, r1, r2)           ! -1 +/- 2i
+    call check_close(&#x27;complex root&#x27;, r1, (-1.0_dp, 2.0_dp), 1.0e-12_dp)
+    call check_close(&#x27;conjugate root&#x27;, r2, (-1.0_dp, -2.0_dp), 1.0e-12_dp)
+
+    call solve_quadratic(1.0_dp, 1.0e8_dp, 1.0_dp, r1, r2)         ! tiny root ~ -1e-8
+    call check_close(&#x27;small root without cancellation&#x27;, real(r2), -1.0e-8_dp, 1.0e-20_dp)
+    call check_close(&#x27;large root&#x27;, real(r1), -1.0e8_dp, 1.0e-4_dp)
+
+    call solve_quadratic(2.0_dp, 0.0_dp, 0.0_dp, r1, r2)           ! double root at 0
+    call check_close(&#x27;double root at zero&#x27;, abs(r1) + abs(r2), 0.0_dp, 1.0e-15_dp)
+    call check_done()
+end program test_quadratic</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;x^2-3x+2: larger root 2&#x27;, real(r1), 2.0_dp, 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;x^2-3x+2: smaller root 1&#x27;, real(r2), 1.0_dp, 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;complex root&#x27;, r1, (-1.0_dp, 2.0_dp), 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;conjugate root&#x27;, r2, (-1.0_dp, -2.0_dp), 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;small root without cancellation&#x27;, real(r2), -1.0e-8_dp, 1.0e-20_dp)</code></li><li><code>call check_close(&#x27;large root&#x27;, real(r1), -1.0e8_dp, 1.0e-4_dp)</code></li><li><code>call check_close(&#x27;double root at zero&#x27;, abs(r1) + abs(r2), 0.0_dp, 1.0e-15_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_quadratic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">quadratic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">complex</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">solve_quadratic</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">)</span><span class="w">          </span><span class="c">! (x-1)(x-2)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'x^2-3x+2: larger root 2'</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">r1</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'x^2-3x+2: smaller root 1'</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">r2</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">solve_quadratic</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">)</span><span class="w">           </span><span class="c">! -1 +/- 2i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'complex root'</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'conjugate root'</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">2.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">solve_quadratic</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e8_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">)</span><span class="w">         </span><span class="c">! tiny root ~ -1e-8</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'small root without cancellation'</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">r2</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0e-8_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-20_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'large root'</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">r1</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0e8_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">solve_quadratic</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">)</span><span class="w">           </span><span class="c">! double root at 0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'double root at zero'</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">r1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">r2</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_quadratic</span>
+</span></code></pre><textarea class="raw" hidden>program test_quadratic
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use quadratic
+    use check_mod
+    implicit none
+    complex(dp) :: r1, r2
+
+    call solve_quadratic(1.0_dp, -3.0_dp, 2.0_dp, r1, r2)          ! (x-1)(x-2)
+    call check_close(&#x27;x^2-3x+2: larger root 2&#x27;, real(r1), 2.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;x^2-3x+2: smaller root 1&#x27;, real(r2), 1.0_dp, 1.0e-12_dp)
+
+    call solve_quadratic(1.0_dp, 2.0_dp, 5.0_dp, r1, r2)           ! -1 +/- 2i
+    call check_close(&#x27;complex root&#x27;, r1, (-1.0_dp, 2.0_dp), 1.0e-12_dp)
+    call check_close(&#x27;conjugate root&#x27;, r2, (-1.0_dp, -2.0_dp), 1.0e-12_dp)
+
+    call solve_quadratic(1.0_dp, 1.0e8_dp, 1.0_dp, r1, r2)         ! tiny root ~ -1e-8
+    call check_close(&#x27;small root without cancellation&#x27;, real(r2), -1.0e-8_dp, 1.0e-20_dp)
+    call check_close(&#x27;large root&#x27;, real(r1), -1.0e8_dp, 1.0e-4_dp)
+
+    call solve_quadratic(2.0_dp, 0.0_dp, 0.0_dp, r1, r2)           ! double root at 0
+    call check_close(&#x27;double root at zero&#x27;, abs(r1) + abs(r2), 0.0_dp, 1.0e-15_dp)
+    call check_done()
+end program test_quadratic</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">quadratic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">solve_quadratic</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">complex</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">sign</span><span class="p">(</span><span class="nb">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">cmplx</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">cmplx</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">cmplx</span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)),</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">conjg</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">solve_quadratic</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">quadratic</span>
+</span></code></pre><textarea class="raw" hidden>module quadratic
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine solve_quadratic(a, b, c, x1, x2)
+        real(dp), intent(in) :: a, b, c
+        complex(dp), intent(out) :: x1, x2
+        real(dp) :: d, q
+
+        d = b**2 - 4.0_dp * a * c
+        if (d &gt;= 0.0_dp) then
+            q = -0.5_dp * (b + sign(sqrt(d), b))
+            x1 = cmplx(q / a, 0.0_dp, dp)
+            if (abs(q) &gt; 0.0_dp) then
+                x2 = cmplx(c / q, 0.0_dp, dp)
+            else
+                x2 = (0.0_dp, 0.0_dp)
+            end if
+        else
+            x1 = cmplx(-b / (2.0_dp * a), sqrt(-d) / (2.0_dp * abs(a)), dp)
+            x2 = conjg(x1)
+        end if
+    end subroutine solve_quadratic
+end module quadratic</textarea></div><p><strong>Line by line.</strong> The schoolbook formula <code>(−b + √D)/(2a)</code> fails badly when <code>b² ≫ 4ac</code>: <code>√D</code> is almost equal to <code>b</code>, and subtracting two nearly equal numbers loses most significant digits (<strong>catastrophic cancellation</strong>, Module 14). For <code>x² + 10⁸x + 1</code>, it gives the small root as about −7.5×10⁻⁹ instead of −1.0×10⁻⁸: 25% wrong. The stable version adds <code>b</code> and <code>sign(√D, b)</code>, which have the <strong>same</strong> sign, so no cancellation occurs; the second root then comes from Vieta's formula <code>x₁x₂ = c/a</code>. <code>sign(a, b)</code> returns <code>|a|</code> with the sign of <code>b</code>. The guard on <code>q</code> handles <code>b = c = 0</code>. For complex roots, <code>conjg</code> gives the second root exactly.</p></div></details></div>
+<h2 id="2-8-logical-values"><a class="anchor" href="#2-8-logical-values">#</a>2.8 Logical values</h2>
+<p>Logical expressions combine comparisons with <code>.and.</code>, <code>.or.</code>, <code>.not.</code>, <code>.eqv.</code> (equal) and <code>.neqv.</code> (different, i.e. exclusive or):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">logic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.2</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hot</span><span class="p">,</span><span class="w"> </span><span class="n">high_pressure</span><span class="p">,</span><span class="w"> </span><span class="nb">alarm</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">    </span><span class="n">hot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">37</span><span class="mf">3.15</span>
+</span><span class="ln"><span class="w">    </span><span class="n">high_pressure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span>
+</span><span class="ln"><span class="w">    </span><span class="nb">alarm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hot</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">high_pressure</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'hot:'</span><span class="p">,</span><span class="w"> </span><span class="n">hot</span><span class="p">,</span><span class="w"> </span><span class="s1">' high pressure:'</span><span class="p">,</span><span class="w"> </span><span class="n">high_pressure</span><span class="p">,</span><span class="w"> </span><span class="s1">' alarm:'</span><span class="p">,</span><span class="w"> </span><span class="nb">alarm</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'exactly one condition:'</span><span class="p">,</span><span class="w"> </span><span class="n">hot</span><span class="w"> </span><span class="p">.</span><span class="n">neqv</span><span class="p">.</span><span class="w"> </span><span class="n">high_pressure</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">logic</span>
+</span></code></pre><textarea class="raw" hidden>program logic
+    implicit none
+    real :: t = 350.0, p = 1.2
+    logical :: hot, high_pressure, alarm
+
+    hot = t &gt; 373.15
+    high_pressure = p &gt; 1.0
+    alarm = hot .or. high_pressure
+    print *, &#x27;hot:&#x27;, hot, &#x27; high pressure:&#x27;, high_pressure, &#x27; alarm:&#x27;, alarm
+    print *, &#x27;exactly one condition:&#x27;, hot .neqv. high_pressure
+end program logic</textarea></div>
+<p>Two warnings. First, <strong>never compare reals for exact equality</strong>: <code>0.1 + 0.2 == 0.3</code> is false (Module 14); compare with a tolerance, <code>abs(a − b) &lt; tol</code>. Second, Fortran does <strong>not guarantee short-circuit evaluation</strong>: in <code>if (i &lt;= n .and. x(i) &gt; 0)</code>, the compiler may evaluate <code>x(i)</code> even when <code>i &gt; n</code>, which can go out of bounds. Write nested <code>if</code>s instead when the second test is only valid if the first is true.</p>
+<div class="quiz" data-qid="02-types-kinds-and-numbers-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is <code>if (n &gt; 0 .and. total / n &gt; limit)</code> risky in Fortran?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q3"><span class="opt-text"><code>.and.</code> has lower precedence than <code>&gt;</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-types-kinds-and-numbers-q3"><span class="opt-text">Fortran may evaluate <code>total / n</code> even when <code>n &gt; 0</code> is false, dividing by zero</span></label><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q3"><span class="opt-text">Integer division by <code>n</code> is not allowed inside an <code>if</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-types-kinds-and-numbers-q3"><span class="opt-text"><code>.and.</code> only works on arrays</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Unlike C's <code>&amp;&amp;</code>, Fortran's <code>.and.</code> doesn't promise to skip the second operand. Use a nested <code>if</code> (or Fortran 2023's conditional expressions) when the second test depends on the first.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A legacy code declares <code>double precision :: g</code> and sets <code>g = 9.80665</code>. A colleague says this is "fine, because g is double precision". Explain the problem and quantify it.</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>9.80665</code> is a default-real (single-precision) literal, so it is first rounded to about 7 significant digits (the nearest float is 9.806650161743164…), then converted to double. <code>g</code> therefore carries an error of about 1.6×10⁻⁷, i.e. a relative error of ~1.6×10⁻⁸, about 10⁸ times larger than double precision's ~10⁻¹⁶. Fix: <code>g = 9.80665d0</code> or, with a kind parameter, <code>9.80665_dp</code>.</p></div></details>
+<p><strong>2.</strong> Why do modern codes define <code>integer, parameter :: dp = real64</code> in a module instead of writing <code>real(8)</code> everywhere?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Kind numbers are compiler-specific: <code>8</code> means 8 bytes in gfortran and Intel, but some compilers (historically NAG) numbered kinds 1, 2, 3. <code>real64</code> from <code>iso_fortran_env</code> (or <code>selected_real_kind(15, 307)</code>) is portable. Defining it once in a module also makes the working precision a single point of change: switch <code>dp</code> to <code>real128</code> (or to <code>real32</code> for a performance experiment) and the whole program follows, including literals written as <code>1.0_dp</code>.</p></div></details>
+<p><strong>3.</strong> A loop <code>do i = 1, n_cells</code> works for a 1000³ grid but a related computation <code>n_cells * 8</code> (bytes) comes out negative. Explain and fix.</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>n_cells = 10⁹</code> fits in a 32-bit integer (max 2.147×10⁹), but <code>n_cells * 8 = 8×10⁹</code> doesn't: the 32-bit product overflows and wraps around to a negative number. Declare sizes and byte counts as <code>integer(int64)</code>, or convert before multiplying: <code>int(n_cells, int64) * 8</code>. Converting <em>after</em> the multiplication (<code>int(n_cells * 8, int64)</code>) is too late.</p></div></details>
+<h2 id="module-project-a-numerical-precision-explorer"><a class="anchor" href="#module-project-a-numerical-precision-explorer">#</a>Module project: a numerical-precision explorer</h2>
+<p><strong>Goal.</strong> Write a program that, for single, double and quad precision:</p>
+<ul>
+<li>prints each kind's properties (digits, epsilon, smallest and largest values);</li>
+<li><strong>measures</strong> machine epsilon by halving a number until <code>1 + eps == 1</code>, and compares it with <code>epsilon()</code>;</li>
+<li>sums the harmonic series 1 + 1/2 + … + 1/n for n = 10⁷ forwards and backwards, showing that order matters in floating point;</li>
+<li>evaluates <code>1 − cos(x)</code> for tiny <code>x</code> directly and in the stable form <code>2 sin²(x/2)</code>, showing catastrophic cancellation;</li>
+<li>prints the factorial of n until integer overflow is detected, for int32 and int64.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">precision_tools</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real32</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">qp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real128</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="n">report_kinds</span><span class="p">,</span><span class="w"> </span><span class="n">measured_epsilon_sp</span><span class="p">,</span><span class="w"> </span><span class="n">measured_epsilon_dp</span><span class="p">,</span><span class="w"> </span><span class="n">harmonic_sp</span><span class="p">,</span><span class="w"> </span><span class="n">harmonic_dp</span><span class="p">,</span><span class="w"> </span><span class="n">last_factorial</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">report_kinds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'kind     digits    epsilon        tiny           huge'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i6, 3es15.4e4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'real32 '</span><span class="p">,</span><span class="w"> </span><span class="nb">precision</span><span class="p">(</span><span class="mf">1.0_sp</span><span class="p">),</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_sp</span><span class="p">),</span><span class="w"> </span><span class="nb">tiny</span><span class="p">(</span><span class="mf">1.0_sp</span><span class="p">),</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_sp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i6, 3es15.4e4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'real64 '</span><span class="p">,</span><span class="w"> </span><span class="nb">precision</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="nb">tiny</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i6, 3es15.4e4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'real128'</span><span class="p">,</span><span class="w"> </span><span class="nb">precision</span><span class="p">(</span><span class="mf">1.0_qp</span><span class="p">),</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_qp</span><span class="p">),</span><span class="w"> </span><span class="nb">tiny</span><span class="p">(</span><span class="mf">1.0_qp</span><span class="p">),</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mf">1.0_qp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">report_kinds</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">measured_epsilon_sp</span><span class="p">()</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">sp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="n">one_plus</span>
+</span><span class="ln"><span class="w">        </span><span class="n">eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_sp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span>
+</span><span class="ln"><span class="k">            </span><span class="n">one_plus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_sp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">one_plus</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0_sp</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span><span class="w">     </span><span class="c">! 1 + eps/2 rounds back to 1: eps is the gap</span>
+</span><span class="ln"><span class="w">            </span><span class="n">eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">measured_epsilon_sp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">measured_epsilon_dp</span><span class="p">()</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="n">one_plus</span>
+</span><span class="ln"><span class="w">        </span><span class="n">eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span>
+</span><span class="ln"><span class="k">            </span><span class="n">one_plus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">one_plus</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            </span><span class="n">eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">measured_epsilon_dp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">harmonic_sp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">forward</span><span class="p">,</span><span class="w"> </span><span class="n">backward</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">sp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">forward</span><span class="p">,</span><span class="w"> </span><span class="n">backward</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">forward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_sp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">forward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">forward</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_sp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">backward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_sp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">backward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backward</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_sp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">harmonic_sp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">harmonic_dp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">forward</span><span class="p">,</span><span class="w"> </span><span class="n">backward</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">forward</span><span class="p">,</span><span class="w"> </span><span class="n">backward</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">forward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">forward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">forward</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">backward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">backward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backward</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">harmonic_dp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; largest n whose factorial fits in an integer of the given number of bits (32 or 64)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">last_factorial</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">nmax</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bits</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nmax</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1_int32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_int64</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">nmax</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span><span class="w">          </span><span class="c">! the next multiplication would overflow</span>
+</span><span class="ln"><span class="w">            </span><span class="n">nmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nmax</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nmax</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">last_factorial</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">precision_tools</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">precision_explorer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">precision_tools</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">sp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fs</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">bd</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">exact_h</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">report_kinds</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Machine epsilon, measured by halving'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.4, a, es12.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real32: '</span><span class="p">,</span><span class="w"> </span><span class="n">measured_epsilon_sp</span><span class="p">(),</span><span class="w"> </span><span class="s1">'   epsilon() = '</span><span class="p">,</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_sp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.4, a, es12.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real64: '</span><span class="p">,</span><span class="w"> </span><span class="n">measured_epsilon_dp</span><span class="p">(),</span><span class="w"> </span><span class="s1">'   epsilon() = '</span><span class="p">,</span><span class="w"> </span><span class="nb">epsilon</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">harmonic_sp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fs</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">harmonic_dp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">bd</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">exact_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_qp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">exact_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exact_h</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_qp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Harmonic sum H(n), n = '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real32 forwards : '</span><span class="p">,</span><span class="w"> </span><span class="n">fs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real32 backwards: '</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real64 forwards : '</span><span class="p">,</span><span class="w"> </span><span class="n">fd</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real64 backwards: '</span><span class="p">,</span><span class="w"> </span><span class="n">bd</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f20.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  real128 (exact) : '</span><span class="p">,</span><span class="w"> </span><span class="n">exact_h</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Cancellation in 1 - cos(x):  direct versus 2 sin^2(x/2)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i2.2, 2es14.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  x = 1e-'</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Largest n with n! representable: int32 '</span><span class="p">,</span><span class="w"> </span><span class="n">last_factorial</span><span class="p">(</span><span class="mi">32</span><span class="p">),</span><span class="w"> </span><span class="s1">', int64 '</span><span class="p">,</span><span class="w"> </span><span class="n">last_factorial</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">precision_explorer</span>
+</span></code></pre><textarea class="raw" hidden>module precision_tools
+    use, intrinsic :: iso_fortran_env, only: sp =&gt; real32, dp =&gt; real64, qp =&gt; real128, int32, int64
+    implicit none
+    private
+    public :: sp, dp, qp, report_kinds, measured_epsilon_sp, measured_epsilon_dp, harmonic_sp, harmonic_dp, last_factorial
+
+contains
+
+    subroutine report_kinds()
+        print &#x27;(a)&#x27;, &#x27;kind     digits    epsilon        tiny           huge&#x27;
+        print &#x27;(a, i6, 3es15.4e4)&#x27;, &#x27;real32 &#x27;, precision(1.0_sp), epsilon(1.0_sp), tiny(1.0_sp), huge(1.0_sp)
+        print &#x27;(a, i6, 3es15.4e4)&#x27;, &#x27;real64 &#x27;, precision(1.0_dp), epsilon(1.0_dp), tiny(1.0_dp), huge(1.0_dp)
+        print &#x27;(a, i6, 3es15.4e4)&#x27;, &#x27;real128&#x27;, precision(1.0_qp), epsilon(1.0_qp), tiny(1.0_qp), huge(1.0_qp)
+    end subroutine report_kinds
+
+    function measured_epsilon_sp() result(eps)
+        real(sp) :: eps, one_plus
+        eps = 1.0_sp
+        do
+            one_plus = 1.0_sp + eps / 2
+            if (.not. (one_plus &gt; 1.0_sp)) exit     ! 1 + eps/2 rounds back to 1: eps is the gap
+            eps = eps / 2
+        end do
+    end function measured_epsilon_sp
+
+    function measured_epsilon_dp() result(eps)
+        real(dp) :: eps, one_plus
+        eps = 1.0_dp
+        do
+            one_plus = 1.0_dp + eps / 2
+            if (.not. (one_plus &gt; 1.0_dp)) exit
+            eps = eps / 2
+        end do
+    end function measured_epsilon_dp
+
+    subroutine harmonic_sp(n, forward, backward)
+        integer, intent(in) :: n
+        real(sp), intent(out) :: forward, backward
+        integer :: k
+        forward = 0.0_sp
+        do k = 1, n
+            forward = forward + 1.0_sp / k
+        end do
+        backward = 0.0_sp
+        do k = n, 1, -1
+            backward = backward + 1.0_sp / k
+        end do
+    end subroutine harmonic_sp
+
+    subroutine harmonic_dp(n, forward, backward)
+        integer, intent(in) :: n
+        real(dp), intent(out) :: forward, backward
+        integer :: k
+        forward = 0.0_dp
+        do k = 1, n
+            forward = forward + 1.0_dp / k
+        end do
+        backward = 0.0_dp
+        do k = n, 1, -1
+            backward = backward + 1.0_dp / k
+        end do
+    end subroutine harmonic_dp
+
+    !&gt; largest n whose factorial fits in an integer of the given number of bits (32 or 64)
+    function last_factorial(bits) result(nmax)
+        integer, intent(in) :: bits
+        integer :: nmax
+        integer(int64) :: f, limit
+        if (bits == 32) then
+            limit = huge(1_int32)
+        else
+            limit = huge(1_int64)
+        end if
+        f = 1_int64
+        nmax = 0
+        do
+            if (f &gt; limit / (nmax + 1)) exit          ! the next multiplication would overflow
+            nmax = nmax + 1
+            f = f * nmax
+        end do
+    end function last_factorial
+
+end module precision_tools
+
+program precision_explorer
+    use precision_tools
+    implicit none
+    integer, parameter :: n = 10000000
+    real(sp) :: fs, bs
+    real(dp) :: fd, bd, x
+    real(qp) :: exact_h
+    integer :: k, e
+
+    call report_kinds()
+
+    print &#x27;(/, a)&#x27;, &#x27;Machine epsilon, measured by halving&#x27;
+    print &#x27;(a, es12.4, a, es12.4)&#x27;, &#x27;  real32: &#x27;, measured_epsilon_sp(), &#x27;   epsilon() = &#x27;, epsilon(1.0_sp)
+    print &#x27;(a, es12.4, a, es12.4)&#x27;, &#x27;  real64: &#x27;, measured_epsilon_dp(), &#x27;   epsilon() = &#x27;, epsilon(1.0_dp)
+
+    call harmonic_sp(n, fs, bs)
+    call harmonic_dp(n, fd, bd)
+    exact_h = 0.0_qp
+    do k = n, 1, -1
+        exact_h = exact_h + 1.0_qp / k
+    end do
+    print &#x27;(/, a, i0)&#x27;, &#x27;Harmonic sum H(n), n = &#x27;, n
+    print &#x27;(a, f20.15)&#x27;, &#x27;  real32 forwards : &#x27;, fs
+    print &#x27;(a, f20.15)&#x27;, &#x27;  real32 backwards: &#x27;, bs
+    print &#x27;(a, f20.15)&#x27;, &#x27;  real64 forwards : &#x27;, fd
+    print &#x27;(a, f20.15)&#x27;, &#x27;  real64 backwards: &#x27;, bd
+    print &#x27;(a, f20.15)&#x27;, &#x27;  real128 (exact) : &#x27;, exact_h
+
+    print &#x27;(/, a)&#x27;, &#x27;Cancellation in 1 - cos(x):  direct versus 2 sin^2(x/2)&#x27;
+    do e = 2, 10, 2
+        x = 10.0_dp**(-e)
+        print &#x27;(a, i2.2, 2es14.5)&#x27;, &#x27;  x = 1e-&#x27;, e, 1.0_dp - cos(x), 2.0_dp * sin(x / 2)**2
+    end do
+
+    print &#x27;(/, a, i0, a, i0)&#x27;, &#x27;Largest n with n! representable: int32 &#x27;, last_factorial(32), &#x27;, int64 &#x27;, last_factorial(64)
+end program precision_explorer</textarea></div>
+<p><strong>Kind report.</strong> The format <code>es15.4e4</code> asks for a four-digit exponent field; with the plain <code>es13.4</code>, exponents beyond ±99 don't fit, so the letter <code>E</code> is dropped (<code>2.2251-308</code>), and beyond ±999 the field fills with asterisks. <code>precision</code>, <code>epsilon</code>, <code>tiny</code> and <code>huge</code> are inquiry functions: their argument only tells them which kind to describe. Quad precision (<code>real128</code>) gives about 33 digits; gfortran implements it in software, so it's roughly 10–50 times slower than double.</p>
+<p><strong>Measuring epsilon.</strong> Halve <code>eps</code> while <code>1 + eps/2</code> is still greater than 1. The loop stops at the gap between 1 and the next representable number, which is exactly <code>epsilon()</code>. Writing the test as <code>.not. (one_plus &gt; 1)</code> avoids comparing reals for equality (which <code>-Wall</code> warns about), and storing the sum in a variable makes sure it's rounded to the declared kind.</p>
+<p><strong>Harmonic series.</strong> In single precision, summing forwards stalls: once the sum reaches about 15.4, adding <code>1/k</code> (smaller than half the gap between neighbouring reals near 15) changes nothing, and millions of terms are lost. Summing backwards adds the small terms first, while the running sum is small, and is far more accurate. In double precision the two orders agree to about 12 significant digits, and summing backwards matches the exact value to 15. The <code>real128</code> sum serves as the reference. Lesson: <strong>add small numbers first</strong>, and consider compensated (Kahan) summation, covered in Module 14.</p>
+<p><strong>Cancellation.</strong> For x = 10⁻⁸, <code>cos(x)</code> is <code>1 − 5×10⁻¹⁷</code>, which rounds to exactly 1 in double precision, so <code>1 − cos(x)</code> returns 0: 100% error. The identity <code>1 − cos x = 2 sin²(x/2)</code> has no subtraction of nearly equal numbers and stays accurate (≈ x²/2 = 5×10⁻¹⁷). Rewriting formulas to avoid subtracting nearly equal quantities is one of the most effective numerical techniques.</p>
+<p><strong>Factorial overflow.</strong> Testing <code>f &gt; limit / (n+1)</code> <em>before</em> multiplying detects overflow without ever overflowing: 12! is the last factorial that fits in 32 bits and 20! in 64 bits.</p>
+<p><strong>Extensions.</strong> Add a Kahan-summation version of the harmonic sum in single precision and see how close it gets to the double-precision result; measure <code>tiny</code> by halving until underflow, and observe subnormal numbers (<code>x / 2</code> keeps getting smaller below <code>tiny</code>); time the three real kinds on a loop of a million <code>sqrt</code> calls.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="02-types-kinds-and-numbers">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="01-how-fortran-works.html">← 01. How Fortran Works</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -29,7 +29,7 @@
   <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
 </header>
 <div class="layout">
-  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class="active"><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class="active"><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
   <main class="content" id="main">
 <article class="module" data-module="01-how-fortran-works">
   <div class="module-hero">
@@ -755,7 +755,7 @@ end program trajectory</textarea><textarea class="stdin-default" hidden>20.0 45.
 <p><strong>Errors.</strong> Run it with <code>dt = 0.01</code>, then <code>0.005</code> and <code>0.0025</code>. The maximum-height error halves each time (about −0.071, −0.035, −0.018 m): the signature of a <strong>first-order</strong> method, whose error is proportional to <code>dt</code>. The trajectory is slightly too low, because each step moves with the velocity at the <em>end</em> of the step. The flight-time and range errors behave less tidily, because two errors compete: the low trajectory makes the projectile land early, while the loop only notices the landing at the first step <em>below</em> the ground, up to one <code>dt</code> late. Depending on where the landing falls between two steps, the errors partly cancel or add up. The cure is to interpolate the landing point between the last two steps (try it as an extension). Module 16 introduces methods whose error falls as <code>dt²</code> or <code>dt⁴</code>.</p>
 <p><strong>Extensions.</strong> Interpolate the landing time; add air resistance <code>−k|v|v</code> (no exact solution, so compare different <code>dt</code>); find the angle that maximises the range with drag by scanning angles; switch from default <code>real</code> to double precision (Module 2) and see how much the results change.</p></div></details>
   <div class="module-done"><button class="btn" id="mark-done" data-mod="01-how-fortran-works">Mark module as completed ✓</button></div>
-  <nav class="prevnext"><span></span><a class="next" href="../progress.html">See your progress →</a></nav>
+  <nav class="prevnext"><span></span><a class="next" href="02-types-kinds-and-numbers.html">02. Types, Kinds and Numbers →</a></nav>
 </article></main>
 </div>
 <div id="toast" class="toast" hidden></div>
