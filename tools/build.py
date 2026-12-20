@@ -752,7 +752,7 @@ def build() -> None:
         body = f"""
 <article class="module" data-module="{m['id']}">
   <div class="module-hero">
-    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{plural(r.quiz_count, "quiz")}</span><span class="pill">{plural(len(r.exercises), "exercise")}</span><span class="pill">{plural(r.mem_count, "memory diagram")}</span></div>
+    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{plural(r.quiz_count, "quiz")}</span><span class="pill">{plural(len(r.exercises), "exercise")}</span>{f'<span class="pill">{plural(r.mem_count, "memory diagram")}</span>' if r.mem_count else ''}</div>
     <h1>{esc(m['title'])}</h1>
     <p class="lede">{esc(m['summary'])}</p>
     <div class="mod-score" data-mod="{m['id']}"></div>

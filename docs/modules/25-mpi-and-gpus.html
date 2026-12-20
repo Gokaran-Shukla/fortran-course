@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPI and GPUs · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class=""><a href="../modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li><li class="side-part">Part V · Performance and Parallel Computing</li><li class=""><a href="../modules/22-performance-engineering.html" data-mod="22-performance-engineering"><span class="mnum">22</span><span class="mtitle">Performance Engineering</span><span class="mprog" data-mod="22-performance-engineering"></span></a></li><li class=""><a href="../modules/23-openmp.html" data-mod="23-openmp"><span class="mnum">23</span><span class="mtitle">Shared-Memory Parallelism with OpenMP</span><span class="mprog" data-mod="23-openmp"></span></a></li><li class=""><a href="../modules/24-coarrays.html" data-mod="24-coarrays"><span class="mnum">24</span><span class="mtitle">Parallel Fortran with Coarrays</span><span class="mprog" data-mod="24-coarrays"></span></a></li><li class="active"><a href="../modules/25-mpi-and-gpus.html" data-mod="25-mpi-and-gpus"><span class="mnum">25</span><span class="mtitle">MPI and GPUs</span><span class="mprog" data-mod="25-mpi-and-gpus"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="25-mpi-and-gpus">
+  <div class="module-hero">
+    <div class="kicker">Module 25 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 12 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span></div>
+    <h1>MPI and GPUs</h1>
+    <p class="lede">Distributed-memory parallelism with MPI, the standard of high-performance computing: ranks and communicators with the mpi_f08 module; point-to-point communication (send, receive, sendrecv) and deadlock; non-blocking communication and overlapping communication with computation; collectives (broadcast, reduce, allreduce, scatter, gather); Cartesian topologies for domain decomposition; hybrid MPI + OpenMP; parallel I/O. Then GPUs: why they&#x27;re fast and what they need; do concurrent offloaded with nvfortran -stdpar; OpenACC and OpenMP target directives; data movement between host and device; CUDA Fortran in brief; choosing a model. Project: the heat-equation solver of Module 24 with MPI halo exchange (verified on 1–4 ranks) and with GPU directives.</p>
+    <div class="mod-score" data-mod="25-mpi-and-gpus"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#25-1-mpi-processes-and-messages">25.1 MPI: processes and messages</a></li><li><a href="#25-2-point-to-point-communication">25.2 Point-to-point communication</a></li><li><a href="#25-3-collectives">25.3 Collectives</a></li><li><a href="#25-4-gpus">25.4 GPUs</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-the-heat-equation-with-mpi-and-on-a-gpu">Module project: the heat equation with MPI and on a GPU</a></li></ol></details>
+  <p>The largest simulations (climate, cosmology, fusion, materials) run on thousands of nodes, each with many CPU cores and, increasingly, several GPUs. Two technologies dominate: <strong>MPI</strong> for communication between processes on different nodes, and <strong>GPU programming models</strong> for the accelerators within a node. This module introduces both from a Fortran programmer's point of view.</p>
+<p>The browser runner has neither an MPI library nor a GPU, so the MPI and GPU programs in this module are marked as not runnable here; each was compiled and tested with <code>mpifort</code>/<code>mpirun</code> (Open MPI) or <code>gfortran -fopenacc</code>. The exercises practise the underlying logic in serial code that runs anywhere.</p>
+<h2 id="25-1-mpi-processes-and-messages"><a class="anchor" href="#25-1-mpi-processes-and-messages">#</a>25.1 MPI: processes and messages</h2>
+<p>An MPI program is started as several <strong>processes</strong> (ranks), typically one per core, usually on many nodes: <code>mpirun -n 64 ./prog</code>. Each has its own memory; they cooperate only by passing <strong>messages</strong>. Every rank runs the same program and uses its rank number to decide what to do, as with coarray images.</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">hello_mpi</span><span class="w">                         </span><span class="c">! mpifort hello.f90 -o hello &amp;&amp; mpirun -n 4 ./hello</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">mpi_f08</span><span class="w">                            </span><span class="c">! the modern Fortran binding (MPI 3.0+)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Init</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_rank</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">)</span><span class="w">       </span><span class="c">! 0 .. nprocs-1 (note: from 0, unlike images)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_size</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hello from rank '</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="s1">' of '</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Finalize</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">hello_mpi</span>
+</span></code></pre><textarea class="raw" hidden>program hello_mpi                         ! mpifort hello.f90 -o hello &amp;&amp; mpirun -n 4 ./hello
+    use mpi_f08                            ! the modern Fortran binding (MPI 3.0+)
+    implicit none
+    integer :: rank, nprocs
+    call MPI_Init()
+    call MPI_Comm_rank(MPI_COMM_WORLD, rank)       ! 0 .. nprocs-1 (note: from 0, unlike images)
+    call MPI_Comm_size(MPI_COMM_WORLD, nprocs)
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;hello from rank &#x27;, rank, &#x27; of &#x27;, nprocs
+    call MPI_Finalize()
+end program hello_mpi</textarea></div>
+<ul>
+<li>Use the <strong><code>mpi_f08</code></strong> module: it provides type-checked interfaces (<code>type(MPI_Comm)</code>, <code>type(MPI_Datatype)</code>, …) and makes the error argument optional. Older codes use <code>use mpi</code> or <code>include 'mpif.h'</code>, with plain integer handles and no argument checking.</li>
+<li>A <strong>communicator</strong> (<code>MPI_COMM_WORLD</code> = all ranks) defines a group of processes that can talk to each other; ranks are numbered from <strong>0</strong>.</li>
+<li>Compile with the MPI wrapper <code>mpifort</code> (which adds the include and library paths) and start with <code>mpirun</code> or the cluster's launcher (<code>srun</code> under Slurm).</li>
+</ul>
+<h2 id="25-2-point-to-point-communication"><a class="anchor" href="#25-2-point-to-point-communication">#</a>25.2 Point-to-point communication</h2>
+<p><code>MPI_Send(buf, count, datatype, dest, tag, comm)</code> sends <code>count</code> elements; the matching <code>MPI_Recv(buf, count, datatype, source, tag, comm, status)</code> receives them. A classic pitfall is <strong>deadlock</strong>: if every rank first sends to its neighbour and then receives, and the messages are too large to be buffered, every rank waits in its send for a receive that never starts. Solutions:</p>
+<ul>
+<li><code>MPI_Sendrecv</code>: a combined send and receive that the library schedules safely; the natural choice for halo exchanges;</li>
+<li><strong>non-blocking</strong> calls <code>MPI_Isend</code>/<code>MPI_Irecv</code>, which return immediately with a request, followed by <code>MPI_Waitall</code>; they also let you <strong>overlap</strong> communication with computation (update the interior while the halos are in flight).</li>
+</ul>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">ring_sendrecv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">mpi_f08</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="n">received</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Init</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_rank</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_size</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="c">! send my rank to the right, receive from the left: deadlock-free in one call</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Sendrecv</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                      </span><span class="n">received</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_STATUS_IGNORE</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'rank '</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="s1">' received '</span><span class="p">,</span><span class="w"> </span><span class="n">received</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Finalize</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">ring_sendrecv</span>
+</span></code></pre><textarea class="raw" hidden>program ring_sendrecv
+    use mpi_f08
+    implicit none
+    integer :: rank, nprocs, left, right, received
+    call MPI_Init()
+    call MPI_Comm_rank(MPI_COMM_WORLD, rank)
+    call MPI_Comm_size(MPI_COMM_WORLD, nprocs)
+    right = modulo(rank + 1, nprocs)
+    left = modulo(rank - 1, nprocs)
+    ! send my rank to the right, receive from the left: deadlock-free in one call
+    call MPI_Sendrecv(rank, 1, MPI_INTEGER, right, 0, &amp;
+                      received, 1, MPI_INTEGER, left, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE)
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;rank &#x27;, rank, &#x27; received &#x27;, received
+    call MPI_Finalize()
+end program ring_sendrecv</textarea></div>
+<h2 id="25-3-collectives"><a class="anchor" href="#25-3-collectives">#</a>25.3 Collectives</h2>
+<p>Operations involving all ranks of a communicator are <strong>collectives</strong>; every rank must call them, in the same order:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MPI_Bcast(buf, n, type, root, comm)</code></td>
+<td>copy root's buffer to all ranks</td>
+</tr>
+<tr>
+<td><code>MPI_Reduce(send, recv, n, type, op, root, comm)</code></td>
+<td>combine (<code>MPI_SUM</code>, <code>MPI_MAX</code>, …) onto root</td>
+</tr>
+<tr>
+<td><code>MPI_Allreduce(send, recv, n, type, op, comm)</code></td>
+<td>combine, result on every rank (dot products, norms, convergence tests)</td>
+</tr>
+<tr>
+<td><code>MPI_Scatter</code> / <code>MPI_Gather</code></td>
+<td>distribute / collect equal pieces</td>
+</tr>
+<tr>
+<td><code>MPI_Scatterv</code> / <code>MPI_Gatherv</code></td>
+<td>the same with pieces of different sizes</td>
+</tr>
+<tr>
+<td><code>MPI_Allgather</code>, <code>MPI_Alltoall</code></td>
+<td>everyone gets everything / personalised exchange (used in parallel FFTs)</td>
+</tr>
+<tr>
+<td><code>MPI_Barrier(comm)</code></td>
+<td>wait for all (rarely needed in correct code)</td>
+</tr>
+</tbody>
+</table>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">allreduce_pi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">mpi_f08</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">local</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Init</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_rank</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_size</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="w">                     </span><span class="c">! a cyclic distribution of the intervals</span>
+</span><span class="ln"><span class="w">        </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">((</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">MPI_Allreduce</span><span class="p">(</span><span class="n">local</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_SUM</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f18.15)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pi = '</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Finalize</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">allreduce_pi</span>
+</span></code></pre><textarea class="raw" hidden>program allreduce_pi
+    use mpi_f08
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 10000000
+    integer :: rank, nprocs, i
+    real(dp) :: h, local, pi
+    call MPI_Init()
+    call MPI_Comm_rank(MPI_COMM_WORLD, rank)
+    call MPI_Comm_size(MPI_COMM_WORLD, nprocs)
+    h = 1.0_dp / n
+    local = 0.0_dp
+    do i = rank + 1, n, nprocs                     ! a cyclic distribution of the intervals
+        local = local + 4.0_dp / (1.0_dp + ((i - 0.5_dp) * h)**2)
+    end do
+    call MPI_Allreduce(local * h, pi, 1, MPI_DOUBLE_PRECISION, MPI_SUM, MPI_COMM_WORLD)
+    if (rank == 0) print &#x27;(a, f18.15)&#x27;, &#x27;pi = &#x27;, pi
+    call MPI_Finalize()
+end program allreduce_pi</textarea></div>
+<p><strong>Cartesian topologies</strong> (<code>MPI_Cart_create</code>, <code>MPI_Cart_shift</code>) arrange ranks in a 1-, 2- or 3-D grid, possibly periodic, and return each rank's neighbours: exactly what a domain-decomposed PDE solver needs. <strong>Derived datatypes</strong> (<code>MPI_Type_vector</code> for a strided column, <code>MPI_Type_create_subarray</code> for a block) describe non-contiguous data so that halos can be sent without packing them by hand. <strong>MPI-IO</strong> (and libraries built on it: parallel HDF5, NetCDF-4, ADIOS2) lets all ranks write their parts of one shared file.</p>
+<p><strong>Hybrid MPI + OpenMP</strong>: one MPI rank per node or per socket, OpenMP threads within it. This reduces the number of messages and memory duplication on many-core nodes. Initialise with <code>MPI_Init_thread</code> and request the thread support level you need.</p>
+<div class="quiz" data-qid="25-mpi-and-gpus-q1" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about MPI are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="25-mpi-and-gpus-q1"><span class="opt-text">Each MPI process has its own private memory; data is shared only by sending messages</span></label><label class="opt" data-correct="1"><input type="checkbox" name="25-mpi-and-gpus-q1"><span class="opt-text">If every rank calls a blocking <code>MPI_Send</code> to its right neighbour before calling <code>MPI_Recv</code>, the program can deadlock for large messages</span></label><label class="opt" data-correct="0"><input type="checkbox" name="25-mpi-and-gpus-q1"><span class="opt-text"><code>MPI_Reduce</code> leaves the result on every rank</span></label><label class="opt" data-correct="1"><input type="checkbox" name="25-mpi-and-gpus-q1"><span class="opt-text">Every rank of the communicator must call a collective operation</span></label><label class="opt" data-correct="0"><input type="checkbox" name="25-mpi-and-gpus-q1"><span class="opt-text">MPI ranks are numbered from 1, like coarray images</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>MPI_Reduce</code> puts the result on the root only; <code>MPI_Allreduce</code> puts it everywhere. Ranks are numbered from 0.</p></div></div>
+<div class="exercise" data-eid="25-mpi-and-gpus-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Scatter a global array with halo cells</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Domain-decomposed codes start by distributing a global array among ranks, each receiving its block plus one <strong>ghost cell</strong> on each side containing its neighbours' edge values (periodic boundaries). Write the serial routine that computes what rank <code>r</code> (0-based, of <code>p</code> ranks) should receive: <code>subroutine local_with_halo(global, r, p, loc)</code> in a module <code>halo</code>, with <code>real(dp), allocatable, intent(out) :: loc(:)</code>, where the global array has n elements, rank r owns the block r·n/p + 1 .. (r+1)·n/p (integer division, Module 24's balanced decomposition with 0-based ranks), and <code>loc</code> has bounds <code>0:m+1</code> where m is the block size: <code>loc(1:m)</code> is the block, <code>loc(0)</code> the element before it and <code>loc(m+1)</code> the element after it, wrapping around the ends of the global array.</p></div><textarea class="ex-starter" hidden>module halo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine local_with_halo(global, r, p, loc)
+        real(dp), intent(in) :: global(:)
+        integer, intent(in) :: r, p
+        real(dp), allocatable, intent(out) :: loc(:)
+        allocate (loc(size(global) / p + 2))
+        loc = global(1:size(loc))
+        if (r &lt; 0) loc = 0.0_dp
+    end subroutine local_with_halo
+end module halo</textarea><textarea class="ex-tests" hidden>program test_halo
+    use halo
+    use check_mod
+    implicit none
+    real(dp) :: g(10)
+    real(dp), allocatable :: loc(:)
+    integer :: i, r, total
+    g = [(real(i, dp), i = 1, 10)]
+    call local_with_halo(g, 0, 3, loc)                  ! 10 items, 3 ranks: blocks 1..3, 4..6, 7..10
+    call check_eq(&#x27;rank 0 lower bound is 0&#x27;, lbound(loc, 1), 0)
+    call check_close(&#x27;rank 0: ghost 10, block 1..3, ghost 4&#x27;, loc, [10.0_dp, 1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp], 0.0_dp)
+    call local_with_halo(g, 2, 3, loc)
+    call check_close(&#x27;rank 2: ghost 6, block 7..10, ghost 1&#x27;, loc, &amp;
+                     [6.0_dp, 7.0_dp, 8.0_dp, 9.0_dp, 10.0_dp, 1.0_dp], 0.0_dp)
+    call local_with_halo(g, 0, 1, loc)
+    call check_close(&#x27;single rank: its own ends are its ghosts&#x27;, [loc(0), loc(11)], [10.0_dp, 1.0_dp], 0.0_dp)
+    total = 0
+    do r = 0, 6
+        call local_with_halo(g, r, 7, loc)
+        total = total + size(loc) - 2
+    end do
+    call check_eq(&#x27;7 ranks own all 10 elements between them&#x27;, total, 10)
+    call check_done()
+end program test_halo</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;rank 0 lower bound is 0&#x27;, lbound(loc, 1), 0)</code></li><li><code>call check_close(&#x27;rank 0: ghost 10, block 1..3, ghost 4&#x27;, loc, [10.0_dp, 1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp], 0.0_dp)</code></li><li><code>call check_close(&#x27;rank 2: ghost 6, block 7..10, ghost 1&#x27;, loc, &amp;</code></li><li><code>call check_close(&#x27;single rank: its own ends are its ghosts&#x27;, [loc(0), loc(11)], [10.0_dp, 1.0_dp], 0.0_dp)</code></li><li><code>call check_eq(&#x27;7 ranks own all 10 elements between them&#x27;, total, 10)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_halo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">halo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">loc</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">total</span>
+</span><span class="ln"><span class="w">    </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">local_with_halo</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">)</span><span class="w">                  </span><span class="c">! 10 items, 3 ranks: blocks 1..3, 4..6, 7..10</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'rank 0 lower bound is 0'</span><span class="p">,</span><span class="w"> </span><span class="nb">lbound</span><span class="p">(</span><span class="nb">loc</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'rank 0: ghost 10, block 1..3, ghost 4'</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">local_with_halo</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'rank 2: ghost 6, block 7..10, ghost 1'</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="p">[</span><span class="mf">6.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">8.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">9.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">local_with_halo</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'single rank: its own ends are its ghosts'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nb">loc</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nb">loc</span><span class="p">(</span><span class="mi">11</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">local_with_halo</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="nb">loc</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'7 ranks own all 10 elements between them'</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_halo</span>
+</span></code></pre><textarea class="raw" hidden>program test_halo
+    use halo
+    use check_mod
+    implicit none
+    real(dp) :: g(10)
+    real(dp), allocatable :: loc(:)
+    integer :: i, r, total
+    g = [(real(i, dp), i = 1, 10)]
+    call local_with_halo(g, 0, 3, loc)                  ! 10 items, 3 ranks: blocks 1..3, 4..6, 7..10
+    call check_eq(&#x27;rank 0 lower bound is 0&#x27;, lbound(loc, 1), 0)
+    call check_close(&#x27;rank 0: ghost 10, block 1..3, ghost 4&#x27;, loc, [10.0_dp, 1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp], 0.0_dp)
+    call local_with_halo(g, 2, 3, loc)
+    call check_close(&#x27;rank 2: ghost 6, block 7..10, ghost 1&#x27;, loc, &amp;
+                     [6.0_dp, 7.0_dp, 8.0_dp, 9.0_dp, 10.0_dp, 1.0_dp], 0.0_dp)
+    call local_with_halo(g, 0, 1, loc)
+    call check_close(&#x27;single rank: its own ends are its ghosts&#x27;, [loc(0), loc(11)], [10.0_dp, 1.0_dp], 0.0_dp)
+    total = 0
+    do r = 0, 6
+        call local_with_halo(g, r, 7, loc)
+        total = total + size(loc) - 2
+    end do
+    call check_eq(&#x27;7 ranks own all 10 elements between them&#x27;, total, 10)
+    call check_done()
+end program test_halo</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">halo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">local_with_halo</span><span class="p">(</span><span class="n">global</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="nb">loc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">global</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">loc</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">global</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="nb">loc</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="nb">loc</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">global</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="nb">loc</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">global</span><span class="p">(</span><span class="nb">modulo</span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">          </span><span class="c">! element lo-1, wrapping to n</span>
+</span><span class="ln"><span class="w">        </span><span class="nb">loc</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">global</span><span class="p">(</span><span class="nb">modulo</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">          </span><span class="c">! element hi+1, wrapping to 1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">local_with_halo</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">halo</span>
+</span></code></pre><textarea class="raw" hidden>module halo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine local_with_halo(global, r, p, loc)
+        real(dp), intent(in) :: global(:)
+        integer, intent(in) :: r, p
+        real(dp), allocatable, intent(out) :: loc(:)
+        integer :: n, lo, hi, m
+        n = size(global)
+        lo = r * n / p + 1
+        hi = (r + 1) * n / p
+        m = hi - lo + 1
+        allocate (loc(0:m + 1))
+        loc(1:m) = global(lo:hi)
+        loc(0) = global(modulo(lo - 2, n) + 1)          ! element lo-1, wrapping to n
+        loc(m + 1) = global(modulo(hi, n) + 1)          ! element hi+1, wrapping to 1
+    end subroutine local_with_halo
+end module halo</textarea></div><p><strong>Line by line.</strong> With 0-based ranks, rank r owns global indices r·n/p + 1 to (r+1)·n/p, the same balanced split as Module 24 with k = r + 1. The block is copied into <code>loc(1:m)</code>; the ghosts are the global neighbours of the first and last owned elements, with <code>modulo</code> providing the periodic wrap: the element before index 1 is index n, and the element after n is 1. Allocating <code>loc(0:m+1)</code> makes the halo cells addressable as indices 0 and m + 1, so a stencil <code>loc(i-1) + loc(i+1)</code> works for every owned i without special cases. This is a subroutine rather than a function on purpose: the result of a function reference behaves like an expression with lower bound 1, so <code>loc = f(…)</code> would give <code>loc</code> the bounds 1:m+2 and the halo indexing would silently shift. An <code>allocatable, intent(out)</code> argument keeps the bounds it was allocated with. In an MPI program, rank 0 would compute these pieces and send them with <code>MPI_Scatterv</code>, or each rank would receive its block and then exchange halos with <code>MPI_Sendrecv</code>.</p></div></details></div>
+<h2 id="25-4-gpus"><a class="anchor" href="#25-4-gpus">#</a>25.4 GPUs</h2>
+<p>A GPU has thousands of simple cores and very high memory bandwidth (1–5 TB/s versus ~0.3 TB/s for a CPU socket). It's fast on <strong>massively data-parallel</strong> work: the same operation on millions of independent elements, such as array updates, stencils, dense linear algebra and particle forces. It needs:</p>
+<ul>
+<li><strong>enough parallelism</strong>: at least tens of thousands of independent iterations;</li>
+<li><strong>data on the device</strong>: the GPU has its own memory, and copying data across the PCIe or NVLink bus is slow compared with computing on it. Keep data on the GPU for the whole computation and move results back rarely;</li>
+<li><strong>regular, coalesced memory access</strong>: neighbouring threads reading neighbouring addresses (in Fortran, the first index).</li>
+</ul>
+<p>Fortran has several ways to program GPUs:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How</th>
+<th>Compilers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>do concurrent</code> (standard Fortran)</td>
+<td>loops marked as having independent iterations; compiler offloads them</td>
+<td>nvfortran <code>-stdpar=gpu</code>; Intel ifx <code>-fopenmp-target-do-concurrent</code>; others in progress</td>
+</tr>
+<tr>
+<td><strong>OpenACC</strong></td>
+<td>directives <code>!$acc parallel loop</code>, data regions</td>
+<td>nvfortran, gfortran (<code>-fopenacc</code>, offloading if configured), HPE Cray</td>
+</tr>
+<tr>
+<td><strong>OpenMP target offload</strong></td>
+<td><code>!$omp target teams distribute parallel do</code>, <code>map</code> clauses</td>
+<td>ifx, nvfortran, gfortran, AMD flang, Cray</td>
+</tr>
+<tr>
+<td><strong>CUDA Fortran</strong></td>
+<td>kernels with <code>attributes(global)</code>, launched with <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code></td>
+<td>nvfortran (NVIDIA GPUs only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="do-concurrent"><a class="anchor" href="#do-concurrent">#</a>do concurrent</h3>
+<p>The most portable approach is standard Fortran: a <code>do concurrent</code> loop asserts that its iterations are independent, which lets a compiler vectorise it, run it on several threads, or offload it to a GPU:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">do_concurrent_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:),</span><span class="w"> </span><span class="n">y</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="k">concurrent</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    do</span><span class="w"> </span><span class="k">concurrent</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w">                    </span><span class="c">! with nvfortran -stdpar=gpu this runs on the GPU</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f12.8)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sum = '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">do_concurrent_demo</span>
+</span></code></pre><textarea class="raw" hidden>program do_concurrent_demo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 2000000
+    real(dp), allocatable :: x(:), y(:)
+    integer :: i
+    allocate (x(n), y(n))
+    do concurrent (i = 1:n)
+        x(i) = real(i, dp) / n
+    end do
+    do concurrent (i = 1:n)                    ! with nvfortran -stdpar=gpu this runs on the GPU
+        y(i) = sqrt(x(i)) * exp(-x(i))
+    end do
+    print &#x27;(a, f12.8)&#x27;, &#x27;sum = &#x27;, sum(y) / n
+end program do_concurrent_demo</textarea></div>
+<p>With nvfortran's <code>-stdpar=gpu</code>, arrays are moved to and from the GPU automatically using unified memory. Fortran 2018 added <strong>locality specifiers</strong> (<code>local(t)</code>, <code>shared(a)</code>, <code>default(none)</code>) and Fortran 2023 a <code>reduce(+:s)</code> clause, so that temporaries and reductions can be expressed safely; compiler support is still being completed, so check yours. (gfortran 13 rejects them; recent nvfortran and ifx accept them.)</p>
+<h3 id="openacc-and-openmp-offload"><a class="anchor" href="#openacc-and-openmp-offload">#</a>OpenACC and OpenMP offload</h3>
+<p>Directives give more control, especially over <strong>data movement</strong>. The same update in OpenACC and in OpenMP:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">!$acc data copyin(x) copyout(y)                    ! move x to the GPU once, y back at the end</span>
+</span><span class="ln"><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!$acc parallel loop</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end do</span>
+</span><span class="ln"><span class="c">!$acc end data</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c">!$omp target data map(to: x) map(from: y)          ! the OpenMP equivalent</span>
+</span><span class="ln"><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!$omp target teams distribute parallel do</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end do</span>
+</span><span class="ln"><span class="c">!$omp end target data</span>
+</span></code></pre><textarea class="raw" hidden>!$acc data copyin(x) copyout(y)                    ! move x to the GPU once, y back at the end
+do step = 1, n_steps
+    !$acc parallel loop
+    do i = 1, n
+        y(i) = sqrt(x(i)) * exp(-x(i))
+    end do
+end do
+!$acc end data
+
+!$omp target data map(to: x) map(from: y)          ! the OpenMP equivalent
+do step = 1, n_steps
+    !$omp target teams distribute parallel do
+    do i = 1, n
+        y(i) = sqrt(x(i)) * exp(-x(i))
+    end do
+end do
+!$omp end target data</textarea></div>
+<p>The <strong>data region</strong> is what makes GPU codes fast: without it, every kernel would copy x to the GPU and y back, and the transfers would dominate the run time.</p>
+<div class="quiz" data-qid="25-mpi-and-gpus-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A time loop runs 10 000 steps, each launching one OpenACC kernel on arrays of 1 GB. Without a data region, each kernel copies its arrays to the GPU and back. With PCIe at 25 GB/s, roughly how much time goes into transfers alone?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="25-mpi-and-gpus-q2"><span class="opt-text">About 0.08 s</span></label><label class="opt" data-correct="0"><input type="radio" name="25-mpi-and-gpus-q2"><span class="opt-text">About 8 s</span></label><label class="opt" data-correct="1"><input type="radio" name="25-mpi-and-gpus-q2"><span class="opt-text">About 800 s</span></label><label class="opt" data-correct="0"><input type="radio" name="25-mpi-and-gpus-q2"><span class="opt-text">None: the GPU reads host memory directly at full speed</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Each step moves about 2 GB (to the device and back): 2 GB / 25 GB/s = 0.08 s per step, times 10 000 steps = 800 s, probably far more than the computation. A data region around the loop reduces this to two transfers in total, 0.08 s.</p></div></div>
+<h3 id="cuda-fortran"><a class="anchor" href="#cuda-fortran">#</a>CUDA Fortran</h3>
+<p>NVIDIA's CUDA Fortran exposes the GPU directly: device arrays (<code>real, device :: x_d(n)</code>), kernels (<code>attributes(global) subroutine</code>) launched with <code>&lt;&lt;&lt;grid, block&gt;&gt;&gt;</code>, and explicit thread indices. It gives the most control and the best access to CUDA libraries (cuBLAS, cuFFT, cuSOLVER), at the cost of portability: it runs only with nvfortran on NVIDIA GPUs. For new codes, <code>do concurrent</code> or directives are usually the better starting point.</p>
+<div class="exercise" data-eid="25-mpi-and-gpus-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Make a stencil safe for do concurrent</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Every iteration of a <code>do concurrent</code> loop must be independent: no iteration may read a value that another iteration writes. The starter applies one smoothing pass u(i) ← (u(i−1) + 2u(i) + u(i+1))/4 <strong>in place</strong>, so each iteration reads a neighbour that may already have been overwritten: the result depends on the order of execution, which is invalid in <code>do concurrent</code> (and wrong for a Jacobi-type smoother). Rewrite <code>smooth(u)</code> in the module <code>smoothing_dc</code> to read only the old values (use a copy) so that the loop is legal, with the two end values left unchanged.</p></div><textarea class="ex-starter" hidden>module smoothing_dc
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine smooth(u)
+        real(dp), intent(inout) :: u(:)
+        integer :: i
+        do i = 2, size(u) - 1                   ! sequential and in place: order-dependent
+            u(i) = (u(i - 1) + 2.0_dp * u(i) + u(i + 1)) / 4.0_dp
+        end do
+    end subroutine smooth
+end module smoothing_dc</textarea><textarea class="ex-tests" hidden>program test_smoothing_dc
+    use smoothing_dc
+    use check_mod
+    implicit none
+    real(dp) :: u(5), v(7)
+    integer :: i
+    u = [0.0_dp, 0.0_dp, 4.0_dp, 0.0_dp, 0.0_dp]
+    call smooth(u)
+    call check_close(&#x27;a spike spreads symmetrically&#x27;, u, [0.0_dp, 1.0_dp, 2.0_dp, 1.0_dp, 0.0_dp], 1.0e-15_dp)
+    v = [(real(i, dp), i = 1, 7)]
+    call smooth(v)
+    call check_close(&#x27;a linear function is unchanged&#x27;, v, [(real(i, dp), i = 1, 7)], 1.0e-14_dp)
+    u = [1.0_dp, 0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp]
+    call smooth(u)
+    call check_close(&#x27;only the first neighbour feels the boundary&#x27;, u, &amp;
+                     [1.0_dp, 0.25_dp, 0.0_dp, 0.0_dp, 0.0_dp], 1.0e-15_dp)
+    call check_done()
+end program test_smoothing_dc</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;a spike spreads symmetrically&#x27;, u, [0.0_dp, 1.0_dp, 2.0_dp, 1.0_dp, 0.0_dp], 1.0e-15_dp)</code></li><li><code>call check_close(&#x27;a linear function is unchanged&#x27;, v, [(real(i, dp), i = 1, 7)], 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;only the first neighbour feels the boundary&#x27;, u, &amp;</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_smoothing_dc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">smoothing_dc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">smooth</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'a spike spreads symmetrically'</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">smooth</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'a linear function is unchanged'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)],</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">smooth</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'only the first neighbour feels the boundary'</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_smoothing_dc</span>
+</span></code></pre><textarea class="raw" hidden>program test_smoothing_dc
+    use smoothing_dc
+    use check_mod
+    implicit none
+    real(dp) :: u(5), v(7)
+    integer :: i
+    u = [0.0_dp, 0.0_dp, 4.0_dp, 0.0_dp, 0.0_dp]
+    call smooth(u)
+    call check_close(&#x27;a spike spreads symmetrically&#x27;, u, [0.0_dp, 1.0_dp, 2.0_dp, 1.0_dp, 0.0_dp], 1.0e-15_dp)
+    v = [(real(i, dp), i = 1, 7)]
+    call smooth(v)
+    call check_close(&#x27;a linear function is unchanged&#x27;, v, [(real(i, dp), i = 1, 7)], 1.0e-14_dp)
+    u = [1.0_dp, 0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp]
+    call smooth(u)
+    call check_close(&#x27;only the first neighbour feels the boundary&#x27;, u, &amp;
+                     [1.0_dp, 0.25_dp, 0.0_dp, 0.0_dp, 0.0_dp], 1.0e-15_dp)
+    call check_done()
+end program test_smoothing_dc</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">smoothing_dc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">smooth</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">old</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="w">                                  </span><span class="c">! read only old values: iterations are independent</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="k">concurrent</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">old</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">smooth</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">smoothing_dc</span>
+</span></code></pre><textarea class="raw" hidden>module smoothing_dc
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine smooth(u)
+        real(dp), intent(inout) :: u(:)
+        real(dp) :: old(size(u))
+        integer :: i
+        old = u                                  ! read only old values: iterations are independent
+        do concurrent (i = 2:size(u) - 1)
+            u(i) = (old(i - 1) + 2.0_dp * old(i) + old(i + 1)) / 4.0_dp
+        end do
+    end subroutine smooth
+end module smoothing_dc</textarea></div><p><strong>Line by line.</strong> In the starter, iteration i reads u(i−1), which iteration i−1 has just overwritten; a spike at position 3 then smears asymmetrically to the right (the test with the spike catches this). The fix keeps a copy of the old values and reads only from it, so every iteration's inputs are fixed before the loop starts: the iterations can run in any order or all at once, which is exactly what <code>do concurrent</code> promises the compiler and what a GPU needs. The price is a temporary array; on a GPU you'd keep two arrays and swap their roles each step instead of copying.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A GPU version of a solver is slower than the CPU version, although the kernels themselves run 20× faster. What is the most likely cause?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Data movement between host and device. If arrays are copied to the GPU before each kernel and back afterwards (the default when no data region is declared, or when the CPU touches the arrays between kernels, for output or boundary conditions), the transfers over PCIe (~25 GB/s) can easily cost more than the computation saves. The fix is to create the arrays on the device once (an OpenACC/OpenMP data region spanning the time loop), move boundary conditions and diagnostics onto the GPU too, and copy results back only when needed. Profilers (Nsight Systems, rocprof) show the transfers on a timeline.</p></div></details>
+<p><strong>2.</strong> Why do MPI programs typically use non-blocking communication for halo exchanges in production, rather than <code>MPI_Sendrecv</code>?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>To overlap communication with computation. With <code>MPI_Isend</code>/<code>MPI_Irecv</code>, a rank can post its halo exchanges, update the interior points (which don't need halo data) while the messages travel, then wait for completion and update the boundary points. If the interior work takes longer than the communication, the communication cost is hidden almost entirely, which improves scaling on large core counts. Non-blocking calls also avoid ordering constraints and deadlocks when exchanging with many neighbours (e.g. 26 in 3-D).</p></div></details>
+<p><strong>3.</strong> When would you choose MPI, coarrays, OpenMP, or GPU offload for a new Fortran simulation code?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>They answer different questions and are often combined. Within one node: OpenMP for multi-core CPUs (or <code>do concurrent</code>), and GPU offload (<code>do concurrent</code>, OpenACC or OpenMP target) when the node has GPUs and the algorithm is massively data-parallel. Across nodes: MPI, the universal standard with the richest ecosystem (parallel I/O, solvers such as PETSc and Trilinos, FFT libraries), or coarrays for Fortran-only codes that value language-level expressiveness. A typical modern design: MPI between nodes (or GPUs), with each rank driving one GPU or a team of OpenMP threads, and the numerical kernels written in standard Fortran so that compilers can target several architectures.</p></div></details>
+<h2 id="module-project-the-heat-equation-with-mpi-and-on-a-gpu"><a class="anchor" href="#module-project-the-heat-equation-with-mpi-and-on-a-gpu">#</a>Module project: the heat equation with MPI and on a GPU</h2>
+<p><strong>Goal.</strong> Port Module 24's 1-D heat-equation solver to MPI: each rank owns a block of points plus two ghost cells; halos are exchanged with <code>MPI_Sendrecv</code> using <code>MPI_PROC_NULL</code> at the physical boundaries; the global error is obtained with <code>MPI_Allreduce</code>. Then show the same time step for a GPU with OpenACC.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">heat_mpi</span><span class="w">                     </span><span class="c">! mpifort -O2 heat_mpi.f90 -o heat_mpi &amp;&amp; mpirun -n 4 ./heat_mpi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">mpi_f08</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="n">t_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:),</span><span class="w"> </span><span class="n">unew</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">err_local</span><span class="p">,</span><span class="w"> </span><span class="n">err</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Init</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_rank</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Comm_size</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nprocs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                       </span><span class="c">! balanced block, 0-based ranks</span>
+</span><span class="ln"><span class="w">    </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nprocs</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">unew</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="n">MPI_PROC_NULL</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">              </span><span class="c">! no neighbour: a null process</span>
+</span><span class="ln"><span class="w">    </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="n">MPI_PROC_NULL</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nprocs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nint</span><span class="p">(</span><span class="n">t_end</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w">                                       </span><span class="c">! ghost cells at the physical ends stay 0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="c">! send my last point to the right, receive my left ghost from the left</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">MPI_Sendrecv</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">m</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                          </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_STATUS_IGNORE</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="c">! send my first point to the left, receive my right ghost from the right</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">MPI_Sendrecv</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                          </span><span class="n">u</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_STATUS_IGNORE</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unew</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">err_local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span>
+</span><span class="ln"><span class="w">        </span><span class="n">err_local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">err_local</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                               </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">))))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">MPI_Allreduce</span><span class="p">(</span><span class="n">err_local</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_MAX</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, es10.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ranks: '</span><span class="p">,</span><span class="w"> </span><span class="n">nprocs</span><span class="p">,</span><span class="w"> </span><span class="s1">', steps: '</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                                     </span><span class="s1">', max error vs exact: '</span><span class="p">,</span><span class="w"> </span><span class="n">err</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">MPI_Finalize</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">heat_mpi</span>
+</span></code></pre><textarea class="raw" hidden>program heat_mpi                     ! mpifort -O2 heat_mpi.f90 -o heat_mpi &amp;&amp; mpirun -n 4 ./heat_mpi
+    use mpi_f08
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 400
+    real(dp), parameter :: pi = acos(-1.0_dp), t_end = 0.05_dp
+    real(dp), allocatable :: u(:), unew(:)
+    real(dp) :: dx, dt, r, t, x, err_local, err
+    integer :: rank, nprocs, lo, hi, m, i, step, n_steps, left, right
+
+    call MPI_Init()
+    call MPI_Comm_rank(MPI_COMM_WORLD, rank)
+    call MPI_Comm_size(MPI_COMM_WORLD, nprocs)
+    lo = rank * n / nprocs + 1                       ! balanced block, 0-based ranks
+    hi = (rank + 1) * n / nprocs
+    m = hi - lo + 1
+    allocate (u(0:m + 1), unew(m))
+    left = merge(MPI_PROC_NULL, rank - 1, rank == 0)              ! no neighbour: a null process
+    right = merge(MPI_PROC_NULL, rank + 1, rank == nprocs - 1)
+
+    dx = 1.0_dp / (n + 1)
+    dt = 0.4_dp * dx**2
+    r = dt / dx**2
+    n_steps = nint(t_end / dt)
+    u = 0.0_dp                                       ! ghost cells at the physical ends stay 0
+    do i = 1, m
+        x = (lo + i - 1) * dx
+        u(i) = sin(pi * x) + 0.5_dp * sin(3 * pi * x)
+    end do
+
+    do step = 1, n_steps
+        ! send my last point to the right, receive my left ghost from the left
+        call MPI_Sendrecv(u(m), 1, MPI_DOUBLE_PRECISION, right, 1, &amp;
+                          u(0), 1, MPI_DOUBLE_PRECISION, left, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE)
+        ! send my first point to the left, receive my right ghost from the right
+        call MPI_Sendrecv(u(1), 1, MPI_DOUBLE_PRECISION, left, 2, &amp;
+                          u(m + 1), 1, MPI_DOUBLE_PRECISION, right, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE)
+        unew = u(1:m) + r * (u(2:m + 1) - 2.0_dp * u(1:m) + u(0:m - 1))
+        u(1:m) = unew
+    end do
+    t = n_steps * dt
+
+    err_local = 0.0_dp
+    do i = 1, m
+        x = (lo + i - 1) * dx
+        err_local = max(err_local, abs(u(i) - (exp(-pi**2 * t) * sin(pi * x) &amp;
+                                               + 0.5_dp * exp(-9 * pi**2 * t) * sin(3 * pi * x))))
+    end do
+    call MPI_Allreduce(err_local, err, 1, MPI_DOUBLE_PRECISION, MPI_MAX, MPI_COMM_WORLD)
+    if (rank == 0) print &#x27;(a, i0, a, i0, a, es10.3)&#x27;, &#x27;ranks: &#x27;, nprocs, &#x27;, steps: &#x27;, n_steps, &amp;
+                                                     &#x27;, max error vs exact: &#x27;, err
+    call MPI_Finalize()
+end program heat_mpi</textarea></div>
+<p>Compiled with <code>mpifort</code> and run with <code>mpirun -n 1</code>, <code>-n 3</code> and <code>-n 4</code>, it prints the same maximum error, 2.872 × 10⁻⁶, as the serial and coarray versions, for every number of ranks.</p>
+<p><strong>Decomposition.</strong> Exactly as in the exercise of section 25.3: rank r owns indices r·n/p + 1 to (r + 1)·n/p, stored in <code>u(1:m)</code>, with ghosts <code>u(0)</code> and <code>u(m+1)</code>.</p>
+<p><strong>Halo exchange.</strong> Each step needs two exchanges: values flowing right (my last point becomes my right neighbour's left ghost) and values flowing left. <code>MPI_Sendrecv</code> pairs every send with a receive, so the exchange can't deadlock however many ranks there are. At the physical boundaries the neighbour is <code>MPI_PROC_NULL</code>: a send to it is skipped and a receive from it returns immediately without changing the buffer, so the boundary ghosts keep their value 0 (the Dirichlet condition) with no special-case code. The tags (1 and 2) distinguish the two directions.</p>
+<p><strong>Global result.</strong> Each rank measures the error on its own points; <code>MPI_Allreduce</code> with <code>MPI_MAX</code> combines them (here only rank 0 prints, but every rank has the value, as a convergence test would need).</p>
+<p><strong>Compared with coarrays.</strong> The structure is the same as Module 24's project. MPI makes the messages explicit (<code>MPI_Sendrecv</code> both moves data and synchronises the pair), whereas coarrays express the same exchange as remote assignments plus <code>sync images</code>. MPI ranks are 0-based; images are 1-based.</p>
+<p><strong>The GPU version.</strong> On a node with a GPU, the time loop becomes:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">!$acc data copy(u) create(unew)                   ! u to the GPU once; unew only lives there</span>
+</span><span class="ln"><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!$acc parallel loop</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!$acc parallel loop</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unew</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end do</span>
+</span><span class="ln"><span class="c">!$acc end data                                     ! u copied back once, at the end</span>
+</span></code></pre><textarea class="raw" hidden>!$acc data copy(u) create(unew)                   ! u to the GPU once; unew only lives there
+do step = 1, n_steps
+    !$acc parallel loop
+    do i = 1, m
+        unew(i) = u(i) + r * (u(i + 1) - 2.0_dp * u(i) + u(i - 1))
+    end do
+    !$acc parallel loop
+    do i = 1, m
+        u(i) = unew(i)
+    end do
+end do
+!$acc end data                                     ! u copied back once, at the end</textarea></div>
+<p>The data region keeps both arrays on the GPU for all the steps, so only two transfers happen in the whole run. (For a single GPU there are no halos to exchange; with MPI and several GPUs, the ghost values are updated on the host with <code>!$acc update self(u(1:1), u(m:m))</code> before the <code>MPI_Sendrecv</code> calls and pushed back with <code>!$acc update device(u(0:0), u(m+1:m+1))</code> afterwards, or, with CUDA-aware MPI, sent directly from GPU memory using <code>!$acc host_data use_device(u)</code>.) The same loop compiled with <code>gfortran -fopenacc</code> and no GPU runs on the CPU and gives identical results, a convenient way to test directive code without a GPU.</p>
+<p><strong>Extensions.</strong> Replace the two <code>MPI_Sendrecv</code> calls with <code>MPI_Irecv</code>/<code>MPI_Isend</code>, update the interior points while the messages travel, then <code>MPI_Waitall</code> and update the two edge points; extend to 2-D with <code>MPI_Cart_create</code> and an <code>MPI_Type_vector</code> for the non-contiguous halo rows; time the code on 1–16 ranks for n = 10⁶ and plot the parallel efficiency.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="25-mpi-and-gpus">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="24-coarrays.html">← 24. Parallel Fortran with Coarrays</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
