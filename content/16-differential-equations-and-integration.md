@@ -94,6 +94,15 @@ end program convergence_order
 
 The measured orders settle at 2 and 4. At the finest grids Simpson's error reaches rounding level and the "order" becomes noise: another reason to stop refining once the error is near ε.
 
+:::quiz single
+In a convergence study, the error of a new integration method goes from 3.2 × 10⁻⁵ to 4.0 × 10⁻⁶ when the step is halved. What is its order, and what error do you expect at a quarter of the original step?
+- [ ] Order 2; about 1 × 10⁻⁶
+- [x] Order 3; about 5 × 10⁻⁷
+- [ ] Order 4; about 2.5 × 10⁻⁷
+- [ ] Order 8; about 5 × 10⁻⁷
+> The error dropped by a factor 8 = 2³, so p = 3, and the next halving should divide it by 8 again: 4.0 × 10⁻⁶ / 8 = 5 × 10⁻⁷. (A factor 8 per halving is order 3, not 8.)
+:::
+
 **Romberg integration** applies Richardson extrapolation (Module 4) to the trapezoidal rule: combining T(h) and T(h/2) as (4T(h/2) − T(h))/3 cancels the h² term (giving Simpson), and repeating the idea cancels h⁴, h⁶, …, converging extremely fast for smooth integrands.
 
 **Gauss–Legendre quadrature** chooses the nodes as well as the weights, and n points integrate polynomials up to degree 2n − 1 exactly. For smooth functions it's the most efficient rule, which is why it's used inside finite-element codes and for basis-function integrals.
