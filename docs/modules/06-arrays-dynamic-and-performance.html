@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays II: Allocatable Arrays, Array Arguments and Performance · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class="active"><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="06-arrays-dynamic-and-performance">
+  <div class="module-hero">
+    <div class="kicker">Module 06 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 10 h</span><span class="pill">2 quizzes</span><span class="pill">1 exercises</span><span class="pill">1 memory diagrams</span></div>
+    <h1>Arrays II: Allocatable Arrays, Array Arguments and Performance</h1>
+    <p class="lede">Allocatable arrays, allocate with stat and errmsg, automatic deallocation and reallocation on assignment; growing arrays with move_alloc; passing arrays to procedures as assumed-shape dummies (and why explicit-shape and assumed-size dummies belong to legacy code); automatic arrays and their stack-size risk; allocatable dummies and results and what intent(out) does to them; contiguity, array temporaries and copy-in/copy-out; do concurrent; the contiguous attribute; practical performance rules for array code. Project: a measurement analyser that reads an unknown amount of data, grows its storage, filters outliers, smooths and histograms the data.</p>
+    <div class="mod-score" data-mod="06-arrays-dynamic-and-performance"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#6-1-allocatable-arrays">6.1 Allocatable arrays</a></li><li><a href="#6-2-growing-an-array-efficiently">6.2 Growing an array efficiently</a></li><li><a href="#6-3-passing-arrays-to-procedures">6.3 Passing arrays to procedures</a></li><li><a href="#6-4-automatic-arrays-and-allocatable-arguments">6.4 Automatic arrays and allocatable arguments</a></li><li><a href="#6-5-contiguity-temporaries-and-copy-incopy-out">6.5 Contiguity, temporaries and copy-in/copy-out</a></li><li><a href="#6-6-do-concurrent">6.6 do concurrent</a></li><li><a href="#6-7-performance-rules-for-array-code">6.7 Performance rules for array code</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-measurement-analyser">Module project: a measurement analyser</a></li></ol></details>
+  <p>Real data rarely has a size known when you write the program: the number of atoms comes from an input file, the grid size from a command-line option, the number of measurements from a sensor log. Module 5's arrays had fixed sizes. This module adds <strong>allocatable arrays</strong>, whose size is set at run time and which Fortran frees for you automatically, and shows how to pass arrays of any size to procedures safely and efficiently.</p>
+<h2 id="6-1-allocatable-arrays"><a class="anchor" href="#6-1-allocatable-arrays">#</a>6.1 Allocatable arrays</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">allocatable_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:),</span><span class="w"> </span><span class="n">grid</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span><span class="w">      </span><span class="c">! the rank is fixed; the extents are not</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w">                                </span><span class="c">! now x has 8 elements</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'size(x) = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="s1">', allocated: '</span><span class="p">,</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">grid</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nb">stat</span><span class="o">=</span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="n">errmsg</span><span class="o">=</span><span class="n">msg</span><span class="p">)</span><span class="w">   </span><span class="c">! any bounds; check for failure</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ierr</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop </span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2i3, a, 2i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'grid lbound'</span><span class="p">,</span><span class="w"> </span><span class="nb">lbound</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span><span class="w"> </span><span class="s1">', ubound'</span><span class="p">,</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">                                 </span><span class="c">! free it (optional: see below)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after deallocate, allocated(x) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">]</span><span class="w">                   </span><span class="c">! assignment to an unallocated array allocates it</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after assignment, size(x) = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">]</span><span class="w">                        </span><span class="c">! and reallocates when the shape changes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f5.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'appended: '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">allocatable_demo</span>
+</span></code></pre><textarea class="raw" hidden>program allocatable_demo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), allocatable :: x(:), grid(:, :)      ! the rank is fixed; the extents are not
+    integer :: n, i, ierr
+    character(len=200) :: msg
+
+    n = 8
+    allocate (x(n))                                ! now x has 8 elements
+    x = [(real(i, dp)**2, i = 1, n)]
+    print &#x27;(a, i0, a, l1)&#x27;, &#x27;size(x) = &#x27;, size(x), &#x27;, allocated: &#x27;, allocated(x)
+
+    allocate (grid(0:n, -2:2), stat=ierr, errmsg=msg)   ! any bounds; check for failure
+    if (ierr /= 0) error stop trim(msg)
+    grid = 0.0_dp
+    print &#x27;(a, 2i3, a, 2i3)&#x27;, &#x27;grid lbound&#x27;, lbound(grid), &#x27;, ubound&#x27;, ubound(grid)
+
+    deallocate (x)                                 ! free it (optional: see below)
+    print &#x27;(a, l1)&#x27;, &#x27;after deallocate, allocated(x) = &#x27;, allocated(x)
+
+    x = [1.0_dp, 2.0_dp, 3.0_dp]                   ! assignment to an unallocated array allocates it
+    print &#x27;(a, i0)&#x27;, &#x27;after assignment, size(x) = &#x27;, size(x)
+    x = [x, 4.0_dp, 5.0_dp]                        ! and reallocates when the shape changes
+    print &#x27;(a, 5f5.1)&#x27;, &#x27;appended: &#x27;, x
+end program allocatable_demo</textarea></div>
+<p>Key facts:</p>
+<ul>
+<li>Declare <code>allocatable</code> with deferred extents <code>(:)</code>, <code>(:, :)</code>, …; <code>allocate</code> gives the size and bounds.</li>
+<li><code>allocated(x)</code> tells whether it currently has storage. Using an unallocated array is an error, caught by <code>-fcheck=all</code>.</li>
+<li>Allocating an array that's already allocated is an error; deallocate it first, or use assignment.</li>
+<li><strong>Reallocation on assignment</strong> (Fortran 2003): assigning an array of a different shape to an allocatable variable reallocates it to match. This makes <code>x = [x, new]</code> an easy (but O(n) per call) way to append.</li>
+<li><strong>Automatic deallocation</strong>: a local allocatable array is freed when the procedure returns. There's no <code>free</code> to forget, and no memory leak, unlike pointers in C or Fortran's own <code>pointer</code> arrays (Module 11).</li>
+<li>With <code>stat=</code>, a failed <code>allocate</code> (out of memory) returns a non-zero code instead of stopping the program, and <code>errmsg=</code> gets a description.</li>
+</ul>
+<div class="memviz" data-title="Allocatable arrays live on the heap; the variable holds a descriptor"><script type="application/json">{"code": ["real(dp), allocatable :: x(:), tmp(:)", "allocate (x(3)); x = [1, 2, 3]", "allocate (tmp(6)); tmp(1:3) = x", "call move_alloc(tmp, x)"], "steps": [{"line": 1, "caption": "Declared but not allocated: no storage yet", "stack": [{"name": "main", "vars": [{"name": "x", "type": "real(dp)(:)", "changed": true, "null": true, "ptr": true}, {"name": "tmp", "type": "real(dp)(:)", "changed": true, "null": true, "ptr": true}]}], "heap": [], "static": []}, {"line": 2, "caption": "allocate(x(3)) creates 3 elements on the heap", "stack": [{"name": "main", "vars": [{"name": "x", "type": "real(dp)(:)", "changed": true, "to": "#a1", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real(dp)(:)", "null": true, "ptr": true}]}], "heap": [{"name": "#a1", "type": "real(dp)(3)", "changed": true, "items": [{"v": "1"}, {"v": "2"}, {"v": "3"}]}], "static": []}, {"line": 3, "caption": "A bigger array, with the old values copied in", "stack": [{"name": "main", "vars": [{"name": "x", "type": "real(dp)(:)", "to": "#a1", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real(dp)(:)", "changed": true, "to": "#a2", "dangling": false, "ptr": true}]}], "heap": [{"name": "#a1", "type": "real(dp)(3)", "items": [{"v": "1"}, {"v": "2"}, {"v": "3"}]}, {"name": "#a2", "type": "real(dp)(6)", "changed": true, "items": [{"v": "1"}, {"v": "2"}, {"v": "3"}, {"v": "?"}, {"v": "?"}, {"v": "?"}]}], "static": []}, {"line": 4, "caption": "move_alloc: x's old storage is freed, x takes over tmp's storage, tmp becomes unallocated. Nothing is copied.", "stack": [{"name": "main", "vars": [{"name": "x", "type": "real(dp)(:)", "changed": true, "to": "#a2", "dangling": false, "ptr": true}, {"name": "tmp", "type": "real(dp)(:)", "changed": true, "null": true, "ptr": true}]}], "heap": [{"name": "#a1", "type": "real(dp)(3)", "freed": true, "items": [{"v": "1"}, {"v": "2"}, {"v": "3"}]}, {"name": "#a2", "type": "real(dp)(6)", "items": [{"v": "1"}, {"v": "2"}, {"v": "3"}, {"v": "?"}, {"v": "?"}, {"v": "?"}]}], "static": []}]}</script><div class="memviz-loading muted">Loading memory diagram…</div></div>
+<h2 id="6-2-growing-an-array-efficiently"><a class="anchor" href="#6-2-growing-an-array-efficiently">#</a>6.2 Growing an array efficiently</h2>
+<p><code>x = [x, value]</code> copies the whole array on every append: appending n items costs O(n²). For many appends, grow the <strong>capacity</strong> geometrically (double it) and track the number of used elements separately. <code>move_alloc(from, to)</code> transfers storage from one allocatable to another without copying:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">growable</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">push</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buffer</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w">                </span><span class="c">! number of elements in use</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">buffer</span><span class="p">))</span><span class="w"> </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">buffer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">buffer</span><span class="p">))</span><span class="w"> </span><span class="k">then</span><span class="w">                 </span><span class="c">! full: double the capacity</span>
+</span><span class="ln"><span class="w">            </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">buffer</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">tmp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">)</span><span class="w">            </span><span class="c">! buffer now owns the bigger storage</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">buffer</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">push</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">growable</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">grow_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">growable</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">data</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">capacity_changes</span><span class="p">,</span><span class="w"> </span><span class="n">last_capacity</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">capacity_changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">last_capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">push</span><span class="p">(</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">last_capacity</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">capacity_changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capacity_changes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">last_capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'stored '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">' values in a buffer of '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">' after '</span><span class="p">,</span><span class="w"> </span><span class="n">capacity_changes</span><span class="p">,</span><span class="w"> </span><span class="s1">' allocations'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean = '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="k">data</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">grow_demo</span>
+</span></code></pre><textarea class="raw" hidden>module growable
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine push(buffer, n, value)
+        real(dp), allocatable, intent(inout) :: buffer(:)
+        integer, intent(inout) :: n                ! number of elements in use
+        real(dp), intent(in) :: value
+        real(dp), allocatable :: tmp(:)
+        if (.not. allocated(buffer)) allocate (buffer(4))
+        if (n == size(buffer)) then                 ! full: double the capacity
+            allocate (tmp(2 * size(buffer)))
+            tmp(1:n) = buffer(1:n)
+            call move_alloc(tmp, buffer)            ! buffer now owns the bigger storage
+        end if
+        n = n + 1
+        buffer(n) = value
+    end subroutine push
+end module growable
+
+program grow_demo
+    use growable
+    implicit none
+    real(dp), allocatable :: data(:)
+    integer :: n, i, capacity_changes, last_capacity
+    n = 0
+    capacity_changes = 0
+    last_capacity = 0
+    do i = 1, 1000000
+        call push(data, n, sqrt(real(i, dp)))
+        if (size(data) /= last_capacity) then
+            capacity_changes = capacity_changes + 1
+            last_capacity = size(data)
+        end if
+    end do
+    print &#x27;(a, i0, a, i0, a, i0, a)&#x27;, &#x27;stored &#x27;, n, &#x27; values in a buffer of &#x27;, size(data), &amp;
+          &#x27; after &#x27;, capacity_changes, &#x27; allocations&#x27;
+    print &#x27;(a, f0.4)&#x27;, &#x27;mean = &#x27;, sum(data(1:n)) / n
+end program grow_demo</textarea></div>
+<p>A million appends need only 19 allocations, and each element is copied about twice on average: amortised O(1) per append, the same strategy as C++'s <code>std::vector</code> and Python's <code>list</code>.</p>
+<h2 id="6-3-passing-arrays-to-procedures"><a class="anchor" href="#6-3-passing-arrays-to-procedures">#</a>6.3 Passing arrays to procedures</h2>
+<p>Declare array dummy arguments as <strong>assumed-shape</strong>, <code>x(:)</code>, <code>a(:, :)</code>: the procedure receives the array's shape along with the data, so <code>size</code>, <code>shape</code>, <code>lbound</code> and whole-array operations all work:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">linalg_basics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">norm2_of_rows</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">norms</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span><span class="w">                 </span><span class="c">! assumed shape: any m x n matrix</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">norms</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w">                   </span><span class="c">! automatic result sized from the argument</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">norms</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">norm2</span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">:))</span><span class="w">                   </span><span class="c">! norm2: Euclidean norm intrinsic (F2008)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">norm2_of_rows</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">normalise_columns</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">norm2</span><span class="p">(</span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">normalise_columns</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">show_bounds</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  inside the procedure: lbound '</span><span class="p">,</span><span class="w"> </span><span class="nb">lbound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s1">', ubound '</span><span class="p">,</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">show_bounds</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">linalg_basics</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">pass_arrays</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">linalg_basics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">shifted</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row norms: '</span><span class="p">,</span><span class="w"> </span><span class="n">norm2_of_rows</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">normalise_columns</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'normalised columns (memory order): '</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row norms of a section m(:, 2:3): '</span><span class="p">,</span><span class="w"> </span><span class="n">norm2_of_rows</span><span class="p">(</span><span class="n">m</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">shifted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'an array declared (0:4) passed as assumed shape:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">show_bounds</span><span class="p">(</span><span class="n">shifted</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">pass_arrays</span>
+</span></code></pre><textarea class="raw" hidden>module linalg_basics
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function norm2_of_rows(a) result(norms)
+        real(dp), intent(in) :: a(:, :)                 ! assumed shape: any m x n matrix
+        real(dp) :: norms(size(a, 1))                   ! automatic result sized from the argument
+        integer :: i
+        do i = 1, size(a, 1)
+            norms(i) = norm2(a(i, :))                   ! norm2: Euclidean norm intrinsic (F2008)
+        end do
+    end function norm2_of_rows
+
+    subroutine normalise_columns(a)
+        real(dp), intent(inout) :: a(:, :)
+        integer :: j
+        do j = 1, size(a, 2)
+            a(:, j) = a(:, j) / norm2(a(:, j))
+        end do
+    end subroutine normalise_columns
+
+    subroutine show_bounds(v)
+        real(dp), intent(in) :: v(:)
+        print &#x27;(a, i0, a, i0)&#x27;, &#x27;  inside the procedure: lbound &#x27;, lbound(v, 1), &#x27;, ubound &#x27;, ubound(v, 1)
+    end subroutine show_bounds
+end module linalg_basics
+
+program pass_arrays
+    use linalg_basics
+    implicit none
+    real(dp) :: m(2, 3), shifted(0:4)
+    m = reshape([3.0_dp, 0.0_dp, 4.0_dp, 1.0_dp, 0.0_dp, 2.0_dp], [2, 3])
+    print &#x27;(a, 2f8.4)&#x27;, &#x27;row norms: &#x27;, norm2_of_rows(m)
+    call normalise_columns(m)
+    print &#x27;(a, 6f8.4)&#x27;, &#x27;normalised columns (memory order): &#x27;, m
+    print &#x27;(a, 3f8.4)&#x27;, &#x27;row norms of a section m(:, 2:3): &#x27;, norm2_of_rows(m(:, 2:3))
+    shifted = 1.0_dp
+    print &#x27;(a)&#x27;, &#x27;an array declared (0:4) passed as assumed shape:&#x27;
+    call show_bounds(shifted)
+end program pass_arrays</textarea></div>
+<p>Note the last line: an assumed-shape dummy <strong>starts at index 1</strong> inside the procedure, whatever the actual argument's bounds. (Declare the dummy <code>v(0:)</code> to keep a lower bound of 0.)</p>
+<p><strong>Legacy forms</strong> you will meet in old code:</p>
+<ul>
+<li><strong>explicit shape</strong>: <code>subroutine s(n, x)</code> with <code>real :: x(n)</code>: the size is passed separately and trusted. Still common, and needed for C interoperability and when the dummy should be a different shape from the actual (e.g. treating a 2-D array as 1-D).</li>
+<li><strong>assumed size</strong>: <code>real :: x(*)</code>: the procedure doesn't know the size at all; whole-array operations and bounds checking are impossible. Avoid in new code.</li>
+</ul>
+<p>Assumed-shape dummies require an explicit interface, yet another reason to put procedures in modules.</p>
+<div class="quiz" data-qid="06-arrays-dynamic-and-performance-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Inside <code>subroutine s(v)</code> with <code>real, intent(in) :: v(:)</code>, called as <code>call s(w(10:20))</code>, what are <code>lbound(v,1)</code> and <code>ubound(v,1)</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-arrays-dynamic-and-performance-q1"><span class="opt-text">10 and 20</span></label><label class="opt" data-correct="1"><input type="radio" name="06-arrays-dynamic-and-performance-q1"><span class="opt-text">1 and 11</span></label><label class="opt" data-correct="0"><input type="radio" name="06-arrays-dynamic-and-performance-q1"><span class="opt-text">0 and 10</span></label><label class="opt" data-correct="0"><input type="radio" name="06-arrays-dynamic-and-performance-q1"><span class="opt-text">They're unknown inside the procedure</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>An assumed-shape dummy has lower bound 1 by default (or the lower bound you declare, like <code>v(0:)</code>), and its extent comes from the actual argument: 11 elements.</p></div></div>
+<h2 id="6-4-automatic-arrays-and-allocatable-arguments"><a class="anchor" href="#6-4-automatic-arrays-and-allocatable-arguments">#</a>6.4 Automatic arrays and allocatable arguments</h2>
+<p>An <strong>automatic array</strong> is a local array whose size depends on arguments: <code>real(dp) :: work(size(x))</code>. It's created on entry and destroyed on return, which is convenient but, with most compilers, places it on the <strong>stack</strong>, which is typically limited to 8 MB. A large automatic array then crashes the program with a segmentation fault. Use a local <code>allocatable</code> for anything large (it goes on the heap and is still freed automatically), or raise the limit (<code>ulimit -s unlimited</code>; gfortran's <code>-fstack-arrays</code> moves even more onto the stack, <code>-fmax-stack-var-size</code> controls it).</p>
+<p><strong>Allocatable dummy arguments</strong> let a procedure allocate, resize or deallocate the caller's array. With <code>intent(out)</code>, the actual argument is <strong>deallocated on entry</strong>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">readers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">make_table</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">table</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">table</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span><span class="w">    </span><span class="c">! deallocated on entry, then allocated here</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">table</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">table</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">make_table</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">evens</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w">                              </span><span class="c">! an allocatable function result</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">evens</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">readers</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">allocatable_args</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">readers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">make_table</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shape after make_table(3): '</span><span class="p">,</span><span class="w"> </span><span class="nb">shape</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">make_table</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w">                    </span><span class="c">! fine: intent(out) deallocated the old 3x2 table</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shape after make_table(5): '</span><span class="p">,</span><span class="w"> </span><span class="nb">shape</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evens</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'evens(6) = '</span><span class="p">,</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">allocatable_args</span>
+</span></code></pre><textarea class="raw" hidden>module readers
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine make_table(n, table)
+        integer, intent(in) :: n
+        real(dp), allocatable, intent(out) :: table(:, :)    ! deallocated on entry, then allocated here
+        integer :: i
+        allocate (table(n, 2))
+        table(:, 1) = [(real(i, dp), i = 1, n)]
+        table(:, 2) = table(:, 1)**2
+    end subroutine make_table
+
+    function evens(k) result(e)                              ! an allocatable function result
+        integer, intent(in) :: k
+        integer, allocatable :: e(:)
+        integer :: i
+        e = [(2 * i, i = 1, k)]
+    end function evens
+end module readers
+
+program allocatable_args
+    use readers
+    implicit none
+    real(dp), allocatable :: t(:, :)
+    integer, allocatable :: e(:)
+    call make_table(3, t)
+    print &#x27;(a, 2i3)&#x27;, &#x27;shape after make_table(3): &#x27;, shape(t)
+    call make_table(5, t)                    ! fine: intent(out) deallocated the old 3x2 table
+    print &#x27;(a, 2i3)&#x27;, &#x27;shape after make_table(5): &#x27;, shape(t)
+    e = evens(6)
+    print &#x27;(a, 6i3)&#x27;, &#x27;evens(6) = &#x27;, e
+end program allocatable_args</textarea></div>
+<h2 id="6-5-contiguity-temporaries-and-copy-incopy-out"><a class="anchor" href="#6-5-contiguity-temporaries-and-copy-incopy-out">#</a>6.5 Contiguity, temporaries and copy-in/copy-out</h2>
+<p>An array section with a stride, such as <code>a(1, :)</code> (a row of a column-major matrix) or <code>v(::2)</code>, is <strong>not contiguous</strong> in memory. When such a section is passed to a procedure that needs contiguous data (an explicit-shape or assumed-size dummy, or a C function), the compiler creates a <strong>temporary copy</strong>: it copies the elements in, calls the procedure, and copies them back out. This is correct, but for large arrays in hot loops it can cost more than the computation. gfortran reports where it does this:</p>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags="temps"><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose · -Warray-temporaries</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">work</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">scale_old_style</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w">          </span><span class="c">! explicit-shape dummy: must be contiguous</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">scale_old_style</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">work</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">temporaries</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">work</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">scale_old_style</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">:))</span><span class="w">          </span><span class="c">! row 2: stride 4 in memory -&gt; copy-in/copy-out</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(4f5.1)'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">temporaries</span>
+</span></code></pre><textarea class="raw" hidden>module work
+    implicit none
+contains
+    subroutine scale_old_style(n, x)          ! explicit-shape dummy: must be contiguous
+        integer, intent(in) :: n
+        real, intent(inout) :: x(n)
+        x = 2.0 * x
+    end subroutine scale_old_style
+end module work
+
+program temporaries
+    use work
+    implicit none
+    real :: a(4, 3)
+    a = 1.0
+    call scale_old_style(3, a(2, :))          ! row 2: stride 4 in memory -&gt; copy-in/copy-out
+    print &#x27;(4f5.1)&#x27;, a
+end program temporaries</textarea></div>
+<p>This example is compiled with the extra flag <code>-Warray-temporaries</code>, which makes gfortran print "Creating array temporary" wherever it copies; add the flag yourself when tuning performance. Assumed-shape dummies (<code>x(:)</code>) accept strided sections without copying. The <code>contiguous</code> attribute on an assumed-shape dummy promises contiguous data, which lets the compiler vectorise more easily, at the price of a copy when a caller passes a strided section.</p>
+<div class="quiz" data-qid="06-arrays-dynamic-and-performance-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these actual arguments are contiguous in memory, for <code>real :: a(100, 100)</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(:, 5)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(5, :)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(:, 3:7)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(1:50, 3:7)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Whole columns are contiguous, so a set of complete adjacent columns is too. A row has a stride of 100, and a block of partial columns has gaps between the columns.</p></div></div>
+<h2 id="6-6-do-concurrent"><a class="anchor" href="#6-6-do-concurrent">#</a>6.6 do concurrent</h2>
+<p><code>do concurrent</code> tells the compiler that the iterations are <strong>independent</strong>: they may run in any order, in parallel or vectorised. It's a promise you make, not something the compiler verifies in general:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">concurrent_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">u_new</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w">                                    </span><span class="c">! hot top boundary</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! one Jacobi relaxation sweep for Laplace's equation: every point uses only OLD values</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="k">concurrent</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u_new</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u_new</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'first interior row after one sweep (first 3 values): '</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.3, a, f0.6)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'h = '</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">', sum of interior values = '</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">concurrent_demo</span>
+</span></code></pre><textarea class="raw" hidden>program concurrent_demo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 400
+    real(dp) :: u(0:n+1, 0:n+1), u_new(n, n), h
+    integer :: i, j
+
+    h = 1.0_dp / (n + 1)
+    u = 0.0_dp
+    u(0, :) = 1.0_dp                                    ! hot top boundary
+
+    ! one Jacobi relaxation sweep for Laplace&#x27;s equation: every point uses only OLD values
+    do concurrent (j = 1:n, i = 1:n)
+        u_new(i, j) = 0.25_dp * (u(i-1, j) + u(i+1, j) + u(i, j-1) + u(i, j+1))
+    end do
+    u(1:n, 1:n) = u_new
+    print &#x27;(a, 3f8.4)&#x27;, &#x27;first interior row after one sweep (first 3 values): &#x27;, u(1, 1:3)
+    print &#x27;(a, es10.3, a, f0.6)&#x27;, &#x27;h = &#x27;, h, &#x27;, sum of interior values = &#x27;, sum(u(1:n, 1:n))
+end program concurrent_demo</textarea></div>
+<p>Rules: no iteration may read a variable another iteration writes, no <code>exit</code>, and only <code>pure</code> procedures can be called inside. Fortran 2018 adds locality specifiers (<code>local(tmp)</code>, <code>shared(u)</code>, <code>default(none)</code>) and Fortran 2023 adds <code>reduce(+: s)</code>. With <code>-ftree-parallelize-loops=N</code> (gfortran) or <code>-stdpar=gpu</code> (NVIDIA nvfortran), <code>do concurrent</code> loops can run on several cores or on a GPU without any directives (Module 25).</p>
+<div class="exercise" data-eid="06-arrays-dynamic-and-performance-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Standardise the columns of a data matrix</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>preprocess</code>, write <code>subroutine standardise(x, mean, std)</code> where <code>x(:, :)</code> is <code>intent(inout)</code> with one <strong>sample per row</strong> and one <strong>variable per column</strong>. It must return, in <strong>allocatable</strong> <code>intent(out)</code> arrays <code>mean(:)</code> and <code>std(:)</code> (one entry per column), the column means and sample standard deviations (divide by <code>n − 1</code>), and overwrite each column of <code>x</code> with <code>(x − mean)/std</code>. Columns with <code>std = 0</code> should just be centred (subtract the mean). Use whole-array/column operations.</p></div><textarea class="ex-starter" hidden>module preprocess
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine standardise(x, mean, std)
+        real(dp), intent(inout) :: x(:, :)
+        real(dp), allocatable, intent(out) :: mean(:), std(:)
+        allocate (mean(size(x, 2)), std(size(x, 2)))
+        mean = 0.0_dp
+        std = 1.0_dp
+    end subroutine standardise
+end module preprocess</textarea><textarea class="ex-tests" hidden>program test_preprocess
+    use preprocess
+    use check_mod
+    implicit none
+    real(dp) :: x(4, 3)
+    real(dp), allocatable :: m(:), s(:)
+    x(:, 1) = [1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp]
+    x(:, 2) = [10.0_dp, 10.0_dp, 10.0_dp, 10.0_dp]          ! constant column
+    x(:, 3) = [2.0_dp, 4.0_dp, 4.0_dp, 6.0_dp]
+    call standardise(x, m, s)
+    call check_close(&#x27;means&#x27;, m, [2.5_dp, 10.0_dp, 4.0_dp], 1.0e-12_dp)
+    call check_close(&#x27;std devs&#x27;, s, [sqrt(5.0_dp / 3.0_dp), 0.0_dp, sqrt(8.0_dp / 3.0_dp)], 1.0e-12_dp)
+    call check_close(&#x27;column means are now 0&#x27;, sum(x, dim=1), [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call check_close(&#x27;column 1 has unit sample variance&#x27;, sum(x(:, 1)**2) / 3.0_dp, 1.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;constant column centred, not divided&#x27;, x(:, 2), [0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call standardise(x, m, s)                                 ! second call: intent(out) frees old arrays
+    call check_close(&#x27;already standardised: mean 0&#x27;, m(1), 0.0_dp, 1.0e-12_dp)
+    call check_done()
+end program test_preprocess</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;means&#x27;, m, [2.5_dp, 10.0_dp, 4.0_dp], 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;std devs&#x27;, s, [sqrt(5.0_dp / 3.0_dp), 0.0_dp, sqrt(8.0_dp / 3.0_dp)], 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;column means are now 0&#x27;, sum(x, dim=1), [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;column 1 has unit sample variance&#x27;, sum(x(:, 1)**2) / 3.0_dp, 1.0_dp, 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;constant column centred, not divided&#x27;, x(:, 2), [0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;already standardised: mean 0&#x27;, m(1), 0.0_dp, 1.0e-12_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_preprocess</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">preprocess</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">(:),</span><span class="w"> </span><span class="n">s</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">]</span><span class="w">          </span><span class="c">! constant column</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">standardise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'means'</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">2.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'std devs'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">5.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">8.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">)],</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'column means are now 0'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'column 1 has unit sample variance'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'constant column centred, not divided'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">standardise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w">                                 </span><span class="c">! second call: intent(out) frees old arrays</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'already standardised: mean 0'</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_preprocess</span>
+</span></code></pre><textarea class="raw" hidden>program test_preprocess
+    use preprocess
+    use check_mod
+    implicit none
+    real(dp) :: x(4, 3)
+    real(dp), allocatable :: m(:), s(:)
+    x(:, 1) = [1.0_dp, 2.0_dp, 3.0_dp, 4.0_dp]
+    x(:, 2) = [10.0_dp, 10.0_dp, 10.0_dp, 10.0_dp]          ! constant column
+    x(:, 3) = [2.0_dp, 4.0_dp, 4.0_dp, 6.0_dp]
+    call standardise(x, m, s)
+    call check_close(&#x27;means&#x27;, m, [2.5_dp, 10.0_dp, 4.0_dp], 1.0e-12_dp)
+    call check_close(&#x27;std devs&#x27;, s, [sqrt(5.0_dp / 3.0_dp), 0.0_dp, sqrt(8.0_dp / 3.0_dp)], 1.0e-12_dp)
+    call check_close(&#x27;column means are now 0&#x27;, sum(x, dim=1), [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call check_close(&#x27;column 1 has unit sample variance&#x27;, sum(x(:, 1)**2) / 3.0_dp, 1.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;constant column centred, not divided&#x27;, x(:, 2), [0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp], 1.0e-12_dp)
+    call standardise(x, m, s)                                 ! second call: intent(out) frees old arrays
+    call check_close(&#x27;already standardised: mean 0&#x27;, m(1), 0.0_dp, 1.0e-12_dp)
+    call check_done()
+end program test_preprocess</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">preprocess</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">standardise</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mean</span><span class="p">(:),</span><span class="w"> </span><span class="n">std</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="w">                       </span><span class="c">! allocated on assignment</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">std</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">std</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">standardise</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">preprocess</span>
+</span></code></pre><textarea class="raw" hidden>module preprocess
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine standardise(x, mean, std)
+        real(dp), intent(inout) :: x(:, :)
+        real(dp), allocatable, intent(out) :: mean(:), std(:)
+        integer :: n, j
+        n = size(x, 1)
+        mean = sum(x, dim=1) / n                       ! allocated on assignment
+        allocate (std(size(x, 2)))
+        do j = 1, size(x, 2)
+            x(:, j) = x(:, j) - mean(j)
+            std(j) = sqrt(sum(x(:, j)**2) / (n - 1))
+            if (std(j) &gt; 0.0_dp) x(:, j) = x(:, j) / std(j)
+        end do
+    end subroutine standardise
+end module preprocess</textarea></div><p><strong>Line by line.</strong> <code>sum(x, dim=1)</code> gives all column sums at once; assigning to the unallocated <code>mean</code> allocates it with the right size. Each column <code>x(:, j)</code> is contiguous (column-major!), so these operations stream through memory. Centring first and then computing the standard deviation from the centred values is the numerically stable "two-pass" algorithm; the one-pass formula <code>Σx²/n − mean²</code> suffers cancellation when the mean is large compared with the spread. Because <code>mean</code> and <code>std</code> are <code>allocatable, intent(out)</code>, the second call starts with them deallocated, so re-allocating them is legal.</p></div></details></div>
+<h2 id="6-7-performance-rules-for-array-code"><a class="anchor" href="#6-7-performance-rules-for-array-code">#</a>6.7 Performance rules for array code</h2>
+<ol>
+<li><strong>Traverse in memory order</strong>: first index innermost. Prefer whole-array operations and intrinsics, which do it for you.</li>
+<li><strong>Avoid allocating in inner loops</strong>: allocate work arrays once, outside the hot loop, and reuse them.</li>
+<li><strong>Watch for hidden temporaries</strong>: strided sections passed to explicit-shape dummies, overlapping array assignments the compiler can't prove safe, and array expressions in function arguments. Compile with <code>-Warray-temporaries</code> when tuning.</li>
+<li><strong>Use <code>real(dp)</code> arrays, not arrays of derived types, in hot numerical loops</strong> (structure of arrays rather than array of structures, Module 22).</li>
+<li><strong>Let the compiler vectorise</strong>: <code>-O2</code>/<code>-O3</code> with <code>-march=native</code>, simple loop bodies, <code>contiguous</code> data, no I/O or procedure calls with side effects inside the loop.</li>
+<li><strong>Measure</strong>: <code>system_clock</code> for wall time, profilers for detail (Module 22). Intuition about performance is wrong surprisingly often.</li>
+</ol>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A subroutine declares <code>real(dp) :: work(n, n)</code> with <code>n</code> an argument. It works for <code>n = 500</code> but crashes with a segmentation fault for <code>n = 2000</code>. Why, and what's the fix?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>work</code> is an automatic array, usually placed on the stack; 2000² × 8 bytes = 32 MB exceeds the default stack limit (often 8 MB), so the program crashes on entry, before any of its code runs. Fix: <code>real(dp), allocatable :: work(:, :)</code> plus <code>allocate (work(n, n))</code>: heap storage, still freed automatically on return. (Raising the stack limit with <code>ulimit -s</code> also works, but it depends on the environment and on every thread's stack size in OpenMP.)</p></div></details>
+<p><strong>2.</strong> Why is appending with <code>x = [x, v]</code> in a loop of 10⁶ iterations slow, and how does the doubling strategy fix it?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Each assignment allocates a new array one element longer and copies all existing elements: Σk ≈ n²/2 = 5×10¹¹ copies for n = 10⁶. Doubling the capacity when full means reallocations happen only at sizes 4, 8, 16, …, and the total copying is 4 + 8 + … + n &lt; 2n: amortised O(1) per append. <code>move_alloc</code> makes each reallocation copy the data only once.</p></div></details>
+<p><strong>3.</strong> What's the difference between an allocatable array and a pointer array (<code>real, pointer :: p(:)</code>) as far as memory leaks are concerned?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>An allocatable array has a single owner: it's deallocated automatically when it goes out of scope, when it's reallocated by assignment, or when it's an <code>intent(out)</code> dummy; it can never leak or dangle. A pointer can be associated with storage that several pointers share, so Fortran can't know when the memory is no longer needed: you must <code>deallocate</code> it explicitly, forgetting leaks memory, and deallocating while another pointer still refers to it leaves that pointer dangling. Use allocatables for data; use pointers only when you need aliasing or linked structures (Module 11).</p></div></details>
+<h2 id="module-project-a-measurement-analyser"><a class="anchor" href="#module-project-a-measurement-analyser">#</a>Module project: a measurement analyser</h2>
+<p><strong>Goal.</strong> Write a program that reads an unknown number of measurements from standard input (one value per line, ending at end of file) into a growable allocatable array, and then:</p>
+<ul>
+<li>reports count, mean, standard deviation, median, minimum and maximum;</li>
+<li>removes outliers more than 3 standard deviations from the mean with <code>pack</code>;</li>
+<li>smooths the cleaned series with a centred moving average using sections;</li>
+<li>prints a text histogram with 10 bins.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">analysis</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">read_series</span><span class="p">,</span><span class="w"> </span><span class="n">mean_std</span><span class="p">,</span><span class="w"> </span><span class="n">median</span><span class="p">,</span><span class="w"> </span><span class="n">moving_average</span><span class="p">,</span><span class="w"> </span><span class="n">histogram</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">read_series</span><span class="p">(</span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">values</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span>
+</span><span class="ln"><span class="k">            read</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span><span class="w">                      </span><span class="c">! end of file (or unreadable line): stop</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">values</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                allocate</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">values</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">                </span><span class="n">tmp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">values</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">values</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">values</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w">                        </span><span class="c">! trim the spare capacity (reallocates)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">read_series</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure subroutine </span><span class="n">mean_std</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">std</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">mean_std</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">med</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">med</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                                  </span><span class="c">! insertion sort: fine for modest n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">                </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            </span><span class="n">s</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">med</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">med</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">median</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">moving_average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">half_width</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">half_width</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">half_width</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">half_width</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">     </span><span class="c">! a section: the window around i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">moving_average</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">histogram</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">nbins</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nbins</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">nbins</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">width</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">minval</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">maxval</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nbins</span>
+</span><span class="ln"><span class="w">        </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">nbins</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">int</span><span class="p">((</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">width</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">counts</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        do </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nbins</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(f9.3, a, f9.3, a, i4, 1x, a)'</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="s1">' to '</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="s1">' |'</span><span class="p">,</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                  </span><span class="nb">repeat</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span><span class="w"> </span><span class="nb">nint</span><span class="p">(</span><span class="mi">5</span><span class="mf">0.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="n">counts</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">histogram</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">analysis</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">measurement_analyser</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">analysis</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">raw</span><span class="p">(:),</span><span class="w"> </span><span class="n">clean</span><span class="p">(:),</span><span class="w"> </span><span class="n">smooth</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">read_series</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'need at least 3 measurements'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">mean_std</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'measurements: '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'median = '</span><span class="p">,</span><span class="w"> </span><span class="n">median</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span><span class="w"> </span><span class="s1">', min = '</span><span class="p">,</span><span class="w"> </span><span class="nb">minval</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span><span class="w"> </span><span class="s1">', max = '</span><span class="p">,</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">clean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pack</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'removed '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">clean</span><span class="p">),</span><span class="w"> </span><span class="s1">' outlier(s) beyond 3 standard deviations'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">mean_std</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cleaned: mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">smooth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">moving_average</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'first 8 values, cleaned and smoothed (window of 5):'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(8f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">clean</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="nb">min</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">clean</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(8f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">smooth</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="nb">min</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">smooth</span><span class="p">)))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'histogram of the cleaned data:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">histogram</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">measurement_analyser</span>
+</span></code></pre><textarea class="raw" hidden>module analysis
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, read_series, mean_std, median, moving_average, histogram
+
+contains
+
+    subroutine read_series(values, n)
+        real(dp), allocatable, intent(out) :: values(:)
+        integer, intent(out) :: n
+        real(dp), allocatable :: tmp(:)
+        real(dp) :: v
+        integer :: ios
+        allocate (values(16))
+        n = 0
+        do
+            read (*, *, iostat=ios) v
+            if (ios /= 0) exit                      ! end of file (or unreadable line): stop
+            if (n == size(values)) then
+                allocate (tmp(2 * size(values)))
+                tmp(1:n) = values(1:n)
+                call move_alloc(tmp, values)
+            end if
+            n = n + 1
+            values(n) = v
+        end do
+        values = values(1:n)                        ! trim the spare capacity (reallocates)
+    end subroutine read_series
+
+    pure subroutine mean_std(x, mean, std)
+        real(dp), intent(in) :: x(:)
+        real(dp), intent(out) :: mean, std
+        mean = sum(x) / size(x)
+        std = sqrt(sum((x - mean)**2) / max(1, size(x) - 1))
+    end subroutine mean_std
+
+    function median(x) result(med)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: med
+        real(dp) :: s(size(x)), key
+        integer :: i, j, n
+        n = size(x)
+        s = x
+        do i = 2, n                                  ! insertion sort: fine for modest n
+            key = s(i)
+            j = i - 1
+            do while (j &gt;= 1)
+                if (s(j) &lt;= key) exit
+                s(j + 1) = s(j)
+                j = j - 1
+            end do
+            s(j + 1) = key
+        end do
+        if (mod(n, 2) == 1) then
+            med = s((n + 1) / 2)
+        else
+            med = 0.5_dp * (s(n / 2) + s(n / 2 + 1))
+        end if
+    end function median
+
+    pure function moving_average(x, half_width) result(y)
+        real(dp), intent(in) :: x(:)
+        integer, intent(in) :: half_width
+        real(dp) :: y(size(x))
+        integer :: i, lo, hi, n
+        n = size(x)
+        do i = 1, n
+            lo = max(1, i - half_width)
+            hi = min(n, i + half_width)
+            y(i) = sum(x(lo:hi)) / (hi - lo + 1)     ! a section: the window around i
+        end do
+    end function moving_average
+
+    subroutine histogram(x, nbins)
+        real(dp), intent(in) :: x(:)
+        integer, intent(in) :: nbins
+        integer :: counts(nbins), b, i
+        real(dp) :: lo, width
+        lo = minval(x)
+        width = (maxval(x) - lo) / nbins
+        counts = 0
+        do i = 1, size(x)
+            b = min(nbins, 1 + int((x(i) - lo) / width))
+            counts(b) = counts(b) + 1
+        end do
+        do b = 1, nbins
+            print &#x27;(f9.3, a, f9.3, a, i4, 1x, a)&#x27;, lo + (b - 1) * width, &#x27; to &#x27;, lo + b * width, &#x27; |&#x27;, counts(b), &amp;
+                  repeat(&#x27;*&#x27;, nint(50.0_dp * counts(b) / maxval(counts)))
+        end do
+    end subroutine histogram
+
+end module analysis
+
+program measurement_analyser
+    use analysis
+    implicit none
+    real(dp), allocatable :: raw(:), clean(:), smooth(:)
+    real(dp) :: mean, std
+    integer :: n
+
+    call read_series(raw, n)
+    if (n &lt; 3) error stop &#x27;need at least 3 measurements&#x27;
+    call mean_std(raw, mean, std)
+    print &#x27;(a, i0)&#x27;, &#x27;measurements: &#x27;, n
+    print &#x27;(a, f0.4, a, f0.4)&#x27;, &#x27;mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
+    print &#x27;(a, f0.4, a, f0.4, a, f0.4)&#x27;, &#x27;median = &#x27;, median(raw), &#x27;, min = &#x27;, minval(raw), &#x27;, max = &#x27;, maxval(raw)
+
+    clean = pack(raw, abs(raw - mean) &lt;= 3.0_dp * std)
+    print &#x27;(/, a, i0, a)&#x27;, &#x27;removed &#x27;, n - size(clean), &#x27; outlier(s) beyond 3 standard deviations&#x27;
+    call mean_std(clean, mean, std)
+    print &#x27;(a, f0.4, a, f0.4)&#x27;, &#x27;cleaned: mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
+
+    smooth = moving_average(clean, 2)
+    print &#x27;(/, a)&#x27;, &#x27;first 8 values, cleaned and smoothed (window of 5):&#x27;
+    print &#x27;(8f8.3)&#x27;, clean(1:min(8, size(clean)))
+    print &#x27;(8f8.3)&#x27;, smooth(1:min(8, size(smooth)))
+
+    print &#x27;(/, a)&#x27;, &#x27;histogram of the cleaned data:&#x27;
+    call histogram(clean, 10)
+end program measurement_analyser</textarea><textarea class="stdin-default" hidden>20.1
+19.8
+20.4
+21.0
+19.5
+20.2
+20.9
+19.9
+35.0
+20.3
+20.6
+19.7
+20.0
+20.8
+19.6
+20.5
+20.1
+19.4
+20.7
+20.2
+4.0
+20.0
+20.3
+19.9
+</textarea></div>
+<p><strong>Reading an unknown amount.</strong> <code>read (*, *, iostat=ios) v</code> returns a non-zero <code>ios</code> at end of file instead of stopping the program, so the unbounded loop ends cleanly (Module 13 covers I/O status codes). Storage doubles when full, exactly as in section 6.2. The final <code>values = values(1:n)</code> uses reallocation on assignment to trim the unused capacity.</p>
+<p><strong>Statistics.</strong> <code>mean_std</code> is pure and uses the two-pass formula. <code>median</code> sorts a <em>local copy</em> (<code>s(size(x))</code> is an automatic array, fine for small data) with insertion sort; Module 17 covers better sorting algorithms. Note the inner loop: <code>exit</code> when <code>s(j) &lt;= key</code> instead of a combined condition <code>j &gt;= 1 .and. s(j) &gt; key</code>, because Fortran doesn't short-circuit <code>.and.</code> and <code>s(0)</code> would be out of bounds.</p>
+<p><strong>Outliers.</strong> One <code>pack</code> with a whole-array mask keeps the values within 3σ. The two planted outliers (35.0 and 4.0) inflate the first standard deviation, which is why the robust <strong>median</strong> is a better summary of raw data than the mean.</p>
+<p><strong>Smoothing.</strong> Each output of the moving average is the <code>sum</code> of a section <code>x(lo:hi)</code>; clamping <code>lo</code> and <code>hi</code> handles the ends by averaging over the part of the window that exists.</p>
+<p><strong>Histogram.</strong> Values map to bins with <code>1 + int((x − lo)/width)</code>, clamped so that the maximum lands in the last bin. <code>repeat('*', k)</code> builds each bar, scaled to at most 50 characters.</p>
+<p><strong>Extensions.</strong> Replace the 3σ rule with the more robust median absolute deviation (MAD); allow the bin count and window width as command-line arguments (<code>get_command_argument</code>, Module 13); read two columns (time and value) and fit a straight line by least squares.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="06-arrays-dynamic-and-performance">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="05-arrays-whole-array-programming.html">← 05. Arrays I: Whole-Array Programming</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

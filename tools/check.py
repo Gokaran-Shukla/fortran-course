@@ -20,6 +20,7 @@ FLAG_WORDS = {
     "legacy": ["-std=legacy", "-ffixed-form"],
     "fast": ["-O2", "-fcheck=no-all"],
     "trap": ["-ffpe-trap=invalid,zero,overflow"],
+    "temps": ["-Warray-temporaries"],
 }
 KINDS = ("", "error", "warn", "exit", "norun")
 SHOW = bool(os.environ.get("SHOW"))

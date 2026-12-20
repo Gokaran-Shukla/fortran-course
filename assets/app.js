@@ -60,7 +60,7 @@
   const BASE_FLAGS = ["-std=f2018", "-Wall", "-Wextra", "-fcheck=all", "-fbacktrace", "-g", "-O0", "-fdiagnostics-color=never"];
   const FLAG_WORDS = {                     // must match tools/check.py
     omp: ["-fopenmp"], caf: ["-fcoarray=single"], legacy: ["-std=legacy", "-ffixed-form"],
-    fast: ["-O2", "-fcheck=no-all"], trap: ["-ffpe-trap=invalid,zero,overflow"],
+    fast: ["-O2", "-fcheck=no-all"], trap: ["-ffpe-trap=invalid,zero,overflow"], temps: ["-Warray-temporaries"],
   };
   const TRAP_FLAGS = FLAG_WORDS.trap;
   const GODBOLT_ID = "gfortran152";        // x86-64 gfortran 15.2

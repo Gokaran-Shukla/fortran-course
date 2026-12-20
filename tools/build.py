@@ -52,9 +52,10 @@ SITE_TITLE = "Fortran Mastery"
 SITE_TAGLINE = "Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing"
 MD_EXT = ["tables", "sane_lists", "attr_list", "md_in_html"]
 KINDS = ("error", "warn", "exit", "norun")
-FLAG_WORDS = ("omp", "caf", "legacy", "fast", "trap")          # flag values live in assets/app.js and tools/check.py
+FLAG_WORDS = ("omp", "caf", "legacy", "fast", "trap", "temps")          # flag values live in assets/app.js and tools/check.py
 FLAG_LABELS = {"omp": " · OpenMP", "caf": " · coarrays", "legacy": " · fixed-form legacy code",
-               "fast": " · optimised -O2", "trap": " · floating-point traps"}
+               "fast": " · optimised -O2", "trap": " · floating-point traps",
+               "temps": " · -Warray-temporaries"}
 esc = html.escape
 
 
