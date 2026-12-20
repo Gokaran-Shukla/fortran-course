@@ -33,7 +33,7 @@
   <main class="content" id="main">
 <article class="module" data-module="06-arrays-dynamic-and-performance">
   <div class="module-hero">
-    <div class="kicker">Module 06 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 10 h</span><span class="pill">2 quizzes</span><span class="pill">1 exercises</span><span class="pill">1 memory diagrams</span></div>
+    <div class="kicker">Module 06 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 10 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">1 memory diagrams</span></div>
     <h1>Arrays II: Allocatable Arrays, Array Arguments and Performance</h1>
     <p class="lede">Allocatable arrays, allocate with stat and errmsg, automatic deallocation and reallocation on assignment; growing arrays with move_alloc; passing arrays to procedures as assumed-shape dummies (and why explicit-shape and assumed-size dummies belong to legacy code); automatic arrays and their stack-size risk; allocatable dummies and results and what intent(out) does to them; contiguity, array temporaries and copy-in/copy-out; do concurrent; the contiguous attribute; practical performance rules for array code. Project: a measurement analyser that reads an unknown amount of data, grows its storage, filters outliers, smooths and histograms the data.</p>
     <div class="mod-score" data-mod="06-arrays-dynamic-and-performance"></div>
@@ -182,6 +182,109 @@ program grow_demo
     print &#x27;(a, f0.4)&#x27;, &#x27;mean = &#x27;, sum(data(1:n)) / n
 end program grow_demo</textarea></div>
 <p>A million appends need only 19 allocations, and each element is copied about twice on average: amortised O(1) per append, the same strategy as C++'s <code>std::vector</code> and Python's <code>list</code>.</p>
+<div class="exercise" data-eid="06-arrays-dynamic-and-performance-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A set of unique integers</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>int_set</code>, write <code>subroutine add_unique(set, value)</code> where <code>set</code> is an <code>integer, allocatable, intent(inout) :: set(:)</code>. If <code>set</code> is not allocated, it becomes <code>[value]</code>; if <code>value</code> is already in <code>set</code>, nothing changes; otherwise <code>value</code> is appended. Also write a pure function <code>union(a, b)</code> returning an allocatable array with the elements of <code>a</code> followed by those of <code>b</code> that are not already present (keep first-appearance order; assume <code>a</code> has no duplicates).</p></div><textarea class="ex-starter" hidden>module int_set
+    implicit none
+contains
+    subroutine add_unique(set, value)
+        integer, allocatable, intent(inout) :: set(:)
+        integer, intent(in) :: value
+        set = [value]
+    end subroutine add_unique
+
+    pure function union(a, b) result(u)
+        integer, intent(in) :: a(:), b(:)
+        integer, allocatable :: u(:)
+        u = [a, b]
+    end function union
+end module int_set</textarea><textarea class="ex-tests" hidden>program test_int_set
+    use int_set
+    use check_mod
+    implicit none
+    integer, allocatable :: s(:)
+    call add_unique(s, 5)
+    call check_eq(&#x27;first add allocates&#x27;, s, [5])
+    call add_unique(s, 3)
+    call add_unique(s, 5)
+    call add_unique(s, 9)
+    call check_eq(&#x27;duplicates ignored, order kept&#x27;, s, [5, 3, 9])
+    call check_eq(&#x27;union keeps first appearance&#x27;, union([1, 2, 3], [3, 4, 1, 5, 4]), [1, 2, 3, 4, 5])
+    call check_eq(&#x27;union with empty&#x27;, union([integer ::], [7, 7, 8]), [7, 8])
+    call check_done()
+end program test_int_set</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;first add allocates&#x27;, s, [5])</code></li><li><code>call check_eq(&#x27;duplicates ignored, order kept&#x27;, s, [5, 3, 9])</code></li><li><code>call check_eq(&#x27;union keeps first appearance&#x27;, union([1, 2, 3], [3, 4, 1, 5, 4]), [1, 2, 3, 4, 5])</code></li><li><code>call check_eq(&#x27;union with empty&#x27;, union([integer ::], [7, 7, 8]), [7, 8])</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_int_set</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">int_set</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">add_unique</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'first add allocates'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">add_unique</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">add_unique</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">add_unique</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'duplicates ignored, order kept'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'union keeps first appearance'</span><span class="p">,</span><span class="w"> </span><span class="n">union</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'union with empty'</span><span class="p">,</span><span class="w"> </span><span class="n">union</span><span class="p">([</span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_int_set</span>
+</span></code></pre><textarea class="raw" hidden>program test_int_set
+    use int_set
+    use check_mod
+    implicit none
+    integer, allocatable :: s(:)
+    call add_unique(s, 5)
+    call check_eq(&#x27;first add allocates&#x27;, s, [5])
+    call add_unique(s, 3)
+    call add_unique(s, 5)
+    call add_unique(s, 9)
+    call check_eq(&#x27;duplicates ignored, order kept&#x27;, s, [5, 3, 9])
+    call check_eq(&#x27;union keeps first appearance&#x27;, union([1, 2, 3], [3, 4, 1, 5, 4]), [1, 2, 3, 4, 5])
+    call check_eq(&#x27;union with empty&#x27;, union([integer ::], [7, 7, 8]), [7, 8])
+    call check_done()
+end program test_int_set</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">int_set</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">add_unique</span><span class="p">(</span><span class="n">set</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">set</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">set</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">value</span><span class="p">]</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">any</span><span class="p">(</span><span class="n">set</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">value</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">set</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">]</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">add_unique</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">union</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:),</span><span class="w"> </span><span class="n">b</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">any</span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">union</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">int_set</span>
+</span></code></pre><textarea class="raw" hidden>module int_set
+    implicit none
+contains
+    subroutine add_unique(set, value)
+        integer, allocatable, intent(inout) :: set(:)
+        integer, intent(in) :: value
+        if (.not. allocated(set)) then
+            set = [value]
+        else if (.not. any(set == value)) then
+            set = [set, value]
+        end if
+    end subroutine add_unique
+
+    pure function union(a, b) result(u)
+        integer, intent(in) :: a(:), b(:)
+        integer, allocatable :: u(:)
+        integer :: i
+        u = a
+        do i = 1, size(b)
+            if (.not. any(u == b(i))) u = [u, b(i)]
+        end do
+    end function union
+end module int_set</textarea></div><p><strong>Line by line.</strong> An allocatable dummy with <code>intent(inout)</code> lets the subroutine inspect, allocate and grow the caller's array. <code>.not. allocated(set)</code> must be tested first: <code>any(set == value)</code> on an unallocated array is an error. Because the <code>if … else if</code> evaluates the second condition only when the first is false, there is no short-circuit problem here. <code>set = [set, value]</code> relies on reallocation on assignment; it copies the array, which is fine for small sets (use a hash table, Module 17, for large ones). In <code>union</code>, starting from <code>u = a</code> and checking <code>any(u == b(i))</code> against the growing result also removes duplicates <em>within</em> <code>b</code>.</p></div></details></div>
 <h2 id="6-3-passing-arrays-to-procedures"><a class="anchor" href="#6-3-passing-arrays-to-procedures">#</a>6.3 Passing arrays to procedures</h2>
 <p>Declare array dummy arguments as <strong>assumed-shape</strong>, <code>x(:)</code>, <code>a(:, :)</code>: the procedure receives the array's shape along with the data, so <code>size</code>, <code>shape</code>, <code>lbound</code> and whole-array operations all work:</p>
 <div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">linalg_basics</span>
@@ -379,7 +482,7 @@ program temporaries
     call scale_old_style(3, a(2, :))          ! row 2: stride 4 in memory -&gt; copy-in/copy-out
     print &#x27;(4f5.1)&#x27;, a
 end program temporaries</textarea></div>
-<p>This example is compiled with the extra flag <code>-Warray-temporaries</code>, which makes gfortran print "Creating array temporary" wherever it copies; add the flag yourself when tuning performance. Assumed-shape dummies (<code>x(:)</code>) accept strided sections without copying. The <code>contiguous</code> attribute on an assumed-shape dummy promises contiguous data, which lets the compiler vectorise more easily, at the price of a copy when a caller passes a strided section.</p>
+<p>This example is compiled with the extra flag <code>-Warray-temporaries</code>, which makes gfortran print "Creating array temporary" wherever it copies; add the flag yourself when tuning performance. Because the course also compiles with <code>-fcheck=all</code>, the program additionally prints a run-time warning each time the temporary is actually created. Assumed-shape dummies (<code>x(:)</code>) accept strided sections without copying. The <code>contiguous</code> attribute on an assumed-shape dummy promises contiguous data, which lets the compiler vectorise more easily, at the price of a copy when a caller passes a strided section.</p>
 <div class="quiz" data-qid="06-arrays-dynamic-and-performance-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these actual arguments are contiguous in memory, for <code>real :: a(100, 100)</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(:, 5)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(5, :)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(:, 3:7)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a(1:50, 3:7)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-arrays-dynamic-and-performance-q2"><span class="opt-text"><code>a</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Whole columns are contiguous, so a set of complete adjacent columns is too. A row has a stride of 100, and a block of partial columns has gaps between the columns.</p></div></div>
 <h2 id="6-6-do-concurrent"><a class="anchor" href="#6-6-do-concurrent">#</a>6.6 do concurrent</h2>
 <p><code>do concurrent</code> tells the compiler that the iterations are <strong>independent</strong>: they may run in any order, in parallel or vectorised. It's a promise you make, not something the compiler verifies in general:</p>
@@ -422,7 +525,7 @@ end program temporaries</textarea></div>
     print &#x27;(a, es10.3, a, f0.6)&#x27;, &#x27;h = &#x27;, h, &#x27;, sum of interior values = &#x27;, sum(u(1:n, 1:n))
 end program concurrent_demo</textarea></div>
 <p>Rules: no iteration may read a variable another iteration writes, no <code>exit</code>, and only <code>pure</code> procedures can be called inside. Fortran 2018 adds locality specifiers (<code>local(tmp)</code>, <code>shared(u)</code>, <code>default(none)</code>) and Fortran 2023 adds <code>reduce(+: s)</code>. With <code>-ftree-parallelize-loops=N</code> (gfortran) or <code>-stdpar=gpu</code> (NVIDIA nvfortran), <code>do concurrent</code> loops can run on several cores or on a GPU without any directives (Module 25).</p>
-<div class="exercise" data-eid="06-arrays-dynamic-and-performance-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Standardise the columns of a data matrix</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>preprocess</code>, write <code>subroutine standardise(x, mean, std)</code> where <code>x(:, :)</code> is <code>intent(inout)</code> with one <strong>sample per row</strong> and one <strong>variable per column</strong>. It must return, in <strong>allocatable</strong> <code>intent(out)</code> arrays <code>mean(:)</code> and <code>std(:)</code> (one entry per column), the column means and sample standard deviations (divide by <code>n − 1</code>), and overwrite each column of <code>x</code> with <code>(x − mean)/std</code>. Columns with <code>std = 0</code> should just be centred (subtract the mean). Use whole-array/column operations.</p></div><textarea class="ex-starter" hidden>module preprocess
+<div class="exercise" data-eid="06-arrays-dynamic-and-performance-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Standardise the columns of a data matrix</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>preprocess</code>, write <code>subroutine standardise(x, mean, std)</code> where <code>x(:, :)</code> is <code>intent(inout)</code> with one <strong>sample per row</strong> and one <strong>variable per column</strong>. It must return, in <strong>allocatable</strong> <code>intent(out)</code> arrays <code>mean(:)</code> and <code>std(:)</code> (one entry per column), the column means and sample standard deviations (divide by <code>n − 1</code>), and overwrite each column of <code>x</code> with <code>(x − mean)/std</code>. Columns with <code>std = 0</code> should just be centred (subtract the mean). Use whole-array/column operations.</p></div><textarea class="ex-starter" hidden>module preprocess
     use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
     implicit none
 contains
@@ -653,13 +756,13 @@ end module preprocess</textarea></div><p><strong>Line by line.</strong> <code>su
 </span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'need at least 3 measurements'</span>
 </span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">mean_std</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
 </span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'measurements: '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
-</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f6.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
 </span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'median = '</span><span class="p">,</span><span class="w"> </span><span class="n">median</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span><span class="w"> </span><span class="s1">', min = '</span><span class="p">,</span><span class="w"> </span><span class="nb">minval</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span><span class="w"> </span><span class="s1">', max = '</span><span class="p">,</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="w">    </span><span class="n">clean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pack</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
 </span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'removed '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">clean</span><span class="p">),</span><span class="w"> </span><span class="s1">' outlier(s) beyond 3 standard deviations'</span>
 </span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">mean_std</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">)</span>
-</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cleaned: mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f6.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cleaned: mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std</span>
 </span><span class="ln">
 </span><span class="ln"><span class="w">    </span><span class="n">smooth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">moving_average</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
 </span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'first 8 values, cleaned and smoothed (window of 5):'</span>
@@ -774,13 +877,13 @@ program measurement_analyser
     if (n &lt; 3) error stop &#x27;need at least 3 measurements&#x27;
     call mean_std(raw, mean, std)
     print &#x27;(a, i0)&#x27;, &#x27;measurements: &#x27;, n
-    print &#x27;(a, f0.4, a, f0.4)&#x27;, &#x27;mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
+    print &#x27;(a, f0.4, a, f6.4)&#x27;, &#x27;mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
     print &#x27;(a, f0.4, a, f0.4, a, f0.4)&#x27;, &#x27;median = &#x27;, median(raw), &#x27;, min = &#x27;, minval(raw), &#x27;, max = &#x27;, maxval(raw)
 
     clean = pack(raw, abs(raw - mean) &lt;= 3.0_dp * std)
     print &#x27;(/, a, i0, a)&#x27;, &#x27;removed &#x27;, n - size(clean), &#x27; outlier(s) beyond 3 standard deviations&#x27;
     call mean_std(clean, mean, std)
-    print &#x27;(a, f0.4, a, f0.4)&#x27;, &#x27;cleaned: mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
+    print &#x27;(a, f0.4, a, f6.4)&#x27;, &#x27;cleaned: mean = &#x27;, mean, &#x27;, standard deviation = &#x27;, std
 
     smooth = moving_average(clean, 2)
     print &#x27;(/, a)&#x27;, &#x27;first 8 values, cleaned and smoothed (window of 5):&#x27;

@@ -128,6 +128,74 @@ end program grow_demo
 
 A million appends need only 19 allocations, and each element is copied about twice on average: amortised O(1) per append, the same strategy as C++'s `std::vector` and Python's `list`.
 
+:::exercise A set of unique integers
+In a module `int_set`, write `subroutine add_unique(set, value)` where `set` is an `integer, allocatable, intent(inout) :: set(:)`. If `set` is not allocated, it becomes `[value]`; if `value` is already in `set`, nothing changes; otherwise `value` is appended. Also write a pure function `union(a, b)` returning an allocatable array with the elements of `a` followed by those of `b` that are not already present (keep first-appearance order; assume `a` has no duplicates).
+
+```fortran starter
+module int_set
+    implicit none
+contains
+    subroutine add_unique(set, value)
+        integer, allocatable, intent(inout) :: set(:)
+        integer, intent(in) :: value
+        set = [value]
+    end subroutine add_unique
+
+    pure function union(a, b) result(u)
+        integer, intent(in) :: a(:), b(:)
+        integer, allocatable :: u(:)
+        u = [a, b]
+    end function union
+end module int_set
+```
+
+```fortran solution
+module int_set
+    implicit none
+contains
+    subroutine add_unique(set, value)
+        integer, allocatable, intent(inout) :: set(:)
+        integer, intent(in) :: value
+        if (.not. allocated(set)) then
+            set = [value]
+        else if (.not. any(set == value)) then
+            set = [set, value]
+        end if
+    end subroutine add_unique
+
+    pure function union(a, b) result(u)
+        integer, intent(in) :: a(:), b(:)
+        integer, allocatable :: u(:)
+        integer :: i
+        u = a
+        do i = 1, size(b)
+            if (.not. any(u == b(i))) u = [u, b(i)]
+        end do
+    end function union
+end module int_set
+```
+
+```fortran tests
+program test_int_set
+    use int_set
+    use check_mod
+    implicit none
+    integer, allocatable :: s(:)
+    call add_unique(s, 5)
+    call check_eq('first add allocates', s, [5])
+    call add_unique(s, 3)
+    call add_unique(s, 5)
+    call add_unique(s, 9)
+    call check_eq('duplicates ignored, order kept', s, [5, 3, 9])
+    call check_eq('union keeps first appearance', union([1, 2, 3], [3, 4, 1, 5, 4]), [1, 2, 3, 4, 5])
+    call check_eq('union with empty', union([integer ::], [7, 7, 8]), [7, 8])
+    call check_done()
+end program test_int_set
+```
+
+**Line by line.** An allocatable dummy with `intent(inout)` lets the subroutine inspect, allocate and grow the caller's array. `.not. allocated(set)` must be tested first: `any(set == value)` on an unallocated array is an error. Because the `if … else if` evaluates the second condition only when the first is false, there is no short-circuit problem here. `set = [set, value]` relies on reallocation on assignment; it copies the array, which is fine for small sets (use a hash table, Module 17, for large ones). In `union`, starting from `u = a` and checking `any(u == b(i))` against the growing result also removes duplicates *within* `b`.
+:::
+
 ## 6.3 Passing arrays to procedures
 
 Declare array dummy arguments as **assumed-shape**, `x(:)`, `a(:, :)`: the procedure receives the array's shape along with the data, so `size`, `shape`, `lbound` and whole-array operations all work:
