@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characters and Strings · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class="active"><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="07-characters-and-strings">
+  <div class="module-hero">
+    <div class="kicker">Module 07 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 7 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Characters and Strings</h1>
+    <p class="lede">Fixed-length character variables, blank padding and silent truncation; len, len_trim, trim, adjustl and adjustr; concatenation and substrings; comparing strings; deferred-length allocatable strings that grow automatically; searching with index, scan and verify; character codes with achar and iachar; converting between numbers and text with internal I/O and iostat; arrays of strings and tokenising; Unicode in brief. Project: a parser for &quot;key = value&quot; input files with sections, comments, typed lookups and clear error messages.</p>
+    <div class="mod-score" data-mod="07-characters-and-strings"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#7-1-fixed-length-strings">7.1 Fixed-length strings</a></li><li><a href="#7-2-comparing-strings">7.2 Comparing strings</a></li><li><a href="#7-3-deferred-length-allocatable-strings">7.3 Deferred-length allocatable strings</a></li><li><a href="#7-4-searching-and-transforming">7.4 Searching and transforming</a></li><li><a href="#7-5-numbers-to-text-and-back-internal-io">7.5 Numbers to text and back: internal I/O</a></li><li><a href="#7-6-arrays-of-strings-and-tokenising">7.6 Arrays of strings and tokenising</a></li><li><a href="#7-7-unicode-in-brief">7.7 Unicode in brief</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-key-value-input-file-parser">Module project: a &quot;key = value&quot; input-file parser</a></li></ol></details>
+  <p>Scientific programs spend most of their time on numbers, but they read input files, build file names, parse options and write reports, and that's all text. Fortran's original strings are <strong>fixed-length</strong> and blank-padded, which is simple but surprising; modern Fortran adds <strong>deferred-length</strong> strings that behave like strings in other languages. This module covers both, plus the conversions between text and numbers that every input reader needs.</p>
+<h2 id="7-1-fixed-length-strings"><a class="anchor" href="#7-1-fixed-length-strings">#</a>7.1 Fixed-length strings</h2>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags=""><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">fixed_length</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">short</span>
+</span><span class="ln"><span class="nb">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">greeting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Hello'</span><span class="w">    </span><span class="c">! len=* on a constant: length from the value (5)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Fortran'</span><span class="w">                  </span><span class="c">! shorter value: padded with blanks to 10 characters</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s1">']'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'len = '</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="s1">', len_trim = '</span><span class="p">,</span><span class="w"> </span><span class="nb">len_trim</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="s1">']'</span>
+</span><span class="ln"><span class="w">    </span><span class="nb">short</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Fortran'</span><span class="w">                 </span><span class="c">! longer value: silently truncated to 'For'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="nb">short</span><span class="p">,</span><span class="w"> </span><span class="s1">']'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(4a)'</span><span class="p">,</span><span class="w"> </span><span class="n">greeting</span><span class="p">,</span><span class="w"> </span><span class="s1">', '</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="s1">'!'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="nb">adjustr</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="s1">']'</span><span class="w">            </span><span class="c">! move the blanks to the front</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'substring name(2:4) = '</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="s1">' and first letter '</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">fixed_length</span>
+</span></code></pre><textarea class="raw" hidden>program fixed_length
+    implicit none
+    character(len=10) :: name
+    character(len=3) :: short
+    character(len=*), parameter :: greeting = &#x27;Hello&#x27;    ! len=* on a constant: length from the value (5)
+
+    name = &#x27;Fortran&#x27;                  ! shorter value: padded with blanks to 10 characters
+    print &#x27;(3a)&#x27;, &#x27;[&#x27;, name, &#x27;]&#x27;
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;len = &#x27;, len(name), &#x27;, len_trim = &#x27;, len_trim(name)
+    print &#x27;(3a)&#x27;, &#x27;[&#x27;, trim(name), &#x27;]&#x27;
+    short = &#x27;Fortran&#x27;                 ! longer value: silently truncated to &#x27;For&#x27;
+    print &#x27;(3a)&#x27;, &#x27;[&#x27;, short, &#x27;]&#x27;
+    print &#x27;(4a)&#x27;, greeting, &#x27;, &#x27;, trim(name), &#x27;!&#x27;
+    print &#x27;(3a)&#x27;, &#x27;[&#x27;, adjustr(name), &#x27;]&#x27;            ! move the blanks to the front
+    print &#x27;(a, 2a)&#x27;, &#x27;substring name(2:4) = &#x27;, name(2:4), &#x27; and first letter &#x27;, name(1:1)
+end program fixed_length</textarea></div>
+<p>The rules of fixed-length strings:</p>
+<ul>
+<li>Assigning a shorter value <strong>pads with blanks</strong>; assigning a longer one <strong>truncates</strong> without any error at run time. (gfortran can warn at compile time only when it sees a constant being truncated, as here with <code>-Wcharacter-truncation</code>, part of <code>-Wall</code>; a run-time value is truncated without a word.)</li>
+<li><code>len</code> is the declared length; <code>len_trim</code> the length without trailing blanks; <code>trim</code> returns the string without trailing blanks. Use <code>trim</code> whenever you print or concatenate a fixed-length string.</li>
+<li><code>//</code> concatenates. <strong>Substrings</strong> <code>s(i:j)</code> select characters <code>i</code> to <code>j</code> and can be assigned to.</li>
+<li>A dummy argument <code>character(len=*)</code> takes its length from the actual argument; <code>character(*)</code> is the same.</li>
+</ul>
+<h2 id="7-2-comparing-strings"><a class="anchor" href="#7-2-comparing-strings">#</a>7.2 Comparing strings</h2>
+<p><code>==</code>, <code>/=</code>, <code>&lt;</code>, … compare strings character by character, after <strong>padding the shorter one with blanks</strong>, so <code>'abc' == 'abc   '</code> is <strong>true</strong>. Usually that's what you want with fixed-length variables. The order follows the processor's character codes (ASCII in practice); <code>lge</code>, <code>lgt</code>, <code>lle</code>, <code>llt</code> are guaranteed to use ASCII order everywhere.</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">compare</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'apple'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'a == "apple"      :'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'apple'</span><span class="w">           </span><span class="c">! true: trailing blanks are ignored</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'"Zebra" &lt; "apple" :'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Zebra'</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">'apple'</span><span class="w">      </span><span class="c">! true: in ASCII, upper case comes first</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'llt("b", "a")     :'</span><span class="p">,</span><span class="w"> </span><span class="nb">llt</span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'a'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'iachar("A"), iachar("a"):'</span><span class="p">,</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'A'</span><span class="p">),</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'achar(65 + 25)    : '</span><span class="p">,</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="mi">65</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">25</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">compare</span>
+</span></code></pre><textarea class="raw" hidden>program compare
+    implicit none
+    character(len=8) :: a = &#x27;apple&#x27;
+    print *, &#x27;a == &quot;apple&quot;      :&#x27;, a == &#x27;apple&#x27;           ! true: trailing blanks are ignored
+    print *, &#x27;&quot;Zebra&quot; &lt; &quot;apple&quot; :&#x27;, &#x27;Zebra&#x27; &lt; &#x27;apple&#x27;      ! true: in ASCII, upper case comes first
+    print *, &#x27;llt(&quot;b&quot;, &quot;a&quot;)     :&#x27;, llt(&#x27;b&#x27;, &#x27;a&#x27;)
+    print *, &#x27;iachar(&quot;A&quot;), iachar(&quot;a&quot;):&#x27;, iachar(&#x27;A&#x27;), iachar(&#x27;a&#x27;)
+    print *, &#x27;achar(65 + 25)    : &#x27;, achar(65 + 25)
+end program compare</textarea></div>
+<h2 id="7-3-deferred-length-allocatable-strings"><a class="anchor" href="#7-3-deferred-length-allocatable-strings">#</a>7.3 Deferred-length allocatable strings</h2>
+<p><code>character(len=:), allocatable :: s</code> has a length that is set by assignment and changes automatically, with no padding and no truncation:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">deferred_length</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'/home/user'</span><span class="w">                  </span><span class="c">! length 10</span>
+</span><span class="ln"><span class="w">    </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'/runs/'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'case_07'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'.dat'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, a, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'path = '</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="s1">', length '</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+</span><span class="ln"><span class="w">        </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">repeat</span><span class="p">(</span><span class="s1">'='</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">' '</span><span class="w">      </span><span class="c">! grows on every assignment</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'length = '</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">deferred_length</span>
+</span></code></pre><textarea class="raw" hidden>program deferred_length
+    implicit none
+    character(len=:), allocatable :: path, line
+    integer :: i
+
+    path = &#x27;/home/user&#x27;                  ! length 10
+    path = path // &#x27;/runs/&#x27; // &#x27;case_07&#x27; // &#x27;.dat&#x27;
+    print &#x27;(a, a, a, i0)&#x27;, &#x27;path = &#x27;, path, &#x27;, length &#x27;, len(path)
+
+    line = &#x27;&#x27;
+    do i = 1, 5
+        line = line // repeat(&#x27;=&#x27;, i) // &#x27; &#x27;      ! grows on every assignment
+    end do
+    print &#x27;(a)&#x27;, line
+    print &#x27;(a, i0)&#x27;, &#x27;length = &#x27;, len(line)
+end program deferred_length</textarea></div>
+<p>Use deferred-length strings for anything built at run time (file names, messages, lines read from files). Use fixed-length strings where a fixed field is natural (column-formatted output, arrays of equal-length labels, C interoperability).</p>
+<div class="quiz" data-qid="07-characters-and-strings-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>character(len=5) :: c</code> and <code>c = 'temperature'</code>, what does <code>print '(3a)', '[', c, ']'</code> show?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="07-characters-and-strings-q1"><span class="opt-text"><code>[temperature]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="07-characters-and-strings-q1"><span class="opt-text"><code>[tempe]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-characters-and-strings-q1"><span class="opt-text"><code>[ture]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-characters-and-strings-q1"><span class="opt-text">A run-time error</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A fixed-length variable keeps its declared length: the value is truncated to 5 characters, silently at run time. A deferred-length allocatable string would take the full value.</p></div></div>
+<h2 id="7-4-searching-and-transforming"><a class="anchor" href="#7-4-searching-and-transforming">#</a>7.4 Searching and transforming</h2>
+<table>
+<thead>
+<tr>
+<th>Intrinsic</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index(s, sub)</code></td>
+<td>position of the first occurrence of <code>sub</code> in <code>s</code> (0 if absent); <code>back=.true.</code> for the last</td>
+</tr>
+<tr>
+<td><code>scan(s, set)</code></td>
+<td>position of the first character of <code>s</code> that is in <code>set</code></td>
+</tr>
+<tr>
+<td><code>verify(s, set)</code></td>
+<td>position of the first character of <code>s</code> that is <strong>not</strong> in <code>set</code> (0 if all are)</td>
+</tr>
+<tr>
+<td><code>repeat(s, n)</code></td>
+<td><code>s</code> repeated n times</td>
+</tr>
+<tr>
+<td><code>adjustl(s)</code>, <code>adjustr(s)</code></td>
+<td>move leading / trailing blanks to the other end</td>
+</tr>
+<tr>
+<td><code>achar(i)</code>, <code>iachar(c)</code></td>
+<td>ASCII code to character and back</td>
+</tr>
+<tr>
+<td><code>new_line('a')</code></td>
+<td>the newline character</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">text_utils</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    elemental function </span><span class="n">to_upper</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="w">        </span><span class="c">! elemental works on strings too</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">code</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'z'</span><span class="p">))</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">to_upper</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">text_utils</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">searching</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">text_utils</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'results/run_042/energy.dat'</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">slash</span><span class="p">,</span><span class="w"> </span><span class="n">dot</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">slash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'directory: '</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="p">(:</span><span class="n">slash</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'base name: '</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="p">(</span><span class="n">slash</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">dot</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'extension: '</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="p">(</span><span class="n">dot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'first digit at position '</span><span class="p">,</span><span class="w"> </span><span class="nb">scan</span><span class="p">(</span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="s1">'0123456789'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'"42" is all digits? verify returns '</span><span class="p">,</span><span class="w"> </span><span class="nb">verify</span><span class="p">(</span><span class="s1">'42'</span><span class="p">,</span><span class="w"> </span><span class="s1">'0123456789'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'upper case: '</span><span class="p">,</span><span class="w"> </span><span class="n">to_upper</span><span class="p">(</span><span class="k">file</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">searching</span>
+</span></code></pre><textarea class="raw" hidden>module text_utils
+    implicit none
+contains
+    elemental function to_upper(s) result(u)        ! elemental works on strings too
+        character(len=*), intent(in) :: s
+        character(len=len(s)) :: u
+        integer :: i, code
+        u = s
+        do i = 1, len(s)
+            code = iachar(s(i:i))
+            if (code &gt;= iachar(&#x27;a&#x27;) .and. code &lt;= iachar(&#x27;z&#x27;)) u(i:i) = achar(code - 32)
+        end do
+    end function to_upper
+end module text_utils
+
+program searching
+    use text_utils
+    implicit none
+    character(len=*), parameter :: file = &#x27;results/run_042/energy.dat&#x27;
+    integer :: slash, dot
+
+    slash = index(file, &#x27;/&#x27;, back=.true.)
+    dot = index(file, &#x27;.&#x27;, back=.true.)
+    print &#x27;(2a)&#x27;, &#x27;directory: &#x27;, file(:slash - 1)
+    print &#x27;(2a)&#x27;, &#x27;base name: &#x27;, file(slash + 1:dot - 1)
+    print &#x27;(2a)&#x27;, &#x27;extension: &#x27;, file(dot + 1:)
+    print &#x27;(a, i0)&#x27;, &#x27;first digit at position &#x27;, scan(file, &#x27;0123456789&#x27;)
+    print &#x27;(a, i0)&#x27;, &#x27;&quot;42&quot; is all digits? verify returns &#x27;, verify(&#x27;42&#x27;, &#x27;0123456789&#x27;)
+    print &#x27;(2a)&#x27;, &#x27;upper case: &#x27;, to_upper(file)
+end program searching</textarea></div>
+<p>The result length <code>len=len(s)</code> makes <code>to_upper</code> return a string of the same length as its argument (a declaration that depends on a dummy argument, like the automatic arrays of Module 6).</p>
+<h2 id="7-5-numbers-to-text-and-back-internal-io"><a class="anchor" href="#7-5-numbers-to-text-and-back-internal-io">#</a>7.5 Numbers to text and back: internal I/O</h2>
+<p><code>write</code> and <code>read</code> can target a <strong>character variable</strong> instead of a file; this is called <strong>internal I/O</strong> and is how Fortran converts numbers to text and text to numbers:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">internal_io</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buffer</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">file_name</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i4.4, a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'snapshot_'</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="s1">'.xyz'</span><span class="w">      </span><span class="c">! i4.4: at least 4 digits, zero-padded</span>
+</span><span class="ln"><span class="w">    </span><span class="n">file_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">buffer</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">file_name</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'  6.02214076e23 '</span>
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="w">                                              </span><span class="c">! text -&gt; number</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es15.8)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'parsed: '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'3.14abc'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="w">                                  </span><span class="c">! bad input: no crash, ios /= 0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(3a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'could not parse "'</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">buffer</span><span class="p">),</span><span class="w"> </span><span class="s1">'", iostat = '</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">internal_io</span>
+</span></code></pre><textarea class="raw" hidden>program internal_io
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    character(len=32) :: buffer
+    character(len=:), allocatable :: file_name
+    real(dp) :: x
+    integer :: step, ios
+
+    step = 7
+    write (buffer, &#x27;(a, i4.4, a)&#x27;) &#x27;snapshot_&#x27;, step, &#x27;.xyz&#x27;      ! i4.4: at least 4 digits, zero-padded
+    file_name = trim(buffer)
+    print &#x27;(a)&#x27;, file_name
+
+    buffer = &#x27;  6.02214076e23 &#x27;
+    read (buffer, *) x                                              ! text -&gt; number
+    print &#x27;(a, es15.8)&#x27;, &#x27;parsed: &#x27;, x
+
+    buffer = &#x27;3.14abc&#x27;
+    read (buffer, *, iostat=ios) x                                  ! bad input: no crash, ios /= 0
+    if (ios /= 0) print &#x27;(3a, i0)&#x27;, &#x27;could not parse &quot;&#x27;, trim(buffer), &#x27;&quot;, iostat = &#x27;, ios
+end program internal_io</textarea></div>
+<p><strong>Always use <code>iostat=</code></strong> when parsing text that a person or another program produced: without it, a malformed value stops the whole program with a run-time error. With it, you can report the problem with context (which file, which line, which key) and decide what to do.</p>
+<div class="exercise" data-eid="07-characters-and-strings-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Number formatting and parsing</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>strconv</code>, write:</p>
+<ul>
+<li><code>int_to_str(n)</code>: a deferred-length string with the integer and no blanks (use <code>write</code> with format <code>(i0)</code> into a buffer, then <code>trim</code>);</li>
+<li><code>real_to_str(x, decimals)</code>: <code>x</code> formatted with exactly <code>decimals</code> digits after the point and no leading blanks (build the format string at run time, e.g. <code>'(f0.3)'</code>);</li>
+<li><code>subroutine parse_real(text, value, ok)</code>: reads a real from <code>text</code>; <code>ok</code> is <code>.false.</code> (and <code>value</code> is 0) if it can't be parsed <strong>or</strong> if the text is blank.</li>
+</ul></div><textarea class="ex-starter" hidden>module strconv
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    function int_to_str(n) result(s)
+        integer, intent(in) :: n
+        character(len=:), allocatable :: s
+        s = &#x27;n&#x27;
+        if (n &lt; 0) s = &#x27;-&#x27;
+    end function int_to_str
+
+    function real_to_str(x, decimals) result(s)
+        real(dp), intent(in) :: x
+        integer, intent(in) :: decimals
+        character(len=:), allocatable :: s
+        s = &#x27;x&#x27;
+        if (x &lt; 0 .or. decimals &lt; 0) s = &#x27;-&#x27;
+    end function real_to_str
+
+    subroutine parse_real(text, value, ok)
+        character(len=*), intent(in) :: text
+        real(dp), intent(out) :: value
+        logical, intent(out) :: ok
+        value = len(text)
+        ok = .true.
+    end subroutine parse_real
+end module strconv</textarea><textarea class="ex-tests" hidden>program test_strconv
+    use strconv
+    use check_mod
+    implicit none
+    real(dp) :: v
+    logical :: ok
+    call check_eq(&#x27;int_to_str(42)&#x27;, int_to_str(42), &#x27;42&#x27;)
+    call check_eq(&#x27;int_to_str(-7)&#x27;, int_to_str(-7), &#x27;-7&#x27;)
+    call check_eq(&#x27;int_to_str(0)&#x27;, int_to_str(0), &#x27;0&#x27;)
+    call check_eq(&#x27;real_to_str(pi, 3)&#x27;, real_to_str(acos(-1.0_dp), 3), &#x27;3.142&#x27;)
+    call check_eq(&#x27;real_to_str(0.5, 2) has a leading zero&#x27;, real_to_str(0.5_dp, 2), &#x27;0.50&#x27;)
+    call check_eq(&#x27;real_to_str(-0.26, 1)&#x27;, real_to_str(-0.26_dp, 1), &#x27;-0.3&#x27;)
+    call parse_real(&#x27;  2.5e3 &#x27;, v, ok)
+    call check(&#x27;parse &quot;2.5e3&quot; ok&#x27;, ok)
+    call check_close(&#x27;parse value&#x27;, v, 2500.0_dp, 1.0e-9_dp)
+    call parse_real(&#x27;abc&#x27;, v, ok)
+    call check(&#x27;&quot;abc&quot; is rejected&#x27;, .not. ok)
+    call parse_real(&#x27;   &#x27;, v, ok)
+    call check(&#x27;blank is rejected&#x27;, .not. ok)
+    call check_done()
+end program test_strconv</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 10 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;int_to_str(42)&#x27;, int_to_str(42), &#x27;42&#x27;)</code></li><li><code>call check_eq(&#x27;int_to_str(-7)&#x27;, int_to_str(-7), &#x27;-7&#x27;)</code></li><li><code>call check_eq(&#x27;int_to_str(0)&#x27;, int_to_str(0), &#x27;0&#x27;)</code></li><li><code>call check_eq(&#x27;real_to_str(pi, 3)&#x27;, real_to_str(acos(-1.0_dp), 3), &#x27;3.142&#x27;)</code></li><li><code>call check_eq(&#x27;real_to_str(0.5, 2) has a leading zero&#x27;, real_to_str(0.5_dp, 2), &#x27;0.50&#x27;)</code></li><li><code>call check_eq(&#x27;real_to_str(-0.26, 1)&#x27;, real_to_str(-0.26_dp, 1), &#x27;-0.3&#x27;)</code></li><li><code>call check(&#x27;parse &quot;2.5e3&quot; ok&#x27;, ok)</code></li><li><code>call check_close(&#x27;parse value&#x27;, v, 2500.0_dp, 1.0e-9_dp)</code></li><li><code>call check(&#x27;&quot;abc&quot; is rejected&#x27;, .not. ok)</code></li><li><code>call check(&#x27;blank is rejected&#x27;, .not. ok)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_strconv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">strconv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'int_to_str(42)'</span><span class="p">,</span><span class="w"> </span><span class="n">int_to_str</span><span class="p">(</span><span class="mi">42</span><span class="p">),</span><span class="w"> </span><span class="s1">'42'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'int_to_str(-7)'</span><span class="p">,</span><span class="w"> </span><span class="n">int_to_str</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="s1">'-7'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'int_to_str(0)'</span><span class="p">,</span><span class="w"> </span><span class="n">int_to_str</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="s1">'0'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'real_to_str(pi, 3)'</span><span class="p">,</span><span class="w"> </span><span class="n">real_to_str</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="s1">'3.142'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'real_to_str(0.5, 2) has a leading zero'</span><span class="p">,</span><span class="w"> </span><span class="n">real_to_str</span><span class="p">(</span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="s1">'0.50'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'real_to_str(-0.26, 1)'</span><span class="p">,</span><span class="w"> </span><span class="n">real_to_str</span><span class="p">(</span><span class="o">-</span><span class="mf">0.26_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s1">'-0.3'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_real</span><span class="p">(</span><span class="s1">'  2.5e3 '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'parse "2.5e3" ok'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'parse value'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-9_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_real</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'"abc" is rejected'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_real</span><span class="p">(</span><span class="s1">'   '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'blank is rejected'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_strconv</span>
+</span></code></pre><textarea class="raw" hidden>program test_strconv
+    use strconv
+    use check_mod
+    implicit none
+    real(dp) :: v
+    logical :: ok
+    call check_eq(&#x27;int_to_str(42)&#x27;, int_to_str(42), &#x27;42&#x27;)
+    call check_eq(&#x27;int_to_str(-7)&#x27;, int_to_str(-7), &#x27;-7&#x27;)
+    call check_eq(&#x27;int_to_str(0)&#x27;, int_to_str(0), &#x27;0&#x27;)
+    call check_eq(&#x27;real_to_str(pi, 3)&#x27;, real_to_str(acos(-1.0_dp), 3), &#x27;3.142&#x27;)
+    call check_eq(&#x27;real_to_str(0.5, 2) has a leading zero&#x27;, real_to_str(0.5_dp, 2), &#x27;0.50&#x27;)
+    call check_eq(&#x27;real_to_str(-0.26, 1)&#x27;, real_to_str(-0.26_dp, 1), &#x27;-0.3&#x27;)
+    call parse_real(&#x27;  2.5e3 &#x27;, v, ok)
+    call check(&#x27;parse &quot;2.5e3&quot; ok&#x27;, ok)
+    call check_close(&#x27;parse value&#x27;, v, 2500.0_dp, 1.0e-9_dp)
+    call parse_real(&#x27;abc&#x27;, v, ok)
+    call check(&#x27;&quot;abc&quot; is rejected&#x27;, .not. ok)
+    call parse_real(&#x27;   &#x27;, v, ok)
+    call check(&#x27;blank is rejected&#x27;, .not. ok)
+    call check_done()
+end program test_strconv</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">strconv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">int_to_str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buf</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="s1">'(i0)'</span><span class="p">)</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">int_to_str</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">real_to_str</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">decimals</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">decimals</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buf</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fmt</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0, a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'(f0.'</span><span class="p">,</span><span class="w"> </span><span class="n">decimals</span><span class="p">,</span><span class="w"> </span><span class="s1">')'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="nb">adjustl</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'.'</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">s</span><span class="w">                 </span><span class="c">! f0.d omits the leading zero of 0.5</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'-.'</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'-0'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="mi">2</span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">real_to_str</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">parse_real</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len_trim</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        read</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">parse_real</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">strconv</span>
+</span></code></pre><textarea class="raw" hidden>module strconv
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    function int_to_str(n) result(s)
+        integer, intent(in) :: n
+        character(len=:), allocatable :: s
+        character(len=24) :: buf
+        write (buf, &#x27;(i0)&#x27;) n
+        s = trim(buf)
+    end function int_to_str
+
+    function real_to_str(x, decimals) result(s)
+        real(dp), intent(in) :: x
+        integer, intent(in) :: decimals
+        character(len=:), allocatable :: s
+        character(len=64) :: buf
+        character(len=16) :: fmt
+        write (fmt, &#x27;(a, i0, a)&#x27;) &#x27;(f0.&#x27;, decimals, &#x27;)&#x27;
+        write (buf, fmt) x
+        s = trim(adjustl(buf))
+        if (s(1:1) == &#x27;.&#x27;) s = &#x27;0&#x27; // s                 ! f0.d omits the leading zero of 0.5
+        if (len(s) &gt; 1) then
+            if (s(1:2) == &#x27;-.&#x27;) s = &#x27;-0&#x27; // s(2:)
+        end if
+    end function real_to_str
+
+    subroutine parse_real(text, value, ok)
+        character(len=*), intent(in) :: text
+        real(dp), intent(out) :: value
+        logical, intent(out) :: ok
+        integer :: ios
+        value = 0.0_dp
+        ok = .false.
+        if (len_trim(text) == 0) return
+        read (text, *, iostat=ios) value
+        if (ios == 0) then
+            ok = .true.
+        else
+            value = 0.0_dp
+        end if
+    end subroutine parse_real
+end module strconv</textarea></div><p><strong>Line by line.</strong> <code>int_to_str</code> writes into a fixed buffer with <code>i0</code> (minimal width), then <code>trim</code> produces a deferred-length result of exactly the right length. <code>real_to_str</code> builds its <em>format</em> at run time: formats are just character strings, so <code>'(f0.' // decimals // ')'</code> works once the number is converted (here with another internal write). The <code>f0.d</code> edit descriptor omits the leading zero of numbers below 1 in magnitude (<code>.50</code>), a quirk the function repairs; the nested <code>if</code> checks the length before looking at <code>s(1:2)</code>, because Fortran doesn't short-circuit. In <code>parse_real</code>, a list-directed <code>read</code> of a blank string would wait for more input (end of record → error); testing <code>len_trim</code> first gives a clean answer.</p></div></details></div>
+<h2 id="7-6-arrays-of-strings-and-tokenising"><a class="anchor" href="#7-6-arrays-of-strings-and-tokenising">#</a>7.6 Arrays of strings and tokenising</h2>
+<p>An array of fixed-length strings has elements of equal length; that's the simplest way to store a list of words. (A list of strings of different lengths needs a derived type with a deferred-length component, Module 9.)</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">tokenise</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Split line at any of the delimiter characters; return up to size(words) tokens.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">split</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">delimiters</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">delimiters</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">words</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">stop_</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">verify</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="p">:),</span><span class="w"> </span><span class="n">delimiters</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span><span class="w">          </span><span class="c">! only delimiters left</span>
+</span><span class="ln"><span class="w">            </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">verify</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="p">:),</span><span class="w"> </span><span class="n">delimiters</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="c">! skip leading delimiters</span>
+</span><span class="ln"><span class="w">            </span><span class="n">stop_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">scan</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="p">:),</span><span class="w"> </span><span class="n">delimiters</span><span class="p">)</span><span class="w">                     </span><span class="c">! next delimiter</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop_</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">stop_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">stop_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">stop_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">words</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="p">:</span><span class="n">stop_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stop_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">split</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">tokenise</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">words_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">tokenise</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">words</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">split</span><span class="p">(</span><span class="s1">'  ATOM 1  C   0.000,1.402 , -0.711  '</span><span class="p">,</span><span class="w"> </span><span class="s1">' ,'</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'found '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">' tokens:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(i3, 3a)'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s1">' ['</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">words</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span><span class="w"> </span><span class="s1">']'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">words_demo</span>
+</span></code></pre><textarea class="raw" hidden>module tokenise
+    implicit none
+contains
+    !&gt; Split line at any of the delimiter characters; return up to size(words) tokens.
+    subroutine split(line, delimiters, words, n)
+        character(len=*), intent(in) :: line, delimiters
+        character(len=*), intent(out) :: words(:)
+        integer, intent(out) :: n
+        integer :: start, stop_
+        n = 0
+        start = 1
+        do while (start &lt;= len(line) .and. n &lt; size(words))
+            if (verify(line(start:), delimiters) == 0) exit          ! only delimiters left
+            start = start + verify(line(start:), delimiters) - 1      ! skip leading delimiters
+            stop_ = scan(line(start:), delimiters)                     ! next delimiter
+            if (stop_ == 0) then
+                stop_ = len(line) + 1
+            else
+                stop_ = start + stop_ - 1
+            end if
+            n = n + 1
+            words(n) = line(start:stop_ - 1)
+            start = stop_ + 1
+        end do
+    end subroutine split
+end module tokenise
+
+program words_demo
+    use tokenise
+    implicit none
+    character(len=16) :: words(10)
+    integer :: n, i
+    call split(&#x27;  ATOM 1  C   0.000,1.402 , -0.711  &#x27;, &#x27; ,&#x27;, words, n)
+    print &#x27;(a, i0, a)&#x27;, &#x27;found &#x27;, n, &#x27; tokens:&#x27;
+    do i = 1, n
+        print &#x27;(i3, 3a)&#x27;, i, &#x27; [&#x27;, trim(words(i)), &#x27;]&#x27;
+    end do
+end program words_demo</textarea></div>
+<p><code>verify</code> and <code>scan</code> do the work: <code>verify(rest, delims)</code> finds the first character that is not a delimiter (the start of the next token), <code>scan(rest, delims)</code> the first delimiter after it (its end). Several delimiters in a row are treated as one, which suits whitespace-separated data.</p>
+<div class="exercise" data-eid="07-characters-and-strings-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Clean a word and test palindromes</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>words</code>, write a pure function <code>letters_lower(s)</code> returning a deferred-length string with only the letters of <code>s</code>, converted to lower case (so <code>'A man, a plan!'</code> becomes <code>'amanaplan'</code>), and a pure logical function <code>is_palindrome(s)</code> that applies <code>letters_lower</code> and checks whether the result reads the same backwards. An empty cleaned string counts as a palindrome.</p></div><textarea class="ex-starter" hidden>module words
+    implicit none
+contains
+    pure function letters_lower(s) result(t)
+        character(len=*), intent(in) :: s
+        character(len=:), allocatable :: t
+        t = s
+    end function letters_lower
+
+    pure logical function is_palindrome(s)
+        character(len=*), intent(in) :: s
+        is_palindrome = len(s) &gt; 100
+    end function is_palindrome
+end module words</textarea><textarea class="ex-tests" hidden>program test_words
+    use words
+    use check_mod
+    implicit none
+    call check_eq(&#x27;letters only, lower case&#x27;, letters_lower(&#x27;A man, a plan!&#x27;), &#x27;amanaplan&#x27;)
+    call check_eq(&#x27;digits removed&#x27;, letters_lower(&#x27;R2-D2&#x27;), &#x27;rd&#x27;)
+    call check(&#x27;classic palindrome&#x27;, is_palindrome(&#x27;A man, a plan, a canal: Panama&#x27;))
+    call check(&#x27;single letter&#x27;, is_palindrome(&#x27;x&#x27;))
+    call check(&#x27;empty after cleaning&#x27;, is_palindrome(&#x27;?!&#x27;))
+    call check(&#x27;not a palindrome&#x27;, .not. is_palindrome(&#x27;Fortran&#x27;))
+    call check_done()
+end program test_words</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;letters only, lower case&#x27;, letters_lower(&#x27;A man, a plan!&#x27;), &#x27;amanaplan&#x27;)</code></li><li><code>call check_eq(&#x27;digits removed&#x27;, letters_lower(&#x27;R2-D2&#x27;), &#x27;rd&#x27;)</code></li><li><code>call check(&#x27;classic palindrome&#x27;, is_palindrome(&#x27;A man, a plan, a canal: Panama&#x27;))</code></li><li><code>call check(&#x27;single letter&#x27;, is_palindrome(&#x27;x&#x27;))</code></li><li><code>call check(&#x27;empty after cleaning&#x27;, is_palindrome(&#x27;?!&#x27;))</code></li><li><code>call check(&#x27;not a palindrome&#x27;, .not. is_palindrome(&#x27;Fortran&#x27;))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_words</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">words</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'letters only, lower case'</span><span class="p">,</span><span class="w"> </span><span class="n">letters_lower</span><span class="p">(</span><span class="s1">'A man, a plan!'</span><span class="p">),</span><span class="w"> </span><span class="s1">'amanaplan'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'digits removed'</span><span class="p">,</span><span class="w"> </span><span class="n">letters_lower</span><span class="p">(</span><span class="s1">'R2-D2'</span><span class="p">),</span><span class="w"> </span><span class="s1">'rd'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'classic palindrome'</span><span class="p">,</span><span class="w"> </span><span class="n">is_palindrome</span><span class="p">(</span><span class="s1">'A man, a plan, a canal: Panama'</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'single letter'</span><span class="p">,</span><span class="w"> </span><span class="n">is_palindrome</span><span class="p">(</span><span class="s1">'x'</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'empty after cleaning'</span><span class="p">,</span><span class="w"> </span><span class="n">is_palindrome</span><span class="p">(</span><span class="s1">'?!'</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'not a palindrome'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_palindrome</span><span class="p">(</span><span class="s1">'Fortran'</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_words</span>
+</span></code></pre><textarea class="raw" hidden>program test_words
+    use words
+    use check_mod
+    implicit none
+    call check_eq(&#x27;letters only, lower case&#x27;, letters_lower(&#x27;A man, a plan!&#x27;), &#x27;amanaplan&#x27;)
+    call check_eq(&#x27;digits removed&#x27;, letters_lower(&#x27;R2-D2&#x27;), &#x27;rd&#x27;)
+    call check(&#x27;classic palindrome&#x27;, is_palindrome(&#x27;A man, a plan, a canal: Panama&#x27;))
+    call check(&#x27;single letter&#x27;, is_palindrome(&#x27;x&#x27;))
+    call check(&#x27;empty after cleaning&#x27;, is_palindrome(&#x27;?!&#x27;))
+    call check(&#x27;not a palindrome&#x27;, .not. is_palindrome(&#x27;Fortran&#x27;))
+    call check_done()
+end program test_words</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">words</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">letters_lower</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">code</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'Z'</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'z'</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">letters_lower</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">logical </span><span class="k">function </span><span class="n">is_palindrome</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">letters_lower</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">is_palindrome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">is_palindrome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">is_palindrome</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">words</span>
+</span></code></pre><textarea class="raw" hidden>module words
+    implicit none
+contains
+    pure function letters_lower(s) result(t)
+        character(len=*), intent(in) :: s
+        character(len=:), allocatable :: t
+        integer :: i, code
+        t = &#x27;&#x27;
+        do i = 1, len(s)
+            code = iachar(s(i:i))
+            if (code &gt;= iachar(&#x27;A&#x27;) .and. code &lt;= iachar(&#x27;Z&#x27;)) then
+                t = t // achar(code + 32)
+            else if (code &gt;= iachar(&#x27;a&#x27;) .and. code &lt;= iachar(&#x27;z&#x27;)) then
+                t = t // s(i:i)
+            end if
+        end do
+    end function letters_lower
+
+    pure logical function is_palindrome(s)
+        character(len=*), intent(in) :: s
+        character(len=:), allocatable :: t
+        integer :: i, n
+        t = letters_lower(s)
+        n = len(t)
+        is_palindrome = .true.
+        do i = 1, n / 2
+            if (t(i:i) /= t(n - i + 1:n - i + 1)) then
+                is_palindrome = .false.
+                return
+            end if
+        end do
+    end function is_palindrome
+end module words</textarea></div><p><strong>Line by line.</strong> <code>letters_lower</code> builds its result by repeated concatenation onto a deferred-length string, reallocating each time: simple and fine for short strings. In ASCII, lower-case letters are exactly 32 codes after their capitals, hence <code>achar(code + 32)</code>. <code>is_palindrome</code> compares the <code>i</code>-th character with the <code>i</code>-th from the end for the first half only; a single-character substring is written <code>t(i:i)</code>.</p></div></details></div>
+<h2 id="7-7-unicode-in-brief"><a class="anchor" href="#7-7-unicode-in-brief">#</a>7.7 Unicode in brief</h2>
+<p>A default <code>character</code> is one byte. UTF-8 text (the norm for files today) can be stored in it byte by byte; reading and writing it works, but <code>len</code> counts <strong>bytes</strong>, not characters, and substrings may cut a multi-byte character in half. For true character-level processing, compilers that support it provide <code>selected_char_kind('ISO_10646')</code> (UCS-4, 4 bytes per character) and the <code>encoding='UTF-8'</code> option on <code>open</code>. In scientific codes, keeping identifiers and keywords ASCII and passing Unicode text through untouched is usually enough.</p>
+<div class="quiz" data-qid="07-characters-and-strings-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Fortran strings are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="07-characters-and-strings-q2"><span class="opt-text"><code>'abc' == 'abc  '</code> is true</span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-characters-and-strings-q2"><span class="opt-text"><code>len('abc  ')</code> is 3</span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-characters-and-strings-q2"><span class="opt-text"><code>trim</code> removes trailing blanks but not leading ones</span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-characters-and-strings-q2"><span class="opt-text">A deferred-length allocatable string changes length when you assign to it</span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-characters-and-strings-q2"><span class="opt-text">Reading a number from a string with an invalid format always stops the program</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Comparison pads with blanks; <code>len</code> counts the trailing blanks (5); <code>adjustl</code> deals with leading blanks; and <code>read</code> with <code>iostat=</code> reports errors instead of stopping.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A program builds a file name with <code>character(len=20) :: fname</code> and <code>fname = 'output_' // label // '.dat'</code>, then calls <code>open(file=fname)</code>. Sometimes it writes to <code>output_temperat</code> with no extension. Why?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The concatenated value is longer than 20 characters, so assignment silently truncates it. With a long <code>label</code> the <code>.dat</code> (and part of the label) is lost. Fixes: use <code>character(len=:), allocatable :: fname</code>, which takes exactly the needed length; or make the buffer generously long and check <code>len_trim</code> against <code>len</code> to detect overflow. Also <code>trim(label)</code> if <code>label</code> is fixed-length, otherwise its trailing blanks end up inside the file name.</p></div></details>
+<p><strong>2.</strong> Why should parsing code use <code>read (text, *, iostat=ios)</code> rather than a plain <code>read (text, *)</code>?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Without <code>iostat</code>, any conversion error (a typo like <code>1.0e-3x</code>, a word where a number belongs, an empty field) is a fatal run-time error with a generic message, which kills a long job and doesn't say which input line or key was wrong. With <code>iostat</code> (and <code>iomsg=</code> for the message), the program keeps control, can report the file, line number and key, try alternatives or apply defaults, and stop gracefully with <code>error stop</code> and a useful message.</p></div></details>
+<p><strong>3.</strong> How can a Fortran program keep a list of names of very different lengths without wasting memory on padding?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Wrap a deferred-length string in a derived type, <code>type :: string_t; character(len=:), allocatable :: s; end type</code>, and use an array of that type: each element allocates exactly its own length (Module 9). Alternatively, store all names concatenated in one long string with an integer array of start offsets. Fixed-length string arrays are simpler but pad every element to the longest name.</p></div></details>
+<h2 id="module-project-a-key-value-input-file-parser"><a class="anchor" href="#module-project-a-key-value-input-file-parser">#</a>Module project: a "key = value" input-file parser</h2>
+<p><strong>Goal.</strong> Most simulation codes read an input deck like this:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln"># run parameters
+</span><span class="ln">[system]
+</span><span class="ln">n_atoms     = 864
+</span><span class="ln">temperature = 1.2      # reduced units
+</span><span class="ln">[run]
+</span><span class="ln">dt = 0.005
+</span><span class="ln">steps = 20000
+</span><span class="ln">output = traj.xyz
+</span></code></pre><textarea class="raw" hidden># run parameters
+[system]
+n_atoms     = 864
+temperature = 1.2      # reduced units
+[run]
+dt = 0.005
+steps = 20000
+output = traj.xyz</textarea></div>
+<p>Write a module <code>config</code> that reads such a file (here from standard input):</p>
+<ul>
+<li>ignore blank lines and everything after <code>#</code>;</li>
+<li>track <code>[section]</code> headers and store each entry as <code>section.key</code>, lower-cased;</li>
+<li>report malformed lines with their line number;</li>
+<li>provide typed lookups <code>get_real</code>, <code>get_int</code> and <code>get_string</code>, with an optional default, that stop with a clear message when a required key is missing or has the wrong type.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">config</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">input_unit</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">entry_t</span><span class="p">,</span><span class="w"> </span><span class="n">read_config</span><span class="p">,</span><span class="w"> </span><span class="n">get_real</span><span class="p">,</span><span class="w"> </span><span class="n">get_int</span><span class="p">,</span><span class="w"> </span><span class="n">get_string</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entry_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end type </span><span class="n">entry_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    pure function </span><span class="n">lower</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'Z'</span><span class="p">))</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">lower</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">read_config</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entries</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">raw</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">section</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">,</span><span class="w"> </span><span class="n">hash</span><span class="p">,</span><span class="w"> </span><span class="n">eq</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span><span class="w"> </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">entries</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">section</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="n">line_no</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do</span>
+</span><span class="ln"><span class="k">            read</span><span class="w"> </span><span class="p">(</span><span class="n">input_unit</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">raw</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            </span><span class="n">line_no</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_no</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="s1">'#'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hash</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">raw</span><span class="p">(</span><span class="n">hash</span><span class="p">:)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">' '</span><span class="w">                   </span><span class="c">! strip the comment</span>
+</span><span class="ln"><span class="w">            </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="nb">adjustl</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'['</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w">                       </span><span class="c">! a section header</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">):</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">))</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="s1">']'</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    print</span><span class="w"> </span><span class="s1">'(a, i0, 2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'line '</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">,</span><span class="w"> </span><span class="s1">': unclosed section header: '</span><span class="p">,</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">                end if</span>
+</span><span class="ln"><span class="k">                </span><span class="n">section</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="nb">adjustl</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))))</span>
+</span><span class="ln"><span class="w">                </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">            </span><span class="n">eq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="s1">'='</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eq</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                print</span><span class="w"> </span><span class="s1">'(a, i0, 2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'line '</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">,</span><span class="w"> </span><span class="s1">': expected key = value, got: '</span><span class="p">,</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">                </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                allocate</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                </span><span class="n">tmp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">entries</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">entries</span><span class="p">(</span><span class="n">n</span><span class="p">)%</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">eq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">section</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">n</span><span class="p">)%</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">section</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'.'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">n</span><span class="p">)%</span><span class="n">key</span>
+</span><span class="ln"><span class="w">            </span><span class="n">entries</span><span class="p">(</span><span class="n">n</span><span class="p">)%</span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="nb">adjustl</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">eq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">read_config</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">find</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entries</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w">                       </span><span class="c">! search backwards: a repeated key keeps its last value</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entries</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">lower</span><span class="p">(</span><span class="n">key</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">find</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">get_string</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entries</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">        else if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">default</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            error stop</span><span class="w"> </span><span class="s1">'missing required key: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_string</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">get_real</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entries</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">present</span><span class="p">(</span><span class="n">default</span><span class="p">))</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'missing required key: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        read</span><span class="w"> </span><span class="p">(</span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'key '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">': not a real number: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">get_int</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">entries</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">present</span><span class="p">(</span><span class="n">default</span><span class="p">))</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'missing required key: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">            </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">verify</span><span class="p">(</span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="s1">'+-0123456789'</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'key '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">': not an integer: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">        read</span><span class="w"> </span><span class="p">(</span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'key '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">': integer out of range: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">entries</span><span class="p">(</span><span class="n">pos</span><span class="p">)%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">config</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">read_input_deck</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">config</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">entry_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cfg</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">read_config</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'read '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">' entries:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(4a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  '</span><span class="p">,</span><span class="w"> </span><span class="n">cfg</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="s1">' = '</span><span class="p">,</span><span class="w"> </span><span class="n">cfg</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'atoms:        '</span><span class="p">,</span><span class="w"> </span><span class="n">get_int</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'system.n_atoms'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'temperature:  '</span><span class="p">,</span><span class="w"> </span><span class="n">get_real</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'System.Temperature'</span><span class="p">)</span><span class="w">    </span><span class="c">! keys are case-insensitive</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'time step:    '</span><span class="p">,</span><span class="w"> </span><span class="n">get_real</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'run.dt'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'steps:        '</span><span class="p">,</span><span class="w"> </span><span class="n">get_int</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'run.steps'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'output file:  '</span><span class="p">,</span><span class="w"> </span><span class="n">get_string</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'run.output'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f0.2, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cutoff:       '</span><span class="p">,</span><span class="w"> </span><span class="n">get_real</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'system.cutoff'</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="mf">2.5_dp</span><span class="p">),</span><span class="w"> </span><span class="s1">' (default)'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">read_input_deck</span>
+</span></code></pre><textarea class="raw" hidden>module config
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64, input_unit
+    implicit none
+    private
+    public :: dp, entry_t, read_config, get_real, get_int, get_string
+
+    type :: entry_t
+        character(len=:), allocatable :: key, value
+    end type entry_t
+
+contains
+
+    pure function lower(s) result(t)
+        character(len=*), intent(in) :: s
+        character(len=len(s)) :: t
+        integer :: i, c
+        t = s
+        do i = 1, len(s)
+            c = iachar(s(i:i))
+            if (c &gt;= iachar(&#x27;A&#x27;) .and. c &lt;= iachar(&#x27;Z&#x27;)) t(i:i) = achar(c + 32)
+        end do
+    end function lower
+
+    subroutine read_config(entries, n)
+        type(entry_t), allocatable, intent(inout) :: entries(:)
+        integer, intent(out) :: n
+        character(len=512) :: raw
+        character(len=:), allocatable :: line, section
+        type(entry_t), allocatable :: tmp(:)
+        integer :: ios, line_no, hash, eq
+
+        if (allocated(entries)) deallocate (entries)
+        allocate (entries(8))
+        n = 0
+        section = &#x27;&#x27;
+        line_no = 0
+        do
+            read (input_unit, &#x27;(a)&#x27;, iostat=ios) raw
+            if (ios /= 0) exit
+            line_no = line_no + 1
+            hash = index(raw, &#x27;#&#x27;)
+            if (hash &gt; 0) raw(hash:) = &#x27; &#x27;                   ! strip the comment
+            line = trim(adjustl(raw))
+            if (len(line) == 0) cycle
+
+            if (line(1:1) == &#x27;[&#x27;) then                       ! a section header
+                if (line(len(line):len(line)) /= &#x27;]&#x27;) then
+                    print &#x27;(a, i0, 2a)&#x27;, &#x27;line &#x27;, line_no, &#x27;: unclosed section header: &#x27;, line
+                    cycle
+                end if
+                section = lower(trim(adjustl(line(2:len(line) - 1))))
+                cycle
+            end if
+
+            eq = index(line, &#x27;=&#x27;)
+            if (eq &lt;= 1) then
+                print &#x27;(a, i0, 2a)&#x27;, &#x27;line &#x27;, line_no, &#x27;: expected key = value, got: &#x27;, line
+                cycle
+            end if
+            if (n == size(entries)) then
+                allocate (tmp(2 * n))
+                tmp(1:n) = entries(1:n)
+                call move_alloc(tmp, entries)
+            end if
+            n = n + 1
+            entries(n)%key = lower(trim(line(1:eq - 1)))
+            if (len(section) &gt; 0) entries(n)%key = section // &#x27;.&#x27; // entries(n)%key
+            entries(n)%value = trim(adjustl(line(eq + 1:)))
+        end do
+    end subroutine read_config
+
+    function find(entries, n, key) result(pos)
+        type(entry_t), intent(in) :: entries(:)
+        integer, intent(in) :: n
+        character(len=*), intent(in) :: key
+        integer :: pos, i
+        pos = 0
+        do i = n, 1, -1                       ! search backwards: a repeated key keeps its last value
+            if (entries(i)%key == lower(key)) then
+                pos = i
+                return
+            end if
+        end do
+    end function find
+
+    function get_string(entries, n, key, default) result(v)
+        type(entry_t), intent(in) :: entries(:)
+        integer, intent(in) :: n
+        character(len=*), intent(in) :: key
+        character(len=*), intent(in), optional :: default
+        character(len=:), allocatable :: v
+        integer :: pos
+        pos = find(entries, n, key)
+        if (pos &gt; 0) then
+            v = entries(pos)%value
+        else if (present(default)) then
+            v = default
+        else
+            error stop &#x27;missing required key: &#x27; // key
+        end if
+    end function get_string
+
+    function get_real(entries, n, key, default) result(v)
+        type(entry_t), intent(in) :: entries(:)
+        integer, intent(in) :: n
+        character(len=*), intent(in) :: key
+        real(dp), intent(in), optional :: default
+        real(dp) :: v
+        integer :: pos, ios
+        pos = find(entries, n, key)
+        if (pos == 0) then
+            if (.not. present(default)) error stop &#x27;missing required key: &#x27; // key
+            v = default
+            return
+        end if
+        read (entries(pos)%value, *, iostat=ios) v
+        if (ios /= 0) error stop &#x27;key &#x27; // key // &#x27;: not a real number: &#x27; // entries(pos)%value
+    end function get_real
+
+    function get_int(entries, n, key, default) result(v)
+        type(entry_t), intent(in) :: entries(:)
+        integer, intent(in) :: n
+        character(len=*), intent(in) :: key
+        integer, intent(in), optional :: default
+        integer :: v, pos, ios
+        pos = find(entries, n, key)
+        if (pos == 0) then
+            if (.not. present(default)) error stop &#x27;missing required key: &#x27; // key
+            v = default
+            return
+        end if
+        if (verify(entries(pos)%value, &#x27;+-0123456789&#x27;) /= 0) &amp;
+            error stop &#x27;key &#x27; // key // &#x27;: not an integer: &#x27; // entries(pos)%value
+        read (entries(pos)%value, *, iostat=ios) v
+        if (ios /= 0) error stop &#x27;key &#x27; // key // &#x27;: integer out of range: &#x27; // entries(pos)%value
+    end function get_int
+
+end module config
+
+program read_input_deck
+    use config
+    implicit none
+    type(entry_t), allocatable :: cfg(:)
+    integer :: n, i
+
+    call read_config(cfg, n)
+    print &#x27;(a, i0, a)&#x27;, &#x27;read &#x27;, n, &#x27; entries:&#x27;
+    do i = 1, n
+        print &#x27;(4a)&#x27;, &#x27;  &#x27;, cfg(i)%key, &#x27; = &#x27;, cfg(i)%value
+    end do
+
+    print &#x27;(/, a, i0)&#x27;, &#x27;atoms:        &#x27;, get_int(cfg, n, &#x27;system.n_atoms&#x27;)
+    print &#x27;(a, f0.3)&#x27;, &#x27;temperature:  &#x27;, get_real(cfg, n, &#x27;System.Temperature&#x27;)    ! keys are case-insensitive
+    print &#x27;(a, f6.4)&#x27;, &#x27;time step:    &#x27;, get_real(cfg, n, &#x27;run.dt&#x27;)
+    print &#x27;(a, i0)&#x27;, &#x27;steps:        &#x27;, get_int(cfg, n, &#x27;run.steps&#x27;)
+    print &#x27;(2a)&#x27;, &#x27;output file:  &#x27;, get_string(cfg, n, &#x27;run.output&#x27;)
+    print &#x27;(a, f0.2, a)&#x27;, &#x27;cutoff:       &#x27;, get_real(cfg, n, &#x27;system.cutoff&#x27;, default=2.5_dp), &#x27; (default)&#x27;
+end program read_input_deck</textarea><textarea class="stdin-default" hidden># run parameters
+[system]
+n_atoms     = 864
+Temperature = 1.2      # reduced units
+this line is broken
+[run]
+dt = 0.005
+steps = 20000
+output = traj.xyz
+</textarea></div>
+<p><strong>Storing entries.</strong> <code>entry_t</code> holds two deferred-length strings, so every key and value takes exactly its own length (a preview of derived types, Module 9). The entries array grows by doubling with <code>move_alloc</code>, as in Module 6.</p>
+<p><strong>Reading lines.</strong> <code>read (input_unit, '(a)', iostat=ios) raw</code> reads a whole line into a long buffer; <code>ios /= 0</code> at end of file ends the loop. Blanking everything from <code>#</code> onwards removes comments; <code>trim(adjustl(…))</code> strips the remaining spaces on both sides into a deferred-length <code>line</code>.</p>
+<p><strong>Sections and entries.</strong> A line starting with <code>[</code> must end with <code>]</code>; its contents become the current section. Other lines must contain <code>=</code> after at least one character; anything else is reported with its line number and skipped (the program could equally stop with <code>error stop</code>; for input files, reporting all problems at once is friendlier). Keys are lower-cased and prefixed with the section, so <code>[system] Temperature</code> becomes <code>system.temperature</code>.</p>
+<p><strong>Typed lookups.</strong> <code>find</code> searches backwards, so if a key appears twice, the later value wins, a common convention. <code>get_real</code> and <code>get_int</code> convert with internal <code>read</code> and <code>iostat</code>; <code>get_int</code> first uses <code>verify</code> to reject values like <code>2.5</code> that list-directed input would otherwise quietly truncate or reject inconsistently between compilers. Missing keys either return the <code>default</code> or stop with a message naming the key, which is what a user needs to fix the file.</p>
+<p><strong>Extensions.</strong> Support quoted string values containing <code>#</code> or <code>=</code>; add <code>get_logical</code> accepting <code>true/false/yes/no</code>; add array values (<code>masses = 1.0 12.0 16.0</code>) parsed with the <code>split</code> routine of section 7.6; report unknown keys (typos such as <code>temprature</code>) by checking every entry against a list of accepted keys.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="07-characters-and-strings">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="06-arrays-dynamic-and-performance.html">← 06. Arrays II: Allocatable Arrays, Array Arguments and Performance</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
