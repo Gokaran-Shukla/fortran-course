@@ -445,7 +445,8 @@ program integrate
         print '(a, i4, a, f14.10, a, f14.10)', 'n = ', n, ':  int x^2 on [0,1] = ', trapezoid(parabola, 0.0_dp, 1.0_dp, n), &
               '   int exp(-x^2) on [-5,5] = ', trapezoid(bell, -5.0_dp, 5.0_dp, n)
     end do
-    print '(a, f14.10, a, f14.10)', 'exact:                       ', 1.0_dp / 3.0_dp, '   sqrt(pi)                = ', sqrt(acos(-1.0_dp))
+    print '(a, f14.10, a, f14.10)', 'exact:                       ', 1.0_dp / 3.0_dp, &
+          '   sqrt(pi)                = ', sqrt(acos(-1.0_dp))
 end program integrate
 ```
 
