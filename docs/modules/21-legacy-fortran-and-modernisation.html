@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Fortran and Modernisation · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class="active"><a href="../modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="21-legacy-fortran-and-modernisation">
+  <div class="module-hero">
+    <div class="kicker">Module 21 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Legacy Fortran and Modernisation</h1>
+    <p class="lede">Reading FORTRAN 77 and older code: fixed-form source and its columns, implicit typing, DOUBLE PRECISION and REAL*8, labelled DO loops and CONTINUE, GOTO, arithmetic and computed IF/GOTO, COMMON blocks, EQUIVALENCE, DATA, statement functions, ENTRY, assumed-size and adjustable arrays, INCLUDE; why these features are dangerous; a safe modernisation workflow (characterisation tests first, mechanical conversion, then refactoring) and the tools that help; replacing COMMON with modules, GOTO with structured loops, work arrays with allocatables. Project: modernising a FORTRAN 77 heat-equation solver step by step, with a regression test proving the results are bit-for-bit identical.</p>
+    <div class="mod-score" data-mod="21-legacy-fortran-and-modernisation"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#21-1-fixed-form-source">21.1 Fixed-form source</a></li><li><a href="#21-2-the-old-features-and-why-theyre-dangerous">21.2 The old features, and why they&#x27;re dangerous</a></li><li><a href="#21-3-spaghetti-control-flow">21.3 Spaghetti control flow</a></li><li><a href="#21-4-a-safe-modernisation-workflow">21.4 A safe modernisation workflow</a></li><li><a href="#21-5-calling-legacy-libraries-from-modern-code">21.5 Calling legacy libraries from modern code</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-modernising-a-heat-equation-solver">Module project: modernising a heat-equation solver</a></li></ol></details>
+  <p>A great deal of the world's scientific software was written in FORTRAN 77 or earlier and is still in daily use: weather and climate models, quantum chemistry and nuclear engineering codes, LINPACK, LAPACK, MINPACK, QUADPACK. Sooner or later you'll read, call, debug or modernise such code. This module teaches you to read the old dialect, explains why its features are risky, and shows how to modernise without changing the answers.</p>
+<h2 id="21-1-fixed-form-source"><a class="anchor" href="#21-1-fixed-form-source">#</a>21.1 Fixed-form source</h2>
+<p>Until Fortran 90, source code was laid out in <strong>fixed form</strong>, a legacy of 80-column punched cards:</p>
+<table>
+<thead>
+<tr>
+<th>Columns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>C</code>, <code>c</code> or <code>*</code>: the whole line is a comment</td>
+</tr>
+<tr>
+<td>1–5</td>
+<td>an optional numeric <strong>statement label</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>any character except blank or 0: this line <strong>continues</strong> the previous one</td>
+</tr>
+<tr>
+<td>7–72</td>
+<td>the statement</td>
+</tr>
+<tr>
+<td>73–80</td>
+<td>ignored (once used for card sequence numbers)</td>
+</tr>
+</tbody>
+</table>
+<p>Blanks are insignificant (<code>DO 10 I = 1, N</code> could be written <code>DO10I=1,N</code>), and everything after column 72 is silently dropped, a classic source of bugs when a long line is edited. In this course, blocks marked <strong>legacy</strong> are compiled with <code>-std=legacy -ffixed-form</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="legacy"><div class="code-head"><span class="code-label">Fortran · fixed-form legacy code</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">C     A FORTRAN 77 PROGRAM: SUM OF THE FIRST N SQUARES</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PROGRAM </span><span class="n">SQUARES</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">INTEGER </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">I</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">S</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PARAMETER</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">S</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">10</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">S</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">DBLE</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="nl">   10</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">WRITE</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">S</span>
+</span><span class="ln"><span class="nl">  100</span> <span class="k">FORMAT</span><span class="w"> </span><span class="p">(</span><span class="s1">' SUM OF SQUARES UP TO '</span><span class="p">,</span><span class="w"> </span><span class="n">I3</span><span class="p">,</span><span class="w"> </span><span class="s1">' = '</span><span class="p">,</span><span class="w"> </span><span class="n">F10</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span></code></pre><textarea class="raw" hidden>C     A FORTRAN 77 PROGRAM: SUM OF THE FIRST N SQUARES
+      PROGRAM SQUARES
+      INTEGER N, I
+      DOUBLE PRECISION S
+      PARAMETER (N = 10)
+      S = 0.0D0
+      DO 10 I = 1, N
+         S = S + DBLE(I)**2
+   10 CONTINUE
+      WRITE (*, 100) N, S
+  100 FORMAT (&#x27; SUM OF SQUARES UP TO &#x27;, I3, &#x27; = &#x27;, F10.1)
+      END</textarea></div>
+<p>Upper case was traditional (early card punches had no lower case); Fortran was always case-insensitive. Notice the labelled <code>DO 10 … 10 CONTINUE</code> loop and the separate labelled <code>FORMAT</code> statement.</p>
+<h2 id="21-2-the-old-features-and-why-theyre-dangerous"><a class="anchor" href="#21-2-the-old-features-and-why-theyre-dangerous">#</a>21.2 The old features, and why they're dangerous</h2>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags="legacy"><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose · fixed-form legacy code</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">C     IMPLICIT TYPING: I-N ARE INTEGERS, EVERYTHING ELSE IS REAL</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PROGRAM </span><span class="n">IMPLCT</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">ITERS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">20</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ITERS</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TOTAL</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">K</span>
+</span><span class="ln"><span class="nl">   20</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">RESULT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TOTL</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PRINT</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'TOTAL ='</span><span class="p">,</span><span class="w"> </span><span class="n">TOTAL</span><span class="p">,</span><span class="w"> </span><span class="s1">'  RESULT ='</span><span class="p">,</span><span class="w"> </span><span class="k">RESULT</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span></code></pre><textarea class="raw" hidden>C     IMPLICIT TYPING: I-N ARE INTEGERS, EVERYTHING ELSE IS REAL
+      PROGRAM IMPLCT
+      ITERS = 3
+      TOTAL = 0.0
+      DO 20 K = 1, ITERS
+         TOTAL = TOTAL + 1.0 / K
+   20 CONTINUE
+      RESULT = TOTL + 1.0
+      PRINT *, &#x27;TOTAL =&#x27;, TOTAL, &#x27;  RESULT =&#x27;, RESULT
+      END</textarea></div>
+<p><code>TOTL</code> is a typo for <code>TOTAL</code>, but with implicit typing it's simply a new real variable, uninitialised. The program compiles and prints a wrong <code>RESULT</code> (here 1.0, from whatever was in memory; gfortran's <code>-Wall</code> happens to warn that <code>totl</code> may be used uninitialised, but only because this program is tiny). <code>implicit none</code> turns that typo into a compile-time error, which is why every modern program starts with it.</p>
+<p>The main legacy features and their modern replacements:</p>
+<table>
+<thead>
+<tr>
+<th>Legacy feature</th>
+<th>Problem</th>
+<th>Modern replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implicit typing</td>
+<td>typos create new variables</td>
+<td><code>implicit none</code></td>
+</tr>
+<tr>
+<td><code>REAL*8</code>, <code>DOUBLE PRECISION</code></td>
+<td>non-standard / inflexible precision</td>
+<td><code>real(dp)</code> with a kind parameter</td>
+</tr>
+<tr>
+<td><code>COMMON /BLK/ A, B, N</code></td>
+<td>global data matched by <strong>position</strong>: a different declaration in each routine silently misaligns it</td>
+<td>module variables, or better, arguments and derived types</td>
+</tr>
+<tr>
+<td><code>EQUIVALENCE (A, IB)</code></td>
+<td>two names for the same memory, even of different types</td>
+<td><code>transfer</code>, pointers, or nothing</td>
+</tr>
+<tr>
+<td><code>GOTO</code>, arithmetic <code>IF (X) 10, 20, 30</code>, computed <code>GOTO (10, 20) K</code></td>
+<td>spaghetti control flow</td>
+<td><code>if</code>, <code>select case</code>, <code>do</code>, <code>exit</code>, <code>cycle</code></td>
+</tr>
+<tr>
+<td>Labelled <code>DO 10 … 10 CONTINUE</code>, shared termination labels</td>
+<td>easy to misnest</td>
+<td><code>do … end do</code></td>
+</tr>
+<tr>
+<td>Statement functions <code>F(X) = X**2 + 1</code></td>
+<td>confusing, deleted in Fortran 2018</td>
+<td>internal or module procedures</td>
+</tr>
+<tr>
+<td><code>ENTRY</code></td>
+<td>multiple entry points into one routine</td>
+<td>separate procedures</td>
+</tr>
+<tr>
+<td>Assumed-size <code>A(*)</code>, adjustable <code>A(N)</code></td>
+<td>no bounds checking, sizes passed separately</td>
+<td>assumed-shape <code>a(:)</code></td>
+</tr>
+<tr>
+<td>Work arrays passed in (<code>WORK(LWORK)</code>)</td>
+<td>the caller must compute sizes</td>
+<td>allocatable local arrays</td>
+</tr>
+<tr>
+<td><code>DATA</code> and initialised variables</td>
+<td>implicitly <code>SAVE</code>d</td>
+<td><code>parameter</code>, or explicit initialisation code</td>
+</tr>
+<tr>
+<td>External procedures, no interfaces</td>
+<td>argument mismatches go undetected</td>
+<td>modules</td>
+</tr>
+<tr>
+<td><code>INCLUDE 'common.inc'</code></td>
+<td>textual copying of declarations</td>
+<td><code>use</code> a module</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-blocks-the-most-dangerous-feature"><a class="anchor" href="#common-blocks-the-most-dangerous-feature">#</a>COMMON blocks: the most dangerous feature</h3>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags="legacy"><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose · fixed-form legacy code</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">C     COMMON BLOCKS ARE MATCHED BY POSITION, NOT BY NAME</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PROGRAM </span><span class="n">CMN</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">INTEGER </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">COMMON</span><span class="w"> </span><span class="o">/</span><span class="n">PARAMS</span><span class="o">/</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">CALL </span><span class="n">SHOW</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nl">     </span> <span class="k">SUBROUTINE </span><span class="n">SHOW</span>
+</span><span class="ln"><span class="c">C     THE SAME BLOCK, DECLARED DIFFERENTLY: N IS NOW WHERE Y WAS</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">X</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">INTEGER </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">COMMON</span><span class="w"> </span><span class="o">/</span><span class="n">PARAMS</span><span class="o">/</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PRINT</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'X ='</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="s1">'  N ='</span><span class="p">,</span><span class="w"> </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span></code></pre><textarea class="raw" hidden>C     COMMON BLOCKS ARE MATCHED BY POSITION, NOT BY NAME
+      PROGRAM CMN
+      DOUBLE PRECISION X, Y
+      INTEGER N
+      COMMON /PARAMS/ X, Y, N
+      X = 1.5D0
+      Y = 2.5D0
+      N = 7
+      CALL SHOW
+      END
+
+      SUBROUTINE SHOW
+C     THE SAME BLOCK, DECLARED DIFFERENTLY: N IS NOW WHERE Y WAS
+      DOUBLE PRECISION X
+      INTEGER N
+      COMMON /PARAMS/ X, N
+      PRINT *, &#x27;X =&#x27;, X, &#x27;  N =&#x27;, N
+      END</textarea></div>
+<p>Each routine declares its own view of the shared memory. In <code>SHOW</code>, <code>N</code> occupies the bytes where the main program stored the double <code>Y</code>, so it prints 0: the low 4 bytes of the double 2.5 happen to be all zero bits. gfortran warns here that the named COMMON block has different sizes in the two declarations, but only because both routines are in one file; with separate files no compiler can see it. Large legacy codes kept COMMON declarations consistent by putting them in <code>INCLUDE</code> files; any routine that declared one by hand was a time bomb.</p>
+<h2 id="21-3-spaghetti-control-flow"><a class="anchor" href="#21-3-spaghetti-control-flow">#</a>21.3 Spaghetti control flow</h2>
+<p>Before structured loops, many algorithms were written with labels and jumps. Here is a FORTRAN 66-style bisection, with an <strong>arithmetic IF</strong> (branch to the first, second or third label when the expression is negative, zero or positive):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="legacy"><div class="code-head"><span class="code-label">Fortran · fixed-form legacy code</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">C     ROOT OF X**3 - 2 BY BISECTION, OLD STYLE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PROGRAM </span><span class="n">BISECT</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">FA</span><span class="p">,</span><span class="w"> </span><span class="n">FC</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">X</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">F</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X</span><span class="o">**</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">B</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">FA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">F</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">ITER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="nl">   10</span> <span class="n">C</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5D0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">FC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">F</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">ITER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ITER</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">B</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">.</span><span class="n">LT</span><span class="p">.</span><span class="w"> </span><span class="mf">1.0D-12</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">40</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FA</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">FC</span><span class="p">)</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span>
+</span><span class="ln"><span class="nl">   20</span> <span class="n">B</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">GOTO</span><span class="w"> </span><span class="mi">10</span>
+</span><span class="ln"><span class="nl">   30</span> <span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">FA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FC</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">GOTO</span><span class="w"> </span><span class="mi">10</span>
+</span><span class="ln"><span class="nl">   40</span> <span class="k">WRITE</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">ITER</span>
+</span><span class="ln"><span class="nl">  100</span> <span class="k">FORMAT</span><span class="w"> </span><span class="p">(</span><span class="s1">' ROOT = '</span><span class="p">,</span><span class="w"> </span><span class="n">F16</span><span class="p">.</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="s1">'   ITERATIONS = '</span><span class="p">,</span><span class="w"> </span><span class="n">I3</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span></code></pre><textarea class="raw" hidden>C     ROOT OF X**3 - 2 BY BISECTION, OLD STYLE
+      PROGRAM BISECT
+      DOUBLE PRECISION A, B, C, FA, FC, F, X
+      F(X) = X**3 - 2.0D0
+      A = 0.0D0
+      B = 2.0D0
+      FA = F(A)
+      ITER = 0
+   10 C = 0.5D0 * (A + B)
+      FC = F(C)
+      ITER = ITER + 1
+      IF (B - A .LT. 1.0D-12) GOTO 40
+      IF (FA * FC) 20, 40, 30
+   20 B = C
+      GOTO 10
+   30 A = C
+      FA = FC
+      GOTO 10
+   40 WRITE (*, 100) C, ITER
+  100 FORMAT (&#x27; ROOT = &#x27;, F16.12, &#x27;   ITERATIONS = &#x27;, I3)
+      END</textarea></div>
+<p><code>F(X) = …</code> is a <strong>statement function</strong>, a one-line function definition inside the program unit, and <code>ITER</code> is an implicitly typed integer. Reading the flow requires tracing every label. The equivalent modern code makes the loop structure, the exit condition and the bracket update visible at a glance:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">bisect_modern</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">fa</span><span class="p">,</span><span class="w"> </span><span class="n">fc</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iter</span>
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">fa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">fc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">fc</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">((</span><span class="n">fa</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="n">eqv</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">fc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">            </span><span class="n">fa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fc</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f16.12, a, i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">' root = '</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s1">'   iterations = '</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">f</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">bisect_modern</span>
+</span></code></pre><textarea class="raw" hidden>program bisect_modern
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: a, b, c, fa, fc
+    integer :: iter
+    a = 0.0_dp
+    b = 2.0_dp
+    fa = f(a)
+    iter = 0
+    do
+        c = 0.5_dp * (a + b)
+        fc = f(c)
+        iter = iter + 1
+        if (b - a &lt; 1.0e-12_dp .or. .not. abs(fc) &gt; 0.0_dp) exit
+        if ((fa &gt; 0.0_dp) .eqv. (fc &gt; 0.0_dp)) then
+            a = c
+            fa = fc
+        else
+            b = c
+        end if
+    end do
+    print &#x27;(a, f16.12, a, i3)&#x27;, &#x27; root = &#x27;, c, &#x27;   iterations = &#x27;, iter
+contains
+    pure real(dp) function f(x)
+        real(dp), intent(in) :: x
+        f = x**3 - 2.0_dp
+    end function f
+end program bisect_modern</textarea></div>
+<p>Both print the cube root of 2, 1.259921049895, after 42 iterations. Note that the original's <code>FA * FC</code> can overflow or underflow for extreme function values; the modern version compares signs instead.</p>
+<div class="quiz" data-qid="21-legacy-fortran-and-modernisation-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does the legacy statement <code>IF (X - 1.0) 10, 20, 30</code> do when X = 0.5?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="21-legacy-fortran-and-modernisation-q1"><span class="opt-text">Jumps to the statement labelled 10</span></label><label class="opt" data-correct="0"><input type="radio" name="21-legacy-fortran-and-modernisation-q1"><span class="opt-text">Jumps to the statement labelled 20</span></label><label class="opt" data-correct="0"><input type="radio" name="21-legacy-fortran-and-modernisation-q1"><span class="opt-text">Jumps to the statement labelled 30</span></label><label class="opt" data-correct="0"><input type="radio" name="21-legacy-fortran-and-modernisation-q1"><span class="opt-text">Executes statement 10, then 20, then 30</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>An arithmetic IF jumps to the first label if the expression is negative, the second if it is zero, the third if it is positive. X − 1.0 = −0.5 is negative, so control goes to 10. In modern code: an <code>if … else if … else</code> on the sign.</p></div></div>
+<div class="quiz" data-qid="21-legacy-fortran-and-modernisation-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about legacy Fortran are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="21-legacy-fortran-and-modernisation-q2"><span class="opt-text">In fixed form, characters after column 72 are ignored without any error</span></label><label class="opt" data-correct="1"><input type="checkbox" name="21-legacy-fortran-and-modernisation-q2"><span class="opt-text">Without <code>implicit none</code>, a misspelled variable name silently becomes a new variable</span></label><label class="opt" data-correct="0"><input type="checkbox" name="21-legacy-fortran-and-modernisation-q2"><span class="opt-text">COMMON blocks are matched by variable name, so different declarations in different routines are safe</span></label><label class="opt" data-correct="1"><input type="checkbox" name="21-legacy-fortran-and-modernisation-q2"><span class="opt-text">A variable initialised in its declaration or with <code>DATA</code> keeps its value between calls (it is implicitly saved)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="21-legacy-fortran-and-modernisation-q2"><span class="opt-text">Statement functions are still part of the current Fortran standard</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>COMMON is matched by position (storage sequence). Statement functions were made obsolescent in Fortran 95 and deleted in Fortran 2018 (compilers still accept them with legacy options).</p></div></div>
+<h2 id="21-4-a-safe-modernisation-workflow"><a class="anchor" href="#21-4-a-safe-modernisation-workflow">#</a>21.4 A safe modernisation workflow</h2>
+<p>Rewriting a working code from scratch is tempting and usually a mistake: the old code encodes decades of fixes and special cases that nobody remembers. Modernise <strong>incrementally</strong>, keeping the code working at every step:</p>
+<ol>
+<li><strong>Characterisation tests first.</strong> Before touching anything, record what the code does now: run it on representative inputs and save the outputs. These <strong>regression tests</strong> define "unchanged". Bit-for-bit comparison is the strongest check, valid as long as you don't reorder floating-point operations.</li>
+<li><strong>Put it under version control</strong> (git), so every step can be reviewed and reverted.</li>
+<li><strong>Compile with a modern compiler and strict warnings</strong> (<code>-std=legacy -Wall</code>), and fix what they reveal. Run with <code>-fcheck=all</code>: old codes often contain out-of-bounds accesses that happened to work.</li>
+<li><strong>Mechanical conversion</strong>: fixed form to free form (tools: <code>findent</code>, <code>fprettify</code>, the commercial <code>fpt</code> and Polyhedron's <code>plusFORT</code>); lower case; <code>implicit none</code> with explicit declarations (<code>-fimplicit-none</code> shows which are missing).</li>
+<li><strong>Wrap, don't rewrite</strong>: put existing routines into modules (instant interface checking for every call), then replace COMMON blocks with module variables, then with arguments or derived types.</li>
+<li><strong>Refactor structure</strong>: GOTO loops into <code>do</code> loops, arithmetic IF into <code>if</code>/<code>select case</code>, work arrays into allocatables, assumed-size into assumed-shape arrays. Rerun the regression tests after <em>each</em> change.</li>
+<li><strong>Only then</strong> change algorithms or add features, with new tests.</li>
+</ol>
+<div class="exercise" data-eid="21-legacy-fortran-and-modernisation-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Modernise a legacy routine</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The FORTRAN 77 subroutine below computes the mean and the sample standard deviation of <code>N</code> values, using a GOTO loop, implicit typing, a work array and an error flag:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">      SUBROUTINE STATS(X, N, XMEAN, XSTD, IERR)
+</span><span class="ln">      DIMENSION X(*)
+</span><span class="ln">      IERR = 0
+</span><span class="ln">      IF (N .LT. 2) THEN
+</span><span class="ln">         IERR = 1
+</span><span class="ln">         RETURN
+</span><span class="ln">      END IF
+</span><span class="ln">      S = 0.0
+</span><span class="ln">      I = 1
+</span><span class="ln">   10 S = S + X(I)
+</span><span class="ln">      I = I + 1
+</span><span class="ln">      IF (I .LE. N) GOTO 10
+</span><span class="ln">      XMEAN = S / N
+</span><span class="ln">      S = 0.0
+</span><span class="ln">      DO 20 I = 1, N
+</span><span class="ln">   20 S = S + (X(I) - XMEAN)**2
+</span><span class="ln">      XSTD = SQRT(S / (N - 1))
+</span><span class="ln">      RETURN
+</span><span class="ln">      END
+</span></code></pre><textarea class="raw" hidden>      SUBROUTINE STATS(X, N, XMEAN, XSTD, IERR)
+      DIMENSION X(*)
+      IERR = 0
+      IF (N .LT. 2) THEN
+         IERR = 1
+         RETURN
+      END IF
+      S = 0.0
+      I = 1
+   10 S = S + X(I)
+      I = I + 1
+      IF (I .LE. N) GOTO 10
+      XMEAN = S / N
+      S = 0.0
+      DO 20 I = 1, N
+   20 S = S + (X(I) - XMEAN)**2
+      XSTD = SQRT(S / (N - 1))
+      RETURN
+      END</textarea></div>
+<p>Write the modern equivalent in a module <code>modern_stats</code>: <code>subroutine stats(x, xmean, xstd, ierr)</code> with an assumed-shape <code>real(dp), intent(in) :: x(:)</code> (no N argument), explicit <code>intent</code>s, <code>real(dp)</code> throughout and whole-array expressions instead of loops. Keep the behaviour: <code>ierr = 1</code> (and the outputs set to 0) when there are fewer than two values.</p></div><textarea class="ex-starter" hidden>module modern_stats
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine stats(x, xmean, xstd, ierr)
+        real(dp), intent(in) :: x(:)
+        real(dp), intent(out) :: xmean, xstd
+        integer, intent(out) :: ierr
+        xmean = sum(x)
+        xstd = 0.0_dp
+        ierr = 0
+    end subroutine stats
+end module modern_stats</textarea><textarea class="ex-tests" hidden>program test_modern_stats
+    use modern_stats
+    use check_mod
+    implicit none
+    real(dp) :: m, s
+    integer :: ierr
+    call stats([2.0_dp, 4.0_dp, 4.0_dp, 4.0_dp, 5.0_dp, 5.0_dp, 7.0_dp, 9.0_dp], m, s, ierr)
+    call check_eq(&#x27;no error&#x27;, ierr, 0)
+    call check_close(&#x27;mean&#x27;, m, 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;sample standard deviation&#x27;, s, sqrt(32.0_dp / 7.0_dp), 1.0e-14_dp)
+    call stats([1.0_dp], m, s, ierr)
+    call check_eq(&#x27;one value is an error&#x27;, ierr, 1)
+    call check_close(&#x27;outputs zeroed on error&#x27;, [m, s], [0.0_dp, 0.0_dp], 0.0_dp)
+    call stats([3.0_dp, 3.0_dp, 3.0_dp], m, s, ierr)
+    call check_close(&#x27;constant data: zero spread&#x27;, s, 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_modern_stats</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;no error&#x27;, ierr, 0)</code></li><li><code>call check_close(&#x27;mean&#x27;, m, 5.0_dp, 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;sample standard deviation&#x27;, s, sqrt(32.0_dp / 7.0_dp), 1.0e-14_dp)</code></li><li><code>call check_eq(&#x27;one value is an error&#x27;, ierr, 1)</code></li><li><code>call check_close(&#x27;outputs zeroed on error&#x27;, [m, s], [0.0_dp, 0.0_dp], 0.0_dp)</code></li><li><code>call check_close(&#x27;constant data: zero spread&#x27;, s, 0.0_dp, 0.0_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_modern_stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">modern_stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ierr</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">stats</span><span class="p">([</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">9.0_dp</span><span class="p">],</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'no error'</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'mean'</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'sample standard deviation'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">stats</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">],</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'one value is an error'</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'outputs zeroed on error'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">stats</span><span class="p">([</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">],</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'constant data: zero spread'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_modern_stats</span>
+</span></code></pre><textarea class="raw" hidden>program test_modern_stats
+    use modern_stats
+    use check_mod
+    implicit none
+    real(dp) :: m, s
+    integer :: ierr
+    call stats([2.0_dp, 4.0_dp, 4.0_dp, 4.0_dp, 5.0_dp, 5.0_dp, 7.0_dp, 9.0_dp], m, s, ierr)
+    call check_eq(&#x27;no error&#x27;, ierr, 0)
+    call check_close(&#x27;mean&#x27;, m, 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;sample standard deviation&#x27;, s, sqrt(32.0_dp / 7.0_dp), 1.0e-14_dp)
+    call stats([1.0_dp], m, s, ierr)
+    call check_eq(&#x27;one value is an error&#x27;, ierr, 1)
+    call check_close(&#x27;outputs zeroed on error&#x27;, [m, s], [0.0_dp, 0.0_dp], 0.0_dp)
+    call stats([3.0_dp, 3.0_dp, 3.0_dp], m, s, ierr)
+    call check_close(&#x27;constant data: zero spread&#x27;, s, 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_modern_stats</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">modern_stats</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">stats</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">xmean</span><span class="p">,</span><span class="w"> </span><span class="n">xstd</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xmean</span><span class="p">,</span><span class="w"> </span><span class="n">xstd</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ierr</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">xmean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">xstd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">xmean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">xstd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xmean</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">stats</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">modern_stats</span>
+</span></code></pre><textarea class="raw" hidden>module modern_stats
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine stats(x, xmean, xstd, ierr)
+        real(dp), intent(in) :: x(:)
+        real(dp), intent(out) :: xmean, xstd
+        integer, intent(out) :: ierr
+        integer :: n
+        n = size(x)
+        xmean = 0.0_dp
+        xstd = 0.0_dp
+        ierr = 0
+        if (n &lt; 2) then
+            ierr = 1
+            return
+        end if
+        xmean = sum(x) / n
+        xstd = sqrt(sum((x - xmean)**2) / (n - 1))
+    end subroutine stats
+end module modern_stats</textarea></div><p><strong>Line by line.</strong> The size comes from the array itself (<code>size(x)</code>), so a caller can't pass an N that disagrees with the data, a common source of out-of-bounds errors in legacy code (<code>DIMENSION X(*)</code> gives the compiler no size to check against). The GOTO loop and the labelled DO loop become <code>sum(x)</code> and <code>sum((x - xmean)**2)</code>. The original computed in default <code>REAL</code> (single precision) because of implicit typing, so the modernised routine's results differ in the 7th digit: here the change of precision is intended, but in a real modernisation you'd make it a separate, deliberate step with its own regression check. The outputs are explicitly zeroed on error; the original left them undefined, which <code>intent(out)</code> would make visible.</p></div></details></div>
+<div class="exercise" data-eid="21-legacy-fortran-and-modernisation-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">From COMMON to a derived type</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Legacy random-number generators typically kept their state in a COMMON block, so every part of the program shared (and could clobber) one sequence:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">      FUNCTION RAN()
+</span><span class="ln">      COMMON /RSEED/ ISEED
+</span><span class="ln">      ISEED = MOD(16807 * ISEED, 2147483647)
+</span><span class="ln">      RAN = REAL(ISEED) / 2147483647.0
+</span><span class="ln">      END
+</span></code></pre><textarea class="raw" hidden>      FUNCTION RAN()
+      COMMON /RSEED/ ISEED
+      ISEED = MOD(16807 * ISEED, 2147483647)
+      RAN = REAL(ISEED) / 2147483647.0
+      END</textarea></div>
+<p>(This is the Park–Miller "minimal standard" generator; on 32-bit integers the product overflows, and the original had to use Schrage's trick to avoid that.) Modernise it in a module <code>minstd</code>: a type <code>minstd_t</code> with an <code>integer(int64)</code> component <code>seed</code> (default 1) and a type-bound function <code>next_int()</code> that advances the state as seed ← 16807·seed mod (2³¹ − 1) and returns it, plus <code>next_real()</code> returning seed/(2³¹ − 1). With 64-bit arithmetic the product never overflows. Each object is an independent stream.</p></div><textarea class="ex-starter" hidden>module minstd
+    use, intrinsic :: iso_fortran_env, only: int64, dp =&gt; real64
+    implicit none
+    type :: minstd_t
+        integer(int64) :: seed = 1
+    contains
+        procedure :: next_int, next_real
+    end type minstd_t
+contains
+    integer(int64) function next_int(self)
+        class(minstd_t), intent(inout) :: self
+        self%seed = self%seed + 1
+        next_int = self%seed
+    end function next_int
+
+    real(dp) function next_real(self)
+        class(minstd_t), intent(inout) :: self
+        next_real = real(self%next_int(), dp)
+    end function next_real
+end module minstd</textarea><textarea class="ex-tests" hidden>program test_minstd
+    use minstd
+    use check_mod
+    implicit none
+    type(minstd_t) :: a, b
+    integer(int64) :: v
+    integer :: i
+    real(dp) :: r
+    call check_eq(&#x27;first value from seed 1&#x27;, a%next_int(), 16807_int64)
+    call check_eq(&#x27;second value&#x27;, a%next_int(), 282475249_int64)
+    a = minstd_t(seed=1)
+    do i = 1, 10000
+        v = a%next_int()
+    end do
+    call check_eq(&#x27;10000th value (Park and Miller check)&#x27;, v, 1043618065_int64)
+    b = minstd_t(seed=42)
+    r = b%next_real()
+    call check(&#x27;real in (0, 1)&#x27;, r &gt; 0.0_dp .and. r &lt; 1.0_dp)
+    call check_eq(&#x27;streams are independent&#x27;, a%next_int(), mod(16807_int64 * 1043618065_int64, 2147483647_int64))
+    call check_done()
+end program test_minstd</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;first value from seed 1&#x27;, a%next_int(), 16807_int64)</code></li><li><code>call check_eq(&#x27;second value&#x27;, a%next_int(), 282475249_int64)</code></li><li><code>call check_eq(&#x27;10000th value (Park and Miller check)&#x27;, v, 1043618065_int64)</code></li><li><code>call check(&#x27;real in (0, 1)&#x27;, r &gt; 0.0_dp .and. r &lt; 1.0_dp)</code></li><li><code>call check_eq(&#x27;streams are independent&#x27;, a%next_int(), mod(16807_int64 * 1043618065_int64, 2147483647_int64))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_minstd</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">minstd</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">minstd_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'first value from seed 1'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">next_int</span><span class="p">(),</span><span class="w"> </span><span class="mi">16807_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'second value'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">next_int</span><span class="p">(),</span><span class="w"> </span><span class="mi">282475249_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minstd_t</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span>
+</span><span class="ln"><span class="w">        </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">next_int</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'10000th value (Park and Miller check)'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">1043618065_int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minstd_t</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">next_real</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'real in (0, 1)'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'streams are independent'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">next_int</span><span class="p">(),</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="mi">16807_int64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1043618065_int64</span><span class="p">,</span><span class="w"> </span><span class="mi">2147483647_int64</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_minstd</span>
+</span></code></pre><textarea class="raw" hidden>program test_minstd
+    use minstd
+    use check_mod
+    implicit none
+    type(minstd_t) :: a, b
+    integer(int64) :: v
+    integer :: i
+    real(dp) :: r
+    call check_eq(&#x27;first value from seed 1&#x27;, a%next_int(), 16807_int64)
+    call check_eq(&#x27;second value&#x27;, a%next_int(), 282475249_int64)
+    a = minstd_t(seed=1)
+    do i = 1, 10000
+        v = a%next_int()
+    end do
+    call check_eq(&#x27;10000th value (Park and Miller check)&#x27;, v, 1043618065_int64)
+    b = minstd_t(seed=42)
+    r = b%next_real()
+    call check(&#x27;real in (0, 1)&#x27;, r &gt; 0.0_dp .and. r &lt; 1.0_dp)
+    call check_eq(&#x27;streams are independent&#x27;, a%next_int(), mod(16807_int64 * 1043618065_int64, 2147483647_int64))
+    call check_done()
+end program test_minstd</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">minstd</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">modulus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647_int64</span><span class="p">,</span><span class="w"> </span><span class="n">multiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16807_int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">minstd_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next_int</span><span class="p">,</span><span class="w"> </span><span class="n">next_real</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">minstd_t</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">next_int</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">minstd_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">multiplier</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">modulus</span><span class="p">)</span><span class="w">     </span><span class="c">! &lt; 2^46: no overflow in int64</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next_int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">seed</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">next_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">next_real</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">minstd_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next_real</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">next_int</span><span class="p">(),</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">modulus</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">next_real</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">minstd</span>
+</span></code></pre><textarea class="raw" hidden>module minstd
+    use, intrinsic :: iso_fortran_env, only: int64, dp =&gt; real64
+    implicit none
+    integer(int64), parameter :: modulus = 2147483647_int64, multiplier = 16807_int64
+    type :: minstd_t
+        integer(int64) :: seed = 1
+    contains
+        procedure :: next_int, next_real
+    end type minstd_t
+contains
+    integer(int64) function next_int(self)
+        class(minstd_t), intent(inout) :: self
+        self%seed = mod(multiplier * self%seed, modulus)     ! &lt; 2^46: no overflow in int64
+        next_int = self%seed
+    end function next_int
+
+    real(dp) function next_real(self)
+        class(minstd_t), intent(inout) :: self
+        next_real = real(self%next_int(), dp) / real(modulus, dp)
+    end function next_real
+end module minstd</textarea></div><p><strong>Line by line.</strong> The state moves from a COMMON block into a component, so each <code>minstd_t</code> object is an independent generator: two parts of a program (or two threads, Module 23) can't disturb each other's sequences. 16807 × (2³¹ − 1) is below 2⁴⁶, so the product fits easily in a 64-bit integer, and Schrage's factorisation trick, needed with 32-bit integers, is unnecessary. The test checks the published reference value: starting from seed 1, the 10 000th output must be 1043618065, the check Park and Miller proposed for verifying implementations. (MINSTD is fine for teaching but far too weak for serious Monte Carlo work; Module 18 discusses modern generators.)</p></div></details></div>
+<h2 id="21-5-calling-legacy-libraries-from-modern-code"><a class="anchor" href="#21-5-calling-legacy-libraries-from-modern-code">#</a>21.5 Calling legacy libraries from modern code</h2>
+<p>You don't have to modernise a well-tested library to use it safely. Write a module with <strong>interface blocks</strong> for its routines (as in Module 15 for LAPACK), and add thin <strong>wrappers</strong> that hide the legacy conventions:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">solve_wrapper</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span><span class="w">                                          </span><span class="c">! the F77 routine, described exactly</span>
+</span><span class="ln"><span class="w">        </span><span class="k">subroutine </span><span class="n">dgesv</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nrhs</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">ipiv</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nrhs</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">ldb</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">double precision</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">ldb</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ipiv</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">info</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">dgesv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">solve</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">                     </span><span class="c">! the modern face: no sizes, no work arrays</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">b</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lu</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ipiv</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">b</span><span class="p">)),</span><span class="w"> </span><span class="n">info</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w">                                         </span><span class="c">! dgesv overwrites its input</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">dgesv</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">lu</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ipiv</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'solve: matrix is singular'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">solve</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">solve_wrapper</span>
+</span></code></pre><textarea class="raw" hidden>module solve_wrapper
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    interface                                          ! the F77 routine, described exactly
+        subroutine dgesv(n, nrhs, a, lda, ipiv, b, ldb, info)
+            integer, intent(in) :: n, nrhs, lda, ldb
+            double precision, intent(inout) :: a(lda, *), b(ldb, *)
+            integer, intent(out) :: ipiv(*), info
+        end subroutine dgesv
+    end interface
+contains
+    function solve(a, b) result(x)                     ! the modern face: no sizes, no work arrays
+        real(dp), intent(in) :: a(:, :), b(:)
+        real(dp) :: x(size(b))
+        real(dp) :: lu(size(a, 1), size(a, 2))
+        integer :: ipiv(size(b)), info
+        lu = a                                         ! dgesv overwrites its input
+        x = b
+        call dgesv(size(b), 1, lu, size(lu, 1), ipiv, x, size(x), info)
+        if (info /= 0) error stop &#x27;solve: matrix is singular&#x27;
+    end function solve
+end module solve_wrapper</textarea></div>
+<p>The wrapper computes the leading dimensions, allocates the pivot array, protects the caller's matrix from being overwritten, and turns the <code>info</code> code into an error. Everything outside the module sees <code>x = solve(a, b)</code>.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A legacy code produces different results after you add <code>implicit none</code> and declare all variables, although you believe you changed nothing else. What might have happened?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Most likely a variable's type changed. Under implicit typing, a variable such as <code>KAPPA</code> or <code>MASS</code> (starting with I–N) was an <em>integer</em>, so assignments truncated it, or a variable such as <code>TEMP</code> was <em>single precision</em> even though the code was meant to be double. Declaring it as you believed it was meant to be changes the arithmetic. Another possibility: a typo variable that was silently created (and zero, or garbage) is now an error you "fixed" by declaring it, changing behaviour. Compare the implicit types with your declarations (<code>-fimplicit-none</code> lists every undeclared name), and treat any intended change of type as a separate, tested step.</p></div></details>
+<p><strong>2.</strong> Why do characterisation (regression) tests come <em>before</em> refactoring in a modernisation project, even if nobody knows whether the old results are correct?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Refactoring means changing the structure without changing the behaviour. To know the behaviour hasn't changed, you need a record of what it was, whether or not it's correct. With such tests every step can be verified (and bisected when something breaks), and genuine bug fixes become deliberate, visible changes of the reference results instead of accidents. Without them, a "cleanup" can silently alter results that papers or forecasts depend on.</p></div></details>
+<p><strong>3.</strong> A FORTRAN 77 routine has <code>DIMENSION A(1)</code> for an array argument and indexes it up to <code>A(N)</code>. Why did that work, and what happens with <code>-fcheck=bounds</code>?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Before assumed-size arrays (<code>A(*)</code>) were standardised in FORTRAN 77, a common idiom was to declare array dummies with size 1: arguments are passed by address, so the routine simply accesses memory beyond the first element, which belongs to the caller's real array. It "works" because nothing checks the bounds. With <code>-fcheck=bounds</code> the compiler takes the declaration at its word, and the first access to <code>A(2)</code> is reported as out of bounds. The fix is to declare <code>A(*)</code> (legacy) or, better, <code>a(:)</code> in a module procedure.</p></div></details>
+<h2 id="module-project-modernising-a-heat-equation-solver"><a class="anchor" href="#module-project-modernising-a-heat-equation-solver">#</a>Module project: modernising a heat-equation solver</h2>
+<p><strong>Goal.</strong> Below is a small FORTRAN 77 program that solves the 1-D heat equation u_t = κ u_xx on [0, 1] with the explicit FTCS scheme, using a COMMON block, implicit typing, a GOTO-driven time loop, an arithmetic IF and labelled DO loops. Modernise it in steps, and prove with a regression check that the final version prints <strong>exactly the same digits</strong>.</p>
+<p>The original:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="legacy"><div class="code-head"><span class="code-label">Fortran · fixed-form legacy code</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">C     HEAT EQUATION, FTCS SCHEME, FORTRAN 77 STYLE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PROGRAM </span><span class="n">HEAT</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">PARAMETER</span><span class="w"> </span><span class="p">(</span><span class="n">NX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">U</span><span class="p">(</span><span class="n">NX</span><span class="p">),</span><span class="w"> </span><span class="n">UNEW</span><span class="p">(</span><span class="n">NX</span><span class="p">),</span><span class="w"> </span><span class="n">DX</span><span class="p">,</span><span class="w"> </span><span class="n">DT</span><span class="p">,</span><span class="w"> </span><span class="n">KAPPA</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">TEND</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">COMMON</span><span class="w"> </span><span class="o">/</span><span class="n">GRID</span><span class="o">/</span><span class="w"> </span><span class="n">DX</span><span class="p">,</span><span class="w"> </span><span class="n">DT</span><span class="p">,</span><span class="w"> </span><span class="n">KAPPA</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">KAPPA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">DX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0D0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NX</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">DT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4D0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DX</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">KAPPA</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">TEND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">CALL </span><span class="n">INIT</span><span class="p">(</span><span class="n">U</span><span class="p">,</span><span class="w"> </span><span class="n">NX</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">NSTEP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="nl">   10</span> <span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DT</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TEND</span><span class="p">)</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span>
+</span><span class="ln"><span class="nl">   20</span> <span class="k">CALL </span><span class="n">STEP</span><span class="p">(</span><span class="n">U</span><span class="p">,</span><span class="w"> </span><span class="n">UNEW</span><span class="p">,</span><span class="w"> </span><span class="n">NX</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">30</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NX</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UNEW</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">   30</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DT</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">NSTEP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NSTEP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">GOTO</span><span class="w"> </span><span class="mi">10</span>
+</span><span class="ln"><span class="nl">   50</span> <span class="k">WRITE</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">NSTEP</span><span class="p">,</span><span class="w"> </span><span class="n">T</span>
+</span><span class="ln"><span class="nl">  100</span> <span class="k">FORMAT</span><span class="w"> </span><span class="p">(</span><span class="s1">' STEPS = '</span><span class="p">,</span><span class="w"> </span><span class="n">I5</span><span class="p">,</span><span class="w"> </span><span class="s1">'   T = '</span><span class="p">,</span><span class="w"> </span><span class="n">F10</span><span class="p">.</span><span class="mi">6</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">60</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NX</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="k">WRITE</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">I</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DX</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">   60</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">  110</span> <span class="k">FORMAT</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="n">F20</span><span class="p">.</span><span class="mi">15</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nl">     </span> <span class="k">SUBROUTINE </span><span class="n">INIT</span><span class="p">(</span><span class="n">U</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">U</span><span class="p">(</span><span class="n">N</span><span class="p">),</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">PI</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">PI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0D0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">ATAN</span><span class="p">(</span><span class="mf">1.0D0</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">10</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">N</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DBLE</span><span class="p">(</span><span class="n">I</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">DBLE</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">SIN</span><span class="p">(</span><span class="n">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">X</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">   10</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">RETURN</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nl">     </span> <span class="k">SUBROUTINE </span><span class="n">STEP</span><span class="p">(</span><span class="n">U</span><span class="p">,</span><span class="w"> </span><span class="n">UNEW</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">)</span>
+</span><span class="ln"><span class="nl">     </span> <span class="kt">DOUBLE PRECISION </span><span class="n">U</span><span class="p">(</span><span class="n">N</span><span class="p">),</span><span class="w"> </span><span class="n">UNEW</span><span class="p">(</span><span class="n">N</span><span class="p">),</span><span class="w"> </span><span class="n">DX</span><span class="p">,</span><span class="w"> </span><span class="n">DT</span><span class="p">,</span><span class="w"> </span><span class="n">KAPPA</span><span class="p">,</span><span class="w"> </span><span class="n">R</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">COMMON</span><span class="w"> </span><span class="o">/</span><span class="n">GRID</span><span class="o">/</span><span class="w"> </span><span class="n">DX</span><span class="p">,</span><span class="w"> </span><span class="n">DT</span><span class="p">,</span><span class="w"> </span><span class="n">KAPPA</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KAPPA</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DT</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">DX</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">UNEW</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="n">UNEW</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0D0</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">DO </span><span class="mi">10</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="nl">     </span> <span class="w">   </span><span class="n">UNEW</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0D0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">U</span><span class="p">(</span><span class="n">I</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="nl">   10</span> <span class="k">CONTINUE</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">RETURN</span>
+</span><span class="ln"><span class="nl">     </span> <span class="k">END</span>
+</span></code></pre><textarea class="raw" hidden>C     HEAT EQUATION, FTCS SCHEME, FORTRAN 77 STYLE
+      PROGRAM HEAT
+      PARAMETER (NX = 21)
+      DOUBLE PRECISION U(NX), UNEW(NX), DX, DT, KAPPA, T, TEND
+      COMMON /GRID/ DX, DT, KAPPA
+      KAPPA = 1.0D0
+      DX = 1.0D0 / (NX - 1)
+      DT = 0.4D0 * DX**2 / KAPPA
+      TEND = 0.1D0
+      CALL INIT(U, NX)
+      T = 0.0D0
+      NSTEP = 0
+   10 IF (T + DT - TEND) 20, 20, 50
+   20 CALL STEP(U, UNEW, NX)
+      DO 30 I = 1, NX
+         U(I) = UNEW(I)
+   30 CONTINUE
+      T = T + DT
+      NSTEP = NSTEP + 1
+      GOTO 10
+   50 WRITE (*, 100) NSTEP, T
+  100 FORMAT (&#x27; STEPS = &#x27;, I5, &#x27;   T = &#x27;, F10.6)
+      DO 60 I = 1, NX, 5
+         WRITE (*, 110) (I - 1) * DX, U(I)
+   60 CONTINUE
+  110 FORMAT (2F20.15)
+      END
+
+      SUBROUTINE INIT(U, N)
+      DOUBLE PRECISION U(N), X, PI
+      PI = 4.0D0 * ATAN(1.0D0)
+      DO 10 I = 1, N
+         X = DBLE(I - 1) / DBLE(N - 1)
+         U(I) = SIN(PI * X)
+   10 CONTINUE
+      RETURN
+      END
+
+      SUBROUTINE STEP(U, UNEW, N)
+      DOUBLE PRECISION U(N), UNEW(N), DX, DT, KAPPA, R
+      COMMON /GRID/ DX, DT, KAPPA
+      R = KAPPA * DT / DX**2
+      UNEW(1) = 0.0D0
+      UNEW(N) = 0.0D0
+      DO 10 I = 2, N - 1
+         UNEW(I) = U(I) + R * (U(I+1) - 2.0D0 * U(I) + U(I-1))
+   10 CONTINUE
+      RETURN
+      END</textarea></div>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><p>The modernised program, after all steps:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">heat_ftcs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">grid_t</span><span class="p">,</span><span class="w"> </span><span class="n">init_sine</span><span class="p">,</span><span class="w"> </span><span class="n">ftcs_step</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">grid_t</span><span class="w">                                   </span><span class="c">! replaces COMMON /GRID/</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nx</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">kappa</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">grid_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    pure subroutine </span><span class="n">init_sine</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">atan</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w">                   </span><span class="c">! kept exactly as in the original</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">init_sine</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure subroutine </span><span class="n">ftcs_step</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">grid_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">unew</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">kappa</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unew</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">ftcs_step</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">heat_ftcs</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">heat</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">heat_ftcs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">grid_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">t_end</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">g</span><span class="p">%</span><span class="n">nx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span>
+</span><span class="ln"><span class="w">    </span><span class="n">g</span><span class="p">%</span><span class="n">kappa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">g</span><span class="p">%</span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">%</span><span class="n">nx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">g</span><span class="p">%</span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">kappa</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">g</span><span class="p">%</span><span class="n">nx</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">init_sine</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_end</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w">           </span><span class="c">! the arithmetic IF: continue while &lt;= 0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">ftcs_step</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i5, a, f10.6)'</span><span class="p">)</span><span class="w"> </span><span class="s1">' STEPS = '</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="s1">'   T = '</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">nx</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(2f20.15)'</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g</span><span class="p">%</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">heat</span>
+</span></code></pre><textarea class="raw" hidden>module heat_ftcs
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, grid_t, init_sine, ftcs_step
+
+    type :: grid_t                                   ! replaces COMMON /GRID/
+        integer :: nx
+        real(dp) :: dx, dt, kappa
+    end type grid_t
+
+contains
+
+    pure subroutine init_sine(u)
+        real(dp), intent(out) :: u(:)
+        real(dp) :: x, pi
+        integer :: i, n
+        n = size(u)
+        pi = 4.0_dp * atan(1.0_dp)                   ! kept exactly as in the original
+        do i = 1, n
+            x = real(i - 1, dp) / real(n - 1, dp)
+            u(i) = sin(pi * x)
+        end do
+    end subroutine init_sine
+
+    pure subroutine ftcs_step(g, u)
+        type(grid_t), intent(in) :: g
+        real(dp), intent(inout) :: u(:)
+        real(dp) :: r, unew(size(u))
+        integer :: n
+        n = size(u)
+        r = g%kappa * g%dt / g%dx**2
+        unew(1) = 0.0_dp
+        unew(n) = 0.0_dp
+        unew(2:n - 1) = u(2:n - 1) + r * (u(3:n) - 2.0_dp * u(2:n - 1) + u(1:n - 2))
+        u = unew
+    end subroutine ftcs_step
+
+end module heat_ftcs
+
+program heat
+    use heat_ftcs
+    implicit none
+    type(grid_t) :: g
+    real(dp), allocatable :: u(:)
+    real(dp) :: t, t_end
+    integer :: n_steps, i
+
+    g%nx = 21
+    g%kappa = 1.0_dp
+    g%dx = 1.0_dp / (g%nx - 1)
+    g%dt = 0.4_dp * g%dx**2 / g%kappa
+    t_end = 0.1_dp
+    allocate (u(g%nx))
+    call init_sine(u)
+
+    t = 0.0_dp
+    n_steps = 0
+    do while (t + g%dt - t_end &lt;= 0.0_dp)           ! the arithmetic IF: continue while &lt;= 0
+        call ftcs_step(g, u)
+        t = t + g%dt
+        n_steps = n_steps + 1
+    end do
+
+    write (*, &#x27;(a, i5, a, f10.6)&#x27;) &#x27; STEPS = &#x27;, n_steps, &#x27;   T = &#x27;, t
+    do i = 1, g%nx, 5
+        write (*, &#x27;(2f20.15)&#x27;) (i - 1) * g%dx, u(i)
+    end do
+end program heat</textarea></div>
+<p>Run both versions: they print identical lines, digit for digit.</p>
+<p><strong>Step 1, characterisation.</strong> Run the original and save its output as the reference. Every later step must reproduce it exactly. Bit-for-bit agreement is achievable here because the refactorings below preserve the order of every floating-point operation.</p>
+<p><strong>Step 2, compile strictly.</strong> <code>-std=legacy -Wall -fcheck=all</code> on the original reveals no bounds errors. Then convert to free form and add <code>implicit none</code>; the implicitly typed integers <code>NX</code>, <code>NSTEP</code>, <code>I</code> and <code>N</code> must be declared, and since they were integers anyway, nothing changes.</p>
+<p><strong>Step 3, COMMON to a derived type.</strong> The <code>/GRID/</code> block becomes <code>type(grid_t)</code>, passed explicitly to <code>ftcs_step</code>. Now each routine's dependencies are visible in its argument list, and nothing can misalign the shared data. (An intermediate step, a module with the three variables, would also be valid.)</p>
+<p><strong>Step 4, control flow.</strong> <code>10 IF (T + DT - TEND) 20, 20, 50</code> jumps to 20 (continue) when the expression is negative or zero and to 50 (stop) when it's positive: a <code>do while (t + g%dt - t_end &lt;= 0)</code> loop. The expression is kept in exactly the original form: rewriting it as <code>t + dt &lt;= t_end</code> would be mathematically equivalent but could round differently and change the number of steps.</p>
+<p><strong>Step 5, arrays.</strong> The copy loop <code>DO 30</code> disappears into <code>ftcs_step</code>, which updates <code>u</code> in place via a local <code>unew</code>. The stencil loop becomes one array expression with shifted sections. Each element is computed with the same operations in the same order as before, so the results stay bit-identical. Fixed-size arrays become allocatable, sized from the grid.</p>
+<p><strong>Step 6, interfaces and purity.</strong> Both routines are in a module, so every call is checked; both are <code>pure</code>, with <code>intent</code>s, documenting that they have no side effects. The constant π is still computed as 4·atan(1) rather than <code>acos(-1.0_dp)</code>, because the two may differ in the last bit and the regression test would (rightly) report it. Changing it is a separate decision for later, with a deliberately updated reference.</p>
+<p><strong>A rounding surprise, preserved.</strong> Both versions stop after 99 steps at t = 0.099, not 100 steps at t = 0.1: with dt = 0.001, the sum t + dt − t_end at the 100th test is a tiny <em>positive</em> number (accumulated rounding in t), so the loop ends one step early. A faithful modernisation reproduces this; a "cleaner" loop over a precomputed number of steps would not, and the regression test would catch it. Whether to fix it (by counting steps with an integer, <code>n_steps = nint(t_end / dt)</code>) is a deliberate later decision.</p>
+<p><strong>Physics check.</strong> The exact solution is u = e^(−π²κt) sin(πx); at t = 0.099 its peak is e^(−0.977) ≈ 0.376, and FTCS with r = 0.4 gives 0.3753, about 0.3% low, a good additional test to keep after modernisation.</p>
+<p><strong>Extensions.</strong> Replace FTCS by Crank–Nicolson with the Thomas solver of Module 15 (that changes the results, so update the reference deliberately); add a namelist input file for the parameters (Module 13); write the regression check as a test program that runs both versions and compares their output files automatically.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="21-legacy-fortran-and-modernisation">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="20-interoperability-with-c-and-python.html">← 20. Interoperability with C and Python</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
