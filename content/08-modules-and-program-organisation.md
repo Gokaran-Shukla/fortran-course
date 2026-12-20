@@ -119,6 +119,87 @@ A module declares `real, public, protected :: tolerance = 1.0e-6`. Which stateme
 > `protected` restricts modification to the defining module. Unlike a `parameter`, it's a variable: its value can change at run time (through the module's procedures).
 :::
 
+:::exercise A logger with protected state
+Write a module `logger` that keeps two **protected** public variables: `threshold` (an integer level, initially 2) and `n_written` (how many messages were printed, initially 0). Levels are 1 = debug, 2 = info, 3 = warning, 4 = error. Provide:
+
+- `set_threshold(name)`: sets `threshold` from `'debug'`, `'info'`, `'warning'` or `'error'` (anything else leaves it unchanged);
+- `log_message(level, text)`: if `level >= threshold`, prints the text prefixed by the level name in brackets (e.g. `[warning] disk almost full`) and increments `n_written`; otherwise does nothing.
+
+Keep the level names in a **private** parameter array.
+
+```fortran starter
+module logger
+    implicit none
+    private
+    public :: threshold, n_written, set_threshold, log_message
+    integer :: threshold = 2
+    integer :: n_written = 0
+contains
+    subroutine set_threshold(name)
+        character(len=*), intent(in) :: name
+        if (len(name) > 100) threshold = 0
+    end subroutine set_threshold
+
+    subroutine log_message(level, text)
+        integer, intent(in) :: level
+        character(len=*), intent(in) :: text
+        print '(a)', text
+        n_written = n_written + level
+    end subroutine log_message
+end module logger
+```
+
+```fortran solution
+module logger
+    implicit none
+    private
+    public :: threshold, n_written, set_threshold, log_message
+    integer, protected :: threshold = 2
+    integer, protected :: n_written = 0
+    character(len=7), parameter :: level_names(4) = [character(len=7) :: 'debug', 'info', 'warning', 'error']
+contains
+    subroutine set_threshold(name)
+        character(len=*), intent(in) :: name
+        integer :: i
+        do i = 1, size(level_names)
+            if (trim(level_names(i)) == name) threshold = i
+        end do
+    end subroutine set_threshold
+
+    subroutine log_message(level, text)
+        integer, intent(in) :: level
+        character(len=*), intent(in) :: text
+        if (level < threshold .or. level > size(level_names)) return
+        print '(4a)', '[', trim(level_names(level)), '] ', text
+        n_written = n_written + 1
+    end subroutine log_message
+end module logger
+```
+
+```fortran tests
+program test_logger
+    use logger
+    use check_mod
+    implicit none
+    call check_eq('default threshold is info', threshold, 2)
+    call log_message(1, 'hidden debug message')
+    call log_message(2, 'starting run')
+    call log_message(4, 'something failed')
+    call check_eq('two messages written', n_written, 2)
+    call set_threshold('warning')
+    call check_eq('threshold now warning', threshold, 3)
+    call log_message(2, 'hidden info message')
+    call log_message(3, 'disk almost full')
+    call check_eq('three messages written', n_written, 3)
+    call set_threshold('verbose')
+    call check_eq('unknown name leaves threshold', threshold, 3)
+    call check_done()
+end program test_logger
+```
+
+**Line by line.** `threshold` and `n_written` are public, so the tests (and any user of the module) can read them, but `protected`, so only `set_threshold` and `log_message` can change them: a caller can't silently reset the counter. The level names are a private constant array, built with a typed array constructor `[character(len=7) :: …]` so that names of different lengths are padded to a common length. `trim(level_names(i)) == name` compares without the padding (blank-padded comparison would make `trim` unnecessary here, but it documents the intent). Messages for unknown levels are ignored rather than crashing on an out-of-range index.
+:::
+
 ## 8.4 Generic interfaces
 
 A **generic interface** gives one name to several **specific** procedures; the compiler picks the right one from the types, kinds and ranks of the actual arguments, as it does for intrinsics like `abs` and `sqrt`:

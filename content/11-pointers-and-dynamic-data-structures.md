@@ -100,6 +100,16 @@ After `real, target :: t(4) = 0.`, `real, pointer :: p(:)`, `p => t(2:3)` and th
 > `p => t(2:3)` makes p an alias for elements 2 and 3; the ordinary assignment `p = 5.` writes through the alias into t.
 :::
 
+:::quiz multi
+Which statements about allocatable arrays and pointers are correct?
+- [x] A local allocatable array is deallocated automatically when the procedure returns
+- [ ] Memory allocated through a local pointer is freed when the procedure returns
+- [x] `b = a` for allocatables copies the data; `q => p` for pointers makes q another name for p's target
+- [x] Pointer targets need the `target` attribute unless they were allocated through a pointer
+- [ ] `associated(p)` is safe to call on a pointer that was never initialised
+> Pointer memory is never freed for you; leaving a procedure without deallocating it leaks the memory. An uninitialised pointer has undefined status, so always write `=> null()` in its declaration.
+:::
+
 ## 11.4 Procedure pointers
 
 A **procedure pointer** holds a procedure, chosen at run time. It's declared with an interface and can be a variable or a component of a type, which makes callbacks and strategy selection easy without object orientation:

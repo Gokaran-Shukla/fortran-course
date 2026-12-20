@@ -187,6 +187,16 @@ end select
 
 Frequent `select type` is a design smell: it puts knowledge of all extensions in one place, which is what dynamic dispatch is meant to avoid. Prefer a deferred binding when possible; `select type` is unavoidable for **unlimited polymorphic** values.
 
+:::quiz multi
+`type, extends(shape_t) :: circle_t` and a subroutine with dummy argument `class(shape_t), intent(in) :: s`. Which statements are true?
+- [x] The subroutine can be called with a `type(circle_t)` actual argument
+- [x] `s%area()` calls the `area` binding of the actual argument's dynamic type
+- [ ] Inside the subroutine, `s%radius` is accessible directly
+- [ ] A dummy declared `type(shape_t)` would also accept a `circle_t`
+- [x] `select type` can recover the `circle_t` to reach its components
+> Only components of the declared type are visible through `class(shape_t)`; `select type` is needed for `radius`. A `type(shape_t)` dummy is not polymorphic and accepts only `shape_t` itself (and an abstract type can't be used that way at all).
+:::
+
 ## 10.4 Unlimited polymorphism: class(*)
 
 `class(*)` can hold a value of **any** type, intrinsic or derived. It's how generic containers (a list or dictionary of arbitrary values) are written, at the cost of a `select type` to get the value back:

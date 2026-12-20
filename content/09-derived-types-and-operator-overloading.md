@@ -212,6 +212,15 @@ end program welford
 
 Welford's algorithm updates the mean and the sum of squared deviations one sample at a time, with no need to store the data and without the cancellation of the naive Σx² − n·mean² formula (Module 14). Type-bound procedures are the foundation of object-oriented Fortran (Module 10).
 
+:::quiz single
+A type `particle_t` has components `r(3)`, `v(3)` and `mass`. With `type(particle_t) :: p(1000)`, what is `p%mass`?
+- [x] A rank-1 array of 1000 masses that can be used in expressions, though its elements are not contiguous in memory
+- [ ] A compile-time error, because `%` can only be applied to a scalar
+- [ ] The mass of the first particle
+- [ ] A pointer to a separate array of masses stored with the type
+> A component of an array of structures is an array, so `sum(p%mass)` works. Its elements are separated by the size of a whole `particle_t`, which is why such expressions are strided.
+:::
+
 ## 9.6 Overloading operators and assignment
 
 An `interface operator(+)` makes `+` work for your types; you can also define new named operators such as `.dot.` and `.cross.`. Inside a type, `generic :: operator(+) => add_vec` binds the operator to the type so it travels with it:

@@ -369,6 +369,10 @@ def parse_mem(eid: str, lines: list[str]) -> dict:
 
 
 # --------------------------------------------------------------------------- renderer
+def plural(n: int, word: str) -> str:
+    return f"{n} {word if n == 1 else (word + 'zes' if word == 'quiz' else word + 's')}"
+
+
 class Renderer:
     def __init__(self, module_id: str):
         self.module_id = module_id
@@ -620,7 +624,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · {SITE_TITLE}</title>
-<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
 <meta name="description" content="{SITE_TAGLINE}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
 <script>try{{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
@@ -677,7 +681,7 @@ def card_html(m: dict) -> str:
     return (f'<a class="card" href="modules/{m["id"]}.html" data-mod="{m["id"]}">'
             f'<div class="card-top"><span class="cnum">{m["num"]:02d}</span>{focus}</div>'
             f'<h3>{esc(m["title"])}</h3><p>{esc(m["summary"])}</p>'
-            f'<div class="card-foot"><span>{len(m["quizzes"])} quizzes · {len(m["exercises"])} exercises · {m["time"]}</span>'
+            f'<div class="card-foot"><span>{plural(len(m["quizzes"]), "quiz")} · {plural(len(m["exercises"]), "exercise")} · {m["time"]}</span>'
             f'<span class="ring" data-mod="{m["id"]}"></span></div></a>')
 
 
@@ -748,7 +752,7 @@ def build() -> None:
         body = f"""
 <article class="module" data-module="{m['id']}">
   <div class="module-hero">
-    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{r.quiz_count} quizzes</span><span class="pill">{len(r.exercises)} exercises</span><span class="pill">{r.mem_count} memory diagrams</span></div>
+    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{plural(r.quiz_count, "quiz")}</span><span class="pill">{plural(len(r.exercises), "exercise")}</span><span class="pill">{plural(r.mem_count, "memory diagram")}</span></div>
     <h1>{esc(m['title'])}</h1>
     <p class="lede">{esc(m['summary'])}</p>
     <div class="mod-score" data-mod="{m['id']}"></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modules and Program Organisation · Fortran Mastery</title>
-<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
 <meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
 <script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -33,7 +33,7 @@
   <main class="content" id="main">
 <article class="module" data-module="08-modules-and-program-organisation">
   <div class="module-hero">
-    <div class="kicker">Module 08 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">1 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <div class="kicker">Module 08 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
     <h1>Modules and Program Organisation</h1>
     <p class="lede">Modules as the unit of organisation: what goes in the specification part and what after contains; use, use only and renaming; public and private, default-private modules, and the protected attribute; module variables and when global state is acceptable; generic interfaces that give one name to several procedures; interface blocks for external procedures and libraries; submodules that separate interface from implementation and stop recompilation cascades; dependency order and layered design. Project: a physical-constants and units library in several modules, used to compute atomic-physics quantities.</p>
     <div class="mod-score" data-mod="08-modules-and-program-organisation"></div>
@@ -203,6 +203,129 @@ program use_counter
 end program use_counter</textarea></div>
 <p><strong>Module variables are global state.</strong> They're saved for the whole run and shared by everything that uses the module. That's convenient for genuinely global, rarely changing data (a logger's settings, a lookup table computed once), but it makes procedures depend on hidden inputs, hinders testing and is unsafe with threads (Module 23). Prefer passing data as arguments, or bundling state into derived-type objects (Module 9).</p>
 <div class="quiz" data-qid="08-modules-and-program-organisation-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A module declares <code>real, public, protected :: tolerance = 1.0e-6</code>. Which statement is true?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text">No code can change <code>tolerance</code>, not even the module's own procedures</span></label><label class="opt" data-correct="1"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text">Code that uses the module can read <code>tolerance</code>, but only procedures of the module itself can change it</span></label><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text"><code>tolerance</code> is a compile-time constant, like a parameter</span></label><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text"><code>protected</code> makes <code>tolerance</code> private</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>protected</code> restricts modification to the defining module. Unlike a <code>parameter</code>, it's a variable: its value can change at run time (through the module's procedures).</p></div></div>
+<div class="exercise" data-eid="08-modules-and-program-organisation-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A logger with protected state</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a module <code>logger</code> that keeps two <strong>protected</strong> public variables: <code>threshold</code> (an integer level, initially 2) and <code>n_written</code> (how many messages were printed, initially 0). Levels are 1 = debug, 2 = info, 3 = warning, 4 = error. Provide:</p>
+<ul>
+<li><code>set_threshold(name)</code>: sets <code>threshold</code> from <code>'debug'</code>, <code>'info'</code>, <code>'warning'</code> or <code>'error'</code> (anything else leaves it unchanged);</li>
+<li><code>log_message(level, text)</code>: if <code>level &gt;= threshold</code>, prints the text prefixed by the level name in brackets (e.g. <code>[warning] disk almost full</code>) and increments <code>n_written</code>; otherwise does nothing.</li>
+</ul>
+<p>Keep the level names in a <strong>private</strong> parameter array.</p></div><textarea class="ex-starter" hidden>module logger
+    implicit none
+    private
+    public :: threshold, n_written, set_threshold, log_message
+    integer :: threshold = 2
+    integer :: n_written = 0
+contains
+    subroutine set_threshold(name)
+        character(len=*), intent(in) :: name
+        if (len(name) &gt; 100) threshold = 0
+    end subroutine set_threshold
+
+    subroutine log_message(level, text)
+        integer, intent(in) :: level
+        character(len=*), intent(in) :: text
+        print &#x27;(a)&#x27;, text
+        n_written = n_written + level
+    end subroutine log_message
+end module logger</textarea><textarea class="ex-tests" hidden>program test_logger
+    use logger
+    use check_mod
+    implicit none
+    call check_eq(&#x27;default threshold is info&#x27;, threshold, 2)
+    call log_message(1, &#x27;hidden debug message&#x27;)
+    call log_message(2, &#x27;starting run&#x27;)
+    call log_message(4, &#x27;something failed&#x27;)
+    call check_eq(&#x27;two messages written&#x27;, n_written, 2)
+    call set_threshold(&#x27;warning&#x27;)
+    call check_eq(&#x27;threshold now warning&#x27;, threshold, 3)
+    call log_message(2, &#x27;hidden info message&#x27;)
+    call log_message(3, &#x27;disk almost full&#x27;)
+    call check_eq(&#x27;three messages written&#x27;, n_written, 3)
+    call set_threshold(&#x27;verbose&#x27;)
+    call check_eq(&#x27;unknown name leaves threshold&#x27;, threshold, 3)
+    call check_done()
+end program test_logger</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;default threshold is info&#x27;, threshold, 2)</code></li><li><code>call check_eq(&#x27;two messages written&#x27;, n_written, 2)</code></li><li><code>call check_eq(&#x27;threshold now warning&#x27;, threshold, 3)</code></li><li><code>call check_eq(&#x27;three messages written&#x27;, n_written, 3)</code></li><li><code>call check_eq(&#x27;unknown name leaves threshold&#x27;, threshold, 3)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_logger</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">logger</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'default threshold is info'</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_message</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'hidden debug message'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_message</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'starting run'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_message</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s1">'something failed'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'two messages written'</span><span class="p">,</span><span class="w"> </span><span class="n">n_written</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">set_threshold</span><span class="p">(</span><span class="s1">'warning'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'threshold now warning'</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_message</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'hidden info message'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_message</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'disk almost full'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'three messages written'</span><span class="p">,</span><span class="w"> </span><span class="n">n_written</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">set_threshold</span><span class="p">(</span><span class="s1">'verbose'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'unknown name leaves threshold'</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_logger</span>
+</span></code></pre><textarea class="raw" hidden>program test_logger
+    use logger
+    use check_mod
+    implicit none
+    call check_eq(&#x27;default threshold is info&#x27;, threshold, 2)
+    call log_message(1, &#x27;hidden debug message&#x27;)
+    call log_message(2, &#x27;starting run&#x27;)
+    call log_message(4, &#x27;something failed&#x27;)
+    call check_eq(&#x27;two messages written&#x27;, n_written, 2)
+    call set_threshold(&#x27;warning&#x27;)
+    call check_eq(&#x27;threshold now warning&#x27;, threshold, 3)
+    call log_message(2, &#x27;hidden info message&#x27;)
+    call log_message(3, &#x27;disk almost full&#x27;)
+    call check_eq(&#x27;three messages written&#x27;, n_written, 3)
+    call set_threshold(&#x27;verbose&#x27;)
+    call check_eq(&#x27;unknown name leaves threshold&#x27;, threshold, 3)
+    call check_done()
+end program test_logger</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">logger</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="n">n_written</span><span class="p">,</span><span class="w"> </span><span class="n">set_threshold</span><span class="p">,</span><span class="w"> </span><span class="n">log_message</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">protected</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">protected</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_written</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">level_names</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="s1">'debug'</span><span class="p">,</span><span class="w"> </span><span class="s1">'info'</span><span class="p">,</span><span class="w"> </span><span class="s1">'warning'</span><span class="p">,</span><span class="w"> </span><span class="s1">'error'</span><span class="p">]</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">set_threshold</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">level_names</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">level_names</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">set_threshold</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">log_message</span><span class="p">(</span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">level</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">level</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">level_names</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(4a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">level_names</span><span class="p">(</span><span class="n">level</span><span class="p">)),</span><span class="w"> </span><span class="s1">'] '</span><span class="p">,</span><span class="w"> </span><span class="n">text</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_written</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_written</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">log_message</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">logger</span>
+</span></code></pre><textarea class="raw" hidden>module logger
+    implicit none
+    private
+    public :: threshold, n_written, set_threshold, log_message
+    integer, protected :: threshold = 2
+    integer, protected :: n_written = 0
+    character(len=7), parameter :: level_names(4) = [character(len=7) :: &#x27;debug&#x27;, &#x27;info&#x27;, &#x27;warning&#x27;, &#x27;error&#x27;]
+contains
+    subroutine set_threshold(name)
+        character(len=*), intent(in) :: name
+        integer :: i
+        do i = 1, size(level_names)
+            if (trim(level_names(i)) == name) threshold = i
+        end do
+    end subroutine set_threshold
+
+    subroutine log_message(level, text)
+        integer, intent(in) :: level
+        character(len=*), intent(in) :: text
+        if (level &lt; threshold .or. level &gt; size(level_names)) return
+        print &#x27;(4a)&#x27;, &#x27;[&#x27;, trim(level_names(level)), &#x27;] &#x27;, text
+        n_written = n_written + 1
+    end subroutine log_message
+end module logger</textarea></div><p><strong>Line by line.</strong> <code>threshold</code> and <code>n_written</code> are public, so the tests (and any user of the module) can read them, but <code>protected</code>, so only <code>set_threshold</code> and <code>log_message</code> can change them: a caller can't silently reset the counter. The level names are a private constant array, built with a typed array constructor <code>[character(len=7) :: …]</code> so that names of different lengths are padded to a common length. <code>trim(level_names(i)) == name</code> compares without the padding (blank-padded comparison would make <code>trim</code> unnecessary here, but it documents the intent). Messages for unknown levels are ignored rather than crashing on an out-of-range index.</p></div></details></div>
 <h2 id="8-4-generic-interfaces"><a class="anchor" href="#8-4-generic-interfaces">#</a>8.4 Generic interfaces</h2>
 <p>A <strong>generic interface</strong> gives one name to several <strong>specific</strong> procedures; the compiler picks the right one from the types, kinds and ranks of the actual arguments, as it does for intrinsics like <code>abs</code> and <code>sqrt</code>:</p>
 <div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">swapping</span>
@@ -290,7 +413,7 @@ program generic_demo
     print &#x27;(2i3, 2f6.1, 2(1x, a))&#x27;, i, j, x, y, s, t
 end program generic_demo</textarea></div>
 <p>The specific procedures must be distinguishable: two specifics that could both match the same call (same types, kinds and ranks of the non-optional arguments) are a compile-time error. The specifics stay private; only the generic name is public. Module 12 extends generics to operators and to writing code once for many types.</p>
-<div class="exercise" data-eid="08-modules-and-program-organisation-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A generic norm</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>norms</code>, provide a generic function <code>norm</code> with three specific versions: for a <code>real(dp)</code> vector <code>x(:)</code> (Euclidean norm, √Σxᵢ²), for a <code>complex(dp)</code> vector (√Σ|zᵢ|²), and for a <code>real(dp)</code> matrix <code>a(:, :)</code> (the Frobenius norm, √Σaᵢⱼ²). Keep the specifics private; make only <code>norm</code> public. Use whole-array expressions.</p></div><textarea class="ex-starter" hidden>module norms
+<div class="exercise" data-eid="08-modules-and-program-organisation-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A generic norm</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>norms</code>, provide a generic function <code>norm</code> with three specific versions: for a <code>real(dp)</code> vector <code>x(:)</code> (Euclidean norm, √Σxᵢ²), for a <code>complex(dp)</code> vector (√Σ|zᵢ|²), and for a <code>real(dp)</code> matrix <code>a(:, :)</code> (the Frobenius norm, √Σaᵢⱼ²). Keep the specifics private; make only <code>norm</code> public. Use whole-array expressions.</p></div><textarea class="ex-starter" hidden>module norms
     use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
     implicit none
     private

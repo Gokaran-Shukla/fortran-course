@@ -147,6 +147,16 @@ A generic interface `norm` has two specifics, `norm_sp(x)` with `real(real32) ::
 > Kind is part of the resolution rules, so specifics differing only in argument kind are distinguishable. Return types play no role in resolution.
 :::
 
+:::quiz multi
+Which pairs of specific procedures can coexist under one generic name?
+- [x] `f(x)` with `real(real32) :: x` and `f(x)` with `real(real64) :: x`
+- [x] `f(x)` with `real :: x(:)` and `f(x)` with `real :: x(:, :)`
+- [ ] Two functions `f(x)`, both with `real :: x`, one returning `integer` and one returning `real`
+- [ ] `f(s)` with `class(shape_t) :: s` and `f(s)` with `class(circle_t) :: s`, where `circle_t` extends `shape_t`
+- [x] `f(x)` with `integer :: x` and `f(x)` with `character(len=*) :: x`
+> Type, kind and rank distinguish specifics; result types don't. A `class(shape_t)` argument also accepts every `circle_t`, so the last-but-one pair is ambiguous.
+:::
+
 ## 12.6 Run-time genericity: class(*)
 
 Generic interfaces pick an implementation at **compile time**. When the type isn't known until run time (a container of mixed values, a configuration entry that may be a number or a string), use unlimited polymorphism, `class(*)`, with `select type` (Module 10). The module project combines both: a generic `set`/`get` interface for convenience at compile time, and `class(*)` storage inside.

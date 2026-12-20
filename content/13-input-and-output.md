@@ -211,6 +211,15 @@ program binary_io
 end program binary_io
 ```
 
+:::quiz single
+A C program must read an array of 1000 doubles that your Fortran code writes. Which `open` is the right choice?
+- [ ] `form='formatted'`, writing with `es24.16`, because binary is never portable
+- [ ] `form='unformatted'` with the default sequential access
+- [x] `access='stream', form='unformatted'`, writing the array with one `write`
+- [ ] `access='direct', recl=8000`
+> Stream access writes the raw bytes with no record markers, exactly what `fread` expects. Sequential unformatted files add compiler-specific 4-byte markers around each record; text would work but is three times larger and slower.
+:::
+
 Portability notes for binary files:
 
 - **Byte order**: virtually all current machines are little-endian. gfortran's `convert='big_endian'` on `open` (an extension) reads files from old big-endian machines.
