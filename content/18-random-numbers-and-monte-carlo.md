@@ -261,6 +261,15 @@ end program mc_sphere_volume
 
 The last column estimates the error from the data alone (the binomial standard deviation √(p(1 − p)/N)), and the actual errors are of that size. As d grows, the ball fills a vanishing fraction of the cube, p shrinks, and the *relative* error grows: the sampling becomes inefficient. That's the motivation for **importance sampling**: draw points from a density g that resembles |f| and average f/g; if g ∝ |f| the variance vanishes.
 
+:::quiz single
+A Monte Carlo estimate with 10⁶ samples has a statistical error of 0.004. Roughly how many samples are needed for an error of 0.001?
+- [ ] 2 × 10⁶
+- [ ] 4 × 10⁶
+- [x] 1.6 × 10⁷
+- [ ] 10⁹
+> The error scales like 1/√N, so dividing it by 4 needs 4² = 16 times as many samples.
+:::
+
 ## 18.5 Markov chain Monte Carlo and Metropolis
 
 In statistical mechanics we need averages over the Boltzmann distribution, P(s) ∝ e^(−E(s)/kT), over configurations s of enormous systems. Sampling P directly is impossible, but the **Metropolis algorithm** generates a **Markov chain** whose states are distributed according to P:

@@ -6,7 +6,7 @@ usage: tools/check.py [glob]      e.g.  tools/check.py "07-*"
        SHOW=1 tools/check.py "07-*"   also print each program's output
 """
 from __future__ import annotations
-import os, re, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -39,6 +39,9 @@ def parse_info(words: list[str]) -> tuple[str, list[str]]:
     return kind, flags
 
 
+SLOW = float(os.environ.get('SLOW', '2.0'))
+
+
 def compile_run(src: str, flags: list[str], stdin: str = "", timeout: int = 30) -> dict:
     with tempfile.TemporaryDirectory() as d:
         legacy = "-ffixed-form" in flags
@@ -49,8 +52,11 @@ def compile_run(src: str, flags: list[str], stdin: str = "", timeout: int = 30) 
         if cp.returncode != 0:
             return {"compiled": False, "cerr": cerr}
         try:
+            t0 = time.perf_counter()
             rp = subprocess.run([str(exe)], input=stdin, capture_output=True, text=True, timeout=timeout, cwd=d, env=ENV)
-            return {"compiled": True, "cerr": cerr, "code": rp.returncode, "out": rp.stdout, "err": rp.stderr}
+            secs = time.perf_counter() - t0
+            return {"compiled": True, "cerr": cerr, "code": rp.returncode, "out": rp.stdout, "err": rp.stderr,
+                    "secs": secs}
         except subprocess.TimeoutExpired:
             return {"compiled": True, "cerr": cerr, "code": "timeout", "out": "", "err": ""}
 
@@ -110,6 +116,8 @@ def check_block(where: str, words: list[str], code: str, stdin: str):
     if kind == "norun":
         return None, ""
     r = compile_run(code, flags, stdin)
+    if r.get("secs", 0.0) > SLOW:
+        print(f"SLOW {where}: {r['secs']:.1f} s")
     shown = f"----- {where}\n{r.get('out', '')}{r.get('err', '')}" if SHOW else ""
     if kind in ("", "exit"):
         if not r["compiled"]:
@@ -141,6 +149,8 @@ def check_exercise(where: str, parts: dict, words: list[str]):
         return f"{where}: missing parts"
     _, flags = parse_info(words)
     r = compile_run(assemble(parts["solution"], parts["tests"]), flags)
+    if r.get("secs", 0.0) > SLOW:
+        print(f"SLOW {where}: {r['secs']:.1f} s")
     if not r["compiled"]:
         return f"{where}: solution does not compile\n{r['cerr']}"
     if r["cerr"].strip():
