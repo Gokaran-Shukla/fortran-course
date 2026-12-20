@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules and Program Organisation · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class="active"><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="08-modules-and-program-organisation">
+  <div class="module-hero">
+    <div class="kicker">Module 08 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">1 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Modules and Program Organisation</h1>
+    <p class="lede">Modules as the unit of organisation: what goes in the specification part and what after contains; use, use only and renaming; public and private, default-private modules, and the protected attribute; module variables and when global state is acceptable; generic interfaces that give one name to several procedures; interface blocks for external procedures and libraries; submodules that separate interface from implementation and stop recompilation cascades; dependency order and layered design. Project: a physical-constants and units library in several modules, used to compute atomic-physics quantities.</p>
+    <div class="mod-score" data-mod="08-modules-and-program-organisation"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#8-1-anatomy-of-a-module">8.1 Anatomy of a module</a></li><li><a href="#8-2-use-only-and-renaming">8.2 use, only and renaming</a></li><li><a href="#8-3-public-private-and-protected">8.3 public, private and protected</a></li><li><a href="#8-4-generic-interfaces">8.4 Generic interfaces</a></li><li><a href="#8-5-interfaces-for-external-procedures">8.5 Interfaces for external procedures</a></li><li><a href="#8-6-submodules">8.6 Submodules</a></li><li><a href="#8-7-organising-a-program">8.7 Organising a program</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-constants-and-units-library">Module project: a constants and units library</a></li></ol></details>
+  <p>A program of a few hundred lines can live in one file with a couple of modules. A research code of a hundred thousand lines needs structure: which code may see which data, what each part promises to the rest, and how to change one part without breaking or recompiling everything else. Fortran's answer is the <strong>module</strong>, and, since Fortran 2008, the <strong>submodule</strong>. This module shows how to design with them.</p>
+<h2 id="8-1-anatomy-of-a-module"><a class="anchor" href="#8-1-anatomy-of-a-module">#</a>8.1 Anatomy of a module</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">heat_transfer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="w">    </span><span class="c">! 1. use statements come first</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">material_properties</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">conductivity</span><span class="w">               </span><span class="c">!    (another module of the program)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span><span class="w">                                             </span><span class="c">! 2. implicit none</span>
+</span><span class="ln"><span class="w">    </span><span class="k">private</span><span class="w">                                                   </span><span class="c">! 3. everything private by default...</span>
+</span><span class="ln"><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">conduction_flux</span><span class="p">,</span><span class="w"> </span><span class="n">stefan_boltzmann</span><span class="p">,</span><span class="w"> </span><span class="n">surface_t</span><span class="w">    </span><span class="c">!    ...except what is listed</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stefan_boltzmann</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.670374419e-8_dp</span><span class="w">   </span><span class="c">! 4. constants</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">surface_t</span><span class="w">                                             </span><span class="c">! 5. derived types (Module 9)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">area</span><span class="p">,</span><span class="w"> </span><span class="n">emissivity</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">surface_t</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                                        </span><span class="c">! 6. module variables (saved)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface </span><span class="n">conduction_flux</span><span class="w">                                     </span><span class="c">! 7. generic interfaces</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">flux_scalar</span><span class="p">,</span><span class="w"> </span><span class="n">flux_array</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface </span><span class="n">conduction_flux</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span><span class="w">                                                          </span><span class="c">! 8. procedures</span>
+</span><span class="ln"><span class="w">    </span><span class="c">! flux_scalar, flux_array, private helpers ...</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">heat_transfer</span>
+</span></code></pre><textarea class="raw" hidden>module heat_transfer
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64    ! 1. use statements come first
+    use material_properties, only: conductivity               !    (another module of the program)
+    implicit none                                             ! 2. implicit none
+    private                                                   ! 3. everything private by default...
+    public :: conduction_flux, stefan_boltzmann, surface_t    !    ...except what is listed
+
+    real(dp), parameter :: stefan_boltzmann = 5.670374419e-8_dp   ! 4. constants
+    type :: surface_t                                             ! 5. derived types (Module 9)
+        real(dp) :: area, emissivity
+    end type surface_t
+    integer :: n_calls = 0                                        ! 6. module variables (saved)
+
+    interface conduction_flux                                     ! 7. generic interfaces
+        module procedure flux_scalar, flux_array
+    end interface conduction_flux
+
+contains                                                          ! 8. procedures
+    ! flux_scalar, flux_array, private helpers ...
+end module heat_transfer</textarea></div>
+<p>Everything before <code>contains</code> is the <strong>specification part</strong>; procedures come after. A module is compiled once into a <code>.mod</code> file that describes its public interface, and any program unit that <code>use</code>s it gets access to its public entities with full type checking.</p>
+<h2 id="8-2-use-only-and-renaming"><a class="anchor" href="#8-2-use-only-and-renaming">#</a>8.2 use, only and renaming</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">geometry_constants</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w">          </span><span class="c">! Euler's number</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">golden_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">5.0_dp</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0_dp</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">geometry_constants</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">electron</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.602176634e-19_dp</span><span class="w">   </span><span class="c">! elementary charge: same name, different meaning!</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m_e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.1093837015e-31_dp</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">electron</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">renaming</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">geometry_constants</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">pi</span><span class="p">,</span><span class="w"> </span><span class="n">euler</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">e</span><span class="w">     </span><span class="c">! import only pi, and e under the local name euler</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">electron</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">e_charge</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">m_e</span><span class="w">           </span><span class="c">! rename the clash</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f10.7)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pi       = '</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f10.7)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'euler    = '</span><span class="p">,</span><span class="w"> </span><span class="n">euler</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es15.9)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e_charge = '</span><span class="p">,</span><span class="w"> </span><span class="n">e_charge</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es15.9)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e/m_e    = '</span><span class="p">,</span><span class="w"> </span><span class="n">e_charge</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m_e</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">renaming</span>
+</span></code></pre><textarea class="raw" hidden>module geometry_constants
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    real(dp), parameter :: e = exp(1.0_dp)          ! Euler&#x27;s number
+    real(dp), parameter :: golden_ratio = (1.0_dp + sqrt(5.0_dp)) / 2.0_dp
+end module geometry_constants
+
+module electron
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: e = 1.602176634e-19_dp   ! elementary charge: same name, different meaning!
+    real(dp), parameter :: m_e = 9.1093837015e-31_dp
+end module electron
+
+program renaming
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use geometry_constants, only: pi, euler =&gt; e     ! import only pi, and e under the local name euler
+    use electron, only: e_charge =&gt; e, m_e           ! rename the clash
+    implicit none
+    print &#x27;(a, f10.7)&#x27;, &#x27;pi       = &#x27;, pi
+    print &#x27;(a, f10.7)&#x27;, &#x27;euler    = &#x27;, euler
+    print &#x27;(a, es15.9)&#x27;, &#x27;e_charge = &#x27;, e_charge
+    print &#x27;(a, es15.9)&#x27;, &#x27;e/m_e    = &#x27;, e_charge / m_e
+end program renaming</textarea></div>
+<ul>
+<li><code>use mod</code> imports <strong>all</strong> public names; <code>use mod, only: a, b</code> imports just those. Prefer <code>only</code>: it documents where every name comes from and avoids accidental clashes when a module later adds a name.</li>
+<li><code>local =&gt; remote</code> renames on import, solving clashes like the two <code>e</code>s above.</li>
+<li><code>use, intrinsic :: iso_fortran_env</code> explicitly asks for the standard module, not a user module that happens to have the same name.</li>
+</ul>
+<h2 id="8-3-public-private-and-protected"><a class="anchor" href="#8-3-public-private-and-protected">#</a>8.3 public, private and protected</h2>
+<p>Make modules <strong>default-private</strong> (<code>private</code> on its own line) and list the public interface explicitly. Internal helpers, work arrays and implementation details stay hidden, so you can change them without breaking any caller.</p>
+<p>A public module <strong>variable</strong> can be modified by any code that uses the module. If others should read it but only the module may change it, give it the <code>protected</code> attribute:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">counter</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tick</span><span class="p">,</span><span class="w"> </span><span class="n">reset</span><span class="p">,</span><span class="w"> </span><span class="n">count_value</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">protected</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">count_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c">! readable everywhere, writable only here</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">tick</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">count_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count_value</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">count_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count_value</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">tick</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">reset</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="n">count_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">reset</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">counter</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_counter</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">counter</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">tick</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tick</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'count = '</span><span class="p">,</span><span class="w"> </span><span class="n">count_value</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">reset</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after reset = '</span><span class="p">,</span><span class="w"> </span><span class="n">count_value</span>
+</span><span class="ln"><span class="w">    </span><span class="c">! count_value = 42      ! would be a compile-time error: count_value is protected</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_counter</span>
+</span></code></pre><textarea class="raw" hidden>module counter
+    implicit none
+    private
+    public :: tick, reset, count_value
+    integer, protected :: count_value = 0           ! readable everywhere, writable only here
+contains
+    subroutine tick(n)
+        integer, intent(in), optional :: n
+        if (present(n)) then
+            count_value = count_value + n
+        else
+            count_value = count_value + 1
+        end if
+    end subroutine tick
+
+    subroutine reset()
+        count_value = 0
+    end subroutine reset
+end module counter
+
+program use_counter
+    use counter
+    implicit none
+    call tick()
+    call tick(5)
+    print &#x27;(a, i0)&#x27;, &#x27;count = &#x27;, count_value
+    call reset()
+    print &#x27;(a, i0)&#x27;, &#x27;after reset = &#x27;, count_value
+    ! count_value = 42      ! would be a compile-time error: count_value is protected
+end program use_counter</textarea></div>
+<p><strong>Module variables are global state.</strong> They're saved for the whole run and shared by everything that uses the module. That's convenient for genuinely global, rarely changing data (a logger's settings, a lookup table computed once), but it makes procedures depend on hidden inputs, hinders testing and is unsafe with threads (Module 23). Prefer passing data as arguments, or bundling state into derived-type objects (Module 9).</p>
+<div class="quiz" data-qid="08-modules-and-program-organisation-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A module declares <code>real, public, protected :: tolerance = 1.0e-6</code>. Which statement is true?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text">No code can change <code>tolerance</code>, not even the module's own procedures</span></label><label class="opt" data-correct="1"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text">Code that uses the module can read <code>tolerance</code>, but only procedures of the module itself can change it</span></label><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text"><code>tolerance</code> is a compile-time constant, like a parameter</span></label><label class="opt" data-correct="0"><input type="radio" name="08-modules-and-program-organisation-q1"><span class="opt-text"><code>protected</code> makes <code>tolerance</code> private</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>protected</code> restricts modification to the defining module. Unlike a <code>parameter</code>, it's a variable: its value can change at run time (through the module's procedures).</p></div></div>
+<h2 id="8-4-generic-interfaces"><a class="anchor" href="#8-4-generic-interfaces">#</a>8.4 Generic interfaces</h2>
+<p>A <strong>generic interface</strong> gives one name to several <strong>specific</strong> procedures; the compiler picks the right one from the types, kinds and ranks of the actual arguments, as it does for intrinsics like <code>abs</code> and <code>sqrt</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">swapping</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">swap</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface </span><span class="n">swap</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">swap_int</span><span class="p">,</span><span class="w"> </span><span class="n">swap_real</span><span class="p">,</span><span class="w"> </span><span class="n">swap_char</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface </span><span class="n">swap</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">swap_int</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">swap_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">swap_real</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">swap_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">swap_char</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">swap_char</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">swapping</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">generic_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">swapping</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5_dp</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">2.5_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'left'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'right'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">swap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2i3, 2f6.1, 2(1x, a))'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">generic_demo</span>
+</span></code></pre><textarea class="raw" hidden>module swapping
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: swap
+
+    interface swap
+        module procedure swap_int, swap_real, swap_char
+    end interface swap
+
+contains
+    subroutine swap_int(a, b)
+        integer, intent(inout) :: a, b
+        integer :: t
+        t = a; a = b; b = t
+    end subroutine swap_int
+
+    subroutine swap_real(a, b)
+        real(dp), intent(inout) :: a, b
+        real(dp) :: t
+        t = a; a = b; b = t
+    end subroutine swap_real
+
+    subroutine swap_char(a, b)
+        character(len=*), intent(inout) :: a, b
+        character(len=max(len(a), len(b))) :: t
+        t = a; a = b; b = t
+    end subroutine swap_char
+end module swapping
+
+program generic_demo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use swapping
+    implicit none
+    integer :: i = 1, j = 2
+    real(dp) :: x = 1.5_dp, y = -2.5_dp
+    character(len=5) :: s = &#x27;left&#x27;, t = &#x27;right&#x27;
+    call swap(i, j)
+    call swap(x, y)
+    call swap(s, t)
+    print &#x27;(2i3, 2f6.1, 2(1x, a))&#x27;, i, j, x, y, s, t
+end program generic_demo</textarea></div>
+<p>The specific procedures must be distinguishable: two specifics that could both match the same call (same types, kinds and ranks of the non-optional arguments) are a compile-time error. The specifics stay private; only the generic name is public. Module 12 extends generics to operators and to writing code once for many types.</p>
+<div class="exercise" data-eid="08-modules-and-program-organisation-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A generic norm</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>norms</code>, provide a generic function <code>norm</code> with three specific versions: for a <code>real(dp)</code> vector <code>x(:)</code> (Euclidean norm, √Σxᵢ²), for a <code>complex(dp)</code> vector (√Σ|zᵢ|²), and for a <code>real(dp)</code> matrix <code>a(:, :)</code> (the Frobenius norm, √Σaᵢⱼ²). Keep the specifics private; make only <code>norm</code> public. Use whole-array expressions.</p></div><textarea class="ex-starter" hidden>module norms
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: norm
+contains
+    pure function norm(x) result(r)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: r
+        r = sum(x)
+    end function norm
+end module norms</textarea><textarea class="ex-tests" hidden>program test_norms
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use norms
+    use check_mod
+    implicit none
+    real(dp) :: m(2, 2)
+    m = reshape([1.0_dp, 2.0_dp, 2.0_dp, 4.0_dp], [2, 2])
+    call check_close(&#x27;real vector 3-4-5&#x27;, norm([3.0_dp, 4.0_dp]), 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;complex vector&#x27;, norm([(3.0_dp, 4.0_dp), (0.0_dp, 12.0_dp)]), 13.0_dp, 1.0e-13_dp)
+    call check_close(&#x27;Frobenius norm&#x27;, norm(m), 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;empty vector&#x27;, norm([real(dp) ::]), 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_norms</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;real vector 3-4-5&#x27;, norm([3.0_dp, 4.0_dp]), 5.0_dp, 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;complex vector&#x27;, norm([(3.0_dp, 4.0_dp), (0.0_dp, 12.0_dp)]), 13.0_dp, 1.0e-13_dp)</code></li><li><code>call check_close(&#x27;Frobenius norm&#x27;, norm(m), 5.0_dp, 1.0e-14_dp)</code></li><li><code>call check_close(&#x27;empty vector&#x27;, norm([real(dp) ::]), 0.0_dp, 0.0_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_norms</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">norms</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'real vector 3-4-5'</span><span class="p">,</span><span class="w"> </span><span class="n">norm</span><span class="p">([</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">]),</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'complex vector'</span><span class="p">,</span><span class="w"> </span><span class="n">norm</span><span class="p">([(</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">2.0_dp</span><span class="p">)]),</span><span class="w"> </span><span class="mi">1</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-13_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'Frobenius norm'</span><span class="p">,</span><span class="w"> </span><span class="n">norm</span><span class="p">(</span><span class="n">m</span><span class="p">),</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'empty vector'</span><span class="p">,</span><span class="w"> </span><span class="n">norm</span><span class="p">([</span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="p">]),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_norms</span>
+</span></code></pre><textarea class="raw" hidden>program test_norms
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    use norms
+    use check_mod
+    implicit none
+    real(dp) :: m(2, 2)
+    m = reshape([1.0_dp, 2.0_dp, 2.0_dp, 4.0_dp], [2, 2])
+    call check_close(&#x27;real vector 3-4-5&#x27;, norm([3.0_dp, 4.0_dp]), 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;complex vector&#x27;, norm([(3.0_dp, 4.0_dp), (0.0_dp, 12.0_dp)]), 13.0_dp, 1.0e-13_dp)
+    call check_close(&#x27;Frobenius norm&#x27;, norm(m), 5.0_dp, 1.0e-14_dp)
+    call check_close(&#x27;empty vector&#x27;, norm([real(dp) ::]), 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_norms</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">norms</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">norm</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface </span><span class="n">norm</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">norm_real</span><span class="p">,</span><span class="w"> </span><span class="n">norm_complex</span><span class="p">,</span><span class="w"> </span><span class="n">norm_matrix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface </span><span class="n">norm</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">norm_real</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">norm_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">norm_complex</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">complex</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">z</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">conjg</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="n">dp</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">norm_complex</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">norm_matrix</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">norm_matrix</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">norms</span>
+</span></code></pre><textarea class="raw" hidden>module norms
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: norm
+
+    interface norm
+        module procedure norm_real, norm_complex, norm_matrix
+    end interface norm
+
+contains
+    pure function norm_real(x) result(r)
+        real(dp), intent(in) :: x(:)
+        real(dp) :: r
+        r = sqrt(sum(x**2))
+    end function norm_real
+
+    pure function norm_complex(z) result(r)
+        complex(dp), intent(in) :: z(:)
+        real(dp) :: r
+        r = sqrt(sum(real(z * conjg(z), dp)))
+    end function norm_complex
+
+    pure function norm_matrix(a) result(r)
+        real(dp), intent(in) :: a(:, :)
+        real(dp) :: r
+        r = sqrt(sum(a**2))
+    end function norm_matrix
+end module norms</textarea></div><p><strong>Line by line.</strong> The three specifics differ in type (real or complex) or in rank (1 or 2), so every call can be resolved at compile time: <code>norm(m)</code> picks <code>norm_matrix</code> because <code>m</code> has rank 2. For complex numbers, <code>z * conjg(z)</code> is |z|², a complex number with zero imaginary part; <code>real(…, dp)</code> takes its real part with the right kind. The intrinsic <code>norm2</code> does the real cases with better protection against overflow for huge values; writing them yourself here practises generics.</p></div></details></div>
+<h2 id="8-5-interfaces-for-external-procedures"><a class="anchor" href="#8-5-interfaces-for-external-procedures">#</a>8.5 Interfaces for external procedures</h2>
+<p>Code outside any module, such as a FORTRAN 77 library (BLAS, LAPACK, old in-house routines) or a C function, has no <code>.mod</code> file. Describe it with an <strong>interface block</strong> so that calls are checked:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">lapack_interfaces</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span>
+</span><span class="ln"><span class="k">        subroutine </span><span class="n">dgesv</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nrhs</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">ipiv</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span><span class="w">   </span><span class="c">! LAPACK: solve A x = b</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nrhs</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">ldb</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">double precision</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">ldb</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ipiv</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">info</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">dgesv</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">lapack_interfaces</span>
+</span></code></pre><textarea class="raw" hidden>module lapack_interfaces
+    implicit none
+    interface
+        subroutine dgesv(n, nrhs, a, lda, ipiv, b, ldb, info)   ! LAPACK: solve A x = b
+            integer, intent(in) :: n, nrhs, lda, ldb
+            double precision, intent(inout) :: a(lda, *), b(ldb, *)
+            integer, intent(out) :: ipiv(*), info
+        end subroutine dgesv
+    end interface
+end module lapack_interfaces</textarea></div>
+<p>With this module used, a call with the wrong number or type of arguments is a compile-time error. Many libraries ship such interface modules themselves (Intel MKL's <code>lapack95</code>, the <code>stdlib</code> linear-algebra modules); Module 15 calls LAPACK this way.</p>
+<h2 id="8-6-submodules"><a class="anchor" href="#8-6-submodules">#</a>8.6 Submodules</h2>
+<p>When a module's <em>implementation</em> changes, every unit that uses it must normally be recompiled, and so on down the dependency chain: in a big code, a one-line fix can trigger a recompile of hundreds of files. <strong>Submodules</strong> (Fortran 2008) split a module into an <strong>interface</strong> (in the module) and an <strong>implementation</strong> (in a submodule). Code that uses the module depends only on the interface, so changing the implementation recompiles only the submodule:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">integrator</span><span class="w">                                   </span><span class="c">! the interface: what callers see</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">simpson</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface</span>
+</span><span class="ln"><span class="k">        module function </span><span class="n">simpson</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w">     </span><span class="c">! a separate module procedure</span>
+</span><span class="ln"><span class="w">            </span><span class="k">interface</span>
+</span><span class="ln"><span class="k">                pure function </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">                    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">                    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end function </span><span class="n">f</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">simpson</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">integrator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">submodule</span><span class="w"> </span><span class="p">(</span><span class="n">integrator</span><span class="p">)</span><span class="w"> </span><span class="n">integrator_impl</span><span class="w">              </span><span class="c">! the implementation, possibly in another file</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    module procedure </span><span class="n">simpson</span><span class="w">                        </span><span class="c">! the interface is not repeated</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                           </span><span class="c">! Simpson's rule needs an even number of intervals</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end procedure </span><span class="n">simpson</span>
+</span><span class="ln"><span class="k">end submodule </span><span class="n">integrator_impl</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">test_integrands</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">cube</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">3</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">cube</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">test_integrands</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_submodule</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">integrator</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">test_integrands</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f12.8)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Simpson, int x^3 on [0,2] (exact 4): '</span><span class="p">,</span><span class="w"> </span><span class="n">simpson</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_submodule</span>
+</span></code></pre><textarea class="raw" hidden>module integrator                                   ! the interface: what callers see
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: simpson
+
+    interface
+        module function simpson(f, a, b, n) result(s)     ! a separate module procedure
+            interface
+                pure function f(x) result(y)
+                    import :: dp
+                    real(dp), intent(in) :: x
+                    real(dp) :: y
+                end function f
+            end interface
+            real(dp), intent(in) :: a, b
+            integer, intent(in) :: n
+            real(dp) :: s
+        end function simpson
+    end interface
+end module integrator
+
+submodule (integrator) integrator_impl              ! the implementation, possibly in another file
+    implicit none
+contains
+    module procedure simpson                        ! the interface is not repeated
+        real(dp) :: h
+        integer :: i, m
+        m = n + mod(n, 2)                           ! Simpson&#x27;s rule needs an even number of intervals
+        h = (b - a) / m
+        s = f(a) + f(b)
+        do i = 1, m - 1
+            s = s + merge(4.0_dp, 2.0_dp, mod(i, 2) == 1) * f(a + i * h)
+        end do
+        s = s * h / 3.0_dp
+    end procedure simpson
+end submodule integrator_impl
+
+module test_integrands
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    pure function cube(x) result(y)
+        real(dp), intent(in) :: x
+        real(dp) :: y
+        y = x**3
+    end function cube
+end module test_integrands
+
+program use_submodule
+    use integrator
+    use test_integrands
+    implicit none
+    print &#x27;(a, f12.8)&#x27;, &#x27;Simpson, int x^3 on [0,2] (exact 4): &#x27;, simpson(cube, 0.0_dp, 2.0_dp, 10)
+end program use_submodule</textarea></div>
+<p>A procedure declared <code>module function</code>/<code>module subroutine</code> in an interface block is implemented in a submodule with <code>module procedure name</code>, which inherits the interface (or the full header can be repeated, which the compiler checks). Submodules can see everything in their parent module, including private entities. Simpson's rule integrates cubics exactly, so the result is exactly 4.</p>
+<h2 id="8-7-organising-a-program"><a class="anchor" href="#8-7-organising-a-program">#</a>8.7 Organising a program</h2>
+<p>Modules must be compiled in dependency order, and <strong>circular dependencies are not allowed</strong> (module A can't use B if B uses A). This pushes you towards a <strong>layered</strong> design, where each layer uses only the layers below it:</p>
+<figure class="diagram dg-flow"><div class="svgbox"><svg class="dg" viewBox="0 0 1579 58" width="1579" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><rect class="ffile" x="10" y="10" width="157" height="38" rx="6"/><text class="ffile-t" x="89" y="34" text-anchor="middle">kinds, constants</text><line class="farrow" x1="170" y1="29" x2="194" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="199.2" y="10" width="461" height="38" rx="20"/><text class="fproc-t" x="430" y="34" text-anchor="middle">numerics: linear algebra, integrators, random numbers</text><line class="farrow" x1="663" y1="29" x2="687" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="691.8" y="10" width="338" height="38" rx="20"/><text class="fproc-t" x="861" y="34" text-anchor="middle">physics: forces, potentials, equations</text><line class="farrow" x1="1032" y1="29" x2="1056" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="1061.3999999999999" y="10" width="329" height="38" rx="20"/><text class="fproc-t" x="1226" y="34" text-anchor="middle">simulation: state, time stepping, I/O</text><line class="farrow" x1="1394" y1="29" x2="1418" y2="29" marker-end="url(#ah)"/><rect class="ffile" x="1422.7999999999997" y="10" width="124" height="38" rx="6"/><text class="ffile-t" x="1485" y="34" text-anchor="middle">main program</text></svg></div><figcaption>A layered scientific code</figcaption></figure>
+<p>Guidelines that scale:</p>
+<ul>
+<li><strong>One module per concept</strong> (a type and its operations, a numerical method, an I/O format), in a file with the same name.</li>
+<li>A small <code>kinds</code> module (and maybe <code>constants</code>) at the bottom, used by everything.</li>
+<li><strong>Default private</strong>, minimal public interface, <code>use …, only:</code> everywhere.</li>
+<li>Avoid module variables except for genuinely global, effectively constant data; pass state explicitly.</li>
+<li>If two modules need each other, the shared part probably belongs in a third, lower module.</li>
+</ul>
+<div class="quiz" data-qid="08-modules-and-program-organisation-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which practices make a large Fortran code easier to maintain?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-modules-and-program-organisation-q2"><span class="opt-text">Declaring modules <code>private</code> by default and listing the public names</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-modules-and-program-organisation-q2"><span class="opt-text">Writing <code>use module_name, only: …</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-modules-and-program-organisation-q2"><span class="opt-text">Putting all variables in one shared module so every routine can reach them</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-modules-and-program-organisation-q2"><span class="opt-text">Moving procedure bodies into submodules so that implementation changes don't force dependents to recompile</span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-modules-and-program-organisation-q2"><span class="opt-text">Making every procedure an external procedure to avoid compilation-order problems</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A "common" module of global variables recreates the problems of FORTRAN 77 COMMON blocks: hidden dependencies everywhere. External procedures lose interface checking.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Module <code>a</code> uses module <code>b</code>, and a new feature requires <code>b</code> to call a routine in <code>a</code>. The compiler refuses. Why, and what are two ways out?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Modules can't have circular dependencies, because each must be compiled before the other's <code>.mod</code> exists. Options: (1) move the routine (and whatever it needs) from <code>a</code> into <code>b</code> or into a new lower-level module <code>c</code> used by both; (2) invert the dependency by passing the routine as a procedure argument (<code>procedure(iface) :: callback</code>) from <code>a</code> to <code>b</code>, so <code>b</code> only needs the abstract interface, not module <code>a</code>; (3) use a submodule of <code>b</code> that uses <code>a</code> (submodules may use modules that depend on their parent's interface).</p></div></details>
+<p><strong>2.</strong> What's the difference between a <code>parameter</code> and a <code>protected</code> module variable?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A <code>parameter</code> is a compile-time constant: its value is fixed by its initialisation expression, can never change, can be used in other declarations (array sizes, kinds) and may be folded into the code by the compiler. A <code>protected</code> variable is an ordinary variable whose value can be changed at run time, but only by procedures of the module that declares it; other code can read it. Use <code>parameter</code> for physical and mathematical constants, <code>protected</code> for values computed or read at run time (e.g. settings loaded from an input file) that the rest of the program must not modify.</p></div></details>
+<p><strong>3.</strong> Changing one line inside a procedure of a widely used module triggers a 20-minute rebuild. How do submodules help?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Every unit that uses a module depends on its <code>.mod</code> file. Build systems recompile dependents whenever the module is recompiled, and with some compilers the <code>.mod</code> changes even when only a procedure body changed. If the procedure bodies live in a submodule, the parent module contains only interfaces, and its <code>.mod</code> changes only when an interface changes. Editing an implementation then recompiles just the submodule, and the program is relinked. Large codes with many dependents see huge reductions in rebuild time.</p></div></details>
+<h2 id="module-project-a-constants-and-units-library"><a class="anchor" href="#module-project-a-constants-and-units-library">#</a>Module project: a constants and units library</h2>
+<p><strong>Goal.</strong> Build a small library in four modules and a driver:</p>
+<ul>
+<li><code>kinds</code>: the working precision;</li>
+<li><code>codata</code>: CODATA 2018 physical constants (exact SI values where defined), as <code>parameter</code>s;</li>
+<li><code>units</code>: a generic <code>convert(value, from, to)</code> for energies in J, eV, kJ/mol, cm⁻¹, K and Hartree, with error handling for unknown units, implemented in a <strong>submodule</strong>;</li>
+<li><code>atomic</code>: derived quantities (Bohr radius, Rydberg energy, hydrogen levels, thermal de Broglie wavelength);</li>
+<li>a driver that prints a table of hydrogen transitions in several units and checks known values.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">kinds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">kinds</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">codata</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">kinds</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_light</span><span class="p">,</span><span class="w"> </span><span class="n">h_planck</span><span class="p">,</span><span class="w"> </span><span class="n">hbar</span><span class="p">,</span><span class="w"> </span><span class="n">e_charge</span><span class="p">,</span><span class="w"> </span><span class="n">k_boltzmann</span><span class="p">,</span><span class="w"> </span><span class="n">n_avogadro</span><span class="p">,</span><span class="w"> </span><span class="n">m_electron</span><span class="p">,</span><span class="w"> </span><span class="n">m_proton</span><span class="p">,</span><span class="w"> </span><span class="n">epsilon_0</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">29979245</span><span class="mf">8.0_dp</span><span class="w">            </span><span class="c">! m/s (exact)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h_planck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6.62607015e-34_dp</span><span class="w">         </span><span class="c">! J s (exact)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h_planck</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e_charge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.602176634e-19_dp</span><span class="w">        </span><span class="c">! C (exact)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k_boltzmann</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.380649e-23_dp</span><span class="w">        </span><span class="c">! J/K (exact)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_avogadro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6.02214076e23_dp</span><span class="w">        </span><span class="c">! 1/mol (exact)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m_electron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.1093837015e-31_dp</span><span class="w">     </span><span class="c">! kg</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m_proton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.67262192369e-27_dp</span><span class="w">      </span><span class="c">! kg</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">epsilon_0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">8.8541878128e-12_dp</span><span class="w">      </span><span class="c">! F/m</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">codata</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">units</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">kinds</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">convert</span><span class="p">,</span><span class="w"> </span><span class="n">joules_per</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface</span>
+</span><span class="ln"><span class="k">        module function </span><span class="n">joules_per</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span><span class="w">   </span><span class="c">! size of one 'unit' in joules</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">unit</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">factor</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">joules_per</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module function </span><span class="n">convert</span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">converted</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">            </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="n">to</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">converted</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">convert</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">units</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">submodule</span><span class="w"> </span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="w"> </span><span class="n">units_impl</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">codata</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">e_charge</span><span class="p">,</span><span class="w"> </span><span class="n">n_avogadro</span><span class="p">,</span><span class="w"> </span><span class="n">h_planck</span><span class="p">,</span><span class="w"> </span><span class="n">c_light</span><span class="p">,</span><span class="w"> </span><span class="n">k_boltzmann</span><span class="p">,</span><span class="w"> </span><span class="n">m_electron</span><span class="p">,</span><span class="w"> </span><span class="n">hbar</span><span class="p">,</span><span class="w"> </span><span class="n">epsilon_0</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    module procedure </span><span class="n">joules_per</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hartree</span>
+</span><span class="ln"><span class="w">        </span><span class="n">hartree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_electron</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e_charge</span><span class="o">**</span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epsilon_0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hbar</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">unit</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'J'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'eV'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e_charge</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'kJ/mol'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="mf">0.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_avogadro</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'cm-1'</span><span class="p">)</span><span class="w">                                   </span><span class="c">! wavenumber: E = h c (100 nu~)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h_planck</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c_light</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'K'</span><span class="p">)</span><span class="w">                                      </span><span class="c">! temperature equivalent: E = k T</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k_boltzmann</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'Ha'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hartree</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'units: unknown energy unit "'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'"'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">    end procedure </span><span class="n">joules_per</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">module procedure </span><span class="n">convert</span>
+</span><span class="ln"><span class="w">        </span><span class="n">converted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">joules_per</span><span class="p">(</span><span class="n">from</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">joules_per</span><span class="p">(</span><span class="n">to</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end procedure </span><span class="n">convert</span>
+</span><span class="ln"><span class="k">end submodule </span><span class="n">units_impl</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">atomic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">kinds</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">codata</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">hbar</span><span class="p">,</span><span class="w"> </span><span class="n">m_electron</span><span class="p">,</span><span class="w"> </span><span class="n">m_proton</span><span class="p">,</span><span class="w"> </span><span class="n">e_charge</span><span class="p">,</span><span class="w"> </span><span class="n">epsilon_0</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">,</span><span class="w"> </span><span class="n">h_planck</span><span class="p">,</span><span class="w"> </span><span class="n">k_boltzmann</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bohr_radius</span><span class="p">,</span><span class="w"> </span><span class="n">rydberg_energy</span><span class="p">,</span><span class="w"> </span><span class="n">hydrogen_level</span><span class="p">,</span><span class="w"> </span><span class="n">de_broglie_thermal</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure function </span><span class="n">bohr_radius</span><span class="p">()</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">a0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">a0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epsilon_0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hbar</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">m_electron</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e_charge</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">bohr_radius</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">rydberg_energy</span><span class="p">(</span><span class="n">nucleus_mass</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">ry</span><span class="p">)</span><span class="w">       </span><span class="c">! in joules; optional finite nuclear mass</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nucleus_mass</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ry</span><span class="p">,</span><span class="w"> </span><span class="n">mu</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_electron</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">nucleus_mass</span><span class="p">))</span><span class="w"> </span><span class="n">mu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_electron</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nucleus_mass</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">m_electron</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nucleus_mass</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e_charge</span><span class="o">**</span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epsilon_0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hbar</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">rydberg_energy</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">hydrogen_level</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w">                   </span><span class="c">! E_n = -Ry/n^2, with the reduced mass</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">rydberg_energy</span><span class="p">(</span><span class="n">m_proton</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">hydrogen_level</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure function </span><span class="n">de_broglie_thermal</span><span class="p">(</span><span class="n">mass</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">lambda</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mass</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lambda</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lambda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h_planck</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k_boltzmann</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">temperature</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">de_broglie_thermal</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">atomic</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">constants_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">kinds</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">units</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">convert</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">atomic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">codata</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">m_electron</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_upper</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">de</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es13.6, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bohr radius        = '</span><span class="p">,</span><span class="w"> </span><span class="n">bohr_radius</span><span class="p">(),</span><span class="w"> </span><span class="s1">' m       (5.29177e-11)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f13.8, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Rydberg energy     = '</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="n">rydberg_energy</span><span class="p">(),</span><span class="w"> </span><span class="s1">'J'</span><span class="p">,</span><span class="w"> </span><span class="s1">'eV'</span><span class="p">),</span><span class="w"> </span><span class="s1">' eV      (13.6056931)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f13.4, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1 eV in kJ/mol     = '</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'eV'</span><span class="p">,</span><span class="w"> </span><span class="s1">'kJ/mol'</span><span class="p">),</span><span class="w"> </span><span class="s1">'          (96.4853)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f13.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1 eV in cm-1       = '</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'eV'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cm-1'</span><span class="p">),</span><span class="w"> </span><span class="s1">'          (8065.544)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f13.2, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'room temp (300 K)  = '</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="mi">30</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'K'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cm-1'</span><span class="p">),</span><span class="w"> </span><span class="s1">' cm-1    (208.51)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f13.6, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1 Hartree          = '</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">'Ha'</span><span class="p">,</span><span class="w"> </span><span class="s1">'eV'</span><span class="p">),</span><span class="w"> </span><span class="s1">' eV      (27.211386)'</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Lyman series of hydrogen (n -&gt; 1):'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  n   energy (eV)   wavenumber (cm-1)   wavelength (nm)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">n_upper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">        </span><span class="n">de</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hydrogen_level</span><span class="p">(</span><span class="n">n_upper</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">hydrogen_level</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(i3, f12.5, f18.2, f19.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">n_upper</span><span class="p">,</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="n">de</span><span class="p">,</span><span class="w"> </span><span class="s1">'J'</span><span class="p">,</span><span class="w"> </span><span class="s1">'eV'</span><span class="p">),</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="n">de</span><span class="p">,</span><span class="w"> </span><span class="s1">'J'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cm-1'</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">              </span><span class="mf">1.0e7_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">convert</span><span class="p">(</span><span class="n">de</span><span class="p">,</span><span class="w"> </span><span class="s1">'J'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cm-1'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, es10.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'thermal de Broglie wavelength of an electron at 300 K: '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="n">de_broglie_thermal</span><span class="p">(</span><span class="n">m_electron</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="mf">0.0_dp</span><span class="p">),</span><span class="w"> </span><span class="s1">' m'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">constants_demo</span>
+</span></code></pre><textarea class="raw" hidden>module kinds
+    use, intrinsic :: iso_fortran_env, only: real64
+    implicit none
+    private
+    public :: dp
+    integer, parameter :: dp = real64
+end module kinds
+
+module codata
+    use kinds, only: dp
+    implicit none
+    private
+    public :: c_light, h_planck, hbar, e_charge, k_boltzmann, n_avogadro, m_electron, m_proton, epsilon_0, pi
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    real(dp), parameter :: c_light = 299792458.0_dp            ! m/s (exact)
+    real(dp), parameter :: h_planck = 6.62607015e-34_dp         ! J s (exact)
+    real(dp), parameter :: hbar = h_planck / (2.0_dp * pi)
+    real(dp), parameter :: e_charge = 1.602176634e-19_dp        ! C (exact)
+    real(dp), parameter :: k_boltzmann = 1.380649e-23_dp        ! J/K (exact)
+    real(dp), parameter :: n_avogadro = 6.02214076e23_dp        ! 1/mol (exact)
+    real(dp), parameter :: m_electron = 9.1093837015e-31_dp     ! kg
+    real(dp), parameter :: m_proton = 1.67262192369e-27_dp      ! kg
+    real(dp), parameter :: epsilon_0 = 8.8541878128e-12_dp      ! F/m
+end module codata
+
+module units
+    use kinds, only: dp
+    implicit none
+    private
+    public :: convert, joules_per
+
+    interface
+        module function joules_per(unit) result(factor)   ! size of one &#x27;unit&#x27; in joules
+            character(len=*), intent(in) :: unit
+            real(dp) :: factor
+        end function joules_per
+        module function convert(value, from, to) result(converted)
+            real(dp), intent(in) :: value
+            character(len=*), intent(in) :: from, to
+            real(dp) :: converted
+        end function convert
+    end interface
+end module units
+
+submodule (units) units_impl
+    use codata, only: e_charge, n_avogadro, h_planck, c_light, k_boltzmann, m_electron, hbar, epsilon_0, pi
+    implicit none
+contains
+    module procedure joules_per
+        real(dp) :: hartree
+        hartree = m_electron * e_charge**4 / (4.0_dp * pi * epsilon_0 * hbar)**2
+        select case (unit)
+        case (&#x27;J&#x27;)
+            factor = 1.0_dp
+        case (&#x27;eV&#x27;)
+            factor = e_charge
+        case (&#x27;kJ/mol&#x27;)
+            factor = 1000.0_dp / n_avogadro
+        case (&#x27;cm-1&#x27;)                                   ! wavenumber: E = h c (100 nu~)
+            factor = h_planck * c_light * 100.0_dp
+        case (&#x27;K&#x27;)                                      ! temperature equivalent: E = k T
+            factor = k_boltzmann
+        case (&#x27;Ha&#x27;)
+            factor = hartree
+        case default
+            error stop &#x27;units: unknown energy unit &quot;&#x27; // unit // &#x27;&quot;&#x27;
+        end select
+    end procedure joules_per
+
+    module procedure convert
+        converted = value * joules_per(from) / joules_per(to)
+    end procedure convert
+end submodule units_impl
+
+module atomic
+    use kinds, only: dp
+    use codata, only: hbar, m_electron, m_proton, e_charge, epsilon_0, pi, h_planck, k_boltzmann
+    implicit none
+    private
+    public :: bohr_radius, rydberg_energy, hydrogen_level, de_broglie_thermal
+contains
+    pure function bohr_radius() result(a0)
+        real(dp) :: a0
+        a0 = 4.0_dp * pi * epsilon_0 * hbar**2 / (m_electron * e_charge**2)
+    end function bohr_radius
+
+    pure function rydberg_energy(nucleus_mass) result(ry)       ! in joules; optional finite nuclear mass
+        real(dp), intent(in), optional :: nucleus_mass
+        real(dp) :: ry, mu
+        mu = m_electron
+        if (present(nucleus_mass)) mu = m_electron * nucleus_mass / (m_electron + nucleus_mass)
+        ry = mu * e_charge**4 / (2.0_dp * (4.0_dp * pi * epsilon_0 * hbar)**2)
+    end function rydberg_energy
+
+    pure function hydrogen_level(n) result(e)                   ! E_n = -Ry/n^2, with the reduced mass
+        integer, intent(in) :: n
+        real(dp) :: e
+        e = -rydberg_energy(m_proton) / n**2
+    end function hydrogen_level
+
+    pure function de_broglie_thermal(mass, temperature) result(lambda)
+        real(dp), intent(in) :: mass, temperature
+        real(dp) :: lambda
+        lambda = h_planck / sqrt(2.0_dp * pi * mass * k_boltzmann * temperature)
+    end function de_broglie_thermal
+end module atomic
+
+program constants_demo
+    use kinds, only: dp
+    use units, only: convert
+    use atomic
+    use codata, only: m_electron
+    implicit none
+    integer :: n_upper
+    real(dp) :: de
+
+    print &#x27;(a, es13.6, a)&#x27;, &#x27;Bohr radius        = &#x27;, bohr_radius(), &#x27; m       (5.29177e-11)&#x27;
+    print &#x27;(a, f13.8, a)&#x27;, &#x27;Rydberg energy     = &#x27;, convert(rydberg_energy(), &#x27;J&#x27;, &#x27;eV&#x27;), &#x27; eV      (13.6056931)&#x27;
+    print &#x27;(a, f13.4, a)&#x27;, &#x27;1 eV in kJ/mol     = &#x27;, convert(1.0_dp, &#x27;eV&#x27;, &#x27;kJ/mol&#x27;), &#x27;          (96.4853)&#x27;
+    print &#x27;(a, f13.3, a)&#x27;, &#x27;1 eV in cm-1       = &#x27;, convert(1.0_dp, &#x27;eV&#x27;, &#x27;cm-1&#x27;), &#x27;          (8065.544)&#x27;
+    print &#x27;(a, f13.2, a)&#x27;, &#x27;room temp (300 K)  = &#x27;, convert(300.0_dp, &#x27;K&#x27;, &#x27;cm-1&#x27;), &#x27; cm-1    (208.51)&#x27;
+    print &#x27;(a, f13.6, a)&#x27;, &#x27;1 Hartree          = &#x27;, convert(1.0_dp, &#x27;Ha&#x27;, &#x27;eV&#x27;), &#x27; eV      (27.211386)&#x27;
+
+    print &#x27;(/, a)&#x27;, &#x27;Lyman series of hydrogen (n -&gt; 1):&#x27;
+    print &#x27;(a)&#x27;, &#x27;  n   energy (eV)   wavenumber (cm-1)   wavelength (nm)&#x27;
+    do n_upper = 2, 6
+        de = hydrogen_level(n_upper) - hydrogen_level(1)
+        print &#x27;(i3, f12.5, f18.2, f19.3)&#x27;, n_upper, convert(de, &#x27;J&#x27;, &#x27;eV&#x27;), convert(de, &#x27;J&#x27;, &#x27;cm-1&#x27;), &amp;
+              1.0e7_dp / convert(de, &#x27;J&#x27;, &#x27;cm-1&#x27;)
+    end do
+    print &#x27;(/, a, es10.3, a)&#x27;, &#x27;thermal de Broglie wavelength of an electron at 300 K: &#x27;, &amp;
+          de_broglie_thermal(m_electron, 300.0_dp), &#x27; m&#x27;
+end program constants_demo</textarea></div>
+<p><strong>Layers.</strong> <code>kinds</code> at the bottom; <code>codata</code> uses only <code>kinds</code>; <code>units</code> and <code>atomic</code> use <code>codata</code>; the driver uses the top. Each <code>use</code> has an <code>only</code> list, so every name's origin is visible.</p>
+<p><strong>Exact constants.</strong> Since 2019 the SI fixes the values of h, e, k_B, N_A and c exactly; the electron and proton masses and ε₀ are measured. Every literal has <code>_dp</code>, so nothing is rounded to single precision (Module 2). Derived constants such as ħ and the Hartree energy are computed from these, rather than typed in, which keeps them consistent.</p>
+<p><strong>The units submodule.</strong> The module <code>units</code> contains only interfaces. The submodule implements <code>joules_per</code> with <code>select case</code> over unit names (strings work in <code>select case</code>), and <code>convert</code> multiplies by the ratio of the two units' sizes. An unknown unit stops with a message naming it. If you later add a unit or fix a factor, only the submodule recompiles.</p>
+<p><strong>Physics.</strong> <code>rydberg_energy</code> takes an optional nuclear mass for the reduced-mass correction: with infinite nuclear mass it gives 13.6057 eV; hydrogen's levels use the proton mass, which shifts them by about 0.05%. The Lyman-α line (n = 2 → 1) comes out at about 121.5 nm, matching spectroscopy. The thermal de Broglie wavelength λ = h/√(2πmk_BT) for an electron at room temperature is about 4.3 nm, much larger than atomic spacings, which is why electrons in solids must be treated quantum mechanically.</p>
+<p><strong>Extensions.</strong> Make <code>convert</code> a generic that also accepts arrays (an elemental specific); add length and pressure units; read the constants from a CODATA file at start-up into <code>protected</code> variables, so they can be updated without recompiling.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="08-modules-and-program-organisation">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="07-characters-and-strings.html">← 07. Characters and Strings</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
