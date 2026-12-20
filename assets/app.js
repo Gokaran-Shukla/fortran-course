@@ -57,7 +57,7 @@
 
   /* ------------------------------------------------------------ Fortran compiler service
    * Programs are compiled with gfortran 15 and run on Compiler Explorer (godbolt.org). */
-  const BASE_FLAGS = ["-std=f2018", "-Wall", "-Wextra", "-fcheck=all", "-fbacktrace", "-g", "-O0"];
+  const BASE_FLAGS = ["-std=f2018", "-Wall", "-Wextra", "-fcheck=all", "-fbacktrace", "-g", "-O0", "-fdiagnostics-color=never"];
   const FLAG_WORDS = {                     // must match tools/check.py
     omp: ["-fopenmp"], caf: ["-fcoarray=single"], legacy: ["-std=legacy", "-ffixed-form"],
     fast: ["-O2", "-fcheck=no-all"], trap: ["-ffpe-trap=invalid,zero,overflow"],
@@ -65,7 +65,7 @@
   const TRAP_FLAGS = FLAG_WORDS.trap;
   const GODBOLT_ID = "gfortran152";        // x86-64 gfortran 15.2
   const BACKEND = "gfortran 15.2 (Compiler Explorer)";
-  const lines = (arr) => (arr || []).map((x) => x.text).join("\n");
+  const lines = (arr) => (arr || []).map((x) => x.text).join("\n").replace(/\x1b\[[0-9;]*[mK]/g, "");
   const flagsOf = (words) => (words || "").split(/\s+/).filter(Boolean).flatMap((w) => FLAG_WORDS[w] || []);
 
   /* Rewrite "example.f90:LINE" and "At line LINE of file …" using [name, firstLine, nLines] segments. */
