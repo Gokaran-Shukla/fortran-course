@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Fortran with Coarrays · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class=""><a href="../modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li><li class="side-part">Part V · Performance and Parallel Computing</li><li class=""><a href="../modules/22-performance-engineering.html" data-mod="22-performance-engineering"><span class="mnum">22</span><span class="mtitle">Performance Engineering</span><span class="mprog" data-mod="22-performance-engineering"></span></a></li><li class=""><a href="../modules/23-openmp.html" data-mod="23-openmp"><span class="mnum">23</span><span class="mtitle">Shared-Memory Parallelism with OpenMP</span><span class="mprog" data-mod="23-openmp"></span></a></li><li class="active"><a href="../modules/24-coarrays.html" data-mod="24-coarrays"><span class="mnum">24</span><span class="mtitle">Parallel Fortran with Coarrays</span><span class="mprog" data-mod="24-coarrays"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="24-coarrays">
+  <div class="module-hero">
+    <div class="kicker">Module 24 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Parallel Fortran with Coarrays</h1>
+    <p class="lede">Fortran&#x27;s built-in parallel model: images (independent copies of the program), this_image and num_images; coarrays declared with codimensions and accessed remotely with square brackets; synchronisation (sync all, sync images, critical, locks and events) and the segment rules that make communication safe; collective subroutines (co_sum, co_max, co_min, co_broadcast, co_reduce); allocatable coarrays; domain decomposition and halo exchange; compiling with OpenCoarrays or Intel ifx, and how coarrays relate to MPI. Project: a 1-D heat-equation solver decomposed across images with halo exchange through coarrays, verified against the serial solution.</p>
+    <div class="mod-score" data-mod="24-coarrays"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#24-1-images">24.1 Images</a></li><li><a href="#24-2-coarrays-and-remote-access">24.2 Coarrays and remote access</a></li><li><a href="#24-3-synchronisation-and-segments">24.3 Synchronisation and segments</a></li><li><a href="#24-4-collective-subroutines">24.4 Collective subroutines</a></li><li><a href="#24-5-domain-decomposition-and-halo-exchange">24.5 Domain decomposition and halo exchange</a></li><li><a href="#24-6-coarrays-and-mpi">24.6 Coarrays and MPI</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-parallel-heat-equation-solver">Module project: a parallel heat-equation solver</a></li></ol></details>
+  <p>OpenMP (Module 23) shares memory among threads on one computer. To use many computers (the nodes of a cluster), each with its own memory, processes must <strong>communicate</strong>. The most widely used library for that is MPI (Module 25), but Fortran also has parallelism built into the language itself: <strong>coarrays</strong>, standardised in Fortran 2008 and extended in Fortran 2018. A coarray program runs as several <strong>images</strong> (copies of the program), each with its own memory, and any image can read or write another image's coarray variables with a simple syntax: <code>x[3]</code> is <code>x</code> on image 3.</p>
+<p>In the browser, blocks marked <strong>caf</strong> are compiled with <code>-fcoarray=single</code>, which runs the program as <strong>one image</strong>; every example here is written to be correct for any number of images. To run with several images on your own machine, install OpenCoarrays (<code>caf prog.f90 -o prog</code>, then <code>cafrun -n 4 ./prog</code>) or use Intel ifx (<code>ifx -coarray=shared -coarray-num-images=4 prog.f90</code>).</p>
+<h2 id="24-1-images"><a class="anchor" href="#24-1-images">#</a>24.1 Images</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="caf"><div class="code-head"><span class="code-label">Fortran · coarrays</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program images</span>
+</span><span class="ln"><span class="k">    implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">this_image</span><span class="p">()</span><span class="w">                 </span><span class="c">! 1, 2, ..., num_images()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">num_images</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hello from image '</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s1">' of '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">sync all</span><span class="w">                          </span><span class="c">! wait until every image gets here</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'all images have said hello'</span>
+</span><span class="ln"><span class="k">end program images</span>
+</span></code></pre><textarea class="raw" hidden>program images
+    implicit none
+    integer :: me, n
+    me = this_image()                 ! 1, 2, ..., num_images()
+    n = num_images()
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;hello from image &#x27;, me, &#x27; of &#x27;, n
+    sync all                          ! wait until every image gets here
+    if (me == 1) print &#x27;(a)&#x27;, &#x27;all images have said hello&#x27;
+end program images</textarea></div>
+<p>All images run the same program (SPMD: single program, multiple data); they differ only in what <code>this_image()</code> returns, which they use to divide the work. Images run independently, so output from different images is interleaved unpredictably. <code>sync all</code> is a <strong>barrier</strong>: no image continues until all have reached it.</p>
+<h2 id="24-2-coarrays-and-remote-access"><a class="anchor" href="#24-2-coarrays-and-remote-access">#</a>24.2 Coarrays and remote access</h2>
+<p>A variable declared with a <strong>codimension</strong> in square brackets exists on every image:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="caf"><div class="code-head"><span class="code-label">Fortran · coarrays</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">coarray_basics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">counter</span><span class="p">[</span><span class="o">*</span><span class="p">]</span><span class="w">                    </span><span class="c">! one integer on every image</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">block</span><span class="p">(</span><span class="mi">4</span><span class="p">)[</span><span class="o">*</span><span class="p">]</span><span class="w">                      </span><span class="c">! a 4-element array on every image</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span>
+</span><span class="ln"><span class="w">    </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">this_image</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">num_images</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">me</span><span class="w">                        </span><span class="c">! no brackets: my own copy</span>
+</span><span class="ln"><span class="w">    </span><span class="k">block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">me</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">sync all</span><span class="w">                                 </span><span class="c">! everyone has written before anyone reads</span>
+</span><span class="ln"><span class="w">    </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">        </span><span class="c">! ring neighbours (periodic)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'image '</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="s1">': my right neighbour holds '</span><span class="p">,</span><span class="w"> </span><span class="n">counter</span><span class="p">[</span><span class="n">right</span><span class="p">],</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">', block(1) of the left one is '</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="k">block</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="n">left</span><span class="p">])</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">coarray_basics</span>
+</span></code></pre><textarea class="raw" hidden>program coarray_basics
+    implicit none
+    integer :: counter[*]                    ! one integer on every image
+    real :: block(4)[*]                      ! a 4-element array on every image
+    integer :: me, n, left, right
+    me = this_image()
+    n = num_images()
+    counter = 10 * me                        ! no brackets: my own copy
+    block = real(me)
+    sync all                                 ! everyone has written before anyone reads
+    right = merge(1, me + 1, me == n)        ! ring neighbours (periodic)
+    left = merge(n, me - 1, me == 1)
+    print &#x27;(a, i0, a, i0, a, i0)&#x27;, &#x27;image &#x27;, me, &#x27;: my right neighbour holds &#x27;, counter[right], &amp;
+          &#x27;, block(1) of the left one is &#x27;, int(block(1)[left])
+end program coarray_basics</textarea></div>
+<ul>
+<li><code>counter[*]</code>: the <code>*</code> means "as many images as there are". Coarrays must be the same size on every image (allocatable coarrays are allocated collectively).</li>
+<li><code>counter</code> without brackets is the local copy; <code>counter[right]</code> reads the copy on image <code>right</code>. An assignment <code>x[k] = value</code> <strong>writes</strong> to another image.</li>
+<li>Remote access is one-sided: image <code>right</code> doesn't participate in the read. That's why synchronisation matters: image <code>me</code> must not read <code>counter[right]</code> before image <code>right</code> has written it, hence the <code>sync all</code>.</li>
+</ul>
+<p>With one image, both neighbours are image 1 itself, so it reads its own values: the program is still correct.</p>
+<h2 id="24-3-synchronisation-and-segments"><a class="anchor" href="#24-3-synchronisation-and-segments">#</a>24.3 Synchronisation and segments</h2>
+<p>The execution of each image is divided into <strong>segments</strong> by image control statements (<code>sync all</code>, <code>sync images</code>, <code>critical</code>, <code>lock</code>, <code>event post/wait</code>, allocation of coarrays). The rule: if one image writes a coarray variable and another reads or writes it, those accesses must be in <strong>ordered</strong> segments, separated by synchronisation. Otherwise the program has a race (and is non-conforming).</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Synchronises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sync all</code></td>
+<td>all images (a barrier)</td>
+</tr>
+<tr>
+<td><code>sync images([2, 3])</code></td>
+<td>this image with images 2 and 3 only; cheaper than a global barrier</td>
+</tr>
+<tr>
+<td><code>critical … end critical</code></td>
+<td>one image at a time executes the block</td>
+</tr>
+<tr>
+<td><code>lock(l)</code> / <code>unlock(l)</code></td>
+<td>a lock variable of type <code>lock_type</code>, for mutual exclusion</td>
+</tr>
+<tr>
+<td><code>event post(e[k])</code> / <code>event wait(e)</code></td>
+<td>point-to-point signalling: producer and consumer</td>
+</tr>
+</tbody>
+</table>
+<p>Synchronising with only the images you communicate with (<code>sync images</code> with neighbours) scales far better than global barriers on thousands of images.</p>
+<div class="quiz" data-qid="24-coarrays-q1" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about coarrays are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="24-coarrays-q1"><span class="opt-text"><code>x[3] = 1.0</code> on image 1 writes to the copy of <code>x</code> that lives on image 3</span></label><label class="opt" data-correct="1"><input type="checkbox" name="24-coarrays-q1"><span class="opt-text">Reading <code>y[2]</code> right after image 2 assigns <code>y</code>, without synchronisation in between, is a race</span></label><label class="opt" data-correct="0"><input type="checkbox" name="24-coarrays-q1"><span class="opt-text">Every image must execute exactly the same statements in the same order</span></label><label class="opt" data-correct="1"><input type="checkbox" name="24-coarrays-q1"><span class="opt-text">A coarray has the same shape on every image</span></label><label class="opt" data-correct="0"><input type="checkbox" name="24-coarrays-q1"><span class="opt-text"><code>sync all</code> copies every coarray to every image</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Images may follow different branches (they usually do, depending on <code>this_image()</code>). <code>sync all</code> only waits; it moves no data.</p></div></div>
+<h2 id="24-4-collective-subroutines"><a class="anchor" href="#24-4-collective-subroutines">#</a>24.4 Collective subroutines</h2>
+<p>Global operations such as sums and maxima over all images are provided as <strong>collectives</strong> (Fortran 2018), which the runtime implements efficiently (with tree algorithms, not one image at a time):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="caf"><div class="code-head"><span class="code-label">Fortran · coarrays</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">collectives</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">partial</span><span class="p">,</span><span class="w"> </span><span class="n">biggest</span><span class="p">,</span><span class="w"> </span><span class="n">parameter_value</span>
+</span><span class="ln"><span class="w">    </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">this_image</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">num_images</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">              </span><span class="c">! my share of 1..n_total</span>
+</span><span class="ln"><span class="w">    </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">partial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">        </span><span class="n">partial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">partial</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">biggest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">partial</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">co_sum</span><span class="p">(</span><span class="n">partial</span><span class="p">)</span><span class="w">                          </span><span class="c">! every image now holds the total</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">co_max</span><span class="p">(</span><span class="n">biggest</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">parameter_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">parameter_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="mf">2.0_dp</span><span class="w">        </span><span class="c">! e.g. read from an input file by image 1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">co_broadcast</span><span class="p">(</span><span class="n">parameter_value</span><span class="p">,</span><span class="w"> </span><span class="n">source_image</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, f16.12, a, f16.12)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sum 1/i^2 = '</span><span class="p">,</span><span class="w"> </span><span class="n">partial</span><span class="p">,</span><span class="w"> </span><span class="s1">'   pi^2/6 = '</span><span class="p">,</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f10.6, a, f6.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'largest partial sum: '</span><span class="p">,</span><span class="w"> </span><span class="n">biggest</span><span class="p">,</span><span class="w"> </span><span class="s1">'   broadcast value: '</span><span class="p">,</span><span class="w"> </span><span class="n">parameter_value</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">collectives</span>
+</span></code></pre><textarea class="raw" hidden>program collectives
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n_total = 1000000
+    integer :: me, n, lo, hi, i
+    real(dp) :: partial, biggest, parameter_value
+    me = this_image()
+    n = num_images()
+    lo = (me - 1) * n_total / n + 1              ! my share of 1..n_total
+    hi = me * n_total / n
+    partial = 0.0_dp
+    do i = lo, hi
+        partial = partial + 1.0_dp / real(i, dp)**2
+    end do
+    biggest = partial
+    call co_sum(partial)                          ! every image now holds the total
+    call co_max(biggest)
+    parameter_value = 0.0_dp
+    if (me == 1) parameter_value = 42.0_dp        ! e.g. read from an input file by image 1
+    call co_broadcast(parameter_value, source_image=1)
+    if (me == 1) then
+        print &#x27;(a, f16.12, a, f16.12)&#x27;, &#x27;sum 1/i^2 = &#x27;, partial, &#x27;   pi^2/6 = &#x27;, acos(-1.0_dp)**2 / 6
+        print &#x27;(a, f10.6, a, f6.1)&#x27;, &#x27;largest partial sum: &#x27;, biggest, &#x27;   broadcast value: &#x27;, parameter_value
+    end if
+end program collectives</textarea></div>
+<p><code>co_sum</code>, <code>co_max</code> and <code>co_min</code> replace their argument on every image with the global result (or only on <code>result_image=k</code>); <code>co_broadcast</code> copies a value from one image to all; <code>co_reduce</code> applies any user-supplied pure, associative function. Collectives operate on ordinary variables, not coarrays, and imply the needed synchronisation.</p>
+<div class="quiz" data-qid="24-coarrays-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>call co_sum(x)</code> on 4 images, where image k had x = k beforehand, what does each image hold?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="24-coarrays-q2"><span class="opt-text">Image 1 holds 10, the others keep their own values</span></label><label class="opt" data-correct="1"><input type="radio" name="24-coarrays-q2"><span class="opt-text">Every image holds 10</span></label><label class="opt" data-correct="0"><input type="radio" name="24-coarrays-q2"><span class="opt-text">Every image holds its own value; the sum is returned separately</span></label><label class="opt" data-correct="0"><input type="radio" name="24-coarrays-q2"><span class="opt-text">Image k holds the sum of images 1..k</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Without <code>result_image</code>, a collective leaves the result on every image. With <code>result_image=1</code>, only image 1's value is defined afterwards.</p></div></div>
+<div class="exercise" data-eid="24-coarrays-ex1" data-flags="caf"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A distributed dot product</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>real(dp) function distributed_dot(x, y)</code> in a module <code>cadot</code> where <code>x</code> and <code>y</code> are each image's <strong>local piece</strong> of two long vectors (ordinary arrays, not coarrays). It must return the dot product of the <strong>full</strong> vectors on every image: compute the local contribution, then combine with a collective. Also write <code>real(dp) function distributed_norm(x)</code> = √(x·x) using it.</p></div><textarea class="ex-starter" hidden>module cadot
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    real(dp) function distributed_dot(x, y)
+        real(dp), intent(in) :: x(:), y(:)
+        distributed_dot = sum(x) * sum(y)
+    end function distributed_dot
+
+    real(dp) function distributed_norm(x)
+        real(dp), intent(in) :: x(:)
+        distributed_norm = sum(abs(x))
+    end function distributed_norm
+end module cadot</textarea><textarea class="ex-tests" hidden>program test_cadot
+    use cadot
+    use check_mod
+    implicit none
+    real(dp) :: x(1000), y(1000)
+    integer :: i, offset
+    offset = (this_image() - 1) * 1000                 ! image k owns elements offset+1 .. offset+1000
+    x = [(real(offset + i, dp), i = 1, 1000)]
+    y = 1.0_dp
+    call check_close(&#x27;sum of 1..N&#x27;, distributed_dot(x, y), &amp;
+                     real(1000 * num_images(), dp) * (1000 * num_images() + 1) / 2, 1.0e-9_dp)
+    y = [(1.0_dp / real(offset + i, dp), i = 1, 1000)]
+    call check_close(&#x27;x . (1/x) = N&#x27;, distributed_dot(x, y), real(1000 * num_images(), dp), 1.0e-9_dp)
+    call check_close(&#x27;norm of (3, 4) pieces&#x27;, distributed_norm([3.0_dp, 4.0_dp]), &amp;
+                     5.0_dp * sqrt(real(num_images(), dp)), 1.0e-12_dp)
+    call check_done()
+end program test_cadot</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;sum of 1..N&#x27;, distributed_dot(x, y), &amp;</code></li><li><code>call check_close(&#x27;x . (1/x) = N&#x27;, distributed_dot(x, y), real(1000 * num_images(), dp), 1.0e-9_dp)</code></li><li><code>call check_close(&#x27;norm of (3, 4) pieces&#x27;, distributed_norm([3.0_dp, 4.0_dp]), &amp;</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_cadot</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">cadot</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span>
+</span><span class="ln"><span class="w">    </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">this_image</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="w">                 </span><span class="c">! image k owns elements offset+1 .. offset+1000</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">offset</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'sum of 1..N'</span><span class="p">,</span><span class="w"> </span><span class="n">distributed_dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="kt">real</span><span class="p">(</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">num_images</span><span class="p">(),</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">num_images</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-9_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">offset</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'x . (1/x) = N'</span><span class="p">,</span><span class="w"> </span><span class="n">distributed_dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">num_images</span><span class="p">(),</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="mf">1.0e-9_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'norm of (3, 4) pieces'</span><span class="p">,</span><span class="w"> </span><span class="n">distributed_norm</span><span class="p">([</span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">]),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="mf">5.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="nb">num_images</span><span class="p">(),</span><span class="w"> </span><span class="n">dp</span><span class="p">)),</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_cadot</span>
+</span></code></pre><textarea class="raw" hidden>program test_cadot
+    use cadot
+    use check_mod
+    implicit none
+    real(dp) :: x(1000), y(1000)
+    integer :: i, offset
+    offset = (this_image() - 1) * 1000                 ! image k owns elements offset+1 .. offset+1000
+    x = [(real(offset + i, dp), i = 1, 1000)]
+    y = 1.0_dp
+    call check_close(&#x27;sum of 1..N&#x27;, distributed_dot(x, y), &amp;
+                     real(1000 * num_images(), dp) * (1000 * num_images() + 1) / 2, 1.0e-9_dp)
+    y = [(1.0_dp / real(offset + i, dp), i = 1, 1000)]
+    call check_close(&#x27;x . (1/x) = N&#x27;, distributed_dot(x, y), real(1000 * num_images(), dp), 1.0e-9_dp)
+    call check_close(&#x27;norm of (3, 4) pieces&#x27;, distributed_norm([3.0_dp, 4.0_dp]), &amp;
+                     5.0_dp * sqrt(real(num_images(), dp)), 1.0e-12_dp)
+    call check_done()
+end program test_cadot</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">cadot</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">distributed_dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:),</span><span class="w"> </span><span class="n">y</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">distributed_dot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">dot_product</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w">          </span><span class="c">! my contribution</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">co_sum</span><span class="p">(</span><span class="n">distributed_dot</span><span class="p">)</span><span class="w">                 </span><span class="c">! sum over all images, result everywhere</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">distributed_dot</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">distributed_norm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">distributed_norm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">distributed_dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">distributed_norm</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">cadot</span>
+</span></code></pre><textarea class="raw" hidden>module cadot
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    real(dp) function distributed_dot(x, y)
+        real(dp), intent(in) :: x(:), y(:)
+        distributed_dot = dot_product(x, y)          ! my contribution
+        call co_sum(distributed_dot)                 ! sum over all images, result everywhere
+    end function distributed_dot
+
+    real(dp) function distributed_norm(x)
+        real(dp), intent(in) :: x(:)
+        distributed_norm = sqrt(distributed_dot(x, x))
+    end function distributed_norm
+end module cadot</textarea></div><p><strong>Line by line.</strong> Each image computes the dot product of its own pieces, a fraction of the work; <code>co_sum</code> adds the contributions of all images and leaves the total on every image, so all images can continue with the same value (as an iterative solver needs for its convergence test). With one image, <code>co_sum</code> changes nothing and the functions reduce to the serial ones; the tests are written in terms of <code>num_images()</code> so they hold for any number of images. Because the partial sums are added in an order that depends on the number of images, results may differ in the last bits between runs on different image counts.</p></div></details></div>
+<div class="exercise" data-eid="24-coarrays-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Balanced block decomposition</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Every distributed code needs to split N items among p images (or MPI ranks) as evenly as possible. Write <code>subroutine block_range(k, p, n, lo, hi)</code> in a module <code>decomp</code> giving image k (1..p) the contiguous range lo..hi, such that the ranges of images 1..p are consecutive, cover 1..n exactly once, and differ in length by at most one. Use the formula lo = (k − 1)n/p + 1, hi = kn/p in integer arithmetic. Also write <code>integer function owner(i, p, n)</code>, the image that owns item i: the k with lo ≤ i ≤ hi (a closed formula exists, but a short search over k is fine).</p></div><textarea class="ex-starter" hidden>module decomp
+    implicit none
+contains
+    pure subroutine block_range(k, p, n, lo, hi)
+        integer, intent(in) :: k, p, n
+        integer, intent(out) :: lo, hi
+        lo = (k - 1) * (n / p) + 1
+        hi = k * (n / p)
+    end subroutine block_range
+
+    pure integer function owner(i, p, n)
+        integer, intent(in) :: i, p, n
+        owner = 1 + (i - 1) / (n / p)
+    end function owner
+end module decomp</textarea><textarea class="ex-tests" hidden>program test_decomp
+    use decomp
+    use check_mod
+    implicit none
+    integer :: p, n, k, lo, hi, prev_hi, smallest, largest, i
+    logical :: ok
+    ok = .true.
+    do n = 1, 50
+        do p = 1, 9
+            prev_hi = 0
+            smallest = huge(1)
+            largest = 0
+            do k = 1, p
+                call block_range(k, p, n, lo, hi)
+                if (lo /= prev_hi + 1) ok = .false.        ! consecutive, no gaps or overlaps
+                smallest = min(smallest, hi - lo + 1)
+                largest = max(largest, hi - lo + 1)
+                prev_hi = hi
+            end do
+            if (prev_hi /= n .or. largest - smallest &gt; 1) ok = .false.
+        end do
+    end do
+    call check(&#x27;all n &lt;= 50, p &lt;= 9: consecutive, complete, balanced&#x27;, ok)
+    call block_range(3, 4, 10, lo, hi)
+    call check_eq(&#x27;10 items, 4 images: image 3 gets 6..7&#x27;, [lo, hi], [6, 7])
+    call check_eq(&#x27;owner of item 7 (10 items, 4 images)&#x27;, owner(7, 4, 10), 3)
+    ok = .true.
+    do i = 1, 100                                         ! every item lies in its owner&#x27;s range
+        call block_range(owner(i, 7, 100), 7, 100, lo, hi)
+        if (i &lt; lo .or. i &gt; hi) ok = .false.
+    end do
+    call check(&#x27;owner agrees with block_range for 100 items on 7 images&#x27;, ok)
+    call check_done()
+end program test_decomp</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check(&#x27;all n &lt;= 50, p &lt;= 9: consecutive, complete, balanced&#x27;, ok)</code></li><li><code>call check_eq(&#x27;10 items, 4 images: image 3 gets 6..7&#x27;, [lo, hi], [6, 7])</code></li><li><code>call check_eq(&#x27;owner of item 7 (10 items, 4 images)&#x27;, owner(7, 4, 10), 3)</code></li><li><code>call check(&#x27;owner agrees with block_range for 100 items on 7 images&#x27;, ok)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_decomp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">decomp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">prev_hi</span><span class="p">,</span><span class="w"> </span><span class="n">smallest</span><span class="p">,</span><span class="w"> </span><span class="n">largest</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span>
+</span><span class="ln"><span class="w">            </span><span class="n">prev_hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">            </span><span class="n">smallest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">huge</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">                </span><span class="k">call </span><span class="n">block_range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">prev_hi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w">        </span><span class="c">! consecutive, no gaps or overlaps</span>
+</span><span class="ln"><span class="w">                </span><span class="n">smallest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">smallest</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">largest</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">prev_hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">prev_hi</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">largest</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">smallest</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check</span><span class="p">(</span><span class="s1">'all n &lt;= 50, p &lt;= 9: consecutive, complete, balanced'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">block_range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'10 items, 4 images: image 3 gets 6..7'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'owner of item 7 (10 items, 4 images)'</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w">                                         </span><span class="c">! every item lies in its owner's range</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">block_range</span><span class="p">(</span><span class="n">owner</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check</span><span class="p">(</span><span class="s1">'owner agrees with block_range for 100 items on 7 images'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_decomp</span>
+</span></code></pre><textarea class="raw" hidden>program test_decomp
+    use decomp
+    use check_mod
+    implicit none
+    integer :: p, n, k, lo, hi, prev_hi, smallest, largest, i
+    logical :: ok
+    ok = .true.
+    do n = 1, 50
+        do p = 1, 9
+            prev_hi = 0
+            smallest = huge(1)
+            largest = 0
+            do k = 1, p
+                call block_range(k, p, n, lo, hi)
+                if (lo /= prev_hi + 1) ok = .false.        ! consecutive, no gaps or overlaps
+                smallest = min(smallest, hi - lo + 1)
+                largest = max(largest, hi - lo + 1)
+                prev_hi = hi
+            end do
+            if (prev_hi /= n .or. largest - smallest &gt; 1) ok = .false.
+        end do
+    end do
+    call check(&#x27;all n &lt;= 50, p &lt;= 9: consecutive, complete, balanced&#x27;, ok)
+    call block_range(3, 4, 10, lo, hi)
+    call check_eq(&#x27;10 items, 4 images: image 3 gets 6..7&#x27;, [lo, hi], [6, 7])
+    call check_eq(&#x27;owner of item 7 (10 items, 4 images)&#x27;, owner(7, 4, 10), 3)
+    ok = .true.
+    do i = 1, 100                                         ! every item lies in its owner&#x27;s range
+        call block_range(owner(i, 7, 100), 7, 100, lo, hi)
+        if (i &lt; lo .or. i &gt; hi) ok = .false.
+    end do
+    call check(&#x27;owner agrees with block_range for 100 items on 7 images&#x27;, ok)
+    call check_done()
+end program test_decomp</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">decomp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure subroutine </span><span class="n">block_range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                 </span><span class="c">! multiply first, then divide</span>
+</span><span class="ln"><span class="w">        </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">block_range</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">integer </span><span class="k">function </span><span class="n">owner</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">block_range</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w">                               </span><span class="c">! i outside 1..n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">owner</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">decomp</span>
+</span></code></pre><textarea class="raw" hidden>module decomp
+    implicit none
+contains
+    pure subroutine block_range(k, p, n, lo, hi)
+        integer, intent(in) :: k, p, n
+        integer, intent(out) :: lo, hi
+        lo = (k - 1) * n / p + 1                 ! multiply first, then divide
+        hi = k * n / p
+    end subroutine block_range
+
+    pure integer function owner(i, p, n)
+        integer, intent(in) :: i, p, n
+        integer :: lo, hi
+        do owner = 1, p
+            call block_range(owner, p, n, lo, hi)
+            if (i &gt;= lo .and. i &lt;= hi) return
+        end do
+        owner = -1                               ! i outside 1..n
+    end function owner
+end module decomp</textarea></div><p><strong>Line by line.</strong> The starter computes the block size n/p first, which truncates: with n = 10 and p = 4 every image gets 2 items and items 9 and 10 belong to nobody. Multiplying before dividing, (k − 1)·n/p, spreads the remainder over the images, so sizes differ by at most one and the ranges tile 1..n exactly (for very large n, beware that k·n can overflow a default integer). <code>owner</code> searches the p ranges; the closed form is ((i − 1)·p + p − 1)/n + 1 for these blocks, but deriving it is easy to get wrong, and a test like the one here is how you'd check it. The heat-equation project uses exactly this decomposition.</p></div></details></div>
+<h2 id="24-5-domain-decomposition-and-halo-exchange"><a class="anchor" href="#24-5-domain-decomposition-and-halo-exchange">#</a>24.5 Domain decomposition and halo exchange</h2>
+<p>The standard pattern for parallel PDE solvers: split the grid into one <strong>subdomain</strong> per image. Each image stores its interior points plus <strong>ghost</strong> (halo) cells holding copies of its neighbours' boundary values. Every time step:</p>
+<ol>
+<li><strong>exchange halos</strong>: copy boundary values into the neighbours' ghost cells (here, by remote writes or reads of a coarray);</li>
+<li><strong>synchronise</strong> with the neighbours;</li>
+<li><strong>update</strong> the interior using the local stencil, now that all needed values are local.</li>
+</ol>
+<p>The communication cost is proportional to the subdomain's <em>surface</em>, the computation to its <em>volume</em>, so large subdomains have a favourable ratio, and the method scales to hundreds of thousands of cores. The module project implements it in 1-D.</p>
+<h2 id="24-6-coarrays-and-mpi"><a class="anchor" href="#24-6-coarrays-and-mpi">#</a>24.6 Coarrays and MPI</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coarrays</th>
+<th>MPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part of the language</td>
+<td>yes (Fortran 2008/2018)</td>
+<td>a library (C/Fortran bindings)</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>one-sided: <code>x[k] = …</code>, implicit messages</td>
+<td>explicit send/receive, collectives, one-sided</td>
+</tr>
+<tr>
+<td>Synchronisation</td>
+<td><code>sync all</code>, <code>sync images</code>, events</td>
+<td>implied by matching sends and receives, barriers</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>smaller; implementations often built on MPI</td>
+<td>huge: every cluster, every parallel library</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>clean parallel code within Fortran projects</td>
+<td>the standard for HPC, mixed languages, libraries</td>
+</tr>
+</tbody>
+</table>
+<p>OpenCoarrays implements coarrays on top of MPI, and the two can be mixed. Most existing large Fortran codes use MPI (Module 25); coarrays are attractive for new Fortran-only code because the parallelism is expressed in the language and checked by the compiler.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> In a halo exchange, image k writes its boundary value into <code>ghost[k+1]</code> and immediately starts updating its interior, which uses its own ghost cells. What synchronisation is needed, and why isn't one <code>sync all</code> per step the best choice?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Image k must not use its own ghost values until its neighbours have written them, and a neighbour must not overwrite k's ghost cell for the next step before k has used the current value. So each step needs synchronisation between the write and the read, with exactly the images involved: <code>sync images([k-1, k+1])</code> (the neighbours). A <code>sync all</code> also works but makes every image wait for the slowest image in the whole machine at every step, which on thousands of images costs time and amplifies load imbalance; pairwise synchronisation only waits for neighbours. Events (<code>event post</code>/<code>event wait</code>) allow even finer point-to-point signalling.</p></div></details>
+<p><strong>2.</strong> A program computes <code>total = sum(x)</code> locally and then <code>if (this_image() == 1) total = total + total[2] + total[3] + …</code> in a loop over all images. What's wrong with this approach on many images?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>It's slow and unbalanced: image 1 performs num_images() − 1 remote reads one after another, so the cost grows linearly with the number of images while all other images wait; on 10 000 images it's a serious bottleneck. It also needs synchronisation (all images must have computed <code>total</code> before image 1 reads it, and image 1 must finish before others reuse it). The collective <code>co_sum</code> does the same with a tree-structured algorithm in O(log p) steps, synchronises correctly, and can deliver the result to every image.</p></div></details>
+<p><strong>3.</strong> Why does a coarray program written for several images often still run correctly with <code>-fcoarray=single</code>, and what does such a run <em>not</em> test?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>With one image, <code>this_image()</code> and <code>num_images()</code> are both 1, every remote reference <code>x[k]</code> refers to the image itself, synchronisation statements are no-ops, and collectives return their input; a program whose logic is correct for any number of images is therefore correct for one. Such a run doesn't test the parallel aspects at all: missing synchronisation (races), wrong neighbour arithmetic for k &gt; 1, load balance and communication performance. Always test with several images (cafrun -n 2, 3, 4, including counts that don't divide the problem evenly).</p></div></details>
+<h2 id="module-project-a-parallel-heat-equation-solver"><a class="anchor" href="#module-project-a-parallel-heat-equation-solver">#</a>Module project: a parallel heat-equation solver</h2>
+<p><strong>Goal.</strong> Solve u_t = u_xx on [0, 1] with u = 0 at both ends and u(x, 0) = sin(πx) + 0.5 sin(3πx), with the explicit FTCS scheme on N = 400 interior points (Module 21's method), decomposed across images:</p>
+<ol>
+<li>each image owns a contiguous block of points plus one ghost cell on each side, in an allocatable coarray;</li>
+<li>each step, images write their edge values into their neighbours' ghost cells, synchronise with their neighbours only, then update;</li>
+<li>the result is gathered and compared with the exact solution e^(−π²t) sin(πx) + 0.5 e^(−9π²t) sin(3πx) and with a serial computation.</li>
+</ol>
+<p>It must work for any number of images, including numbers that don't divide N.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags="caf"><div class="code-head"><span class="code-label">Fortran · coarrays</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">heat_coarray</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="w">                         </span><span class="c">! interior points in the whole domain</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">),</span><span class="w"> </span><span class="n">t_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:)[:],</span><span class="w"> </span><span class="n">unew</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">serial</span><span class="p">(:),</span><span class="w"> </span><span class="n">serial_new</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">err_exact</span><span class="p">,</span><span class="w"> </span><span class="n">err_serial</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">np</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="n">nloc</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">gi</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">this_image</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">np</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">num_images</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                            </span><span class="c">! my global index range, balanced to within 1</span>
+</span><span class="ln"><span class="w">    </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nloc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)[</span><span class="o">*</span><span class="p">])</span><span class="w">                         </span><span class="c">! same size on every image: the largest block + ghosts</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">unew</span><span class="p">(</span><span class="n">nloc</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="w">                                   </span><span class="c">! r = 0.4 &lt; 0.5: stable</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nint</span><span class="p">(</span><span class="n">t_end</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nloc</span><span class="w">                                        </span><span class="c">! initial condition on my points</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    sync all</span><span class="w">                                              </span><span class="c">! everyone initialised before the first exchange</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="c">! --- halo exchange: write my edge values into my neighbours' ghost cells</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">nloc_of</span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">     </span><span class="c">! my first point -&gt; left's right ghost</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">np</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">nloc</span><span class="p">)</span><span class="w">                   </span><span class="c">! my last point -&gt; right's left ghost</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w">                             </span><span class="c">! physical boundaries</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">np</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">nloc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">sync_neighbours</span><span class="p">()</span><span class="w">                                 </span><span class="c">! ghosts written before they're used</span>
+</span><span class="ln"><span class="w">        </span><span class="c">! --- update my interior points</span>
+</span><span class="ln"><span class="w">        </span><span class="n">unew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nloc</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">nloc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nloc</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">nloc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">sync_neighbours</span><span class="p">()</span><span class="w">                                 </span><span class="c">! neighbours have read my edges...</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nloc</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unew</span><span class="w">                                       </span><span class="c">! ...before I overwrite them</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- verification: compare my points with the exact solution, then reduce</span>
+</span><span class="ln"><span class="w">    </span><span class="n">err_exact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nloc</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span>
+</span><span class="ln"><span class="w">        </span><span class="n">err_exact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">err_exact</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                               </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">))))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">co_max</span><span class="p">(</span><span class="n">err_exact</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- the serial reference, computed by every image for its own points</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">serial</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">serial_new</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">serial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">serial</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="nb">sin</span><span class="p">(</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="n">serial_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serial</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">serial</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">serial</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">serial</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">serial</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serial_new</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">err_serial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">nloc</span>
+</span><span class="ln"><span class="w">        </span><span class="n">gi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">err_serial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">err_serial</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">serial</span><span class="p">(</span><span class="n">gi</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">co_max</span><span class="p">(</span><span class="n">err_serial</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, f7.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'images: '</span><span class="p">,</span><span class="w"> </span><span class="n">np</span><span class="p">,</span><span class="w"> </span><span class="s1">',  steps: '</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="s1">',  t = '</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max error vs exact solution : '</span><span class="p">,</span><span class="w"> </span><span class="n">err_exact</span><span class="p">,</span><span class="w"> </span><span class="s1">'  (discretisation error)'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es10.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max difference vs serial run: '</span><span class="p">,</span><span class="w"> </span><span class="n">err_serial</span><span class="p">,</span><span class="w"> </span><span class="s1">'  (should be 0)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">nloc_of</span><span class="p">(</span><span class="n">img</span><span class="p">)</span><span class="w">                         </span><span class="c">! number of points owned by image img</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">img</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nloc_of</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">img</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">img</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">nloc_of</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">sync_neighbours</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">np</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            sync images</span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">np</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            sync images</span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            sync images</span><span class="p">([</span><span class="n">me</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">sync_neighbours</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">heat_coarray</span>
+</span></code></pre><textarea class="raw" hidden>program heat_coarray
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    integer, parameter :: n = 400                         ! interior points in the whole domain
+    real(dp), parameter :: pi = acos(-1.0_dp), t_end = 0.05_dp
+    real(dp), allocatable :: u(:)[:], unew(:)
+    real(dp), allocatable :: serial(:), serial_new(:)
+    real(dp) :: dx, dt, r, t, x, err_exact, err_serial
+    integer :: me, np, lo, hi, nloc, i, step, n_steps, gi
+
+    me = this_image()
+    np = num_images()
+    lo = (me - 1) * n / np + 1                            ! my global index range, balanced to within 1
+    hi = me * n / np
+    nloc = hi - lo + 1
+    allocate (u(0:n / np + 2)[*])                         ! same size on every image: the largest block + ghosts
+    allocate (unew(nloc))
+
+    dx = 1.0_dp / (n + 1)
+    dt = 0.4_dp * dx**2                                   ! r = 0.4 &lt; 0.5: stable
+    r = dt / dx**2
+    n_steps = nint(t_end / dt)
+
+    u = 0.0_dp
+    do i = 1, nloc                                        ! initial condition on my points
+        x = (lo + i - 1) * dx
+        u(i) = sin(pi * x) + 0.5_dp * sin(3 * pi * x)
+    end do
+    sync all                                              ! everyone initialised before the first exchange
+
+    do step = 1, n_steps
+        ! --- halo exchange: write my edge values into my neighbours&#x27; ghost cells
+        if (me &gt; 1) u(nloc_of(me - 1) + 1)[me - 1] = u(1)     ! my first point -&gt; left&#x27;s right ghost
+        if (me &lt; np) u(0)[me + 1] = u(nloc)                   ! my last point -&gt; right&#x27;s left ghost
+        if (me == 1) u(0) = 0.0_dp                             ! physical boundaries
+        if (me == np) u(nloc + 1) = 0.0_dp
+        call sync_neighbours()                                 ! ghosts written before they&#x27;re used
+        ! --- update my interior points
+        unew = u(1:nloc) + r * (u(2:nloc + 1) - 2.0_dp * u(1:nloc) + u(0:nloc - 1))
+        call sync_neighbours()                                 ! neighbours have read my edges...
+        u(1:nloc) = unew                                       ! ...before I overwrite them
+    end do
+    t = n_steps * dt
+
+    ! --- verification: compare my points with the exact solution, then reduce
+    err_exact = 0.0_dp
+    do i = 1, nloc
+        x = (lo + i - 1) * dx
+        err_exact = max(err_exact, abs(u(i) - (exp(-pi**2 * t) * sin(pi * x) &amp;
+                                               + 0.5_dp * exp(-9 * pi**2 * t) * sin(3 * pi * x))))
+    end do
+    call co_max(err_exact)
+
+    ! --- the serial reference, computed by every image for its own points
+    allocate (serial(0:n + 1), serial_new(n))
+    serial = 0.0_dp
+    serial(1:n) = [(sin(pi * i * dx) + 0.5_dp * sin(3 * pi * i * dx), i = 1, n)]
+    do step = 1, n_steps
+        serial_new = serial(1:n) + r * (serial(2:n + 1) - 2.0_dp * serial(1:n) + serial(0:n - 1))
+        serial(1:n) = serial_new
+    end do
+    err_serial = 0.0_dp
+    do i = 1, nloc
+        gi = lo + i - 1
+        err_serial = max(err_serial, abs(u(i) - serial(gi)))
+    end do
+    call co_max(err_serial)
+
+    if (me == 1) then
+        print &#x27;(a, i0, a, i0, a, f7.4)&#x27;, &#x27;images: &#x27;, np, &#x27;,  steps: &#x27;, n_steps, &#x27;,  t = &#x27;, t
+        print &#x27;(a, es10.3, a)&#x27;, &#x27;max error vs exact solution : &#x27;, err_exact, &#x27;  (discretisation error)&#x27;
+        print &#x27;(a, es10.3, a)&#x27;, &#x27;max difference vs serial run: &#x27;, err_serial, &#x27;  (should be 0)&#x27;
+    end if
+contains
+    integer function nloc_of(img)                         ! number of points owned by image img
+        integer, intent(in) :: img
+        nloc_of = img * n / np - (img - 1) * n / np
+    end function nloc_of
+
+    subroutine sync_neighbours()
+        if (np == 1) return
+        if (me == 1) then
+            sync images(me + 1)
+        else if (me == np) then
+            sync images(me - 1)
+        else
+            sync images([me - 1, me + 1])
+        end if
+    end subroutine sync_neighbours
+end program heat_coarray</textarea></div>
+<p><strong>Decomposition.</strong> Image k owns global points lo..hi with lo = (k−1)N/p + 1 and hi = kN/p in integer arithmetic, which gives blocks whose sizes differ by at most one, for any number of images p. A coarray must have the same bounds on every image, so <code>u</code> is allocated with room for the largest block plus two ghost cells; each image uses only <code>u(0:nloc+1)</code>. Allocating a coarray is a collective operation that synchronises all images.</p>
+<p><strong>Halo exchange by remote writes.</strong> Image k puts its first value into the <em>right</em> ghost cell of image k−1 (whose index depends on that image's block size, hence <code>nloc_of</code>) and its last value into the <em>left</em> ghost cell of image k+1. The physical boundaries are set by the first and last images. After <code>sync_neighbours</code>, every image's ghost cells hold its neighbours' current edge values, and the update uses only local data.</p>
+<p><strong>Why two synchronisations per step.</strong> The first ensures the ghosts are written before they're read. The second ensures a neighbour has finished reading my edge values (into its ghost cells, which happened in its own segment before the first sync, and then used them) before I overwrite <code>u(1:nloc)</code> with the new values, and before the next exchange overwrites its ghosts. Pairwise <code>sync images</code> keeps every synchronisation local, so no image waits for distant ones.</p>
+<p><strong>Verification.</strong> Each image measures the error on its own points, and <code>co_max</code> gives the global maximum on all images. The comparison with the exact solution checks the physics: the FTCS discretisation error is about 10⁻⁵ here. The comparison with a serial run checks the parallelisation: the parallel code performs exactly the same arithmetic on every point, so the difference must be <strong>exactly 0</strong> for any number of images. (Computing the serial reference on every image is wasteful, but it keeps the check simple.) With <code>-fcoarray=single</code> the program runs as one image; with OpenCoarrays it gives identical output, including a difference of exactly 0, with 1, 3, 4 and 7 images (try <code>cafrun -n 3 ./heat</code>, including counts that don't divide 400).</p>
+<p><strong>Extensions.</strong> Replace the two <code>sync images</code> per step by <code>event post</code>/<code>event wait</code> pairs; extend to 2-D with a p_x × p_y image grid and halo exchange on all four sides (exchanging non-contiguous columns); measure the time per step for increasing N and image counts, and observe the surface-to-volume effect on scaling.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="24-coarrays">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="23-openmp.html">← 23. Shared-Memory Parallelism with OpenMP</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
