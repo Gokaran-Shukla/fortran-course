@@ -33,7 +33,7 @@
   <main class="content" id="main">
 <article class="module" data-module="09-derived-types-and-operator-overloading">
   <div class="module-hero">
-    <div class="kicker">Module 09 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">1 quizzes</span><span class="pill">1 exercises</span><span class="pill">1 memory diagrams</span></div>
+    <div class="kicker">Module 09 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">1 quizzes</span><span class="pill">2 exercises</span><span class="pill">1 memory diagrams</span></div>
     <h1>Derived Types and Operator Overloading</h1>
     <p class="lede">Defining your own types: components, default initialisation, structure constructors and keyword components; arrays of types versus types of arrays and what that means for memory layout; allocatable components and automatic deep copies; parameterised derived types (kind and len parameters); type-bound procedures; overloading operators (+, *, ==, .dot.) and assignment for your types; defined I/O in brief. Project: a 3-D vector and particle library with overloaded operators, used to simulate a charged particle in electric and magnetic fields with the Boris pusher.</p>
     <div class="mod-score" data-mod="09-derived-types-and-operator-overloading"></div>
@@ -754,6 +754,202 @@ contains
         to_real = real(q%num, dp) / real(q%den, dp)
     end function to_real
 end module rationals</textarea></div><p><strong>Line by line.</strong> Every rational passes through the constructor <code>rational</code>, which divides by the GCD and moves any minus sign to the numerator. That <strong>invariant</strong> (always lowest terms, positive denominator) makes <code>==</code> a simple component comparison: 2/4 and 1/2 are stored identically. Addition uses a/b + c/d = (ad + cb)/bd and lets the constructor reduce. <code>gcd</code> is Euclid's algorithm written recursively (Module 4); <code>gcd(0, d)</code> is <code>|d|</code>, so 0/5 becomes 0/1. Real code would also guard against integer overflow in the products, for example by reducing before multiplying or using 64-bit integers.</p></div></details></div>
+<div class="exercise" data-eid="09-derived-types-and-operator-overloading-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Polynomials with an allocatable component</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>polys</code>, a type <code>poly_t</code> stores the coefficients <code>c(0:n)</code> of p(x) = c₀ + c₁x + … + cₙxⁿ in an <strong>allocatable</strong> component. Write:</p>
+<ul>
+<li><code>operator(+)</code> for two polynomials of possibly different degrees (the result has the larger degree);</li>
+<li><code>operator(*)</code> for two polynomials (the product has degree n + m; cₖ = Σᵢ aᵢ b₍ₖ₋ᵢ₎);</li>
+<li>a function <code>eval(p, x)</code> using <strong>Horner's rule</strong>: p(x) = c₀ + x(c₁ + x(c₂ + …)).</li>
+</ul></div><textarea class="ex-starter" hidden>module polys
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, poly_t, eval, operator(+), operator(*)
+
+    type :: poly_t
+        real(dp), allocatable :: c(:)       ! c(0:n)
+    end type poly_t
+
+    interface operator(+)
+        module procedure add
+    end interface
+    interface operator(*)
+        module procedure mul
+    end interface
+
+contains
+    function add(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        r = a
+        if (size(b%c) &lt; 0) r = b
+    end function add
+
+    function mul(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        r = a
+        if (size(b%c) &lt; 0) r = b
+    end function mul
+
+    real(dp) function eval(p, x)
+        type(poly_t), intent(in) :: p
+        real(dp), intent(in) :: x
+        eval = sum(p%c) + 0 * x
+    end function eval
+end module polys</textarea><textarea class="ex-tests" hidden>program test_polys
+    use polys
+    use check_mod
+    implicit none
+    type(poly_t) :: p, q, r
+    allocate (p%c(0:1), source=[1.0_dp, 1.0_dp])                  ! 1 + x
+    allocate (q%c(0:2), source=[-1.0_dp, 0.0_dp, 2.0_dp])         ! -1 + 2x^2
+    r = p + q
+    call check_eq(&#x27;degree of sum&#x27;, ubound(r%c, 1), 2)
+    call check_close(&#x27;sum coefficients&#x27;, r%c, [0.0_dp, 1.0_dp, 2.0_dp], 1.0e-15_dp)
+    r = p * p
+    call check_close(&#x27;(1+x)^2 coefficients&#x27;, r%c, [1.0_dp, 2.0_dp, 1.0_dp], 1.0e-15_dp)
+    r = p * q
+    call check_eq(&#x27;degree of product&#x27;, ubound(r%c, 1), 3)
+    call check_close(&#x27;(1+x)(2x^2-1) at x = 2&#x27;, eval(r, 2.0_dp), 21.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;Horner at x = -1.5&#x27;, eval(q, -1.5_dp), 3.5_dp, 1.0e-14_dp)
+    call check_done()
+end program test_polys</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;degree of sum&#x27;, ubound(r%c, 1), 2)</code></li><li><code>call check_close(&#x27;sum coefficients&#x27;, r%c, [0.0_dp, 1.0_dp, 2.0_dp], 1.0e-15_dp)</code></li><li><code>call check_close(&#x27;(1+x)^2 coefficients&#x27;, r%c, [1.0_dp, 2.0_dp, 1.0_dp], 1.0e-15_dp)</code></li><li><code>call check_eq(&#x27;degree of product&#x27;, ubound(r%c, 1), 3)</code></li><li><code>call check_close(&#x27;(1+x)(2x^2-1) at x = 2&#x27;, eval(r, 2.0_dp), 21.0_dp, 1.0e-12_dp)</code></li><li><code>call check_close(&#x27;Horner at x = -1.5&#x27;, eval(q, -1.5_dp), 3.5_dp, 1.0e-14_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_polys</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">polys</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">])</span><span class="w">                  </span><span class="c">! 1 + x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">])</span><span class="w">         </span><span class="c">! -1 + 2x^2</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'degree of sum'</span><span class="p">,</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'sum coefficients'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'(1+x)^2 coefficients'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'degree of product'</span><span class="p">,</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'(1+x)(2x^2-1) at x = 2'</span><span class="p">,</span><span class="w"> </span><span class="n">eval</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-12_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'Horner at x = -1.5'</span><span class="p">,</span><span class="w"> </span><span class="n">eval</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.5_dp</span><span class="p">),</span><span class="w"> </span><span class="mf">3.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-14_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_polys</span>
+</span></code></pre><textarea class="raw" hidden>program test_polys
+    use polys
+    use check_mod
+    implicit none
+    type(poly_t) :: p, q, r
+    allocate (p%c(0:1), source=[1.0_dp, 1.0_dp])                  ! 1 + x
+    allocate (q%c(0:2), source=[-1.0_dp, 0.0_dp, 2.0_dp])         ! -1 + 2x^2
+    r = p + q
+    call check_eq(&#x27;degree of sum&#x27;, ubound(r%c, 1), 2)
+    call check_close(&#x27;sum coefficients&#x27;, r%c, [0.0_dp, 1.0_dp, 2.0_dp], 1.0e-15_dp)
+    r = p * p
+    call check_close(&#x27;(1+x)^2 coefficients&#x27;, r%c, [1.0_dp, 2.0_dp, 1.0_dp], 1.0e-15_dp)
+    r = p * q
+    call check_eq(&#x27;degree of product&#x27;, ubound(r%c, 1), 3)
+    call check_close(&#x27;(1+x)(2x^2-1) at x = 2&#x27;, eval(r, 2.0_dp), 21.0_dp, 1.0e-12_dp)
+    call check_close(&#x27;Horner at x = -1.5&#x27;, eval(q, -1.5_dp), 3.5_dp, 1.0e-14_dp)
+    call check_done()
+end program test_polys</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">polys</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">poly_t</span><span class="p">,</span><span class="w"> </span><span class="n">eval</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="p">(</span><span class="o">+</span><span class="p">),</span><span class="w"> </span><span class="n">operator</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">poly_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span><span class="p">(:)</span><span class="w">       </span><span class="c">! c(0:n)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">poly_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface </span><span class="n">operator</span><span class="p">(</span><span class="o">+</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">add</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">    interface </span><span class="n">operator</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">module procedure </span><span class="n">mul</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">na</span><span class="p">,</span><span class="w"> </span><span class="n">nb</span>
+</span><span class="ln"><span class="w">        </span><span class="n">na</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">a</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="nb">max</span><span class="p">(</span><span class="n">na</span><span class="p">,</span><span class="w"> </span><span class="n">nb</span><span class="p">)),</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">na</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">c</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">add</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">na</span><span class="p">,</span><span class="w"> </span><span class="n">nb</span>
+</span><span class="ln"><span class="w">        </span><span class="n">na</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">a</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">na</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nb</span><span class="p">),</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">na</span>
+</span><span class="ln"><span class="w">            </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">c</span><span class="w">      </span><span class="c">! add a_i x^i * b(x)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">mul</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">eval</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">poly_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">eval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ubound</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">eval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">c</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">eval</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">polys</span>
+</span></code></pre><textarea class="raw" hidden>module polys
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, poly_t, eval, operator(+), operator(*)
+
+    type :: poly_t
+        real(dp), allocatable :: c(:)       ! c(0:n)
+    end type poly_t
+
+    interface operator(+)
+        module procedure add
+    end interface
+    interface operator(*)
+        module procedure mul
+    end interface
+
+contains
+    function add(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        integer :: na, nb
+        na = ubound(a%c, 1)
+        nb = ubound(b%c, 1)
+        allocate (r%c(0:max(na, nb)), source=0.0_dp)
+        r%c(0:na) = a%c
+        r%c(0:nb) = r%c(0:nb) + b%c
+    end function add
+
+    function mul(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        integer :: i, na, nb
+        na = ubound(a%c, 1)
+        nb = ubound(b%c, 1)
+        allocate (r%c(0:na + nb), source=0.0_dp)
+        do i = 0, na
+            r%c(i:i + nb) = r%c(i:i + nb) + a%c(i) * b%c      ! add a_i x^i * b(x)
+        end do
+    end function mul
+
+    real(dp) function eval(p, x)
+        type(poly_t), intent(in) :: p
+        real(dp), intent(in) :: x
+        integer :: k
+        eval = 0.0_dp
+        do k = ubound(p%c, 1), 0, -1
+            eval = eval * x + p%c(k)
+        end do
+    end function eval
+end module polys</textarea></div><p><strong>Line by line.</strong> Each result allocates its own coefficient array with lower bound 0, so the degree is simply <code>ubound(…, 1)</code>. Addition copies the first polynomial into a zero array of the larger degree, then adds the second over its own range. Multiplication adds aᵢxⁱ·b(x) for each i: a slice of length nb + 1 starting at position i. Horner's rule evaluates a degree-n polynomial with n multiplications and n additions, and it is more accurate than summing cₖxᵏ term by term. Because the component is allocatable, <code>r = p * q</code> reallocates <code>r%c</code> to the right size automatically, and nothing needs freeing.</p></div></details></div>
 <h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
 <p><strong>1.</strong> Why is <code>a .dot. b + c .dot. d</code> probably not what the author meant, and how should it be written?</p>
 <details class="answer"><summary>Answer</summary><div class="answer-body"><p>User-defined binary operators have the lowest precedence, below <code>+</code>. So the expression parses as <code>a .dot. (b + c) .dot. d</code>, and since named binary operators of equal precedence associate left to right, as <code>(a .dot. (b + c)) .dot. d</code>, which is a dot product of a real with a vector: a compile-time error, or a different result if such an operator exists. Write <code>(a .dot. b) + (c .dot. d)</code>.</p></div></details>

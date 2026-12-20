@@ -469,6 +469,132 @@ end program test_rationals
 **Line by line.** Every rational passes through the constructor `rational`, which divides by the GCD and moves any minus sign to the numerator. That **invariant** (always lowest terms, positive denominator) makes `==` a simple component comparison: 2/4 and 1/2 are stored identically. Addition uses a/b + c/d = (ad + cb)/bd and lets the constructor reduce. `gcd` is Euclid's algorithm written recursively (Module 4); `gcd(0, d)` is `|d|`, so 0/5 becomes 0/1. Real code would also guard against integer overflow in the products, for example by reducing before multiplying or using 64-bit integers.
 :::
 
+:::exercise Polynomials with an allocatable component
+In a module `polys`, a type `poly_t` stores the coefficients `c(0:n)` of p(x) = c₀ + c₁x + … + cₙxⁿ in an **allocatable** component. Write:
+
+- `operator(+)` for two polynomials of possibly different degrees (the result has the larger degree);
+- `operator(*)` for two polynomials (the product has degree n + m; cₖ = Σᵢ aᵢ b₍ₖ₋ᵢ₎);
+- a function `eval(p, x)` using **Horner's rule**: p(x) = c₀ + x(c₁ + x(c₂ + …)).
+
+```fortran starter
+module polys
+    use, intrinsic :: iso_fortran_env, only: dp => real64
+    implicit none
+    private
+    public :: dp, poly_t, eval, operator(+), operator(*)
+
+    type :: poly_t
+        real(dp), allocatable :: c(:)       ! c(0:n)
+    end type poly_t
+
+    interface operator(+)
+        module procedure add
+    end interface
+    interface operator(*)
+        module procedure mul
+    end interface
+
+contains
+    function add(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        r = a
+        if (size(b%c) < 0) r = b
+    end function add
+
+    function mul(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        r = a
+        if (size(b%c) < 0) r = b
+    end function mul
+
+    real(dp) function eval(p, x)
+        type(poly_t), intent(in) :: p
+        real(dp), intent(in) :: x
+        eval = sum(p%c) + 0 * x
+    end function eval
+end module polys
+```
+
+```fortran solution
+module polys
+    use, intrinsic :: iso_fortran_env, only: dp => real64
+    implicit none
+    private
+    public :: dp, poly_t, eval, operator(+), operator(*)
+
+    type :: poly_t
+        real(dp), allocatable :: c(:)       ! c(0:n)
+    end type poly_t
+
+    interface operator(+)
+        module procedure add
+    end interface
+    interface operator(*)
+        module procedure mul
+    end interface
+
+contains
+    function add(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        integer :: na, nb
+        na = ubound(a%c, 1)
+        nb = ubound(b%c, 1)
+        allocate (r%c(0:max(na, nb)), source=0.0_dp)
+        r%c(0:na) = a%c
+        r%c(0:nb) = r%c(0:nb) + b%c
+    end function add
+
+    function mul(a, b) result(r)
+        type(poly_t), intent(in) :: a, b
+        type(poly_t) :: r
+        integer :: i, na, nb
+        na = ubound(a%c, 1)
+        nb = ubound(b%c, 1)
+        allocate (r%c(0:na + nb), source=0.0_dp)
+        do i = 0, na
+            r%c(i:i + nb) = r%c(i:i + nb) + a%c(i) * b%c      ! add a_i x^i * b(x)
+        end do
+    end function mul
+
+    real(dp) function eval(p, x)
+        type(poly_t), intent(in) :: p
+        real(dp), intent(in) :: x
+        integer :: k
+        eval = 0.0_dp
+        do k = ubound(p%c, 1), 0, -1
+            eval = eval * x + p%c(k)
+        end do
+    end function eval
+end module polys
+```
+
+```fortran tests
+program test_polys
+    use polys
+    use check_mod
+    implicit none
+    type(poly_t) :: p, q, r
+    allocate (p%c(0:1), source=[1.0_dp, 1.0_dp])                  ! 1 + x
+    allocate (q%c(0:2), source=[-1.0_dp, 0.0_dp, 2.0_dp])         ! -1 + 2x^2
+    r = p + q
+    call check_eq('degree of sum', ubound(r%c, 1), 2)
+    call check_close('sum coefficients', r%c, [0.0_dp, 1.0_dp, 2.0_dp], 1.0e-15_dp)
+    r = p * p
+    call check_close('(1+x)^2 coefficients', r%c, [1.0_dp, 2.0_dp, 1.0_dp], 1.0e-15_dp)
+    r = p * q
+    call check_eq('degree of product', ubound(r%c, 1), 3)
+    call check_close('(1+x)(2x^2-1) at x = 2', eval(r, 2.0_dp), 21.0_dp, 1.0e-12_dp)
+    call check_close('Horner at x = -1.5', eval(q, -1.5_dp), 3.5_dp, 1.0e-14_dp)
+    call check_done()
+end program test_polys
+```
+
+**Line by line.** Each result allocates its own coefficient array with lower bound 0, so the degree is simply `ubound(…, 1)`. Addition copies the first polynomial into a zero array of the larger degree, then adds the second over its own range. Multiplication adds aᵢxⁱ·b(x) for each i: a slice of length nb + 1 starting at position i. Horner's rule evaluates a degree-n polynomial with n multiplications and n additions, and it is more accurate than summing cₖxᵏ term by term. Because the component is allocatable, `r = p * q` reallocates `r%c` to the right size automatically, and nothing needs freeing.
+:::
+
 ## Challenge questions
 
 **1.** Why is `a .dot. b + c .dot. d` probably not what the author meant, and how should it be written?
