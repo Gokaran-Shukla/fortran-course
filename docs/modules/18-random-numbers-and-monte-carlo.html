@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Numbers and Monte Carlo · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class="active"><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="18-random-numbers-and-monte-carlo">
+  <div class="module-hero">
+    <div class="kicker">Module 18 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">1 quiz</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Random Numbers and Monte Carlo</h1>
+    <p class="lede">Pseudo-random number generators and what makes one good; random_number, random_seed and random_init, and reproducible runs; writing your own generator (SplitMix64 and xoshiro-style bit mixing with ishft and ieor); turning uniform numbers into other distributions by inversion, Box–Muller and rejection; Monte Carlo integration and its 1/√N error, independent of dimension; variance reduction by importance sampling; Markov chains and the Metropolis algorithm; equilibration, autocorrelation and error bars by blocking. Project: the 2-D Ising model by Metropolis Monte Carlo, measuring energy, magnetisation, specific heat and susceptibility across the phase transition and comparing with Onsager&#x27;s exact critical temperature.</p>
+    <div class="mod-score" data-mod="18-random-numbers-and-monte-carlo"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#18-1-pseudo-random-numbers">18.1 Pseudo-random numbers</a></li><li><a href="#18-2-writing-your-own-generator">18.2 Writing your own generator</a></li><li><a href="#18-3-other-distributions">18.3 Other distributions</a></li><li><a href="#18-4-monte-carlo-integration">18.4 Monte Carlo integration</a></li><li><a href="#18-5-markov-chain-monte-carlo-and-metropolis">18.5 Markov chain Monte Carlo and Metropolis</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-the-2-d-ising-model">Module project: the 2-D Ising model</a></li></ol></details>
+  <p>Monte Carlo methods use random sampling to compute things that are hard to compute directly: integrals in hundreds of dimensions, thermodynamic averages over astronomically many configurations, the transport of particles through matter, the risk in a financial portfolio. They're simple to write, easy to parallelise, and their accuracy can be estimated from the data themselves. This module covers the random numbers they rest on and the core algorithms.</p>
+<h2 id="18-1-pseudo-random-numbers"><a class="anchor" href="#18-1-pseudo-random-numbers">#</a>18.1 Pseudo-random numbers</h2>
+<p>Computers generate <strong>pseudo-random</strong> numbers: a deterministic sequence that looks random. A good generator has a long period (far longer than any run), passes stringent statistical test suites (TestU01's BigCrush, PractRand), is fast, and can be <strong>seeded</strong> to make runs reproducible. Modern generators include the xoshiro/xoroshiro family, PCG and the Mersenne Twister; the old linear congruential generators (like C's <code>rand</code>) have short periods and visible correlations and should not be used for science.</p>
+<p>Fortran's intrinsics:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">intrinsic_random</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">mean</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">big</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">seed</span><span class="p">(:)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">random_init</span><span class="p">(</span><span class="n">repeatable</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">image_distinct</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w">   </span><span class="c">! Fortran 2018: same sequence every run</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="w">                                       </span><span class="c">! uniform in [0, 1)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'five uniforms:      '</span><span class="p">,</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_seed</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span><span class="w">                                    </span><span class="c">! the seed is an integer array of</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">seed</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w">                                          </span><span class="c">! compiler-dependent size</span>
+</span><span class="ln"><span class="w">    </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12345</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_seed</span><span class="p">(</span><span class="n">put</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span><span class="w">                                  </span><span class="c">! set it explicitly...</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after put=12345:    '</span><span class="p">,</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_seed</span><span class="p">(</span><span class="n">put</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span><span class="w">                                  </span><span class="c">! ...and the same seed repeats the sequence</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 5f9.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'same seed again:    '</span><span class="p">,</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">big</span><span class="p">(</span><span class="mi">1000000</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">big</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.5, a, f8.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of 10^6 values: '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">'   variance: '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="nb">sum</span><span class="p">((</span><span class="n">big</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">intrinsic_random</span>
+</span></code></pre><textarea class="raw" hidden>program intrinsic_random
+    implicit none
+    real :: u(5), mean
+    real, allocatable :: big(:)
+    integer :: n
+    integer, allocatable :: seed(:)
+
+    call random_init(repeatable=.true., image_distinct=.true.)   ! Fortran 2018: same sequence every run
+    call random_number(u)                                       ! uniform in [0, 1)
+    print &#x27;(a, 5f9.5)&#x27;, &#x27;five uniforms:      &#x27;, u
+
+    call random_seed(size=n)                                    ! the seed is an integer array of
+    allocate (seed(n))                                          ! compiler-dependent size
+    seed = 12345
+    call random_seed(put=seed)                                  ! set it explicitly...
+    call random_number(u)
+    print &#x27;(a, 5f9.5)&#x27;, &#x27;after put=12345:    &#x27;, u
+    call random_seed(put=seed)                                  ! ...and the same seed repeats the sequence
+    call random_number(u)
+    print &#x27;(a, 5f9.5)&#x27;, &#x27;same seed again:    &#x27;, u
+
+    allocate (big(1000000))
+    call random_number(big)
+    mean = sum(big) / size(big)
+    print &#x27;(a, f8.5, a, f8.5)&#x27;, &#x27;mean of 10^6 values: &#x27;, mean, &#x27;   variance: &#x27;, &amp;
+          sum((big - mean)**2) / size(big)
+end program intrinsic_random</textarea></div>
+<p>The mean is 1/2 and the variance 1/12 ≈ 0.0833. Caveats:</p>
+<ul>
+<li>The algorithm behind <code>random_number</code> is compiler-dependent (gfortran uses xoshiro256**), so the same seed gives different numbers with different compilers. For results that must be reproducible everywhere, use your own generator.</li>
+<li><code>random_init(repeatable=.false., …)</code> seeds from the system, giving different runs each time; <code>repeatable=.true.</code> gives the same sequence every run. Without either call, the default behaviour is processor-dependent.</li>
+<li>In parallel programs each thread or process needs its <strong>own independent stream</strong> (<code>image_distinct=.true.</code> for coarray images); sharing one generator between OpenMP threads is both slow and wrong (Module 23).</li>
+</ul>
+<h2 id="18-2-writing-your-own-generator"><a class="anchor" href="#18-2-writing-your-own-generator">#</a>18.2 Writing your own generator</h2>
+<p>Fortran has no unsigned integers, but bit manipulation intrinsics (<code>ishft</code>, <code>ieor</code>, <code>iand</code>, <code>ishftc</code>) work on the bit patterns of signed integers, which is enough to implement modern generators. <strong>SplitMix64</strong> is a tiny, high-quality 64-bit generator, often used to seed others:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">splitmix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">splitmix_t</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">splitmix_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next_int</span><span class="p">,</span><span class="w"> </span><span class="n">next_real</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">splitmix_t</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">golden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'9E3779B97F4A7C15'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'BF58476D1CE4E5B9'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'94D049BB133111EB'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">next_int</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">splitmix_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrap_add</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">golden</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">state</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrap_mul</span><span class="p">(</span><span class="nb">ieor</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">30</span><span class="p">)),</span><span class="w"> </span><span class="n">m1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrap_mul</span><span class="p">(</span><span class="nb">ieor</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">27</span><span class="p">)),</span><span class="w"> </span><span class="n">m2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ieor</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">31</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">next_int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">next_real</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w">                   </span><span class="c">! uniform in [0, 1), from the top 53 bits</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">splitmix_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next_real</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="nb">ishft</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">next_int</span><span class="p">(),</span><span class="w"> </span><span class="o">-</span><span class="mi">11</span><span class="p">),</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">53</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">next_real</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Addition and multiplication modulo 2^64, done on 32-bit (and 16-bit) pieces so that</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; no signed integer overflow ever happens: the standard doesn't allow overflow.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">wrap_add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'FFFFFFFF'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span><span class="w">                              </span><span class="c">! &lt; 2^33</span>
+</span><span class="ln"><span class="w">        </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="nb">ishft</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">32</span><span class="p">),</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">wrap_add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ior</span><span class="p">(</span><span class="nb">ishft</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">),</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">wrap_add</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">mul32</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w">          </span><span class="c">! x, y &lt; 2^32: the full 64-bit product</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'FFFF'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">y0</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">m16</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">16</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">m16</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">16</span><span class="p">)</span><span class="w">                            </span><span class="c">! every product below is &lt; 2^32</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mul32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrap_add</span><span class="p">(</span><span class="n">wrap_add</span><span class="p">(</span><span class="nb">ishft</span><span class="p">(</span><span class="n">x1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y1</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">),</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">x1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y1</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)),</span><span class="w"> </span><span class="n">x0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">mul32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">wrap_mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="s1">'FFFFFFFF'</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">al</span><span class="p">,</span><span class="w"> </span><span class="n">ah</span><span class="p">,</span><span class="w"> </span><span class="n">bl</span><span class="p">,</span><span class="w"> </span><span class="n">bh</span><span class="p">,</span><span class="w"> </span><span class="n">cross</span>
+</span><span class="ln"><span class="w">        </span><span class="n">al</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ah</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">32</span><span class="p">)</span><span class="w">                            </span><span class="c">! logical shift: always non-negative</span>
+</span><span class="ln"><span class="w">        </span><span class="n">bl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">bh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">32</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cross</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="nb">iand</span><span class="p">(</span><span class="n">mul32</span><span class="p">(</span><span class="n">ah</span><span class="p">,</span><span class="w"> </span><span class="n">bl</span><span class="p">),</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">iand</span><span class="p">(</span><span class="n">mul32</span><span class="p">(</span><span class="n">al</span><span class="p">,</span><span class="w"> </span><span class="n">bh</span><span class="p">),</span><span class="w"> </span><span class="n">m32</span><span class="p">),</span><span class="w"> </span><span class="n">m32</span><span class="p">)</span><span class="w">   </span><span class="c">! low 32 bits only</span>
+</span><span class="ln"><span class="w">        </span><span class="n">wrap_mul</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrap_add</span><span class="p">(</span><span class="n">mul32</span><span class="p">(</span><span class="n">al</span><span class="p">,</span><span class="w"> </span><span class="n">bl</span><span class="p">),</span><span class="w"> </span><span class="nb">ishft</span><span class="p">(</span><span class="n">cross</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">wrap_mul</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">splitmix</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">splitmix_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">splitmix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">splitmix_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rng</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">    </span><span class="n">rng</span><span class="p">%</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1234567_int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'first three 64-bit outputs for seed 1234567 (reference: 6457827717110365317,'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'                3203168211198807973, 9817491932198370423 as unsigned)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(z17)'</span><span class="p">,</span><span class="w"> </span><span class="n">rng</span><span class="p">%</span><span class="n">next_int</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rng</span><span class="p">%</span><span class="n">next_real</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f9.6)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean of 10^6 uniforms: '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0e6_dp</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">splitmix_demo</span>
+</span></code></pre><textarea class="raw" hidden>module splitmix
+    use, intrinsic :: iso_fortran_env, only: int64, dp =&gt; real64
+    implicit none
+    private
+    public :: splitmix_t, dp
+    type :: splitmix_t
+        integer(int64) :: state = 0
+    contains
+        procedure :: next_int, next_real
+    end type splitmix_t
+    integer(int64), parameter :: golden = int(z&#x27;9E3779B97F4A7C15&#x27;, int64)
+    integer(int64), parameter :: m1 = int(z&#x27;BF58476D1CE4E5B9&#x27;, int64)
+    integer(int64), parameter :: m2 = int(z&#x27;94D049BB133111EB&#x27;, int64)
+contains
+    integer(int64) function next_int(self) result(z)
+        class(splitmix_t), intent(inout) :: self
+        self%state = wrap_add(self%state, golden)
+        z = self%state
+        z = wrap_mul(ieor(z, ishft(z, -30)), m1)
+        z = wrap_mul(ieor(z, ishft(z, -27)), m2)
+        z = ieor(z, ishft(z, -31))
+    end function next_int
+
+    real(dp) function next_real(self)                   ! uniform in [0, 1), from the top 53 bits
+        class(splitmix_t), intent(inout) :: self
+        next_real = real(ishft(self%next_int(), -11), dp) * 2.0_dp**(-53)
+    end function next_real
+
+    !&gt; Addition and multiplication modulo 2^64, done on 32-bit (and 16-bit) pieces so that
+    !&gt; no signed integer overflow ever happens: the standard doesn&#x27;t allow overflow.
+    pure integer(int64) function wrap_add(a, b)
+        integer(int64), intent(in) :: a, b
+        integer(int64), parameter :: m32 = int(z&#x27;FFFFFFFF&#x27;, int64)
+        integer(int64) :: lo, hi
+        lo = iand(a, m32) + iand(b, m32)                              ! &lt; 2^33
+        hi = iand(ishft(a, -32) + ishft(b, -32) + ishft(lo, -32), m32)
+        wrap_add = ior(ishft(hi, 32), iand(lo, m32))
+    end function wrap_add
+
+    pure integer(int64) function mul32(x, y)          ! x, y &lt; 2^32: the full 64-bit product
+        integer(int64), intent(in) :: x, y
+        integer(int64), parameter :: m16 = int(z&#x27;FFFF&#x27;, int64)
+        integer(int64) :: x0, x1, y0, y1
+        x0 = iand(x, m16)
+        x1 = ishft(x, -16)
+        y0 = iand(y, m16)
+        y1 = ishft(y, -16)                            ! every product below is &lt; 2^32
+        mul32 = wrap_add(wrap_add(ishft(x1 * y1, 32), ishft(x1 * y0 + x0 * y1, 16)), x0 * y0)
+    end function mul32
+
+    pure integer(int64) function wrap_mul(a, b)
+        integer(int64), intent(in) :: a, b
+        integer(int64), parameter :: m32 = int(z&#x27;FFFFFFFF&#x27;, int64)
+        integer(int64) :: al, ah, bl, bh, cross
+        al = iand(a, m32)
+        ah = ishft(a, -32)                            ! logical shift: always non-negative
+        bl = iand(b, m32)
+        bh = ishft(b, -32)
+        cross = iand(iand(mul32(ah, bl), m32) + iand(mul32(al, bh), m32), m32)   ! low 32 bits only
+        wrap_mul = wrap_add(mul32(al, bl), ishft(cross, 32))
+    end function wrap_mul
+end module splitmix
+
+program splitmix_demo
+    use splitmix
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+    type(splitmix_t) :: rng
+    integer :: i
+    real(dp) :: s
+    rng%state = 1234567_int64
+    print &#x27;(a)&#x27;, &#x27;first three 64-bit outputs for seed 1234567 (reference: 6457827717110365317,&#x27;
+    print &#x27;(a)&#x27;, &#x27;                3203168211198807973, 9817491932198370423 as unsigned)&#x27;
+    do i = 1, 3
+        print &#x27;(z17)&#x27;, rng%next_int()
+    end do
+    s = 0.0_dp
+    do i = 1, 1000000
+        s = s + rng%next_real()
+    end do
+    print &#x27;(a, f9.6)&#x27;, &#x27;mean of 10^6 uniforms: &#x27;, s / 1.0e6_dp
+end program splitmix_demo</textarea></div>
+<p>The arithmetic helpers look laborious, and they are: the generator needs addition and multiplication modulo 2⁶⁴, which in C is just <code>+</code> and <code>*</code> on <code>uint64_t</code>, but Fortran has no unsigned integers and its standard forbids signed overflow (gfortran's <code>-ftrapv</code> would catch it). Splitting the numbers into 32- and 16-bit pieces keeps every intermediate value below 2⁶³; <code>ishft</code> is a <em>logical</em> shift, so <code>ishft(a, -32)</code> is always the non-negative upper half, and shifting a value left with <code>ishft</code> is a bit operation, not arithmetic, so it can't overflow. In practice many codes simply rely on wrap-around (gfortran's <code>-fwrapv</code> makes it defined behaviour) or call a C generator through C interoperability (Module 20). The hexadecimal output (format <code>z17</code>) shows the raw bits, which can be compared with any reference implementation.</p>
+<h2 id="18-3-other-distributions"><a class="anchor" href="#18-3-other-distributions">#</a>18.3 Other distributions</h2>
+<ul>
+<li><strong>Inversion</strong>: if U is uniform on (0, 1) and F is a cumulative distribution function, X = F⁻¹(U) has distribution F. For the exponential distribution with rate λ, X = −log(1 − U)/λ.</li>
+<li><strong>Box–Muller</strong>: two independent uniforms U₁, U₂ give two independent standard normal variables √(−2 log U₁) cos(2πU₂) and √(−2 log U₁) sin(2πU₂).</li>
+<li><strong>Rejection</strong>: to sample a density f bounded by c·g, where g is easy to sample: draw X from g and U uniform; accept X if U·c·g(X) &lt; f(X), otherwise try again. The acceptance rate is 1/c.</li>
+</ul>
+<div class="exercise" data-eid="18-random-numbers-and-monte-carlo-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Normal and exponential samplers</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>samplers</code>, write:</p>
+<ul>
+<li><code>subroutine normal_pair(z1, z2)</code>: two independent standard normal numbers by Box–Muller, using <code>random_number</code> (guard against log(0): since <code>random_number</code> returns values in [0, 1), use 1 − U, which is in (0, 1]);</li>
+<li><code>real(dp) function exponential(rate)</code>: an exponentially distributed number with the given rate, by inversion.</li>
+</ul>
+<p>The tests draw 200 000 samples and check the sample moments against theory within statistical tolerance.</p></div><textarea class="ex-starter" hidden>module samplers
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine normal_pair(z1, z2)
+        real(dp), intent(out) :: z1, z2
+        call random_number(z1)
+        call random_number(z2)
+    end subroutine normal_pair
+
+    real(dp) function exponential(rate)
+        real(dp), intent(in) :: rate
+        call random_number(exponential)
+        exponential = exponential * rate
+    end function exponential
+end module samplers</textarea><textarea class="ex-tests" hidden>program test_samplers
+    use samplers
+    use check_mod
+    implicit none
+    integer, parameter :: n = 200000
+    real(dp) :: z(n), e(n)
+    integer :: i
+    call random_init(repeatable=.true., image_distinct=.true.)
+    do i = 1, n, 2
+        call normal_pair(z(i), z(i + 1))
+    end do
+    do i = 1, n
+        e(i) = exponential(2.0_dp)
+    end do
+    call check_close(&#x27;normal mean ~ 0&#x27;, sum(z) / n, 0.0_dp, 0.01_dp)
+    call check_close(&#x27;normal variance ~ 1&#x27;, sum(z**2) / n, 1.0_dp, 0.02_dp)
+    call check_close(&#x27;normal 4th moment ~ 3&#x27;, sum(z**4) / n, 3.0_dp, 0.1_dp)
+    call check_close(&#x27;fraction within 1 sigma ~ 0.6827&#x27;, count(abs(z) &lt; 1.0_dp) / real(n, dp), 0.6827_dp, 0.01_dp)
+    call check_close(&#x27;exponential mean ~ 1/rate&#x27;, sum(e) / n, 0.5_dp, 0.01_dp)
+    call check(&#x27;exponential values are positive&#x27;, all(e &gt;= 0.0_dp))
+    call check_done()
+end program test_samplers</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;normal mean ~ 0&#x27;, sum(z) / n, 0.0_dp, 0.01_dp)</code></li><li><code>call check_close(&#x27;normal variance ~ 1&#x27;, sum(z**2) / n, 1.0_dp, 0.02_dp)</code></li><li><code>call check_close(&#x27;normal 4th moment ~ 3&#x27;, sum(z**4) / n, 3.0_dp, 0.1_dp)</code></li><li><code>call check_close(&#x27;fraction within 1 sigma ~ 0.6827&#x27;, count(abs(z) &lt; 1.0_dp) / real(n, dp), 0.6827_dp, 0.01_dp)</code></li><li><code>call check_close(&#x27;exponential mean ~ 1/rate&#x27;, sum(e) / n, 0.5_dp, 0.01_dp)</code></li><li><code>call check(&#x27;exponential values are positive&#x27;, all(e &gt;= 0.0_dp))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_samplers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">samplers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">z</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">e</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">random_init</span><span class="p">(</span><span class="n">repeatable</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">image_distinct</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">normal_pair</span><span class="p">(</span><span class="n">z</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">z</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exponential</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'normal mean ~ 0'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'normal variance ~ 1'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'normal 4th moment ~ 3'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'fraction within 1 sigma ~ 0.6827'</span><span class="p">,</span><span class="w"> </span><span class="nb">count</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="mf">0.6827_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'exponential mean ~ 1/rate'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'exponential values are positive'</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_samplers</span>
+</span></code></pre><textarea class="raw" hidden>program test_samplers
+    use samplers
+    use check_mod
+    implicit none
+    integer, parameter :: n = 200000
+    real(dp) :: z(n), e(n)
+    integer :: i
+    call random_init(repeatable=.true., image_distinct=.true.)
+    do i = 1, n, 2
+        call normal_pair(z(i), z(i + 1))
+    end do
+    do i = 1, n
+        e(i) = exponential(2.0_dp)
+    end do
+    call check_close(&#x27;normal mean ~ 0&#x27;, sum(z) / n, 0.0_dp, 0.01_dp)
+    call check_close(&#x27;normal variance ~ 1&#x27;, sum(z**2) / n, 1.0_dp, 0.02_dp)
+    call check_close(&#x27;normal 4th moment ~ 3&#x27;, sum(z**4) / n, 3.0_dp, 0.1_dp)
+    call check_close(&#x27;fraction within 1 sigma ~ 0.6827&#x27;, count(abs(z) &lt; 1.0_dp) / real(n, dp), 0.6827_dp, 0.01_dp)
+    call check_close(&#x27;exponential mean ~ 1/rate&#x27;, sum(e) / n, 0.5_dp, 0.01_dp)
+    call check(&#x27;exponential values are positive&#x27;, all(e &gt;= 0.0_dp))
+    call check_done()
+end program test_samplers</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">samplers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">normal_pair</span><span class="p">(</span><span class="n">z1</span><span class="p">,</span><span class="w"> </span><span class="n">z2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">z1</span><span class="p">,</span><span class="w"> </span><span class="n">z2</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u1</span><span class="p">,</span><span class="w"> </span><span class="n">u2</span><span class="p">,</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">log</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u1</span><span class="p">))</span><span class="w">        </span><span class="c">! 1 - u1 is in (0, 1]: log is finite</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">z2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">normal_pair</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">exponential</span><span class="p">(</span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">exponential</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="nb">log</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="w">        </span><span class="c">! inverse of F(x) = 1 - exp(-rate x)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">exponential</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">samplers</span>
+</span></code></pre><textarea class="raw" hidden>module samplers
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+contains
+    subroutine normal_pair(z1, z2)
+        real(dp), intent(out) :: z1, z2
+        real(dp) :: u1, u2, r
+        call random_number(u1)
+        call random_number(u2)
+        r = sqrt(-2.0_dp * log(1.0_dp - u1))        ! 1 - u1 is in (0, 1]: log is finite
+        z1 = r * cos(2.0_dp * pi * u2)
+        z2 = r * sin(2.0_dp * pi * u2)
+    end subroutine normal_pair
+
+    real(dp) function exponential(rate)
+        real(dp), intent(in) :: rate
+        real(dp) :: u
+        call random_number(u)
+        exponential = -log(1.0_dp - u) / rate        ! inverse of F(x) = 1 - exp(-rate x)
+    end function exponential
+end module samplers</textarea></div><p><strong>Line by line.</strong> Box–Muller maps a uniform point in the unit square to a point in the plane whose radius R = √(−2 log U₁) has the distribution of the distance of a 2-D standard normal point from the origin, and whose angle 2πU₂ is uniform; the Cartesian coordinates are then two independent normals. <code>random_number</code> can return exactly 0, so <code>log(u)</code> could be −∞; using 1 − u avoids that. The tolerances in the tests are a few standard errors: for n = 2 × 10⁵ the sample mean of a standard normal has standard deviation 1/√n ≈ 0.002, and a test at 0.01 fails essentially never by chance.</p></div></details></div>
+<h2 id="18-4-monte-carlo-integration"><a class="anchor" href="#18-4-monte-carlo-integration">#</a>18.4 Monte Carlo integration</h2>
+<p>To estimate I = ∫ f(x) dx over a region of volume V, draw N uniform points and average: I ≈ V · (1/N) Σ f(xᵢ). The error is a <strong>statistical</strong> one, σ_f V/√N, where σ_f is the standard deviation of f: it shrinks like <strong>1/√N regardless of the dimension</strong>. A grid-based rule with N points in d dimensions has error N^(−p/d), which collapses as d grows: in 10 dimensions, Simpson's rule with 10¹⁰ points has an effective step of 0.1, while Monte Carlo already gives 5 digits.</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">mc_sphere_volume</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">estimate</span><span class="p">,</span><span class="w"> </span><span class="n">exact</span><span class="p">,</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">inside</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">random_init</span><span class="p">(</span><span class="n">repeatable</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">image_distinct</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000000</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  d   MC estimate    exact        error    1-sigma estimate'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">inside</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="n">inside</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inside</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">   </span><span class="c">! point in [-1,1]^d</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">inside</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">estimate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="o">**</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="n">exact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pi</span><span class="o">**</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">gamma</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w">                    </span><span class="c">! volume of the unit d-ball</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(i3, 2f13.6, es12.2, es15.2)'</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">estimate</span><span class="p">,</span><span class="w"> </span><span class="n">exact</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">estimate</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">              </span><span class="mf">2.0_dp</span><span class="o">**</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">mc_sphere_volume</span>
+</span></code></pre><textarea class="raw" hidden>program mc_sphere_volume
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: pi = acos(-1.0_dp)
+    real(dp), allocatable :: x(:)
+    real(dp) :: estimate, exact, p
+    integer :: d, i, inside, n
+    call random_init(repeatable=.true., image_distinct=.true.)
+    n = 1000000
+    print &#x27;(a)&#x27;, &#x27;  d   MC estimate    exact        error    1-sigma estimate&#x27;
+    do d = 2, 12, 2
+        allocate (x(d))
+        inside = 0
+        do i = 1, n
+            call random_number(x)
+            if (sum((2.0_dp * x - 1.0_dp)**2) &lt; 1.0_dp) inside = inside + 1   ! point in [-1,1]^d
+        end do
+        p = real(inside, dp) / n
+        estimate = 2.0_dp**d * p
+        exact = pi**(d / 2) / gamma(d / 2.0_dp + 1.0_dp)                    ! volume of the unit d-ball
+        print &#x27;(i3, 2f13.6, es12.2, es15.2)&#x27;, d, estimate, exact, abs(estimate - exact), &amp;
+              2.0_dp**d * sqrt(p * (1.0_dp - p) / n)
+        deallocate (x)
+    end do
+end program mc_sphere_volume</textarea></div>
+<p>The last column estimates the error from the data alone (the binomial standard deviation √(p(1 − p)/N)), and the actual errors are of that size. As d grows, the ball fills a vanishing fraction of the cube, p shrinks, and the <em>relative</em> error grows: the sampling becomes inefficient. That's the motivation for <strong>importance sampling</strong>: draw points from a density g that resembles |f| and average f/g; if g ∝ |f| the variance vanishes.</p>
+<h2 id="18-5-markov-chain-monte-carlo-and-metropolis"><a class="anchor" href="#18-5-markov-chain-monte-carlo-and-metropolis">#</a>18.5 Markov chain Monte Carlo and Metropolis</h2>
+<p>In statistical mechanics we need averages over the Boltzmann distribution, P(s) ∝ e^(−E(s)/kT), over configurations s of enormous systems. Sampling P directly is impossible, but the <strong>Metropolis algorithm</strong> generates a <strong>Markov chain</strong> whose states are distributed according to P:</p>
+<ol>
+<li>propose a small random change s → s′ (move one particle, flip one spin);</li>
+<li>compute ΔE = E(s′) − E(s);</li>
+<li>accept with probability min(1, e^(−ΔE/kT)), otherwise keep s (and count it again).</li>
+</ol>
+<p>The rule satisfies <strong>detailed balance</strong>, P(s)T(s→s′) = P(s′)T(s′→s), which guarantees P is the stationary distribution, and it only needs energy <em>differences</em>, never the normalisation Σe^(−E/kT). Practical points:</p>
+<ul>
+<li><strong>Equilibration</strong>: discard the early part of the chain, before it has forgotten its starting state.</li>
+<li><strong>Autocorrelation</strong>: consecutive states are correlated, so N steps contain fewer than N independent samples. Naive error bars are too small.</li>
+<li><strong>Blocking</strong>: average the data in blocks long compared with the correlation time, then use the scatter of block averages for the error bar.</li>
+<li><strong>Step size</strong>: tune the proposal so that a reasonable fraction (often 30–50% for continuous moves) is accepted.</li>
+</ul>
+<div class="exercise" data-eid="18-random-numbers-and-monte-carlo-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Metropolis sampling of a harmonic oscillator</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Sample the classical Boltzmann distribution P(x) ∝ exp(−x²/(2T)) of a harmonic oscillator (V = x²/2, k_B = 1) with the Metropolis algorithm. Write <code>subroutine metropolis_1d(temperature, step, n_steps, x2_mean, acceptance)</code> in a module <code>mc1d</code>: start at x = 0, propose x′ = x + step·(2U − 1), accept with probability min(1, e^(−ΔV/T)), and accumulate x² over all steps after discarding the first 1000. Return the mean of x² (which should approach T, by equipartition) and the fraction of accepted moves.</p></div><textarea class="ex-starter" hidden>module mc1d
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine metropolis_1d(temperature, step, n_steps, x2_mean, acceptance)
+        real(dp), intent(in) :: temperature, step
+        integer, intent(in) :: n_steps
+        real(dp), intent(out) :: x2_mean, acceptance
+        x2_mean = temperature * step * n_steps
+        acceptance = 0.0_dp
+    end subroutine metropolis_1d
+end module mc1d</textarea><textarea class="ex-tests" hidden>program test_mc1d
+    use mc1d
+    use check_mod
+    implicit none
+    real(dp) :: x2, acc, x2b, accb
+    call random_init(repeatable=.true., image_distinct=.true.)
+    call metropolis_1d(2.0_dp, 3.0_dp, 400000, x2, acc)
+    call check_close(&#x27;&lt;x^2&gt; = T = 2 (equipartition)&#x27;, x2, 2.0_dp, 0.1_dp)
+    call check(&#x27;acceptance between 0.3 and 0.8&#x27;, acc &gt; 0.3_dp .and. acc &lt; 0.8_dp)
+    call metropolis_1d(0.5_dp, 1.5_dp, 400000, x2b, accb)
+    call check_close(&#x27;&lt;x^2&gt; = T = 0.5&#x27;, x2b, 0.5_dp, 0.03_dp)
+    call metropolis_1d(2.0_dp, 0.05_dp, 400000, x2, acc)
+    call check(&#x27;tiny steps: almost always accepted&#x27;, acc &gt; 0.98_dp)
+    call check_done()
+end program test_mc1d</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;&lt;x^2&gt; = T = 2 (equipartition)&#x27;, x2, 2.0_dp, 0.1_dp)</code></li><li><code>call check(&#x27;acceptance between 0.3 and 0.8&#x27;, acc &gt; 0.3_dp .and. acc &lt; 0.8_dp)</code></li><li><code>call check_close(&#x27;&lt;x^2&gt; = T = 0.5&#x27;, x2b, 0.5_dp, 0.03_dp)</code></li><li><code>call check(&#x27;tiny steps: almost always accepted&#x27;, acc &gt; 0.98_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_mc1d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">mc1d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="n">x2b</span><span class="p">,</span><span class="w"> </span><span class="n">accb</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">random_init</span><span class="p">(</span><span class="n">repeatable</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">image_distinct</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">metropolis_1d</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">400000</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'&lt;x^2&gt; = T = 2 (equipartition)'</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'acceptance between 0.3 and 0.8'</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.3_dp</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.8_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">metropolis_1d</span><span class="p">(</span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">400000</span><span class="p">,</span><span class="w"> </span><span class="n">x2b</span><span class="p">,</span><span class="w"> </span><span class="n">accb</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'&lt;x^2&gt; = T = 0.5'</span><span class="p">,</span><span class="w"> </span><span class="n">x2b</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">metropolis_1d</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">400000</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'tiny steps: almost always accepted'</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.98_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_mc1d</span>
+</span></code></pre><textarea class="raw" hidden>program test_mc1d
+    use mc1d
+    use check_mod
+    implicit none
+    real(dp) :: x2, acc, x2b, accb
+    call random_init(repeatable=.true., image_distinct=.true.)
+    call metropolis_1d(2.0_dp, 3.0_dp, 400000, x2, acc)
+    call check_close(&#x27;&lt;x^2&gt; = T = 2 (equipartition)&#x27;, x2, 2.0_dp, 0.1_dp)
+    call check(&#x27;acceptance between 0.3 and 0.8&#x27;, acc &gt; 0.3_dp .and. acc &lt; 0.8_dp)
+    call metropolis_1d(0.5_dp, 1.5_dp, 400000, x2b, accb)
+    call check_close(&#x27;&lt;x^2&gt; = T = 0.5&#x27;, x2b, 0.5_dp, 0.03_dp)
+    call metropolis_1d(2.0_dp, 0.05_dp, 400000, x2, acc)
+    call check(&#x27;tiny steps: almost always accepted&#x27;, acc &gt; 0.98_dp)
+    call check_done()
+end program test_mc1d</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">mc1d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">metropolis_1d</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">x2_mean</span><span class="p">,</span><span class="w"> </span><span class="n">acceptance</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="n">step</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x2_mean</span><span class="p">,</span><span class="w"> </span><span class="n">acceptance</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_equil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x_new</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">du</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n_acc</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x2_mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_equil</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">du</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x_new</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w">              </span><span class="c">! energy change</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">du</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">du</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">temperature</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n_equil</span><span class="p">)</span><span class="w"> </span><span class="n">n_acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_acc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n_equil</span><span class="p">)</span><span class="w"> </span><span class="n">x2_mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2_mean</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="w">    </span><span class="c">! count the current state, accepted or not</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">x2_mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2_mean</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="n">acceptance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">n_acc</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">metropolis_1d</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">mc1d</span>
+</span></code></pre><textarea class="raw" hidden>module mc1d
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine metropolis_1d(temperature, step, n_steps, x2_mean, acceptance)
+        real(dp), intent(in) :: temperature, step
+        integer, intent(in) :: n_steps
+        real(dp), intent(out) :: x2_mean, acceptance
+        integer, parameter :: n_equil = 1000
+        real(dp) :: x, x_new, u, du
+        integer :: i, n_acc
+        x = 0.0_dp
+        n_acc = 0
+        x2_mean = 0.0_dp
+        do i = 1, n_equil + n_steps
+            call random_number(u)
+            x_new = x + step * (2.0_dp * u - 1.0_dp)
+            du = 0.5_dp * (x_new**2 - x**2)              ! energy change
+            call random_number(u)
+            if (du &lt;= 0.0_dp .or. u &lt; exp(-du / temperature)) then
+                x = x_new
+                if (i &gt; n_equil) n_acc = n_acc + 1
+            end if
+            if (i &gt; n_equil) x2_mean = x2_mean + x**2    ! count the current state, accepted or not
+        end do
+        x2_mean = x2_mean / n_steps
+        acceptance = real(n_acc, dp) / n_steps
+    end subroutine metropolis_1d
+end module mc1d</textarea></div><p><strong>Line by line.</strong> Moves that lower the energy are always accepted (the <code>du &lt;= 0</code> branch also avoids evaluating <code>exp</code> needlessly); uphill moves are accepted with the Boltzmann probability. The crucial detail is the last <code>if</code>: the <strong>current</strong> state is counted after every proposal, whether or not the move was accepted; counting only accepted states biases the result. With a very small step almost every move is accepted, but the walker barely moves, so successive samples are highly correlated: the acceptance rate alone is not a measure of efficiency.</p></div></details></div>
+<div class="quiz" data-qid="18-random-numbers-and-monte-carlo-q1" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Monte Carlo methods are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="18-random-numbers-and-monte-carlo-q1"><span class="opt-text">The statistical error of plain Monte Carlo integration decreases like 1/√N in any dimension</span></label><label class="opt" data-correct="0"><input type="checkbox" name="18-random-numbers-and-monte-carlo-q1"><span class="opt-text">Using the same seed in every process of a parallel run improves reproducibility at no cost</span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-random-numbers-and-monte-carlo-q1"><span class="opt-text">In the Metropolis algorithm, a rejected move means the old state is counted again</span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-random-numbers-and-monte-carlo-q1"><span class="opt-text">Error bars computed as if successive Markov-chain samples were independent are too small</span></label><label class="opt" data-correct="0"><input type="checkbox" name="18-random-numbers-and-monte-carlo-q1"><span class="opt-text">A higher acceptance rate always means a more efficient Metropolis simulation</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Identical seeds make every process generate the same numbers, so the samples aren't independent at all. Very high acceptance usually means tiny steps and slowly decorrelating samples.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A student runs a Monte Carlo simulation with 4 OpenMP threads that all call <code>random_number</code>, and gets a different answer every run, even with a fixed seed. Why, and how should it be done?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>With a single shared generator state, the threads' calls interleave in an order that depends on timing, so each thread gets a different subsequence every run (and, depending on the implementation, the shared state may be protected by a lock, which serialises the threads, or not protected, which can corrupt it). Reproducible parallel Monte Carlo gives each thread its own generator with its own state, seeded deterministically from a master seed and the thread number (e.g. with SplitMix64), or uses a generator with "jump" functions (xoshiro's <code>jump</code>) to split one long stream into non-overlapping sub-streams. gfortran's <code>random_number</code> keeps per-thread state when used with OpenMP, but its seeding across threads should still be controlled explicitly.</p></div></details>
+<p><strong>2.</strong> To halve the error bar of a Monte Carlo estimate, how much longer must you run? What can you do instead?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Four times longer, since the error ∝ σ/√N. The alternative is to reduce σ, the variance per sample: importance sampling (sample where the integrand matters), control variates (subtract a correlated quantity with known mean), antithetic variates (pair x with a mirrored sample), stratified sampling, or quasi-random (low-discrepancy) sequences such as Sobol points, whose error falls nearly like 1/N for smooth integrands in moderate dimensions.</p></div></details>
+<p><strong>3.</strong> In a Metropolis simulation of a liquid, the acceptance rate is 95% and the energy converges extremely slowly. What's wrong?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The trial moves are much too small: almost every move is accepted because it hardly changes the configuration, so the chain explores phase space very slowly and successive configurations are strongly correlated. Increase the maximum displacement until the acceptance rate is in the range of roughly 30–50%, and judge efficiency by the autocorrelation time of the quantities of interest (or the error bar obtained per CPU hour), not by the acceptance rate.</p></div></details>
+<h2 id="module-project-the-2-d-ising-model"><a class="anchor" href="#module-project-the-2-d-ising-model">#</a>Module project: the 2-D Ising model</h2>
+<p><strong>Goal.</strong> Spins sᵢ = ±1 on an L × L square lattice with periodic boundaries have energy E = −J Σ⟨ij⟩ sᵢ sⱼ (nearest neighbours, J = 1, k_B = 1). Onsager solved this model exactly: it has a ferromagnetic phase transition at T_c = 2/ln(1 + √2) ≈ 2.269. Simulate it with single-spin-flip Metropolis Monte Carlo:</p>
+<ol>
+<li>sweep through the lattice, flipping each spin with probability min(1, e^(−ΔE/T)), using a precomputed table of the only two positive values of ΔE (4 and 8);</li>
+<li>for temperatures from 1.5 to 3.5, equilibrate, then measure ⟨E⟩, ⟨|M|⟩, the specific heat C = (⟨E²⟩ − ⟨E⟩²)/(N T²) and the susceptibility χ = (⟨M²⟩ − ⟨|M|⟩²)/(N T), all per spin;</li>
+<li>estimate error bars on ⟨|M|⟩ by blocking;</li>
+<li>locate the peak of C and χ and compare with T_c.</li>
+</ol>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags="fast"><div class="code-head"><span class="code-label">Fortran · optimised -O2</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">ising</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; One Metropolis sweep (L*L attempted flips, sites in order). Returns the number of flips.</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">sweep</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">boltz</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">n_flip</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">boltz</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">)</span><span class="w">                  </span><span class="c">! boltz(4) = e^(-4/T), boltz(8) = e^(-8/T)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">de</span><span class="p">,</span><span class="w"> </span><span class="n">nb</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln"><span class="w">        </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l</span>
+</span><span class="ln"><span class="w">                </span><span class="n">nb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="nb">modulo</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="nb">modulo</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                   </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">de</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nb</span><span class="w">                         </span><span class="c">! energy change if s(i,j) flips: -8..8</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">de</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_flip</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                    call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">boltz</span><span class="p">(</span><span class="n">de</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                        </span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">s</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_flip</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">                end if</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">sweep</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">total_energy</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="nb">cshift</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">cshift</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)))</span><span class="w">   </span><span class="c">! each bond counted once</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">total_energy</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">ising</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">ising_2d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">ising</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="n">n_equil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="n">n_measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w"> </span><span class="n">n_blocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">log</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n_flip</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">boltz</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">e_sum</span><span class="p">,</span><span class="w"> </span><span class="n">e2_sum</span><span class="p">,</span><span class="w"> </span><span class="n">m_sum</span><span class="p">,</span><span class="w"> </span><span class="n">m2_sum</span><span class="p">,</span><span class="w"> </span><span class="k">block</span><span class="p">(</span><span class="n">n_blocks</span><span class="p">),</span><span class="w"> </span><span class="n">n_sites</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">e_avg</span><span class="p">,</span><span class="w"> </span><span class="n">m_avg</span><span class="p">,</span><span class="w"> </span><span class="n">c_heat</span><span class="p">,</span><span class="w"> </span><span class="n">chi</span><span class="p">,</span><span class="w"> </span><span class="n">m_err</span><span class="p">,</span><span class="w"> </span><span class="n">c_best</span><span class="p">,</span><span class="w"> </span><span class="n">t_c_peak</span><span class="p">,</span><span class="w"> </span><span class="n">chi_best</span><span class="p">,</span><span class="w"> </span><span class="n">t_chi_peak</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">random_init</span><span class="p">(</span><span class="n">repeatable</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="n">image_distinct</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_sites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">                                                 </span><span class="c">! start ordered, cooling from below T_c is easy</span>
+</span><span class="ln"><span class="w">    </span><span class="n">c_best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="n">chi_best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0, a, f8.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'L = '</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="s1">', '</span><span class="p">,</span><span class="w"> </span><span class="n">n_measure</span><span class="p">,</span><span class="w"> </span><span class="s1">' measurement sweeps, exact Tc = '</span><span class="p">,</span><span class="w"> </span><span class="n">tc</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'   T      &lt;E&gt;/N     &lt;|M|&gt;/N  +- err     C/N       chi/N    acceptance'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="ln"><span class="w">        </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.1_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">it</span>
+</span><span class="ln"><span class="w">        </span><span class="n">boltz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">boltz</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">temp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">boltz</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">8.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">temp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_equil</span><span class="w">                                 </span><span class="c">! equilibrate at this temperature</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sweep</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">boltz</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">e_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e2_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m2_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_measure</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_flip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_flip</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sweep</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">boltz</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total_energy</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">e_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e_sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="w">            </span><span class="n">e2_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e2_sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="n">m_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">            </span><span class="n">m2_sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m2_sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_measure</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_blocks</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">block</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">block</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">e_avg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e_sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_measure</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m_avg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_measure</span>
+</span><span class="ln"><span class="w">        </span><span class="n">c_heat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">e2_sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_measure</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">e_avg</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_sites</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">temp</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">chi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">m2_sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_measure</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">m_avg</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_sites</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">temp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">block</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_measure</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_blocks</span><span class="p">)</span><span class="w">            </span><span class="c">! block averages of |M|</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="k">block</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">m_avg</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_blocks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">n_blocks</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(f5.2, f10.4, f10.4, f8.4, 2f10.4, f10.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">e_avg</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_sites</span><span class="p">,</span><span class="w"> </span><span class="n">m_avg</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_sites</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">              </span><span class="n">m_err</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_sites</span><span class="p">,</span><span class="w"> </span><span class="n">c_heat</span><span class="p">,</span><span class="w"> </span><span class="n">chi</span><span class="p">,</span><span class="w"> </span><span class="n">n_flip</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n_sites</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_measure</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c_heat</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">c_best</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">c_best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c_heat</span>
+</span><span class="ln"><span class="w">            </span><span class="n">t_c_peak</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">chi</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">chi_best</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">chi_best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chi</span>
+</span><span class="ln"><span class="w">            </span><span class="n">t_chi_peak</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, f5.2, a, f5.2, a, f6.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'specific heat peaks at T = '</span><span class="p">,</span><span class="w"> </span><span class="n">t_c_peak</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">', susceptibility at T = '</span><span class="p">,</span><span class="w"> </span><span class="n">t_chi_peak</span><span class="p">,</span><span class="w"> </span><span class="s1">';  exact Tc = '</span><span class="p">,</span><span class="w"> </span><span class="n">tc</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">ising_2d</span>
+</span></code></pre><textarea class="raw" hidden>module ising
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    !&gt; One Metropolis sweep (L*L attempted flips, sites in order). Returns the number of flips.
+    integer function sweep(s, boltz) result(n_flip)
+        integer, intent(inout) :: s(:, :)
+        real(dp), intent(in) :: boltz(4:8)                  ! boltz(4) = e^(-4/T), boltz(8) = e^(-8/T)
+        integer :: l, i, j, de, nb
+        real(dp) :: u
+        l = size(s, 1)
+        n_flip = 0
+        do j = 1, l
+            do i = 1, l
+                nb = s(modulo(i, l) + 1, j) + s(modulo(i - 2, l) + 1, j) &amp;
+                   + s(i, modulo(j, l) + 1) + s(i, modulo(j - 2, l) + 1)
+                de = 2 * s(i, j) * nb                         ! energy change if s(i,j) flips: -8..8
+                if (de &lt;= 0) then
+                    s(i, j) = -s(i, j)
+                    n_flip = n_flip + 1
+                else
+                    call random_number(u)
+                    if (u &lt; boltz(de)) then
+                        s(i, j) = -s(i, j)
+                        n_flip = n_flip + 1
+                    end if
+                end if
+            end do
+        end do
+    end function sweep
+
+    integer function total_energy(s) result(e)
+        integer, intent(in) :: s(:, :)
+        e = -sum(s * (cshift(s, 1, dim=1) + cshift(s, 1, dim=2)))   ! each bond counted once
+    end function total_energy
+end module ising
+
+program ising_2d
+    use ising
+    implicit none
+    integer, parameter :: l = 24, n_equil = 2000, n_measure = 10000, n_blocks = 20
+    real(dp), parameter :: tc = 2.0_dp / log(1.0_dp + sqrt(2.0_dp))
+    integer :: s(l, l), it, k, e, m, n_flip, b
+    real(dp) :: temp, boltz(4:8), e_sum, e2_sum, m_sum, m2_sum, block(n_blocks), n_sites
+    real(dp) :: e_avg, m_avg, c_heat, chi, m_err, c_best, t_c_peak, chi_best, t_chi_peak
+    call random_init(repeatable=.true., image_distinct=.true.)
+    n_sites = real(l * l, dp)
+    s = 1                                                 ! start ordered, cooling from below T_c is easy
+    c_best = 0.0_dp
+    chi_best = 0.0_dp
+    print &#x27;(a, i0, a, i0, a, f8.5)&#x27;, &#x27;L = &#x27;, l, &#x27;, &#x27;, n_measure, &#x27; measurement sweeps, exact Tc = &#x27;, tc
+    print &#x27;(a)&#x27;, &#x27;   T      &lt;E&gt;/N     &lt;|M|&gt;/N  +- err     C/N       chi/N    acceptance&#x27;
+    do it = 0, 20
+        temp = 1.5_dp + 0.1_dp * it
+        boltz = 0.0_dp
+        boltz(4) = exp(-4.0_dp / temp)
+        boltz(8) = exp(-8.0_dp / temp)
+        do k = 1, n_equil                                 ! equilibrate at this temperature
+            n_flip = sweep(s, boltz)
+        end do
+        e_sum = 0.0_dp
+        e2_sum = 0.0_dp
+        m_sum = 0.0_dp
+        m2_sum = 0.0_dp
+        block = 0.0_dp
+        n_flip = 0
+        do k = 1, n_measure
+            n_flip = n_flip + sweep(s, boltz)
+            e = total_energy(s)
+            m = abs(sum(s))
+            e_sum = e_sum + e
+            e2_sum = e2_sum + real(e, dp)**2
+            m_sum = m_sum + m
+            m2_sum = m2_sum + real(m, dp)**2
+            b = (k - 1) / (n_measure / n_blocks) + 1
+            block(b) = block(b) + m
+        end do
+        e_avg = e_sum / n_measure
+        m_avg = m_sum / n_measure
+        c_heat = (e2_sum / n_measure - e_avg**2) / (n_sites * temp**2)
+        chi = (m2_sum / n_measure - m_avg**2) / (n_sites * temp)
+        block = block / (n_measure / n_blocks)            ! block averages of |M|
+        m_err = sqrt(sum((block - m_avg)**2) / (n_blocks * (n_blocks - 1)))
+        print &#x27;(f5.2, f10.4, f10.4, f8.4, 2f10.4, f10.3)&#x27;, temp, e_avg / n_sites, m_avg / n_sites, &amp;
+              m_err / n_sites, c_heat, chi, n_flip / (n_sites * n_measure)
+        if (c_heat &gt; c_best) then
+            c_best = c_heat
+            t_c_peak = temp
+        end if
+        if (chi &gt; chi_best) then
+            chi_best = chi
+            t_chi_peak = temp
+        end if
+    end do
+    print &#x27;(/, a, f5.2, a, f5.2, a, f6.3)&#x27;, &#x27;specific heat peaks at T = &#x27;, t_c_peak, &amp;
+          &#x27;, susceptibility at T = &#x27;, t_chi_peak, &#x27;;  exact Tc = &#x27;, tc
+end program ising_2d</textarea></div>
+<p><strong>The Metropolis sweep.</strong> Flipping spin sᵢ changes the energy by ΔE = 2J sᵢ Σ(neighbours), which can only be −8, −4, 0, 4 or 8. Flips with ΔE ≤ 0 are always accepted; for ΔE = 4 and 8 the acceptance probabilities are precomputed in <code>boltz</code>, so the inner loop never calls <code>exp</code>. Periodic boundaries use <code>modulo(i, l) + 1</code> for the right neighbour and <code>modulo(i - 2, l) + 1</code> for the left one. The sweep visits sites in memory order (column-major), which is cache-friendly; this "typewriter" order satisfies balance though not detailed balance, which is fine for sampling.</p>
+<p><strong>Measurements.</strong> The total energy uses whole-array <code>cshift</code>s to pair every spin with its right and upper neighbour, counting each bond once. The magnetisation is measured as |M|, because in a finite system the spontaneous magnetisation flips sign from time to time and ⟨M⟩ would average to zero. C and χ come from the fluctuation-dissipation relations: fluctuations of E and M are related to response functions.</p>
+<p><strong>Error bars by blocking.</strong> The 10 000 measurements are split into 20 blocks of 500 sweeps; if a block is much longer than the autocorrelation time, the block averages are nearly independent, and their standard error is honest. Near T_c the autocorrelation time grows dramatically (<strong>critical slowing down</strong>), and the error bars visibly increase there.</p>
+<p><strong>Results.</strong> Below T_c the system is ordered (|M| ≈ 1, E ≈ −2 per spin); above T_c it's disordered (|M| small, and decreasing as L grows). The specific heat peaks at T = 2.3 and the susceptibility at T = 2.4, close to Onsager's 2.269: on a finite lattice the peaks are rounded and shifted to slightly higher temperature, more so for χ. Repeating with L = 8, 16, 32 and extrapolating the peak positions (<strong>finite-size scaling</strong>) recovers T_c accurately. The error bar on |M| is largest at T = 2.3–2.4, the signature of critical slowing down. The acceptance rate rises from about 1% at T = 1.5, where almost every flip costs energy, to about 20% near T_c and 55% at T = 3.5.</p>
+<p>The program does about 1.5 × 10⁸ spin-flip attempts, so it's compiled with optimisation (the <code>fast</code> flag: <code>-O2</code>, no run-time checks) to run in about a second.</p>
+<p><strong>Extensions.</strong> Implement the Wolff cluster algorithm, which flips whole clusters of aligned spins and nearly eliminates critical slowing down; measure the Binder cumulant U = 1 − ⟨M⁴⟩/(3⟨M²⟩²) for several L, whose curves cross at T_c; add an external field h and trace hysteresis loops below T_c.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="18-random-numbers-and-monte-carlo">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="17-roots-optimisation-interpolation-fft.html">← 17. Roots, Optimisation, Interpolation and FFT</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
