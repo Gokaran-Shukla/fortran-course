@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortran in Practice · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class=""><a href="../modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li><li class="side-part">Part V · Performance and Parallel Computing</li><li class=""><a href="../modules/22-performance-engineering.html" data-mod="22-performance-engineering"><span class="mnum">22</span><span class="mtitle">Performance Engineering</span><span class="mprog" data-mod="22-performance-engineering"></span></a></li><li class=""><a href="../modules/23-openmp.html" data-mod="23-openmp"><span class="mnum">23</span><span class="mtitle">Shared-Memory Parallelism with OpenMP</span><span class="mprog" data-mod="23-openmp"></span></a></li><li class=""><a href="../modules/24-coarrays.html" data-mod="24-coarrays"><span class="mnum">24</span><span class="mtitle">Parallel Fortran with Coarrays</span><span class="mprog" data-mod="24-coarrays"></span></a></li><li class=""><a href="../modules/25-mpi-and-gpus.html" data-mod="25-mpi-and-gpus"><span class="mnum">25</span><span class="mtitle">MPI and GPUs</span><span class="mprog" data-mod="25-mpi-and-gpus"></span></a></li><li class="side-part">Part VI · Capstones and Practice</li><li class=""><a href="../modules/26-capstone-molecular-dynamics.html" data-mod="26-capstone-molecular-dynamics"><span class="mnum">26</span><span class="mtitle">Capstone: Molecular Dynamics</span><span class="mprog" data-mod="26-capstone-molecular-dynamics"></span></a></li><li class=""><a href="../modules/27-capstone-pde-solvers.html" data-mod="27-capstone-pde-solvers"><span class="mnum">27</span><span class="mtitle">Capstone: PDE Solvers</span><span class="mprog" data-mod="27-capstone-pde-solvers"></span></a></li><li class=""><a href="../modules/28-capstone-quantum-mechanics.html" data-mod="28-capstone-quantum-mechanics"><span class="mnum">28</span><span class="mtitle">Capstone: Quantum Mechanics and Band Structures</span><span class="mprog" data-mod="28-capstone-quantum-mechanics"></span></a></li><li class="active"><a href="../modules/29-fortran-in-practice.html" data-mod="29-fortran-in-practice"><span class="mnum">29</span><span class="mtitle">Fortran in Practice</span><span class="mprog" data-mod="29-fortran-in-practice"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="29-fortran-in-practice">
+  <div class="module-hero">
+    <div class="kicker">Module 29 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 6 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span></div>
+    <h1>Fortran in Practice</h1>
+    <p class="lede">The working Fortran programmer&#x27;s world. Compilers (gfortran, Intel ifx, NVIDIA nvfortran, LLVM flang, Cray, NAG, LFortran) and how to use several; the fortran-lang community, the standard library (stdlib) and the package manager; style guides and code review; documentation with FORD; scientific libraries worth knowing (LAPACK, FFTW, PETSc, SUNDIALS, HDF5, NetCDF); reproducibility and provenance (compiler_version, compiler_options, git hashes, input echoing); command-line arguments and environment variables; reading large legacy and modern codes; where to go next. Project: a small production-style simulation program with command-line options, a namelist input, logging, provenance, timing, checkpoints and CSV output.</p>
+    <div class="mod-score" data-mod="29-fortran-in-practice"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#29-1-compilers">29.1 Compilers</a></li><li><a href="#29-2-community-standard-library-and-packages">29.2 Community, standard library and packages</a></li><li><a href="#29-3-style-and-code-review">29.3 Style and code review</a></li><li><a href="#29-4-libraries-worth-knowing">29.4 Libraries worth knowing</a></li><li><a href="#29-5-reproducibility-and-provenance">29.5 Reproducibility and provenance</a></li><li><a href="#29-6-command-line-arguments-and-the-environment">29.6 Command-line arguments and the environment</a></li><li><a href="#29-7-reading-large-codes">29.7 Reading large codes</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-production-style-simulation-program">Module project: a production-style simulation program</a></li></ol></details>
+  <p>Knowing the language is half the job. The other half is working well in the real ecosystem: choosing compilers and libraries, writing code others can read and build on, making results reproducible, and finding your way in large existing codes. This last module collects that practical knowledge and ends with a program that brings many of the course's techniques together.</p>
+<h2 id="29-1-compilers"><a class="anchor" href="#29-1-compilers">#</a>29.1 Compilers</h2>
+<table>
+<thead>
+<tr>
+<th>Compiler</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gfortran</strong> (GCC)</td>
+<td>free, everywhere, very good standards support; the reference for this course</td>
+</tr>
+<tr>
+<td><strong>Intel ifx</strong> (oneAPI)</td>
+<td>free; LLVM-based successor of ifort; strong optimisation on Intel CPUs, OpenMP offload to Intel GPUs, coarrays built in</td>
+</tr>
+<tr>
+<td><strong>NVIDIA nvfortran</strong> (HPC SDK)</td>
+<td>free; successor of PGI; OpenACC, CUDA Fortran, <code>do concurrent</code> on NVIDIA GPUs</td>
+</tr>
+<tr>
+<td><strong>LLVM flang</strong></td>
+<td>free; the new LLVM Fortran front end (flang-new), maturing quickly; basis of AMD's and Arm's compilers</td>
+</tr>
+<tr>
+<td><strong>HPE Cray</strong> (ftn)</td>
+<td>on Cray supercomputers; excellent optimisation and diagnostics</td>
+</tr>
+<tr>
+<td><strong>NAG</strong></td>
+<td>commercial; exceptionally strict checking, the best "bug finder"</td>
+</tr>
+<tr>
+<td><strong>LFortran</strong></td>
+<td>interactive (Jupyter) and fast compilation, in development</td>
+</tr>
+</tbody>
+</table>
+<p>Build and test with <strong>at least two compilers</strong>: each catches different errors and non-standard code, and a code that only works with one compiler is fragile. Use the strict standard flag of each (<code>-std=f2018</code> with gfortran, <code>-stand f18</code> with ifx).</p>
+<h2 id="29-2-community-standard-library-and-packages"><a class="anchor" href="#29-2-community-standard-library-and-packages">#</a>29.2 Community, standard library and packages</h2>
+<p>The <strong>fortran-lang</strong> community (fortran-lang.org, discourse.fortran-lang.org) has revitalised the ecosystem since 2020:</p>
+<ul>
+<li><strong>stdlib</strong>: a community standard library: sorting, statistics, linear algebra wrappers, strings, hash maps, I/O helpers, random numbers, special functions, logging;</li>
+<li><strong>fpm</strong>, the package manager (Module 19), with a registry of packages;</li>
+<li><strong>test-drive</strong> for testing, <strong>FORD</strong> for documentation, <strong>fprettify</strong> for formatting, <strong>fortls</strong> (a language server for editor support in VS Code, Vim, Emacs).</li>
+</ul>
+<h2 id="29-3-style-and-code-review"><a class="anchor" href="#29-3-style-and-code-review">#</a>29.3 Style and code review</h2>
+<p>Consistent style matters more than which style. Widely used conventions:</p>
+<ul>
+<li>free form, lower-case keywords, 4-space indentation, lines well under 132 characters;</li>
+<li><code>implicit none</code> everywhere (it's redundant inside modules' procedures, but harmless at module level);</li>
+<li>one module per file, named like the file; <code>private</code> by default; <code>use …, only:</code>;</li>
+<li><code>intent</code> on every dummy argument; <code>pure</code>/<code>elemental</code> where possible;</li>
+<li>a kind parameter (<code>dp</code>, <code>wp</code>) for all reals; never <code>real*8</code> or <code>double precision</code> in new code;</li>
+<li>named constants instead of magic numbers; meaningful names (<code>n_atoms</code>, not <code>na</code>);</li>
+<li>no global mutable state unless essential; no <code>goto</code>, no <code>common</code>, no <code>equivalence</code>.</li>
+</ul>
+<p>A <strong>code review checklist</strong> for numerical code adds: Are array bounds and loop orders right (first index innermost)? Are all variables initialised? Are reals compared with tolerances? Are units documented? Are there tests, and do they check convergence rates or conservation laws? Is the precision adequate (Module 14)?</p>
+<p><strong>Documentation</strong>: write doc comments in the FORD style (<code>!!</code> after a declaration, <code>!&gt;</code> before it) and generate a browsable website with call graphs:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">!&gt; Solve the 1-D Poisson equation -u'' = f with homogeneous Dirichlet boundaries.</span>
+</span><span class="ln"><span class="c">!&gt;</span>
+</span><span class="ln"><span class="c">!&gt; Uses the Thomas algorithm on the standard three-point stencil (second order).</span>
+</span><span class="ln"><span class="k">pure function </span><span class="n">solve_poisson_1d</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:)</span><span class="w">    </span><span class="c">!! source term at the interior points</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span><span class="w">       </span><span class="c">!! grid spacing</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">f</span><span class="p">))</span><span class="w">          </span><span class="c">!! solution at the interior points</span>
+</span><span class="ln"><span class="w">    </span><span class="p">...</span>
+</span><span class="ln"><span class="k">end function </span><span class="n">solve_poisson_1d</span>
+</span></code></pre><textarea class="raw" hidden>!&gt; Solve the 1-D Poisson equation -u&#x27;&#x27; = f with homogeneous Dirichlet boundaries.
+!&gt;
+!&gt; Uses the Thomas algorithm on the standard three-point stencil (second order).
+pure function solve_poisson_1d(f, h) result(u)
+    real(dp), intent(in) :: f(:)    !! source term at the interior points
+    real(dp), intent(in) :: h       !! grid spacing
+    real(dp) :: u(size(f))          !! solution at the interior points
+    ...
+end function solve_poisson_1d</textarea></div>
+<h2 id="29-4-libraries-worth-knowing"><a class="anchor" href="#29-4-libraries-worth-knowing">#</a>29.4 Libraries worth knowing</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense linear algebra</td>
+<td>BLAS and LAPACK (OpenBLAS, MKL, BLIS), ScaLAPACK for distributed memory</td>
+</tr>
+<tr>
+<td>Sparse systems, nonlinear solvers, time steppers</td>
+<td>PETSc (with a Fortran interface), Trilinos, hypre (multigrid)</td>
+</tr>
+<tr>
+<td>ODE and DAE integration</td>
+<td>SUNDIALS (CVODE, IDA, ARKODE; Fortran 2003 interfaces), ODEPACK</td>
+</tr>
+<tr>
+<td>FFTs</td>
+<td>FFTW (Fortran 2003 interface), MKL DFTI, heFFTe (distributed)</td>
+</tr>
+<tr>
+<td>Scientific file formats</td>
+<td>HDF5 and NetCDF (Fortran APIs; parallel I/O with MPI)</td>
+</tr>
+<tr>
+<td>Special functions, quadrature</td>
+<td>stdlib, SLATEC, QUADPACK</td>
+</tr>
+<tr>
+<td>Random numbers</td>
+<td>stdlib, or your own well-tested generator (Module 18)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>HDF5</strong> deserves a word, as promised in Module 13: it stores named, typed, multi-dimensional datasets with attributes in a self-describing, portable binary file, readable from Python (h5py), Julia, MATLAB and C. A simulation that writes HDF5 can be analysed by anyone without knowing its internal layout:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">use </span><span class="n">hdf5</span><span class="w">                                        </span><span class="c">! link with -lhdf5_fortran -lhdf5</span>
+</span><span class="ln"><span class="kt">integer</span><span class="p">(</span><span class="n">hid_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">file_id</span><span class="p">,</span><span class="w"> </span><span class="n">space_id</span><span class="p">,</span><span class="w"> </span><span class="n">dset_id</span>
+</span><span class="ln"><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">err</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5open_f</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5fcreate_f</span><span class="p">(</span><span class="s1">'results.h5'</span><span class="p">,</span><span class="w"> </span><span class="n">H5F_ACC_TRUNC_F</span><span class="p">,</span><span class="w"> </span><span class="n">file_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5screate_simple_f</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">shape</span><span class="p">(</span><span class="n">temperature</span><span class="p">),</span><span class="w"> </span><span class="n">hsize_t</span><span class="p">),</span><span class="w"> </span><span class="n">space_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5dcreate_f</span><span class="p">(</span><span class="n">file_id</span><span class="p">,</span><span class="w"> </span><span class="s1">'temperature'</span><span class="p">,</span><span class="w"> </span><span class="n">H5T_NATIVE_DOUBLE</span><span class="p">,</span><span class="w"> </span><span class="n">space_id</span><span class="p">,</span><span class="w"> </span><span class="n">dset_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5dwrite_f</span><span class="p">(</span><span class="n">dset_id</span><span class="p">,</span><span class="w"> </span><span class="n">H5T_NATIVE_DOUBLE</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">shape</span><span class="p">(</span><span class="n">temperature</span><span class="p">),</span><span class="w"> </span><span class="n">hsize_t</span><span class="p">),</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5dclose_f</span><span class="p">(</span><span class="n">dset_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5sclose_f</span><span class="p">(</span><span class="n">space_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5fclose_f</span><span class="p">(</span><span class="n">file_id</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">h5close_f</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>use hdf5                                        ! link with -lhdf5_fortran -lhdf5
+integer(hid_t) :: file_id, space_id, dset_id
+integer :: err
+call h5open_f(err)
+call h5fcreate_f(&#x27;results.h5&#x27;, H5F_ACC_TRUNC_F, file_id, err)
+call h5screate_simple_f(2, int(shape(temperature), hsize_t), space_id, err)
+call h5dcreate_f(file_id, &#x27;temperature&#x27;, H5T_NATIVE_DOUBLE, space_id, dset_id, err)
+call h5dwrite_f(dset_id, H5T_NATIVE_DOUBLE, temperature, int(shape(temperature), hsize_t), err)
+call h5dclose_f(dset_id, err)
+call h5sclose_f(space_id, err)
+call h5fclose_f(file_id, err)
+call h5close_f(err)</textarea></div>
+<div class="quiz" data-qid="29-fortran-in-practice-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>You need a sparse linear solver with multigrid preconditioning for a 3-D finite-volume code running on 1000 MPI ranks. What's the sensible choice?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-fortran-in-practice-q1"><span class="opt-text">Write a new parallel multigrid solver from scratch</span></label><label class="opt" data-correct="1"><input type="radio" name="29-fortran-in-practice-q1"><span class="opt-text">Use a library such as PETSc or hypre through its Fortran interface</span></label><label class="opt" data-correct="0"><input type="radio" name="29-fortran-in-practice-q1"><span class="opt-text">Use LAPACK's dense solver <code>dgesv</code> on each rank</span></label><label class="opt" data-correct="0"><input type="radio" name="29-fortran-in-practice-q1"><span class="opt-text">Gather the matrix on rank 0 and solve it there</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Robust, scalable parallel sparse solvers take years to develop and tune; PETSc and hypre provide them (including algebraic multigrid) with Fortran interfaces. Dense LAPACK solvers or gathering to one rank don't scale to large sparse systems.</p></div></div>
+<h2 id="29-5-reproducibility-and-provenance"><a class="anchor" href="#29-5-reproducibility-and-provenance">#</a>29.5 Reproducibility and provenance</h2>
+<p>A number in a paper should be traceable to the exact code, input, compiler and options that produced it. Cheap habits that make this possible:</p>
+<ul>
+<li>record the <strong>compiler and options</strong> with the intrinsics <code>compiler_version()</code> and <code>compiler_options()</code> from <code>iso_fortran_env</code>;</li>
+<li>record the <strong>code version</strong>: the git commit hash, inserted at build time (e.g. <code>-DGIT_HASH=…</code> with the preprocessor, or a generated <code>version.f90</code>);</li>
+<li><strong>echo all input parameters</strong> (a namelist <code>write</code> does this in one line, Module 13) and the random seed;</li>
+<li>record the date, host and number of threads/processes;</li>
+<li>keep inputs, outputs and the run script together, under version control or in a data repository.</li>
+</ul>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">provenance</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">,</span><span class="w"> </span><span class="n">compiler_options</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">date</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">time</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">call </span><span class="nb">date_and_time</span><span class="p">(</span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="nb">time</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'compiled with: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'options:       '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_options</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'run started:   '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">date</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'-'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">date</span><span class="p">(</span><span class="mi">5</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'-'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">date</span><span class="p">(</span><span class="mi">7</span><span class="p">:</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                 </span><span class="nb">time</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">':'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">time</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">':'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">time</span><span class="p">(</span><span class="mi">5</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">provenance</span>
+</span></code></pre><textarea class="raw" hidden>program provenance
+    use, intrinsic :: iso_fortran_env, only: compiler_version, compiler_options
+    implicit none
+    character(len=8) :: date
+    character(len=10) :: time
+    call date_and_time(date, time)
+    print &#x27;(a)&#x27;, &#x27;compiled with: &#x27; // compiler_version()
+    print &#x27;(a)&#x27;, &#x27;options:       &#x27; // compiler_options()
+    print &#x27;(a)&#x27;, &#x27;run started:   &#x27; // date(1:4) // &#x27;-&#x27; // date(5:6) // &#x27;-&#x27; // date(7:8) // &#x27; &#x27; // &amp;
+                 time(1:2) // &#x27;:&#x27; // time(3:4) // &#x27;:&#x27; // time(5:6)
+end program provenance</textarea></div>
+<div class="exercise" data-eid="29-fortran-in-practice-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A provenance header for output files</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>function provenance_header(params) result(header)</code> in a module <code>provenance_mod</code> that returns a deferred-length string of exactly three lines, each starting with <code>#</code> (a comment in CSV and most plotting tools), separated by <code>new_line('a')</code> and with no newline after the last:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln"># compiler: &lt;compiler_version()&gt;
+</span><span class="ln"># options: &lt;compiler_options()&gt;
+</span><span class="ln"># parameters: &lt;params&gt;
+</span></code></pre><textarea class="raw" hidden># compiler: &lt;compiler_version()&gt;
+# options: &lt;compiler_options()&gt;
+# parameters: &lt;params&gt;</textarea></div>
+<p>so that a program can write it at the top of every output file.</p></div><textarea class="ex-starter" hidden>module provenance_mod
+    implicit none
+contains
+    function provenance_header(params) result(header)
+        character(len=*), intent(in) :: params
+        character(len=:), allocatable :: header
+        header = &#x27;params: &#x27; // params
+    end function provenance_header
+end module provenance_mod</textarea><textarea class="ex-tests" hidden>program test_provenance
+    use provenance_mod
+    use check_mod
+    implicit none
+    character(len=:), allocatable :: h
+    integer :: i, n_lines
+    h = provenance_header(&#x27;n=63, dt=1e-4&#x27;)
+    n_lines = 1
+    do i = 1, len(h)
+        if (h(i:i) == new_line(&#x27;a&#x27;)) n_lines = n_lines + 1
+    end do
+    call check_eq(&#x27;three lines&#x27;, n_lines, 3)
+    call check(&#x27;starts with &quot;# compiler: &quot;&#x27;, index(h, &#x27;# compiler: &#x27;) == 1)
+    call check(&#x27;names the compiler (GCC)&#x27;, index(h, &#x27;GCC&#x27;) &gt; 0)
+    call check(&#x27;contains the options line&#x27;, index(h, new_line(&#x27;a&#x27;) // &#x27;# options: &#x27;) &gt; 0)
+    call check(&#x27;ends with the parameters&#x27;, index(h, &#x27;# parameters: n=63, dt=1e-4&#x27;) == len(h) - 26)
+    call check_done()
+end program test_provenance</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;three lines&#x27;, n_lines, 3)</code></li><li><code>call check(&#x27;starts with &quot;# compiler: &quot;&#x27;, index(h, &#x27;# compiler: &#x27;) == 1)</code></li><li><code>call check(&#x27;names the compiler (GCC)&#x27;, index(h, &#x27;GCC&#x27;) &gt; 0)</code></li><li><code>call check(&#x27;contains the options line&#x27;, index(h, new_line(&#x27;a&#x27;) // &#x27;# options: &#x27;) &gt; 0)</code></li><li><code>call check(&#x27;ends with the parameters&#x27;, index(h, &#x27;# parameters: n=63, dt=1e-4&#x27;) == len(h) - 26)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_provenance</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">provenance_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n_lines</span>
+</span><span class="ln"><span class="w">    </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">provenance_header</span><span class="p">(</span><span class="s1">'n=63, dt=1e-4'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'a'</span><span class="p">))</span><span class="w"> </span><span class="n">n_lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_lines</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'three lines'</span><span class="p">,</span><span class="w"> </span><span class="n">n_lines</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'starts with "# compiler: "'</span><span class="p">,</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'# compiler: '</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'names the compiler (GCC)'</span><span class="p">,</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'GCC'</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'contains the options line'</span><span class="p">,</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">'# options: '</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'ends with the parameters'</span><span class="p">,</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'# parameters: n=63, dt=1e-4'</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">26</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_provenance</span>
+</span></code></pre><textarea class="raw" hidden>program test_provenance
+    use provenance_mod
+    use check_mod
+    implicit none
+    character(len=:), allocatable :: h
+    integer :: i, n_lines
+    h = provenance_header(&#x27;n=63, dt=1e-4&#x27;)
+    n_lines = 1
+    do i = 1, len(h)
+        if (h(i:i) == new_line(&#x27;a&#x27;)) n_lines = n_lines + 1
+    end do
+    call check_eq(&#x27;three lines&#x27;, n_lines, 3)
+    call check(&#x27;starts with &quot;# compiler: &quot;&#x27;, index(h, &#x27;# compiler: &#x27;) == 1)
+    call check(&#x27;names the compiler (GCC)&#x27;, index(h, &#x27;GCC&#x27;) &gt; 0)
+    call check(&#x27;contains the options line&#x27;, index(h, new_line(&#x27;a&#x27;) // &#x27;# options: &#x27;) &gt; 0)
+    call check(&#x27;ends with the parameters&#x27;, index(h, &#x27;# parameters: n=63, dt=1e-4&#x27;) == len(h) - 26)
+    call check_done()
+end program test_provenance</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">provenance_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">,</span><span class="w"> </span><span class="n">compiler_options</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">provenance_header</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">params</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">header</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nl</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'# compiler: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">()</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">nl</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                 </span><span class="s1">'# options: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_options</span><span class="p">()</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">nl</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                 </span><span class="s1">'# parameters: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">params</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">provenance_header</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">provenance_mod</span>
+</span></code></pre><textarea class="raw" hidden>module provenance_mod
+    use, intrinsic :: iso_fortran_env, only: compiler_version, compiler_options
+    implicit none
+contains
+    function provenance_header(params) result(header)
+        character(len=*), intent(in) :: params
+        character(len=:), allocatable :: header
+        character(len=1) :: nl
+        nl = new_line(&#x27;a&#x27;)
+        header = &#x27;# compiler: &#x27; // compiler_version() // nl // &amp;
+                 &#x27;# options: &#x27; // compiler_options() // nl // &amp;
+                 &#x27;# parameters: &#x27; // params
+    end function provenance_header
+end module provenance_mod</textarea></div><p><strong>Line by line.</strong> <code>compiler_version()</code> and <code>compiler_options()</code> (Fortran 2008, <code>iso_fortran_env</code>) return strings describing the compiler and the exact flags used to compile the program unit. Concatenating with <code>new_line('a')</code>, the processor's newline character, builds a multi-line string that <code>write (u, '(a)') header</code> prints as three lines. Prefixing each with <code>#</code> makes it a comment line that pandas, gnuplot and NumPy's <code>loadtxt</code> skip automatically, so the data file stays readable by tools while recording how it was made.</p></div></details></div>
+<h2 id="29-6-command-line-arguments-and-the-environment"><a class="anchor" href="#29-6-command-line-arguments-and-the-environment">#</a>29.6 Command-line arguments and the environment</h2>
+<p>Programs often take their input file name or a few options from the command line:</p>
+<ul>
+<li><code>command_argument_count()</code> returns the number of arguments;</li>
+<li><code>call get_command_argument(i, value, length, status)</code> returns argument i (0 is the program name);</li>
+<li><code>call get_environment_variable(name, value, length, status)</code> reads an environment variable (e.g. <code>OMP_NUM_THREADS</code>, a scratch directory);</li>
+<li><code>call execute_command_line(cmd, exitstat=…)</code> runs a shell command (use sparingly).</li>
+</ul>
+<div class="exercise" data-eid="29-fortran-in-practice-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Parse --key=value options</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Programs commonly accept options like <code>--steps=1000 --dt=0.01 --output=run.csv</code>. Write <code>subroutine parse_option(arg, key, value, ok)</code> in a module <code>cli</code> that splits one argument of the form <code>--key=value</code> into <code>key</code> and <code>value</code> (deferred-length strings, <code>intent(out)</code>), setting <code>ok = .false.</code> if the argument doesn't start with <code>--</code> or has no <code>=</code> or an empty key. Also write <code>logical function get_real_option(args, key, value)</code> that searches an array of argument strings for <code>--key=…</code> and reads its value as a real (returning <code>.false.</code> if absent or not a number).</p></div><textarea class="ex-starter" hidden>module cli
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine parse_option(arg, key, value, ok)
+        character(len=*), intent(in) :: arg
+        character(len=:), allocatable, intent(out) :: key, value
+        logical, intent(out) :: ok
+        key = arg
+        value = &#x27;&#x27;
+        ok = .true.
+    end subroutine parse_option
+
+    logical function get_real_option(args, key, value)
+        character(len=*), intent(in) :: args(:), key
+        real(dp), intent(out) :: value
+        value = 0.0_dp
+        get_real_option = size(args) &gt; 0 .and. len(key) &gt; 0
+    end function get_real_option
+end module cli</textarea><textarea class="ex-tests" hidden>program test_cli
+    use cli
+    use check_mod
+    implicit none
+    character(len=:), allocatable :: k, v
+    character(len=20) :: args(4)
+    logical :: ok
+    real(dp) :: x
+    call parse_option(&#x27;--steps=1000&#x27;, k, v, ok)
+    call check(&#x27;parsed&#x27;, ok)
+    call check_eq(&#x27;key&#x27;, k, &#x27;steps&#x27;)
+    call check_eq(&#x27;value&#x27;, v, &#x27;1000&#x27;)
+    call parse_option(&#x27;--output=run.csv&#x27;, k, v, ok)
+    call check_eq(&#x27;value with a dot&#x27;, v, &#x27;run.csv&#x27;)
+    call parse_option(&#x27;-steps=1&#x27;, k, v, ok)
+    call check(&#x27;single dash rejected&#x27;, .not. ok)
+    call parse_option(&#x27;--=5&#x27;, k, v, ok)
+    call check(&#x27;empty key rejected&#x27;, .not. ok)
+    args = [character(len=20) :: &#x27;--steps=1000&#x27;, &#x27;--dt=0.005&#x27;, &#x27;--mode=fast&#x27;, &#x27;--tol=abc&#x27;]
+    call check(&#x27;dt found&#x27;, get_real_option(args, &#x27;dt&#x27;, x))
+    call check_close(&#x27;dt value&#x27;, x, 0.005_dp, 1.0e-15_dp)
+    call check(&#x27;missing option&#x27;, .not. get_real_option(args, &#x27;kappa&#x27;, x))
+    call check(&#x27;non-numeric value rejected&#x27;, .not. get_real_option(args, &#x27;tol&#x27;, x))
+    call check_done()
+end program test_cli</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 10 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check(&#x27;parsed&#x27;, ok)</code></li><li><code>call check_eq(&#x27;key&#x27;, k, &#x27;steps&#x27;)</code></li><li><code>call check_eq(&#x27;value&#x27;, v, &#x27;1000&#x27;)</code></li><li><code>call check_eq(&#x27;value with a dot&#x27;, v, &#x27;run.csv&#x27;)</code></li><li><code>call check(&#x27;single dash rejected&#x27;, .not. ok)</code></li><li><code>call check(&#x27;empty key rejected&#x27;, .not. ok)</code></li><li><code>call check(&#x27;dt found&#x27;, get_real_option(args, &#x27;dt&#x27;, x))</code></li><li><code>call check_close(&#x27;dt value&#x27;, x, 0.005_dp, 1.0e-15_dp)</code></li><li><code>call check(&#x27;missing option&#x27;, .not. get_real_option(args, &#x27;kappa&#x27;, x))</code></li><li><code>call check(&#x27;non-numeric value rejected&#x27;, .not. get_real_option(args, &#x27;tol&#x27;, x))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_cli</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">cli</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">args</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_option</span><span class="p">(</span><span class="s1">'--steps=1000'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'parsed'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'key'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="s1">'steps'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'value'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s1">'1000'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_option</span><span class="p">(</span><span class="s1">'--output=run.csv'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'value with a dot'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s1">'run.csv'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_option</span><span class="p">(</span><span class="s1">'-steps=1'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'single dash rejected'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">parse_option</span><span class="p">(</span><span class="s1">'--=5'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'empty key rejected'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="s1">'--steps=1000'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--dt=0.005'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--mode=fast'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--tol=abc'</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'dt found'</span><span class="p">,</span><span class="w"> </span><span class="n">get_real_option</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="s1">'dt'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'dt value'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">0.005_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'missing option'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">get_real_option</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="s1">'kappa'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'non-numeric value rejected'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">get_real_option</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="s1">'tol'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_cli</span>
+</span></code></pre><textarea class="raw" hidden>program test_cli
+    use cli
+    use check_mod
+    implicit none
+    character(len=:), allocatable :: k, v
+    character(len=20) :: args(4)
+    logical :: ok
+    real(dp) :: x
+    call parse_option(&#x27;--steps=1000&#x27;, k, v, ok)
+    call check(&#x27;parsed&#x27;, ok)
+    call check_eq(&#x27;key&#x27;, k, &#x27;steps&#x27;)
+    call check_eq(&#x27;value&#x27;, v, &#x27;1000&#x27;)
+    call parse_option(&#x27;--output=run.csv&#x27;, k, v, ok)
+    call check_eq(&#x27;value with a dot&#x27;, v, &#x27;run.csv&#x27;)
+    call parse_option(&#x27;-steps=1&#x27;, k, v, ok)
+    call check(&#x27;single dash rejected&#x27;, .not. ok)
+    call parse_option(&#x27;--=5&#x27;, k, v, ok)
+    call check(&#x27;empty key rejected&#x27;, .not. ok)
+    args = [character(len=20) :: &#x27;--steps=1000&#x27;, &#x27;--dt=0.005&#x27;, &#x27;--mode=fast&#x27;, &#x27;--tol=abc&#x27;]
+    call check(&#x27;dt found&#x27;, get_real_option(args, &#x27;dt&#x27;, x))
+    call check_close(&#x27;dt value&#x27;, x, 0.005_dp, 1.0e-15_dp)
+    call check(&#x27;missing option&#x27;, .not. get_real_option(args, &#x27;kappa&#x27;, x))
+    call check(&#x27;non-numeric value rejected&#x27;, .not. get_real_option(args, &#x27;tol&#x27;, x))
+    call check_done()
+end program test_cli</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">cli</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">parse_option</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">arg</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">eq</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="nb">adjustl</span><span class="p">(</span><span class="n">arg</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">                   </span><span class="c">! shortest valid form: --k=</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="s1">'--'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        </span><span class="n">eq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="s1">'='</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eq</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">                       </span><span class="c">! no '=' or an empty key</span>
+</span><span class="ln"><span class="w">        </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="n">eq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">eq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">parse_option</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">get_real_option</span><span class="p">(</span><span class="n">args</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">args</span><span class="p">(:),</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">get_real_option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">parse_option</span><span class="p">(</span><span class="n">args</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            read</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">            </span><span class="n">get_real_option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">get_real_option</span><span class="p">)</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">get_real_option</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">cli</span>
+</span></code></pre><textarea class="raw" hidden>module cli
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine parse_option(arg, key, value, ok)
+        character(len=*), intent(in) :: arg
+        character(len=:), allocatable, intent(out) :: key, value
+        logical, intent(out) :: ok
+        integer :: eq
+        character(len=:), allocatable :: a
+        a = trim(adjustl(arg))
+        key = &#x27;&#x27;
+        value = &#x27;&#x27;
+        ok = .false.
+        if (len(a) &lt; 4) return                   ! shortest valid form: --k=
+        if (a(1:2) /= &#x27;--&#x27;) return
+        eq = index(a, &#x27;=&#x27;)
+        if (eq &lt;= 3) return                       ! no &#x27;=&#x27; or an empty key
+        key = a(3:eq - 1)
+        value = a(eq + 1:)
+        ok = .true.
+    end subroutine parse_option
+
+    logical function get_real_option(args, key, value)
+        character(len=*), intent(in) :: args(:), key
+        real(dp), intent(out) :: value
+        character(len=:), allocatable :: k, v
+        logical :: ok
+        integer :: i, ios
+        value = 0.0_dp
+        get_real_option = .false.
+        do i = 1, size(args)
+            call parse_option(args(i), k, v, ok)
+            if (.not. ok) cycle
+            if (k /= key) cycle
+            if (len(v) == 0) return
+            read (v, *, iostat=ios) value
+            get_real_option = ios == 0
+            if (.not. get_real_option) value = 0.0_dp
+            return
+        end do
+    end function get_real_option
+end module cli</textarea></div><p><strong>Line by line.</strong> The argument is trimmed and left-adjusted (arguments arrive in fixed-length buffers, often padded with blanks). The checks happen in order: minimum length, the <code>--</code> prefix, and an <code>=</code> after at least one key character; <code>index</code> finds the first <code>=</code>, so values may themselves contain <code>=</code>. <code>get_real_option</code> reuses <code>parse_option</code> and converts with an internal <code>read</code> and <code>iostat</code> (Module 7), so a malformed number is reported, not fatal. In a real program the <code>args</code> array would be filled with <code>get_command_argument</code> in a loop over <code>command_argument_count()</code>.</p></div></details></div>
+<h2 id="29-7-reading-large-codes"><a class="anchor" href="#29-7-reading-large-codes">#</a>29.7 Reading large codes</h2>
+<p>Sooner or later you'll work on a code with 10⁵–10⁶ lines written by dozens of people over decades. Strategies that help:</p>
+<ul>
+<li><strong>Build it and run the tests first</strong>, with all checks on. Make sure you can reproduce known results before changing anything.</li>
+<li><strong>Find the main loop</strong> (time stepping, SCF iterations) and the data structures it operates on; everything else hangs off those.</li>
+<li>Use tools: a language server (fortls) for "go to definition" and "find references", FORD's call graphs, <code>grep -rn</code> for the rest.</li>
+<li><strong>Read the tests and the input files</strong> of example runs: they show how the code is meant to be used.</li>
+<li>Make small changes, one at a time, each verified by tests (Module 21's workflow).</li>
+</ul>
+<p>Codes worth studying for their Fortran: the reference LAPACK (clear, heavily documented F77/F90), Quantum ESPRESSO (modern Fortran with MPI and GPUs), the Community Earth System Model and WRF (very large, modular), DFTB+ and CP2K (object-oriented modern Fortran), and the fortran-lang stdlib (contemporary style and testing).</p>
+<div class="quiz" data-qid="29-fortran-in-practice-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which practices make a computational result reproducible?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="29-fortran-in-practice-q2"><span class="opt-text">Recording the compiler version and options, e.g. with <code>compiler_version()</code> and <code>compiler_options()</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-fortran-in-practice-q2"><span class="opt-text">Recording the git commit of the code and the full input, including random seeds</span></label><label class="opt" data-correct="0"><input type="checkbox" name="29-fortran-in-practice-q2"><span class="opt-text">Rerunning until the result looks right, then keeping that run</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-fortran-in-practice-q2"><span class="opt-text">Writing results with enough digits (or in binary) to allow exact comparison</span></label><label class="opt" data-correct="0"><input type="checkbox" name="29-fortran-in-practice-q2"><span class="opt-text">Using <code>-ffast-math</code> so that results are identical on every machine</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Selecting the run that "looks right" is the opposite of reproducibility. <code>-ffast-math</code> allows the compiler to reorder floating-point operations, which makes results <em>less</em> reproducible across compilers and machines.</p></div></div>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">#</a>Where to go next</h2>
+<ul>
+<li><strong>The standard itself</strong>: <em>Modern Fortran Explained</em> (Metcalf, Reid, Cohen) is the authoritative book; the Fortran 2023 standard and the J3/WG5 documents describe what's coming (templates, generics).</li>
+<li><strong>Numerical methods</strong>: <em>Numerical Recipes</em> (with care: some algorithms are dated), Higham's <em>Accuracy and Stability of Numerical Algorithms</em>, Trefethen and Bau's <em>Numerical Linear Algebra</em>, LeVeque's books on finite differences and finite volumes.</li>
+<li><strong>Parallel programming</strong>: Hager and Wellein, <em>Introduction to High Performance Computing for Scientists and Engineers</em>; the OpenMP and MPI standards; vendor GPU guides.</li>
+<li><strong>Practice</strong>: contribute to stdlib or an open-source scientific code; port one of this course's projects to a GPU; join the fortran-lang Discourse.</li>
+</ul>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Your code gives slightly different results with gfortran and ifx. How do you decide whether this is acceptable?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Quantify and explain the difference. Different compilers order floating-point operations differently, use fused multiply-adds, and implement elementary functions differently, so differences at the level of the algorithm's rounding error (estimated with Module 14's tools: condition numbers, convergence tolerances) are expected and acceptable. Check that the difference doesn't exceed that level, doesn't grow systematically with run length (beyond what chaos explains), and that both builds pass the test suite with strict checks (<code>-fcheck=all</code>, <code>-check all</code>); larger differences usually reveal real bugs, such as uninitialised variables, out-of-bounds accesses or non-standard code that each compiler interprets differently.</p></div></details>
+<p><strong>2.</strong> Why should a long-lived scientific code depend on as few compiler-specific features as possible?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Supercomputers, compilers and vendors change over a code's lifetime (often 20+ years); a code tied to one compiler's extensions (Cray pointers, <code>real*8</code>, vendor directives, non-standard intrinsics) can become unbuildable or lose performance when the platform changes, as happened to many codes when moving to GPUs. Standard Fortran (checked with <code>-std=f2018</code>), with platform-specific parts isolated in a few modules, keeps the code portable, lets you use the best compiler for each machine, and allows several compilers to check it.</p></div></details>
+<h2 id="module-project-a-production-style-simulation-program"><a class="anchor" href="#module-project-a-production-style-simulation-program">#</a>Module project: a production-style simulation program</h2>
+<p><strong>Goal.</strong> Package a 2-D heat-diffusion simulation as a small, well-behaved program, the way a research code should be:</p>
+<ul>
+<li>options from "command-line" arguments (simulated here with an array of strings, since the browser runner passes none) overriding defaults from a <strong>namelist</strong> input;</li>
+<li>a log with timestamps and the full <strong>provenance</strong> (compiler, options, parameters);</li>
+<li><strong>timing</strong> of the main phases;</li>
+<li>a <strong>checkpoint</strong> written in binary at the end and a <strong>CSV</strong> output of a temperature profile;</li>
+<li><strong>validation</strong>: the decay rate of the fundamental mode compared with the exact solution.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">logging</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">output_unit</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">log_msg</span><span class="p">,</span><span class="w"> </span><span class="n">elapsed</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">save</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">elapsed</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_start</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">t_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">elapsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_start</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">elapsed</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">log_msg</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">output_unit</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, f9.3, a, a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'['</span><span class="p">,</span><span class="w"> </span><span class="n">elapsed</span><span class="p">(),</span><span class="w"> </span><span class="s1">' s] '</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">log_msg</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">logging</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">module </span><span class="n">heat2d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">params_t</span><span class="p">,</span><span class="w"> </span><span class="n">step_ftcs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">params_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">63</span><span class="w">                          </span><span class="c">! interior points per side</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kappa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.02_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">courant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2_dp</span><span class="w">               </span><span class="c">! kappa dt / h^2 (stable below 0.25)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'profile.csv'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">params_t</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure subroutine </span><span class="n">step_ftcs</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w">                </span><span class="c">! one explicit step on the interior of u(0:n+1, 0:n+1)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:,</span><span class="w"> </span><span class="mi">0</span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                         </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">step_ftcs</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">heat2d</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">heat_app</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">,</span><span class="w"> </span><span class="n">compiler_options</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">heat2d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">logging</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">params_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">amp0</span><span class="p">,</span><span class="w"> </span><span class="n">amp</span><span class="p">,</span><span class="w"> </span><span class="n">rate_exact</span><span class="p">,</span><span class="w"> </span><span class="n">rate_measured</span><span class="p">,</span><span class="w"> </span><span class="n">t_loop</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nml_n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nml_kappa</span><span class="p">,</span><span class="w"> </span><span class="n">nml_t_end</span><span class="p">,</span><span class="w"> </span><span class="n">nml_courant</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nml_output</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">args</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msg</span>
+</span><span class="ln"><span class="w">    </span><span class="k">namelist</span><span class="w"> </span><span class="o">/</span><span class="n">heat</span><span class="o">/</span><span class="w"> </span><span class="n">nml_n</span><span class="p">,</span><span class="w"> </span><span class="n">nml_kappa</span><span class="p">,</span><span class="w"> </span><span class="n">nml_t_end</span><span class="p">,</span><span class="w"> </span><span class="n">nml_courant</span><span class="p">,</span><span class="w"> </span><span class="n">nml_output</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'heat_app starting'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'compiler: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_version</span><span class="p">())</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'options:  '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">compiler_options</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 1. defaults, then a namelist input (here from a scratch file standing in for an input deck)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nml_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nml_kappa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">kappa</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nml_t_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">t_end</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nml_courant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">courant</span>
+</span><span class="ln"><span class="w">    </span><span class="n">nml_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">output</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'scratch'</span><span class="p">,</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="s1">'readwrite'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'&amp;heat nml_n = 63, nml_t_end = 0.03 /'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">rewind</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="n">nml</span><span class="o">=</span><span class="n">heat</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">iomsg</span><span class="o">=</span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">close</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'bad input: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params_t</span><span class="p">(</span><span class="n">nml_n</span><span class="p">,</span><span class="w"> </span><span class="n">nml_kappa</span><span class="p">,</span><span class="w"> </span><span class="n">nml_t_end</span><span class="p">,</span><span class="w"> </span><span class="n">nml_courant</span><span class="p">,</span><span class="w"> </span><span class="n">nml_output</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 2. command-line style overrides (a real program would use get_command_argument)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="s1">'--courant=0.24'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--t_end=0.05'</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">apply_option</span><span class="p">(</span><span class="n">args</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 3. echo every parameter for the record</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0, a, f6.3, a, f8.5, a, f5.3)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'parameters: n = '</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">', kappa = '</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">kappa</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                                     </span><span class="s1">', t_end = '</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">t_end</span><span class="p">,</span><span class="w"> </span><span class="s1">', courant = '</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">courant</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 4. set up and run</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">courant</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">kappa</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nint</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">t_end</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w">   </span><span class="c">! the fundamental mode</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">amp0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, i0, a, es10.3)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'running '</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span><span class="p">,</span><span class="w"> </span><span class="s1">' steps with dt = '</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t_loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">elapsed</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">step_ftcs</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">courant</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">t_loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">elapsed</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_loop</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, f8.4, a, f7.1, a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'time loop: '</span><span class="p">,</span><span class="w"> </span><span class="n">t_loop</span><span class="p">,</span><span class="w"> </span><span class="s1">' s ('</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="kt">real</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_steps</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">t_loop</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-9_dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0e6_dp</span><span class="p">,</span><span class="w"> </span><span class="s1">' Mupdates/s)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 5. validation: the fundamental mode decays like exp(-2 pi^2 kappa t)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">amp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">rate_measured</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="nb">log</span><span class="p">(</span><span class="n">amp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">amp0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">    </span><span class="n">rate_exact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">acos</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0_dp</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">kappa</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a, f10.5, a, f10.5, a, es9.2)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'decay rate: '</span><span class="p">,</span><span class="w"> </span><span class="n">rate_measured</span><span class="p">,</span><span class="w"> </span><span class="s1">'  exact: '</span><span class="p">,</span><span class="w"> </span><span class="n">rate_exact</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">'  rel. error: '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">rate_measured</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate_exact</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- 6. outputs: a CSV profile and a binary checkpoint</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="o">=</span><span class="nb">trim</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">output</span><span class="p">),</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'replace'</span><span class="p">,</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="s1">'write'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'x,u'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="s1">'(f8.5, ",", es14.6)'</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    close</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="o">=</span><span class="s1">'heat.chk'</span><span class="p">,</span><span class="w"> </span><span class="nb">access</span><span class="o">=</span><span class="s1">'stream'</span><span class="p">,</span><span class="w"> </span><span class="n">form</span><span class="o">=</span><span class="s1">'unformatted'</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'replace'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">u</span>
+</span><span class="ln"><span class="w">    </span><span class="k">close</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'wrote '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">output</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="s1">' and heat.chk'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="o">=</span><span class="nb">trim</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">output</span><span class="p">))</span><span class="w">           </span><span class="c">! tidy up (a real run would keep them)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">close</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'delete'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="o">=</span><span class="s1">'heat.chk'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">close</span><span class="w"> </span><span class="p">(</span><span class="n">u_out</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'delete'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'done'</span><span class="p">)</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">apply_option</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">arg</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">eq</span><span class="p">,</span><span class="w"> </span><span class="n">ios2</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="n">eq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="s1">'='</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">arg</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="s1">'--'</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">eq</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'ignoring malformed option: '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">arg</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arg</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="n">eq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">arg</span><span class="p">(</span><span class="n">eq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'courant'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios2</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">courant</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'t_end'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios2</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">t_end</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'n'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">read</span><span class="w"> </span><span class="p">(</span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios2</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">ios2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">ios2</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'could not use option '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">arg</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">log_msg</span><span class="p">(</span><span class="s1">'option '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">arg</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">courant</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.25_dp</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'courant number must be below 0.25 for stability'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">apply_option</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">heat_app</span>
+</span></code></pre><textarea class="raw" hidden>module logging
+    use, intrinsic :: iso_fortran_env, only: output_unit, int64, dp =&gt; real64
+    implicit none
+    private
+    public :: log_msg, elapsed
+    integer(int64), save :: t_start = -1
+contains
+    real(dp) function elapsed()
+        integer(int64) :: t, rate
+        call system_clock(t, rate)
+        if (t_start &lt; 0) t_start = t
+        elapsed = real(t - t_start, dp) / real(rate, dp)
+    end function elapsed
+
+    subroutine log_msg(msg)
+        character(len=*), intent(in) :: msg
+        write (output_unit, &#x27;(a, f9.3, a, a)&#x27;) &#x27;[&#x27;, elapsed(), &#x27; s] &#x27;, msg
+    end subroutine log_msg
+end module logging
+
+module heat2d
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, params_t, step_ftcs
+    type :: params_t
+        integer :: n = 63                          ! interior points per side
+        real(dp) :: kappa = 1.0_dp
+        real(dp) :: t_end = 0.02_dp
+        real(dp) :: courant = 0.2_dp               ! kappa dt / h^2 (stable below 0.25)
+        character(len=64) :: output = &#x27;profile.csv&#x27;
+    end type params_t
+contains
+    pure subroutine step_ftcs(u, r)                ! one explicit step on the interior of u(0:n+1, 0:n+1)
+        real(dp), intent(inout) :: u(0:, 0:)
+        real(dp), intent(in) :: r
+        integer :: n
+        n = size(u, 1) - 2
+        u(1:n, 1:n) = u(1:n, 1:n) + r * (u(0:n - 1, 1:n) + u(2:n + 1, 1:n) + u(1:n, 0:n - 1) &amp;
+                                         + u(1:n, 2:n + 1) - 4.0_dp * u(1:n, 1:n))
+    end subroutine step_ftcs
+end module heat2d
+
+program heat_app
+    use, intrinsic :: iso_fortran_env, only: compiler_version, compiler_options
+    use heat2d
+    use logging
+    implicit none
+    type(params_t) :: p
+    real(dp), allocatable :: u(:, :)
+    real(dp) :: h, dt, t, amp0, amp, rate_exact, rate_measured, t_loop
+    integer :: n, nml_n, i, j, n_steps, step, u_out, ios
+    real(dp) :: nml_kappa, nml_t_end, nml_courant
+    character(len=64) :: nml_output
+    character(len=20) :: args(2)
+    character(len=200) :: msg
+    namelist /heat/ nml_n, nml_kappa, nml_t_end, nml_courant, nml_output
+
+    call log_msg(&#x27;heat_app starting&#x27;)
+    call log_msg(&#x27;compiler: &#x27; // compiler_version())
+    call log_msg(&#x27;options:  &#x27; // compiler_options())
+
+    ! --- 1. defaults, then a namelist input (here from a scratch file standing in for an input deck)
+    nml_n = p%n
+    nml_kappa = p%kappa
+    nml_t_end = p%t_end
+    nml_courant = p%courant
+    nml_output = p%output
+    open (newunit=u_out, status=&#x27;scratch&#x27;, action=&#x27;readwrite&#x27;)
+    write (u_out, &#x27;(a)&#x27;) &#x27;&amp;heat nml_n = 63, nml_t_end = 0.03 /&#x27;
+    rewind (u_out)
+    read (u_out, nml=heat, iostat=ios, iomsg=msg)
+    close (u_out)
+    if (ios /= 0) error stop &#x27;bad input: &#x27; // trim(msg)
+    p = params_t(nml_n, nml_kappa, nml_t_end, nml_courant, nml_output)
+
+    ! --- 2. command-line style overrides (a real program would use get_command_argument)
+    args = [character(len=20) :: &#x27;--courant=0.24&#x27;, &#x27;--t_end=0.05&#x27;]
+    do i = 1, size(args)
+        call apply_option(args(i))
+    end do
+
+    ! --- 3. echo every parameter for the record
+    write (msg, &#x27;(a, i0, a, f6.3, a, f8.5, a, f5.3)&#x27;) &#x27;parameters: n = &#x27;, p%n, &#x27;, kappa = &#x27;, p%kappa, &amp;
+                                                     &#x27;, t_end = &#x27;, p%t_end, &#x27;, courant = &#x27;, p%courant
+    call log_msg(trim(msg))
+
+    ! --- 4. set up and run
+    n = p%n
+    h = 1.0_dp / (n + 1)
+    dt = p%courant * h**2 / p%kappa
+    n_steps = nint(p%t_end / dt)
+    allocate (u(0:n + 1, 0:n + 1))
+    u = 0.0_dp
+    do j = 1, n
+        do i = 1, n
+            u(i, j) = sin(acos(-1.0_dp) * i * h) * sin(acos(-1.0_dp) * j * h)   ! the fundamental mode
+        end do
+    end do
+    amp0 = u((n + 1) / 2, (n + 1) / 2)
+    write (msg, &#x27;(a, i0, a, es10.3)&#x27;) &#x27;running &#x27;, n_steps, &#x27; steps with dt = &#x27;, dt
+    call log_msg(trim(msg))
+    t_loop = elapsed()
+    do step = 1, n_steps
+        call step_ftcs(u, p%courant)
+    end do
+    t_loop = elapsed() - t_loop
+    t = n_steps * dt
+    write (msg, &#x27;(a, f8.4, a, f7.1, a)&#x27;) &#x27;time loop: &#x27;, t_loop, &#x27; s (&#x27;, &amp;
+          real(n, dp)**2 * n_steps / max(t_loop, 1.0e-9_dp) / 1.0e6_dp, &#x27; Mupdates/s)&#x27;
+    call log_msg(trim(msg))
+
+    ! --- 5. validation: the fundamental mode decays like exp(-2 pi^2 kappa t)
+    amp = u((n + 1) / 2, (n + 1) / 2)
+    rate_measured = -log(amp / amp0) / t
+    rate_exact = 2.0_dp * acos(-1.0_dp)**2 * p%kappa
+    write (msg, &#x27;(a, f10.5, a, f10.5, a, es9.2)&#x27;) &#x27;decay rate: &#x27;, rate_measured, &#x27;  exact: &#x27;, rate_exact, &amp;
+          &#x27;  rel. error: &#x27;, abs(rate_measured / rate_exact - 1.0_dp)
+    call log_msg(trim(msg))
+
+    ! --- 6. outputs: a CSV profile and a binary checkpoint
+    open (newunit=u_out, file=trim(p%output), status=&#x27;replace&#x27;, action=&#x27;write&#x27;)
+    write (u_out, &#x27;(a)&#x27;) &#x27;x,u&#x27;
+    do i = 0, n + 1
+        write (u_out, &#x27;(f8.5, &quot;,&quot;, es14.6)&#x27;) i * h, u(i, (n + 1) / 2)
+    end do
+    close (u_out)
+    open (newunit=u_out, file=&#x27;heat.chk&#x27;, access=&#x27;stream&#x27;, form=&#x27;unformatted&#x27;, status=&#x27;replace&#x27;)
+    write (u_out) n, t, u
+    close (u_out)
+    call log_msg(&#x27;wrote &#x27; // trim(p%output) // &#x27; and heat.chk&#x27;)
+    open (newunit=u_out, file=trim(p%output))           ! tidy up (a real run would keep them)
+    close (u_out, status=&#x27;delete&#x27;)
+    open (newunit=u_out, file=&#x27;heat.chk&#x27;)
+    close (u_out, status=&#x27;delete&#x27;)
+    call log_msg(&#x27;done&#x27;)
+contains
+    subroutine apply_option(arg)
+        character(len=*), intent(in) :: arg
+        integer :: eq, ios2
+        character(len=:), allocatable :: key, value
+        eq = index(arg, &#x27;=&#x27;)
+        if (arg(1:2) /= &#x27;--&#x27; .or. eq &lt;= 3) then
+            call log_msg(&#x27;ignoring malformed option: &#x27; // trim(arg))
+            return
+        end if
+        key = arg(3:eq - 1)
+        value = trim(arg(eq + 1:))
+        select case (key)
+        case (&#x27;courant&#x27;)
+            read (value, *, iostat=ios2) p%courant
+        case (&#x27;t_end&#x27;)
+            read (value, *, iostat=ios2) p%t_end
+        case (&#x27;n&#x27;)
+            read (value, *, iostat=ios2) p%n
+        case default
+            ios2 = 1
+        end select
+        if (ios2 /= 0) then
+            call log_msg(&#x27;could not use option &#x27; // trim(arg))
+        else
+            call log_msg(&#x27;option &#x27; // trim(arg))
+        end if
+        if (p%courant &gt;= 0.25_dp) error stop &#x27;courant number must be below 0.25 for stability&#x27;
+    end subroutine apply_option
+end program heat_app</textarea></div>
+<p><strong>Layers.</strong> Defaults live in the derived type <code>params_t</code> (default initialisation), the namelist overrides some of them, and "command-line" options override the namelist: the usual precedence in research codes. The namelist reads into separate variables because a namelist group can't contain components; they're copied into the type with the structure constructor.</p>
+<p><strong>Logging and provenance.</strong> Every message carries the elapsed wall time (the module remembers the start time on the first call); the log records the compiler version and options, every option applied, and the final parameters, so anyone can tell exactly how a result was produced. The compiler options string is long with this course's flags: in a production log it's exactly what you want.</p>
+<p><strong>Defensive input.</strong> Malformed or unknown options are reported and ignored rather than crashing; a physically invalid value (a Courant number at or above the explicit stability limit, 0.25 in 2-D) stops the program with a clear message before any time is wasted.</p>
+<p><strong>Validation built in.</strong> The initial condition is the fundamental mode sin(πx) sin(πy), which decays exactly like e^(−2π²κt). The program measures the decay rate at the centre and compares: the relative error is a fraction of a per cent (the discrete Laplacian's eigenvalue differs from −2π² by O(h²)), a check that every run performs for free.</p>
+<p><strong>Outputs.</strong> A small CSV profile for quick plotting and a binary stream checkpoint with a header (n, t) for restarting (Module 13); the program deletes them at the end only because the browser runner has no use for them.</p>
+<p><strong>Extensions.</strong> Read the real command line with <code>get_command_argument</code>; write the checkpoint and profile to HDF5; restart from the checkpoint; add OpenMP to <code>step_ftcs</code> (Module 23) and report the thread count in the log; turn the program into an fpm project with <code>src/</code>, <code>app/</code> and <code>test/</code> directories and a CI workflow (Module 19).</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="29-fortran-in-practice">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="28-capstone-quantum-mechanics.html">← 28. Capstone: Quantum Mechanics and Band Structures</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
