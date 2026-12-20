@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pygments.css">
+
+</head>
+<body data-page="cheatsheet" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="playground.html">Playground</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class=""><a href="modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class=""><a href="modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li><li class="side-part">Part V · Performance and Parallel Computing</li><li class=""><a href="modules/22-performance-engineering.html" data-mod="22-performance-engineering"><span class="mnum">22</span><span class="mtitle">Performance Engineering</span><span class="mprog" data-mod="22-performance-engineering"></span></a></li><li class=""><a href="modules/23-openmp.html" data-mod="23-openmp"><span class="mnum">23</span><span class="mtitle">Shared-Memory Parallelism with OpenMP</span><span class="mprog" data-mod="23-openmp"></span></a></li><li class=""><a href="modules/24-coarrays.html" data-mod="24-coarrays"><span class="mnum">24</span><span class="mtitle">Parallel Fortran with Coarrays</span><span class="mprog" data-mod="24-coarrays"></span></a></li><li class=""><a href="modules/25-mpi-and-gpus.html" data-mod="25-mpi-and-gpus"><span class="mnum">25</span><span class="mtitle">MPI and GPUs</span><span class="mprog" data-mod="25-mpi-and-gpus"></span></a></li><li class="side-part">Part VI · Capstones and Practice</li><li class=""><a href="modules/26-capstone-molecular-dynamics.html" data-mod="26-capstone-molecular-dynamics"><span class="mnum">26</span><span class="mtitle">Capstone: Molecular Dynamics</span><span class="mprog" data-mod="26-capstone-molecular-dynamics"></span></a></li><li class=""><a href="modules/27-capstone-pde-solvers.html" data-mod="27-capstone-pde-solvers"><span class="mnum">27</span><span class="mtitle">Capstone: PDE Solvers</span><span class="mprog" data-mod="27-capstone-pde-solvers"></span></a></li><li class=""><a href="modules/28-capstone-quantum-mechanics.html" data-mod="28-capstone-quantum-mechanics"><span class="mnum">28</span><span class="mtitle">Capstone: Quantum Mechanics and Band Structures</span><span class="mprog" data-mod="28-capstone-quantum-mechanics"></span></a></li><li class=""><a href="modules/29-fortran-in-practice.html" data-mod="29-fortran-in-practice"><span class="mnum">29</span><span class="mtitle">Fortran in Practice</span><span class="mprog" data-mod="29-fortran-in-practice"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main"><article class="module"><h1>Cheat sheet</h1>
+<p>The essentials of the whole course on one page. Each section links back to its module.</p>
+<h2>Compiling (<a href="modules/01-how-fortran-works.html">Module 1</a>, <a href="modules/19-testing-debugging-and-build-tools.html">Module 19</a>, <a href="modules/22-performance-engineering.html">Module 22</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>development (use always while learning)</td>
+<td><code>gfortran -std=f2018 -Wall -Wextra -fcheck=all -g -fbacktrace prog.f90 -o prog</code></td>
+</tr>
+<tr>
+<td>catch NaN and overflow at the source</td>
+<td>add <code>-ffpe-trap=invalid,zero,overflow</code></td>
+</tr>
+<tr>
+<td>catch uninitialised reals</td>
+<td>add <code>-finit-real=snan</code></td>
+</tr>
+<tr>
+<td>optimised build</td>
+<td><code>gfortran -O2 -march=native prog.f90 -o prog</code> (<code>-O3</code> for aggressive loop optimisation)</td>
+</tr>
+<tr>
+<td>OpenMP / coarrays / OpenACC</td>
+<td><code>-fopenmp</code> / <code>-fcoarray=single</code> or OpenCoarrays <code>caf</code> / <code>-fopenacc</code></td>
+</tr>
+<tr>
+<td>MPI</td>
+<td><code>mpifort prog.f90 -o prog &amp;&amp; mpirun -n 4 ./prog</code></td>
+</tr>
+<tr>
+<td>legacy fixed form</td>
+<td><code>-std=legacy -ffixed-form</code> (files ending in <code>.f</code>)</td>
+</tr>
+<tr>
+<td>vectorisation report</td>
+<td><code>-fopt-info-vec-optimized</code>, <code>-fopt-info-vec-missed</code></td>
+</tr>
+<tr>
+<td>multi-file</td>
+<td>compile modules first: <code>gfortran -c mod.f90 &amp;&amp; gfortran -c main.f90 &amp;&amp; gfortran mod.o main.o</code></td>
+</tr>
+<tr>
+<td>package manager</td>
+<td><code>fpm new proj</code>, <code>fpm build</code>, <code>fpm run</code>, <code>fpm test</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Program skeleton (<a href="modules/01-how-fortran-works.html">Module 1</a>, <a href="modules/08-modules-and-program-organisation.html">Module 8</a>)</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">physics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">energy</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">energy</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">energy</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">physics</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">main</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">physics</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">energy</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f8.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'E = '</span><span class="p">,</span><span class="w"> </span><span class="n">energy</span><span class="p">(</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">main</span>
+</span></code></pre><textarea class="raw" hidden>module physics
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, energy
+contains
+    pure real(dp) function energy(m, v)
+        real(dp), intent(in) :: m, v
+        energy = 0.5_dp * m * v**2
+    end function energy
+end module physics
+
+program main
+    use physics, only: dp, energy
+    implicit none
+    print &#x27;(a, f8.3)&#x27;, &#x27;E = &#x27;, energy(2.0_dp, 3.0_dp)
+end program main</textarea></div>
+<h2>Types and kinds (<a href="modules/02-types-kinds-and-numbers.html">Module 2</a>, <a href="modules/14-floating-point-and-numerical-accuracy.html">Module 14</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>integer :: i</code></td>
+<td>default 32-bit; <code>integer(int64)</code> for counts above 2.1 × 10⁹</td>
+</tr>
+<tr>
+<td><code>real(dp) :: x</code></td>
+<td><code>dp = real64</code>, ~16 digits; literals need <code>_dp</code>: <code>0.1_dp</code></td>
+</tr>
+<tr>
+<td><code>real(real128)</code></td>
+<td>~34 digits, software-emulated (slow), good for reference values</td>
+</tr>
+<tr>
+<td><code>complex(dp) :: z</code></td>
+<td><code>cmplx(a, b, dp)</code>, <code>real(z)</code>, <code>aimag(z)</code>, <code>conjg(z)</code>, <code>abs(z)</code></td>
+</tr>
+<tr>
+<td><code>logical :: ok</code></td>
+<td><code>.true.</code>, <code>.false.</code>, <code>.and.</code>, <code>.or.</code>, <code>.not.</code>, <code>.eqv.</code>, <code>.neqv.</code></td>
+</tr>
+<tr>
+<td><code>character(len=20) :: s</code></td>
+<td>fixed length, blank-padded; <code>character(len=:), allocatable</code> grows</td>
+</tr>
+<tr>
+<td><code>integer, parameter :: n = 100</code></td>
+<td>named constant</td>
+</tr>
+</tbody>
+</table>
+<p>Traps: <code>1/2</code> is 0 (integer division); <code>0.1</code> without <code>_dp</code> is single precision; <code>-2**2</code> is −4; integer overflow is undefined; compare reals with a tolerance, never <code>==</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Inquiry</th>
+<th>Value for <code>real64</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>epsilon(1.0_dp)</code></td>
+<td>2.2 × 10⁻¹⁶</td>
+</tr>
+<tr>
+<td><code>huge(1.0_dp)</code>, <code>tiny(1.0_dp)</code></td>
+<td>1.8 × 10³⁰⁸, 2.2 × 10⁻³⁰⁸</td>
+</tr>
+<tr>
+<td><code>precision</code>, <code>range</code></td>
+<td>15, 307</td>
+</tr>
+<tr>
+<td><code>spacing(x)</code>, <code>nearest(x, s)</code></td>
+<td>gap to the next real, the next real</td>
+</tr>
+<tr>
+<td><code>ieee_is_nan(x)</code></td>
+<td>NaN test (<code>use, intrinsic :: ieee_arithmetic</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Control flow (<a href="modules/03-control-flow.html">Module 3</a>)</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">9</span><span class="p">);</span><span class="w">   </span><span class="p">...</span>
+</span><span class="ln"><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span><span class="w"> </span><span class="p">...</span>
+</span><span class="ln"><span class="k">case </span><span class="n">default</span><span class="p">;</span><span class="w">  </span><span class="p">...</span>
+</span><span class="ln"><span class="k">end select</span>
+</span><span class="ln"><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">end do</span><span class="w">                 </span><span class="c">! counted loop (step 2)</span>
+</span><span class="ln"><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">end do</span>
+</span><span class="ln"><span class="n">outer</span><span class="p">:</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">done</span><span class="p">)</span><span class="w"> </span><span class="k">exit </span><span class="n">outer</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">skip</span><span class="p">)</span><span class="w"> </span><span class="k">cycle </span><span class="n">outer</span><span class="p">;</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">end do </span><span class="n">outer</span>
+</span><span class="ln"><span class="k">block</span><span class="p">;</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">end block</span><span class="w">      </span><span class="c">! local scope</span>
+</span></code></pre><textarea class="raw" hidden>if (x &gt; 0.0_dp) then ... else if (x &lt; 0.0_dp) then ... else ... end if
+select case (n)
+case (1:9);   ...
+case (10, 20); ...
+case default;  ...
+end select
+do i = 1, n, 2 ... end do                 ! counted loop (step 2)
+do while (err &gt; tol) ... end do
+outer: do ... if (done) exit outer; if (skip) cycle outer; ... end do outer
+block; real(dp) :: tmp; ... end block      ! local scope</textarea></div>
+<h2>Procedures (<a href="modules/04-procedures.html">Module 4</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td><code>real(dp) function f(x) result(y)</code></td>
+</tr>
+<tr>
+<td>subroutine</td>
+<td><code>subroutine s(a, b)</code> … <code>call s(a, b)</code></td>
+</tr>
+<tr>
+<td>intent</td>
+<td><code>intent(in)</code>, <code>intent(out)</code>, <code>intent(inout)</code>: on every dummy</td>
+</tr>
+<tr>
+<td>optional</td>
+<td><code>real(dp), intent(in), optional :: tol</code> … <code>if (present(tol))</code></td>
+</tr>
+<tr>
+<td>keyword call</td>
+<td><code>call solve(a, b, tol=1.0e-8_dp)</code></td>
+</tr>
+<tr>
+<td>pure / elemental</td>
+<td>no side effects / also applies element-wise to arrays</td>
+</tr>
+<tr>
+<td>recursion</td>
+<td><code>recursive function fact(n) result(f)</code></td>
+</tr>
+<tr>
+<td>procedure argument</td>
+<td><code>procedure(func_iface) :: f</code> with an <code>abstract interface</code></td>
+</tr>
+</tbody>
+</table>
+<p>Arguments are passed by reference; a local initialised in its declaration (<code>integer :: n = 0</code>) is implicitly <strong>saved</strong> between calls.</p>
+<h2>Arrays (<a href="modules/05-arrays-whole-array-programming.html">Module 5</a>, <a href="modules/06-arrays-dynamic-and-performance.html">Module 6</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declare</td>
+<td><code>real(dp) :: a(10), m(3, 4), v(0:n+1)</code>; <code>real(dp), allocatable :: x(:)</code></td>
+</tr>
+<tr>
+<td>allocate</td>
+<td><code>allocate (x(n), stat=ierr)</code>; <code>deallocate (x)</code>; automatic at end of scope</td>
+</tr>
+<tr>
+<td>grow</td>
+<td><code>x = [x, new]</code>, or <code>call move_alloc(tmp, x)</code></td>
+</tr>
+<tr>
+<td>construct</td>
+<td><code>[1, 2, 3]</code>, <code>[(i**2, i = 1, n)]</code>, <code>reshape([...], [2, 3])</code></td>
+</tr>
+<tr>
+<td>section</td>
+<td><code>a(2:8:2)</code>, <code>m(:, j)</code> (a column: contiguous), <code>m(i, :)</code> (a row: stride)</td>
+</tr>
+<tr>
+<td>inquiry</td>
+<td><code>size</code>, <code>shape</code>, <code>lbound</code>, <code>ubound</code>, <code>rank</code>, <code>allocated</code></td>
+</tr>
+<tr>
+<td>reduce</td>
+<td><code>sum</code>, <code>product</code>, <code>maxval</code>, <code>minval</code>, <code>maxloc</code>, <code>count</code>, <code>any</code>, <code>all</code> (with <code>dim=</code>, <code>mask=</code>)</td>
+</tr>
+<tr>
+<td>linear algebra</td>
+<td><code>matmul</code>, <code>dot_product</code>, <code>transpose</code>, <code>norm2</code></td>
+</tr>
+<tr>
+<td>masks</td>
+<td><code>where (a &gt; 0) b = sqrt(a) elsewhere b = 0 end where</code>; <code>merge(t, f, mask)</code>; <code>pack</code></td>
+</tr>
+<tr>
+<td>shift</td>
+<td><code>cshift</code> (periodic), <code>eoshift</code></td>
+</tr>
+<tr>
+<td>dummy arguments</td>
+<td>assumed shape <code>x(:)</code>, <code>m(:, :)</code>; <code>contiguous</code> if needed</td>
+</tr>
+</tbody>
+</table>
+<p>Memory is <strong>column-major</strong>: <code>m(i, j)</code> and <code>m(i+1, j)</code> are adjacent, so the <strong>first index belongs in the innermost loop</strong>.</p>
+<h2>Strings (<a href="modules/07-characters-and-strings.html">Module 7</a>)</h2>
+<p><code>len</code>, <code>len_trim</code>, <code>trim</code>, <code>adjustl</code>, <code>index(s, sub)</code>, <code>scan</code>, <code>verify</code>, <code>repeat</code>, <code>achar</code>/<code>iachar</code>, <code>//</code> (concatenate), <code>s(i:j)</code> (substring). Numbers ↔ text: <code>write (buf, '(i0)') n</code>, <code>read (buf, *, iostat=ios) x</code>.</p>
+<h2>Derived types and objects (<a href="modules/09-derived-types-and-operator-overloading.html">Module 9</a>, <a href="modules/10-object-oriented-fortran.html">Module 10</a>)</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">particle_t</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">history</span><span class="p">(:)</span><span class="w">          </span><span class="c">! deep-copied on assignment</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kinetic</span><span class="w">                         </span><span class="c">! call p%kinetic()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">generic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">operator</span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">add</span><span class="w">                </span><span class="c">! overloading</span>
+</span><span class="ln"><span class="k">end type </span><span class="n">particle_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">shape_t</span><span class="w">                        </span><span class="c">! an interface</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    procedure</span><span class="p">(</span><span class="n">area_iface</span><span class="p">),</span><span class="w"> </span><span class="k">deferred</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">area</span>
+</span><span class="ln"><span class="k">end type </span><span class="n">shape_t</span>
+</span><span class="ln"><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">extends</span><span class="p">(</span><span class="n">shape_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">circle_t</span><span class="w">               </span><span class="c">! inheritance</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">circle_area</span>
+</span><span class="ln"><span class="k">end type </span><span class="n">circle_t</span>
+</span><span class="ln"><span class="k">class</span><span class="p">(</span><span class="n">shape_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="w">                 </span><span class="c">! polymorphic: dispatch at run time</span>
+</span><span class="ln"><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="o">=</span><span class="n">circle_t</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="mf">2.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="k">select type</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="k">type is</span><span class="w"> </span><span class="p">(</span><span class="n">circle_t</span><span class="p">);</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">r</span>
+</span><span class="ln"><span class="k">end select</span>
+</span></code></pre><textarea class="raw" hidden>type :: particle_t
+    real(dp) :: x(3) = 0.0_dp, m = 1.0_dp
+    real(dp), allocatable :: history(:)          ! deep-copied on assignment
+contains
+    procedure :: kinetic                         ! call p%kinetic()
+    generic :: operator(+) =&gt; add                ! overloading
+end type particle_t
+
+type, abstract :: shape_t                        ! an interface
+contains
+    procedure(area_iface), deferred :: area
+end type shape_t
+type, extends(shape_t) :: circle_t               ! inheritance
+    real(dp) :: r
+contains
+    procedure :: area =&gt; circle_area
+end type circle_t
+class(shape_t), allocatable :: s                 ! polymorphic: dispatch at run time
+allocate (s, source=circle_t(r=2.0_dp))
+select type (s)
+type is (circle_t); print *, s%r
+end select</textarea></div>
+<h2>Pointers (<a href="modules/11-pointers-and-dynamic-data-structures.html">Module 11</a>)</h2>
+<p><code>real(dp), pointer :: p(:) =&gt; null()</code>; target needs <code>target</code>; <code>p =&gt; a(2:6)</code> (alias), <code>p = 0</code> (writes through); <code>associated(p)</code>, <code>nullify(p)</code>. Prefer <code>allocatable</code> for owning memory; pointer memory is never freed automatically. Procedure pointers: <code>procedure(iface), pointer :: f =&gt; null()</code>.</p>
+<h2>Input and output (<a href="modules/13-input-and-output.html">Module 13</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>open a file</td>
+<td><code>open (newunit=u, file='out.txt', status='replace', action='write', iostat=ios, iomsg=msg)</code></td>
+</tr>
+<tr>
+<td>formatted write</td>
+<td><code>write (u, '(a, i5, 3es15.6)') 'step', n, x(1:3)</code></td>
+</tr>
+<tr>
+<td>read until end</td>
+<td><code>do; read (u, *, iostat=ios) x; if (ios /= 0) exit; ...; end do</code></td>
+</tr>
+<tr>
+<td>binary, C-compatible</td>
+<td><code>access='stream', form='unformatted'</code>; <code>write (u) n, a</code></td>
+</tr>
+<tr>
+<td>namelist</td>
+<td><code>namelist /run/ n, dt</code> … <code>read (u, nml=run)</code> / <code>write (*, nml=run)</code></td>
+</tr>
+<tr>
+<td>edit descriptors</td>
+<td><code>i0</code> <code>i5.3</code> <code>f10.4</code> <code>f0.3</code> <code>es15.6</code> <code>en12.3</code> <code>g0</code> <code>a</code> <code>l1</code> <code>z8</code> <code>5x</code> <code>t20</code> <code>/</code> <code>:</code> <code>*(…)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Numerical recipes in this course</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Method (module)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accurate sums</td>
+<td>Kahan or pairwise summation (<a href="modules/14-floating-point-and-numerical-accuracy.html">14</a>)</td>
+</tr>
+<tr>
+<td>linear system</td>
+<td>LU with partial pivoting; Cholesky for SPD; Thomas for tridiagonal (<a href="modules/15-numerical-linear-algebra.html">15</a>)</td>
+</tr>
+<tr>
+<td>large sparse SPD system</td>
+<td>conjugate gradient, multigrid (<a href="modules/15-numerical-linear-algebra.html">15</a>, <a href="modules/27-capstone-pde-solvers.html">27</a>)</td>
+</tr>
+<tr>
+<td>eigenvalues</td>
+<td>Jacobi rotations; Sturm bisection for tridiagonal; LAPACK <code>dsyev</code> (<a href="modules/15-numerical-linear-algebra.html">15</a>, <a href="modules/28-capstone-quantum-mechanics.html">28</a>)</td>
+</tr>
+<tr>
+<td>integrals</td>
+<td>Simpson, Romberg, Gauss–Legendre (<a href="modules/16-differential-equations-and-integration.html">16</a>)</td>
+</tr>
+<tr>
+<td>ODEs</td>
+<td>RK4, adaptive Dormand–Prince; implicit for stiff; Verlet for Hamiltonian (<a href="modules/16-differential-equations-and-integration.html">16</a>)</td>
+</tr>
+<tr>
+<td>roots / minima</td>
+<td>safeguarded Newton; golden section (<a href="modules/17-roots-optimisation-interpolation-fft.html">17</a>)</td>
+</tr>
+<tr>
+<td>spectra</td>
+<td>FFT with a window (<a href="modules/17-roots-optimisation-interpolation-fft.html">17</a>)</td>
+</tr>
+<tr>
+<td>integrals in many dimensions, thermal averages</td>
+<td>Monte Carlo, Metropolis (<a href="modules/18-random-numbers-and-monte-carlo.html">18</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Interoperability (<a href="modules/20-interoperability-with-c-and-python.html">Module 20</a>)</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span>
+</span><span class="ln"><span class="k">interface</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">c_expm1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'expm1'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">        real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">c_expm1</span>
+</span><span class="ln"><span class="k">end interface</span>
+</span><span class="ln"><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">trapz</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'trapz'</span><span class="p">)</span><span class="w">   </span><span class="c">! callable from C and Python</span>
+</span></code></pre><textarea class="raw" hidden>use, intrinsic :: iso_c_binding
+interface
+    real(c_double) function c_expm1(x) bind(c, name=&#x27;expm1&#x27;)
+        import :: c_double
+        real(c_double), value :: x
+    end function c_expm1
+end interface
+real(c_double) function trapz(n, x, y) bind(c, name=&#x27;trapz&#x27;)   ! callable from C and Python</textarea></div>
+<p>C arrays <code>a[rows][cols]</code> are Fortran <code>a(cols, rows)</code>; strings need <code>// c_null_char</code>; callbacks need <code>bind(c)</code> and <code>c_funloc</code>.</p>
+<h2>Parallel programming (<a href="modules/23-openmp.html">Modules 23–25</a>)</h2>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c">!$omp parallel do default(none) shared(a, b, n) private(i) reduction(+:s) schedule(dynamic, 4)</span>
+</span><span class="ln"><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end do</span>
+</span><span class="ln"><span class="c">!$omp end parallel do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">halo</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)[</span><span class="o">*</span><span class="p">]</span><span class="w">                       </span><span class="c">! coarrays</span>
+</span><span class="ln"><span class="n">halo</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">halo</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w"> </span><span class="k">sync images</span><span class="p">(</span><span class="n">me</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="k">call </span><span class="n">co_sum</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">call </span><span class="n">MPI_Allreduce</span><span class="p">(</span><span class="n">local</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_DOUBLE_PRECISION</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_SUM</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">)</span><span class="w">   </span><span class="c">! use mpi_f08</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">do</span><span class="w"> </span><span class="k">concurrent</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w">                          </span><span class="c">! may be offloaded to a GPU</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end do</span>
+</span></code></pre><textarea class="raw" hidden>!$omp parallel do default(none) shared(a, b, n) private(i) reduction(+:s) schedule(dynamic, 4)
+do i = 1, n
+    s = s + a(i) * b(i)
+end do
+!$omp end parallel do
+
+real(dp) :: halo(0:n+1)[*]                       ! coarrays
+halo(0)[me + 1] = halo(n); sync images(me + 1)
+call co_sum(s)
+
+call MPI_Allreduce(local, total, 1, MPI_DOUBLE_PRECISION, MPI_SUM, MPI_COMM_WORLD)   ! use mpi_f08
+
+do concurrent (i = 1:n)                          ! may be offloaded to a GPU
+    y(i) = a * x(i) + y(i)
+end do</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Memory</th>
+<th>Unit of parallelism</th>
+<th>Synchronise with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenMP</td>
+<td>shared</td>
+<td>threads</td>
+<td><code>reduction</code>, <code>atomic</code>, <code>critical</code>, barriers</td>
+</tr>
+<tr>
+<td>Coarrays</td>
+<td>distributed</td>
+<td>images (1-based)</td>
+<td><code>sync all</code>, <code>sync images</code>, collectives</td>
+</tr>
+<tr>
+<td>MPI</td>
+<td>distributed</td>
+<td>ranks (0-based)</td>
+<td>messages, collectives</td>
+</tr>
+<tr>
+<td>GPU (OpenACC / OpenMP target / <code>do concurrent</code>)</td>
+<td>device memory</td>
+<td>thousands of threads</td>
+<td>data regions; keep data on the device</td>
+</tr>
+</tbody>
+</table>
+<h2>Performance rules (<a href="modules/22-performance-engineering.html">Module 22</a>)</h2>
+<ol>
+<li>Measure first (<code>system_clock</code>, a profiler); optimise only the hot spots.</li>
+<li>First index innermost; contiguous data; structure of arrays for hot loops.</li>
+<li>Improve the algorithm before the arithmetic (O(N²) → O(N log N) or O(N)).</li>
+<li>Avoid hidden temporaries (<code>-Warray-temporaries</code>) and allocation inside loops.</li>
+<li>Keep inner loops simple so they vectorise; use <code>-O2 -march=native</code>.</li>
+<li>Know whether a kernel is memory- or compute-bound (roofline).</li>
+<li>Never use <code>-ffast-math</code> globally on code that needs IEEE semantics.</li>
+</ol>
+<h2>Legacy translation table (<a href="modules/21-legacy-fortran-and-modernisation.html">Module 21</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REAL*8</code>, <code>DOUBLE PRECISION</code></td>
+<td><code>real(dp)</code></td>
+</tr>
+<tr>
+<td>implicit typing</td>
+<td><code>implicit none</code></td>
+</tr>
+<tr>
+<td><code>COMMON /B/ X, Y</code></td>
+<td>module variables, arguments, derived types</td>
+</tr>
+<tr>
+<td><code>DO 10 I = 1, N … 10 CONTINUE</code></td>
+<td><code>do i = 1, n … end do</code></td>
+</tr>
+<tr>
+<td><code>GOTO</code>, arithmetic <code>IF</code>, computed <code>GOTO</code></td>
+<td><code>if</code>, <code>select case</code>, <code>exit</code>, <code>cycle</code></td>
+</tr>
+<tr>
+<td><code>DIMENSION A(*)</code>, <code>A(N)</code> dummies</td>
+<td><code>a(:)</code> assumed shape</td>
+</tr>
+<tr>
+<td>work arrays <code>WORK(LWORK)</code></td>
+<td>allocatable locals</td>
+</tr>
+<tr>
+<td>statement functions</td>
+<td>internal or module procedures</td>
+</tr>
+<tr>
+<td><code>INCLUDE 'x.inc'</code></td>
+<td><code>use</code> a module</td>
+</tr>
+</tbody>
+</table></article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/memviz.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -127,6 +127,33 @@ The C prototype is `void update(double *x, int n);`. Which Fortran interface mat
 > `double *x` is an address, which a Fortran array dummy passed by reference provides; `int n` is passed by value, so it needs `value` and the interoperable kind `c_int`. (`type(c_ptr), value` would also work for x, but `integer` must still be `c_int`; and an assumed-shape `x(:)` would make C receive a descriptor, not a plain pointer.)
 :::
 
+:::mem c_f_pointer gives a typed Fortran view of C memory
+```fortran
+p = getenv_c('HOME' // c_null_char)
+call c_f_pointer(p, chars, [4096])
+n = index(transfer(chars(1:4096), repeat(' ', 4096)), c_null_char) - 1
+```
+@ 1 | C returns a bare address of type c_ptr into memory owned by the C library
+stack main
+  p : type(c_ptr) -> #e1 *
+  chars : char_ptr -> NULL
+static
+  #e1 : char[6] = '/' | 'r' | 'o' | 'o' | 't' | NUL
+@ 2 | c_f_pointer attaches a Fortran pointer (with a shape) to the same bytes: nothing is copied
+stack main
+  p : type(c_ptr) -> #e1
+  chars : char_ptr -> #e1 *
+static
+  #e1 : char[6] = '/' | 'r' | 'o' | 'o' | 't' | NUL
+@ 3 | The terminating NUL marks the end: n = 5 characters
+stack main
+  p : type(c_ptr) -> #e1
+  chars : char_ptr -> #e1
+  n : integer = 5 *
+static
+  #e1 : char[6] = '/' | 'r' | 'o' | 'o' | 't' | NUL
+:::
+
 ## 20.3 Pointers, callbacks and qsort
 
 `type(c_ptr)` holds a C address. `c_loc(x)` takes the address of a Fortran `target`; `c_f_pointer(cptr, fptr, shape)` turns a C address into a typed Fortran pointer; `c_funloc(proc)` gives the address of a `bind(c)` procedure, so Fortran procedures can be passed to C as **callbacks**. The C library's `qsort` sorts arrays of anything, calling a comparison function that receives two `const void *`:

@@ -1,21 +1,21 @@
 ## Study plan and how the course is weighted
 
-The course runs to about **260 hours** and is deliberately **unequal**. Fortran exists to turn mathematics into fast programs, so the heaviest weight goes to what makes a Fortran programmer effective in science and engineering: **whole-array programming and memory layout, modules and derived types, numerical accuracy and numerical methods, and performance and parallel computing**. Parts II, III and V together make up more than 60% of the course.
+The course runs to about **255 hours** and is deliberately **unequal**. Fortran exists to turn mathematics into fast programs, so the heaviest weight goes to what makes a Fortran programmer effective in science and engineering: **whole-array programming and memory layout, modules and derived types, numerical accuracy and numerical methods, and performance and parallel computing**. Parts II, III and V together make up nearly 60% of the course, and the capstones put all of it to work.
 
 | Part | Modules | Level | Hours | Share |
 |---|---|---|---|---|
-| I · Foundations | 01–05 | Beginner | 38 h | 15% |
-| II · Modern Fortran ★ | 06–12 | Intermediate | 62 h | 24% |
+| I · Foundations | 01–05 | Beginner | 40 h | 16% |
+| II · Modern Fortran ★ | 06–12 | Intermediate | 54 h | 21% |
 | III · I/O and Numerical Methods ★ | 13–18 | Intermediate–Advanced | 54 h | 21% |
 | IV · Software Engineering | 19–21 | Advanced | 24 h | 9% |
-| V · Performance and Parallel Computing ★ | 22–25 | Expert | 40 h | 15% |
-| VI · Capstones and Practice | 26–29 | Expert | 42 h | 16% |
+| V · Performance and Parallel Computing ★ | 22–25 | Expert | 40 h | 16% |
+| VI · Capstones and Practice | 26–29 | Expert | 42 h | 17% |
 
 **Choose a pace**
 
 | Pace | Daily time | Finishes in | Suggested rhythm |
 |---|---|---|---|
-| Steady | 1 h/day | about 9 months | one section a day, the module project at the weekend |
+| Steady | 1 h/day | about 8–9 months | one section a day, the module project at the weekend |
 | Focused | 2 h/day | about 18 weeks | one module per 4–5 days |
 | Intensive | 5 h/day | about 7 weeks | one module per 2 days, project included |
 

@@ -1,6 +1,6 @@
 ---
 title: Input and Output
-part: Part II · Modern Fortran
+part: Part III · I/O and Numerical Methods
 focus: ★★★ Core
 time: 8 h
 summary: Units, open and close with newunit, and the connection properties (status, action, position, access, form); formatted output with the full set of edit descriptors and repeat groups; list-directed and namelist I/O; reading with iostat, iomsg and end-of-file handling; non-advancing I/O; inquire; unformatted sequential, direct and stream access for binary data, record markers and portability; writing CSV and reading tables of unknown length. Project: a simulation checkpoint system that writes and reads back a binary restart file with a header, verifies it, and exports a CSV summary.

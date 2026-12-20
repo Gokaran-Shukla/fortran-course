@@ -75,6 +75,28 @@ program deferred_length
 end program deferred_length
 ```
 
+:::mem A deferred-length string is reallocated as it grows
+```fortran
+character(len=:), allocatable :: path
+path = '/home'
+path = path // '/runs'
+```
+@ 1 | Declared: no storage and no length yet
+stack main
+  path : character(:) -> NULL
+@ 2 | Assignment allocates exactly 5 characters
+stack main
+  path : character(:) -> #s1 *
+heap
+  #s1 : character(5) = '/home' *
+@ 3 | The longer result gets a new allocation of 10 characters; the old one is freed
+stack main
+  path : character(:) -> #s2 *
+heap
+  #s1 (freed) : character(5) = '/home'
+  #s2 : character(10) = '/home/runs' *
+:::
+
 Use deferred-length strings for anything built at run time (file names, messages, lines read from files). Use fixed-length strings where a fixed field is natural (column-formatted output, arrays of equal-length labels, C interoperability).
 
 :::quiz single

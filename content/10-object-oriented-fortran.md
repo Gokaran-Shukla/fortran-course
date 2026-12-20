@@ -170,6 +170,34 @@ end program polymorphism
 > Dispatch uses the dynamic type, `square_t`, which inherits the `area` binding of `rectangle_t` because it doesn't override it.
 :::
 
+:::mem A polymorphic allocatable carries its dynamic type
+```fortran
+class(shape_t), allocatable :: s
+allocate (s, source=circle_t(label='c', radius=2.0_dp))
+deallocate (s)
+allocate (s, source=rectangle_t(label='r', width=1.0_dp, height=3.0_dp))
+```
+@ 1 | Declared type shape_t, not allocated: no dynamic type yet
+stack main
+  s : class(shape_t) -> NULL
+@ 2 | The descriptor records the dynamic type circle_t; s%area() dispatches to circle_area
+stack main
+  s : class(shape_t) -> #o1 *
+heap
+  #o1 : circle_t = label='c' | radius=2.0 *
+@ 3 | Deallocated
+stack main
+  s : class(shape_t) -> NULL *
+heap
+  #o1 (freed) : circle_t = label='c' | radius=2.0
+@ 4 | The same variable now holds a rectangle_t: same declared type, new dynamic type
+stack main
+  s : class(shape_t) -> #o2 *
+heap
+  #o1 (freed) : circle_t = label='c' | radius=2.0
+  #o2 : rectangle_t = label='r' | width=1.0 | height=3.0 *
+:::
+
 ## 10.3 select type
 
 Sometimes you must know the actual type behind a polymorphic variable, for example to access a component that only one extension has. `select type` branches on the dynamic type:
