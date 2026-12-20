@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointers and Dynamic Data Structures · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class="active"><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="11-pointers-and-dynamic-data-structures">
+  <div class="module-hero">
+    <div class="kicker">Module 11 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 7 h</span><span class="pill">1 quizzes</span><span class="pill">2 exercises</span><span class="pill">1 memory diagrams</span></div>
+    <h1>Pointers and Dynamic Data Structures</h1>
+    <p class="lede">What a Fortran pointer is (an alias with a descriptor, not an address you do arithmetic on); target, pointer assignment =&gt;, associated and nullify; pointers to array sections and rank remapping; why allocatable beats pointer for owning memory, and the leaks and dangling pointers pointers allow; procedure pointers and callbacks; linked lists, trees and graphs with pointer components; recursion over linked structures. Project: a binary search tree of words with insertion, lookup, in-order traversal, height and cleanup, used to count word frequencies in a text read from standard input.</p>
+    <div class="mod-score" data-mod="11-pointers-and-dynamic-data-structures"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#11-1-pointers-and-targets">11.1 Pointers and targets</a></li><li><a href="#11-2-rank-remapping">11.2 Rank remapping</a></li><li><a href="#11-3-allocatable-or-pointer">11.3 Allocatable or pointer?</a></li><li><a href="#11-4-procedure-pointers">11.4 Procedure pointers</a></li><li><a href="#11-5-linked-lists">11.5 Linked lists</a></li><li><a href="#11-6-trees-and-recursion">11.6 Trees and recursion</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-word-frequencies-with-a-binary-search-tree">Module project: word frequencies with a binary search tree</a></li></ol></details>
+  <p>A Fortran <strong>pointer</strong> is not a C pointer. It's an <strong>alias</strong>: another name for an existing variable or array section, carrying its own descriptor (bounds and strides), with no pointer arithmetic. Pointers are needed for two things allocatables can't do: <strong>referring</strong> to data owned by something else, and building <strong>linked structures</strong> (lists, trees, graphs) whose nodes refer to each other.</p>
+<h2 id="11-1-pointers-and-targets"><a class="anchor" href="#11-1-pointers-and-targets">#</a>11.1 Pointers and targets</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">pointer_basics</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="w"> </span><span class="mf">2.</span><span class="p">,</span><span class="w"> </span><span class="mf">3.</span><span class="p">,</span><span class="w"> </span><span class="mf">4.</span><span class="p">,</span><span class="w"> </span><span class="mf">5.</span><span class="p">,</span><span class="w"> </span><span class="mf">6.</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w">            </span><span class="c">! a scalar pointer, initially disassociated</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">(:)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w">         </span><span class="c">! an array pointer</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'associated(p) at start: '</span><span class="p">,</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w">                                  </span><span class="c">! pointer assignment: p is now another name for x</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span><span class="w">                                </span><span class="c">! ordinary assignment: changes x through p</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f5.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'x after p = 20: '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w">                           </span><span class="c">! v aliases the section a(2), a(4), a(6)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f4.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'a after v = 0: '</span><span class="p">,</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'lbound(v) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">lbound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s1">', size(v) = '</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'v associated with a(2:6:2)? '</span><span class="p">,</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">:</span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">nullify</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w">                             </span><span class="c">! or: p =&gt; null()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'associated(p) after nullify: '</span><span class="p">,</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">pointer_basics</span>
+</span></code></pre><textarea class="raw" hidden>program pointer_basics
+    implicit none
+    real, target :: a(6) = [1., 2., 3., 4., 5., 6.]
+    real, target :: x = 10.0
+    real, pointer :: p =&gt; null()            ! a scalar pointer, initially disassociated
+    real, pointer :: v(:) =&gt; null()         ! an array pointer
+
+    print &#x27;(a, l1)&#x27;, &#x27;associated(p) at start: &#x27;, associated(p)
+    p =&gt; x                                  ! pointer assignment: p is now another name for x
+    p = 20.0                                ! ordinary assignment: changes x through p
+    print &#x27;(a, f5.1)&#x27;, &#x27;x after p = 20: &#x27;, x
+
+    v =&gt; a(2:6:2)                           ! v aliases the section a(2), a(4), a(6)
+    v = 0.0
+    print &#x27;(a, 6f4.0)&#x27;, &#x27;a after v = 0: &#x27;, a
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;lbound(v) = &#x27;, lbound(v, 1), &#x27;, size(v) = &#x27;, size(v)
+    print &#x27;(a, l1)&#x27;, &#x27;v associated with a(2:6:2)? &#x27;, associated(v, a(2:6:2))
+
+    nullify (p)                             ! or: p =&gt; null()
+    print &#x27;(a, l1)&#x27;, &#x27;associated(p) after nullify: &#x27;, associated(p)
+end program pointer_basics</textarea></div>
+<ul>
+<li>A pointer may only point to a variable with the <strong><code>target</code></strong> attribute (or to another pointer's target, or to memory allocated through a pointer). This tells the compiler which variables may be aliased, so it can optimise the rest freely.</li>
+<li><code>p =&gt; x</code> (<strong>pointer assignment</strong>) makes <code>p</code> an alias; <code>p = 20.0</code> (<strong>ordinary assignment</strong>) writes through it to the target. Mixing them up is the most common pointer bug.</li>
+<li><code>associated(p)</code> tells whether <code>p</code> points somewhere; <code>associated(p, t)</code> whether it points to <code>t</code>. <strong>Always initialise pointers</strong> with <code>=&gt; null()</code>: an uninitialised pointer has an <em>undefined</em> association status, and even <code>associated</code> on it is invalid.</li>
+<li>An array pointer to a section carries the section's strides; its lower bounds start at 1 unless you give them: <code>v(0:) =&gt; a(2:6:2)</code>.</li>
+</ul>
+<h2 id="11-2-rank-remapping"><a class="anchor" href="#11-2-rank-remapping">#</a>11.2 Rank remapping</h2>
+<p>A pointer can view contiguous data with a different shape, a cheap way to treat a 1-D buffer as a matrix, with no copy. The target of a rank-remapping pointer assignment must be rank 1 or <em>simply contiguous</em> (contiguous in a way the compiler can see at compile time):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">remap</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">(),</span><span class="w"> </span><span class="n">flat</span><span class="p">(:)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">buffer</span><span class="w">                  </span><span class="c">! a 3x4 view of the buffer, no copy</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 4f5.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row 2 of m: '</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">m</span><span class="p">(:,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="w">                          </span><span class="c">! writes through to buffer(10:12)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">flat</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="mi">7</span><span class="p">:</span><span class="mi">12</span><span class="p">)</span><span class="w">               </span><span class="c">! a 1-D window onto part of the buffer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 6f4.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'flat: '</span><span class="p">,</span><span class="w"> </span><span class="n">flat</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 12f4.0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'buffer: '</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">remap</span>
+</span></code></pre><textarea class="raw" hidden>program remap
+    implicit none
+    real, target :: buffer(12)
+    real, pointer :: m(:, :) =&gt; null(), flat(:) =&gt; null()
+    integer :: i
+    buffer = [(real(i), i = 1, 12)]
+    m(1:3, 1:4) =&gt; buffer                  ! a 3x4 view of the buffer, no copy
+    print &#x27;(a, 4f5.0)&#x27;, &#x27;row 2 of m: &#x27;, m(2, :)
+    m(:, 4) = -1.0                          ! writes through to buffer(10:12)
+    flat(1:6) =&gt; buffer(7:12)               ! a 1-D window onto part of the buffer
+    print &#x27;(a, 6f4.0)&#x27;, &#x27;flat: &#x27;, flat
+    print &#x27;(a, 12f4.0)&#x27;, &#x27;buffer: &#x27;, buffer
+end program remap</textarea></div>
+<h2 id="11-3-allocatable-or-pointer"><a class="anchor" href="#11-3-allocatable-or-pointer">#</a>11.3 Allocatable or pointer?</h2>
+<p>You can also <code>allocate</code> memory through a pointer. Don't, unless you need to:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>allocatable</code></th>
+<th><code>pointer</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owns its memory</td>
+<td>always</td>
+<td>sometimes; nobody knows who should free it</td>
+</tr>
+<tr>
+<td>Freed automatically</td>
+<td>yes, when it goes out of scope</td>
+<td><strong>never</strong>: you must <code>deallocate</code> it</td>
+</tr>
+<tr>
+<td>Assignment <code>a = b</code></td>
+<td>deep copy</td>
+<td>copies values into the target (<code>=&gt;</code> copies the alias)</td>
+</tr>
+<tr>
+<td>Can alias other data</td>
+<td>no (so the compiler optimises better)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Contiguous</td>
+<td>always</td>
+<td>not necessarily</td>
+</tr>
+<tr>
+<td>Can be undefined</td>
+<td>no (allocated or not)</td>
+<td>yes, if never initialised</td>
+</tr>
+</tbody>
+</table>
+<p>Pointers make two classic bugs possible:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">pointer_bugs</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">(:)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">(),</span><span class="w"> </span><span class="n">q</span><span class="p">(:)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w">             </span><span class="c">! BUG 1: memory leak; the 1000 reals are unreachable but never freed</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">q</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">p</span><span class="w">                  </span><span class="c">! q and p alias the same memory</span>
+</span><span class="ln"><span class="w">    </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w">          </span><span class="c">! frees it and nullifies p...</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="w">  </span><span class="c">! BUG 2: ...but q is now dangling; this prints T, and using q is undefined</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">pointer_bugs</span>
+</span></code></pre><textarea class="raw" hidden>program pointer_bugs
+    implicit none
+    real, pointer :: p(:) =&gt; null(), q(:) =&gt; null()
+
+    allocate (p(1000))
+    p =&gt; null()             ! BUG 1: memory leak; the 1000 reals are unreachable but never freed
+
+    allocate (p(10))
+    q =&gt; p                  ! q and p alias the same memory
+    deallocate (p)          ! frees it and nullifies p...
+    print *, associated(q)  ! BUG 2: ...but q is now dangling; this prints T, and using q is undefined
+end program pointer_bugs</textarea></div>
+<p>gfortran compiles this with no warning at all, even with <code>-Wall -Wextra -fcheck=all</code>: the compiler can't track who owns pointer memory. Tools such as Valgrind and AddressSanitizer find them at run time (Module 19). Rule of thumb: <strong>use allocatable to own memory; use pointers to refer to memory that something else owns</strong>, or inside a data structure whose module controls allocation and deallocation completely.</p>
+<div class="quiz" data-qid="11-pointers-and-dynamic-data-structures-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>real, target :: t(4) = 0.</code>, <code>real, pointer :: p(:)</code>, <code>p =&gt; t(2:3)</code> and then <code>p = 5.</code>, what is <code>t</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="11-pointers-and-dynamic-data-structures-q1"><span class="opt-text"><code>[0., 0., 0., 0.]</code>, because <code>p = 5.</code> makes p point to a new value</span></label><label class="opt" data-correct="1"><input type="radio" name="11-pointers-and-dynamic-data-structures-q1"><span class="opt-text"><code>[0., 5., 5., 0.]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="11-pointers-and-dynamic-data-structures-q1"><span class="opt-text"><code>[5., 5., 5., 5.]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="11-pointers-and-dynamic-data-structures-q1"><span class="opt-text">A compile-time error, because p has no memory of its own</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>p =&gt; t(2:3)</code> makes p an alias for elements 2 and 3; the ordinary assignment <code>p = 5.</code> writes through the alias into t.</p></div></div>
+<h2 id="11-4-procedure-pointers"><a class="anchor" href="#11-4-procedure-pointers">#</a>11.4 Procedure pointers</h2>
+<p>A <strong>procedure pointer</strong> holds a procedure, chosen at run time. It's declared with an interface and can be a variable or a component of a type, which makes callbacks and strategy selection easy without object orientation:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">math_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    abstract interface</span>
+</span><span class="ln"><span class="k">        pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">real_func</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">real_func</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">square</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">square</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">square</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">gaussian</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">gaussian</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">gaussian</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">math_functions</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">procedure_pointers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">math_functions</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    procedure</span><span class="p">(</span><span class="n">real_func</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">names</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="s1">'square'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gaussian'</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">names</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w">            </span><span class="c">! choose the function by name at run time</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'square'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">square</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'gaussian'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">gaussian</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a8, a, f8.5)'</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="s1">': f(0.5) = '</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mf">0.5_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">procedure_pointers</span>
+</span></code></pre><textarea class="raw" hidden>module math_functions
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    abstract interface
+        pure real(dp) function real_func(x)
+            import :: dp
+            real(dp), intent(in) :: x
+        end function real_func
+    end interface
+contains
+    pure real(dp) function square(x)
+        real(dp), intent(in) :: x
+        square = x * x
+    end function square
+    pure real(dp) function gaussian(x)
+        real(dp), intent(in) :: x
+        gaussian = exp(-x * x)
+    end function gaussian
+end module math_functions
+
+program procedure_pointers
+    use math_functions
+    implicit none
+    procedure(real_func), pointer :: f =&gt; null()
+    character(len=8) :: names(2) = [character(len=8) :: &#x27;square&#x27;, &#x27;gaussian&#x27;]
+    integer :: i
+    do i = 1, 2
+        select case (trim(names(i)))            ! choose the function by name at run time
+        case (&#x27;square&#x27;)
+            f =&gt; square
+        case (&#x27;gaussian&#x27;)
+            f =&gt; gaussian
+        end select
+        print &#x27;(a8, a, f8.5)&#x27;, names(i), &#x27;: f(0.5) = &#x27;, f(0.5_dp)
+    end do
+end program procedure_pointers</textarea></div>
+<h2 id="11-5-linked-lists"><a class="anchor" href="#11-5-linked-lists">#</a>11.5 Linked lists</h2>
+<p>A node that contains a pointer to another node of the same type gives a <strong>linked list</strong>: insertion and removal anywhere are O(1), at the cost of slow random access and scattered memory. The module controls all allocation and deallocation:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">int_list</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">list_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">node_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">list_t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">private</span>
+</span><span class="ln"><span class="k">        type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">push_front</span><span class="p">,</span><span class="w"> </span><span class="n">print_all</span><span class="p">,</span><span class="w"> </span><span class="n">reverse</span><span class="p">,</span><span class="w"> </span><span class="n">clear</span><span class="p">,</span><span class="w"> </span><span class="n">length</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">list_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">push_front</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">node</span><span class="p">%</span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="n">node</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w">                  </span><span class="c">! the new node points to the old first node</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">push_front</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">print_all</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(i0, 1x)'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">            </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="o">*</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">print_all</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">reverse</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w">                    </span><span class="c">! in place, by relinking: no allocation</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">prev</span><span class="p">,</span><span class="w"> </span><span class="n">cur</span><span class="p">,</span><span class="w"> </span><span class="n">nxt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">prev</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">nxt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">            </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">prev</span>
+</span><span class="ln"><span class="w">            </span><span class="n">prev</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">            </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">nxt</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">prev</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">reverse</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">clear</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w">                      </span><span class="c">! free every node: pointers are never freed for you</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cur</span><span class="p">,</span><span class="w"> </span><span class="n">nxt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">nxt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">            </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">nxt</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">clear</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">length</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">length</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">int_list</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">linked_list</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">int_list</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">list_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">list</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">list</span><span class="p">%</span><span class="n">push_front</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">list</span><span class="p">%</span><span class="n">print_all</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">list</span><span class="p">%</span><span class="n">reverse</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">list</span><span class="p">%</span><span class="n">print_all</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'length: '</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">%</span><span class="n">length</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">list</span><span class="p">%</span><span class="n">clear</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after clear: '</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">%</span><span class="n">length</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">linked_list</span>
+</span></code></pre><textarea class="raw" hidden>module int_list
+    implicit none
+    private
+    public :: list_t
+
+    type :: node_t
+        integer :: value
+        type(node_t), pointer :: next =&gt; null()
+    end type node_t
+
+    type :: list_t
+        private
+        type(node_t), pointer :: head =&gt; null()
+        integer :: n = 0
+    contains
+        procedure :: push_front, print_all, reverse, clear, length
+    end type list_t
+
+contains
+    subroutine push_front(self, v)
+        class(list_t), intent(inout) :: self
+        integer, intent(in) :: v
+        type(node_t), pointer :: node
+        allocate (node)
+        node%value = v
+        node%next =&gt; self%head                  ! the new node points to the old first node
+        self%head =&gt; node
+        self%n = self%n + 1
+    end subroutine push_front
+
+    subroutine print_all(self)
+        class(list_t), intent(in) :: self
+        type(node_t), pointer :: cur
+        cur =&gt; self%head
+        do while (associated(cur))
+            write (*, &#x27;(i0, 1x)&#x27;, advance=&#x27;no&#x27;) cur%value
+            cur =&gt; cur%next
+        end do
+        print *
+    end subroutine print_all
+
+    subroutine reverse(self)                    ! in place, by relinking: no allocation
+        class(list_t), intent(inout) :: self
+        type(node_t), pointer :: prev, cur, nxt
+        prev =&gt; null()
+        cur =&gt; self%head
+        do while (associated(cur))
+            nxt =&gt; cur%next
+            cur%next =&gt; prev
+            prev =&gt; cur
+            cur =&gt; nxt
+        end do
+        self%head =&gt; prev
+    end subroutine reverse
+
+    subroutine clear(self)                      ! free every node: pointers are never freed for you
+        class(list_t), intent(inout) :: self
+        type(node_t), pointer :: cur, nxt
+        cur =&gt; self%head
+        do while (associated(cur))
+            nxt =&gt; cur%next
+            deallocate (cur)
+            cur =&gt; nxt
+        end do
+        self%head =&gt; null()
+        self%n = 0
+    end subroutine clear
+
+    integer function length(self)
+        class(list_t), intent(in) :: self
+        length = self%n
+    end function length
+end module int_list
+
+program linked_list
+    use int_list
+    implicit none
+    type(list_t) :: list
+    integer :: i
+    do i = 1, 6
+        call list%push_front(i * i)
+    end do
+    call list%print_all()
+    call list%reverse()
+    call list%print_all()
+    print &#x27;(a, i0)&#x27;, &#x27;length: &#x27;, list%length()
+    call list%clear()
+    print &#x27;(a, i0)&#x27;, &#x27;after clear: &#x27;, list%length()
+end program linked_list</textarea></div>
+<div class="memviz" data-title="push_front links a new node in front of the head"><script type="application/json">{"code": ["allocate (node)", "node%value = v", "node%next => self%head", "self%head => node"], "steps": [{"line": 4, "caption": "The new node points to the old first node, then the head points to the new node", "stack": [{"name": "push_front", "vars": [{"name": "head", "type": "node_t_ptr", "changed": true, "to": "#n3", "dangling": false, "ptr": true}, {"name": "node", "type": "node_t_ptr", "to": "#n3", "dangling": false, "ptr": true}]}], "heap": [{"name": "#n3", "type": "node_t", "changed": true, "items": [{"label": "value", "v": "9"}, {"to": "#n2", "dangling": false, "label": "next", "ptr": true}]}, {"name": "#n2", "type": "node_t", "items": [{"label": "value", "v": "4"}, {"to": "#n1", "dangling": false, "label": "next", "ptr": true}]}, {"name": "#n1", "type": "node_t", "items": [{"label": "value", "v": "1"}, {"null": true, "label": "next", "ptr": true}]}], "static": []}]}</script><div class="memviz-loading muted">Loading memory diagram…</div></div>
+<p><strong>Why not an allocatable component?</strong> An <code>allocatable</code> component of the type's own type, <code>type(node_t), allocatable :: next</code>, is also allowed (Fortran 2008) and frees itself recursively, which avoids leaks. It suits <strong>trees</strong> that own their children (no sharing, no cycles), but it makes in-place relinking awkward and every copy deep. Pointers are the natural choice when nodes are shared, relinked or form cycles (graphs, doubly linked lists).</p>
+<div class="exercise" data-eid="11-pointers-and-dynamic-data-structures-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Remove from a linked list</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The module below has a singly linked list with <code>push_front</code>. Add a binding <code>remove_all(self, v)</code> that deletes <strong>every</strong> node whose value equals <code>v</code> (freeing their memory) and returns how many were removed through an <code>intent(out)</code> argument <code>count</code>, and a binding <code>to_array(self)</code> returning the values in order as an integer array. Handle removals at the head, in the middle, at the end, and of consecutive nodes.</p></div><textarea class="ex-starter" hidden>module lists
+    implicit none
+    private
+    public :: list_t
+
+    type :: node_t
+        integer :: value
+        type(node_t), pointer :: next =&gt; null()
+    end type node_t
+
+    type :: list_t
+        type(node_t), pointer :: head =&gt; null()
+        integer :: n = 0
+    contains
+        procedure :: push_front, remove_all, to_array
+    end type list_t
+
+contains
+    subroutine push_front(self, v)
+        class(list_t), intent(inout) :: self
+        integer, intent(in) :: v
+        type(node_t), pointer :: node
+        allocate (node)
+        node%value = v
+        node%next =&gt; self%head
+        self%head =&gt; node
+        self%n = self%n + 1
+    end subroutine push_front
+
+    subroutine remove_all(self, v, count)
+        class(list_t), intent(inout) :: self
+        integer, intent(in) :: v
+        integer, intent(out) :: count
+        count = 0
+        if (v &lt; 0) self%n = 0
+    end subroutine remove_all
+
+    function to_array(self) result(a)
+        class(list_t), intent(in) :: self
+        integer, allocatable :: a(:)
+        allocate (a(self%n), source=0)
+    end function to_array
+end module lists</textarea><textarea class="ex-tests" hidden>program test_lists
+    use lists
+    use check_mod
+    implicit none
+    type(list_t) :: l
+    integer :: i, k
+    integer, parameter :: values(8) = [3, 3, 5, 3, 7, 3, 9, 3]
+    do i = size(values), 1, -1
+        call l%push_front(values(i))           ! list in the order of values
+    end do
+    call check_eq(&#x27;initial order&#x27;, l%to_array(), values)
+    call l%remove_all(3, k)
+    call check_eq(&#x27;removed five 3s&#x27;, k, 5)
+    call check_eq(&#x27;remaining values&#x27;, l%to_array(), [5, 7, 9])
+    call l%remove_all(4, k)
+    call check_eq(&#x27;nothing to remove&#x27;, k, 0)
+    call l%remove_all(9, k)
+    call check_eq(&#x27;tail removed&#x27;, l%to_array(), [5, 7])
+    call l%remove_all(5, k)
+    call l%remove_all(7, k)
+    call check_eq(&#x27;list now empty&#x27;, size(l%to_array()), 0)
+    call check(&#x27;head is null&#x27;, .not. associated(l%head))
+    call check_done()
+end program test_lists</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;initial order&#x27;, l%to_array(), values)</code></li><li><code>call check_eq(&#x27;removed five 3s&#x27;, k, 5)</code></li><li><code>call check_eq(&#x27;remaining values&#x27;, l%to_array(), [5, 7, 9])</code></li><li><code>call check_eq(&#x27;nothing to remove&#x27;, k, 0)</code></li><li><code>call check_eq(&#x27;tail removed&#x27;, l%to_array(), [5, 7])</code></li><li><code>call check_eq(&#x27;list now empty&#x27;, size(l%to_array()), 0)</code></li><li><code>call check(&#x27;head is null&#x27;, .not. associated(l%head))</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_lists</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">lists</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">list_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">l</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">push_front</span><span class="p">(</span><span class="n">values</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w">           </span><span class="c">! list in the order of values</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'initial order'</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">%</span><span class="n">to_array</span><span class="p">(),</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">remove_all</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'removed five 3s'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'remaining values'</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">%</span><span class="n">to_array</span><span class="p">(),</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">remove_all</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'nothing to remove'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">remove_all</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'tail removed'</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">%</span><span class="n">to_array</span><span class="p">(),</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">remove_all</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">l</span><span class="p">%</span><span class="n">remove_all</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'list now empty'</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">l</span><span class="p">%</span><span class="n">to_array</span><span class="p">()),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'head is null'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">l</span><span class="p">%</span><span class="n">head</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_lists</span>
+</span></code></pre><textarea class="raw" hidden>program test_lists
+    use lists
+    use check_mod
+    implicit none
+    type(list_t) :: l
+    integer :: i, k
+    integer, parameter :: values(8) = [3, 3, 5, 3, 7, 3, 9, 3]
+    do i = size(values), 1, -1
+        call l%push_front(values(i))           ! list in the order of values
+    end do
+    call check_eq(&#x27;initial order&#x27;, l%to_array(), values)
+    call l%remove_all(3, k)
+    call check_eq(&#x27;removed five 3s&#x27;, k, 5)
+    call check_eq(&#x27;remaining values&#x27;, l%to_array(), [5, 7, 9])
+    call l%remove_all(4, k)
+    call check_eq(&#x27;nothing to remove&#x27;, k, 0)
+    call l%remove_all(9, k)
+    call check_eq(&#x27;tail removed&#x27;, l%to_array(), [5, 7])
+    call l%remove_all(5, k)
+    call l%remove_all(7, k)
+    call check_eq(&#x27;list now empty&#x27;, size(l%to_array()), 0)
+    call check(&#x27;head is null&#x27;, .not. associated(l%head))
+    call check_done()
+end program test_lists</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">lists</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">list_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">node_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">list_t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">push_front</span><span class="p">,</span><span class="w"> </span><span class="n">remove_all</span><span class="p">,</span><span class="w"> </span><span class="n">to_array</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">list_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">push_front</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">node</span><span class="p">%</span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="n">node</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">push_front</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">remove_all</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="nb">count</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">count</span>
+</span><span class="ln"><span class="nb">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cur</span><span class="p">,</span><span class="w"> </span><span class="n">prev</span><span class="p">,</span><span class="w"> </span><span class="n">doomed</span>
+</span><span class="ln"><span class="w">        </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">prev</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cur</span><span class="p">%</span><span class="k">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">doomed</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">                </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">prev</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">prev</span><span class="p">%</span><span class="n">next</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="w">                 </span><span class="c">! unlink from the middle or end</span>
+</span><span class="ln"><span class="w">                </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">self</span><span class="p">%</span><span class="n">head</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="w">                 </span><span class="c">! unlink the head</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">                deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">doomed</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">prev</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">                </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">count</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">end subroutine </span><span class="n">remove_all</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">to_array</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">list_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">head</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="k">value</span>
+</span><span class="ln"><span class="k">            </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">next</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">to_array</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">lists</span>
+</span></code></pre><textarea class="raw" hidden>module lists
+    implicit none
+    private
+    public :: list_t
+
+    type :: node_t
+        integer :: value
+        type(node_t), pointer :: next =&gt; null()
+    end type node_t
+
+    type :: list_t
+        type(node_t), pointer :: head =&gt; null()
+        integer :: n = 0
+    contains
+        procedure :: push_front, remove_all, to_array
+    end type list_t
+
+contains
+    subroutine push_front(self, v)
+        class(list_t), intent(inout) :: self
+        integer, intent(in) :: v
+        type(node_t), pointer :: node
+        allocate (node)
+        node%value = v
+        node%next =&gt; self%head
+        self%head =&gt; node
+        self%n = self%n + 1
+    end subroutine push_front
+
+    subroutine remove_all(self, v, count)
+        class(list_t), intent(inout) :: self
+        integer, intent(in) :: v
+        integer, intent(out) :: count
+        type(node_t), pointer :: cur, prev, doomed
+        count = 0
+        prev =&gt; null()
+        cur =&gt; self%head
+        do while (associated(cur))
+            if (cur%value == v) then
+                doomed =&gt; cur
+                cur =&gt; cur%next
+                if (associated(prev)) then
+                    prev%next =&gt; cur                 ! unlink from the middle or end
+                else
+                    self%head =&gt; cur                 ! unlink the head
+                end if
+                deallocate (doomed)
+                count = count + 1
+            else
+                prev =&gt; cur
+                cur =&gt; cur%next
+            end if
+        end do
+        self%n = self%n - count
+    end subroutine remove_all
+
+    function to_array(self) result(a)
+        class(list_t), intent(in) :: self
+        integer, allocatable :: a(:)
+        type(node_t), pointer :: cur
+        integer :: i
+        allocate (a(self%n))
+        cur =&gt; self%head
+        do i = 1, self%n
+            a(i) = cur%value
+            cur =&gt; cur%next
+        end do
+    end function to_array
+end module lists</textarea></div><p><strong>Line by line.</strong> The walk keeps two pointers: <code>cur</code>, the node being examined, and <code>prev</code>, the last node kept. To delete <code>cur</code>, remember it in <code>doomed</code>, advance <code>cur</code>, re-link (either <code>prev%next</code> or, if nothing has been kept yet, <code>self%head</code>) and only then deallocate: deallocating first would leave <code>cur%next</code> unreadable. <code>prev</code> stays put after a deletion, so runs of consecutive matches are handled. <code>to_array</code> walks the list once into an allocatable result.</p></div></details></div>
+<div class="exercise" data-eid="11-pointers-and-dynamic-data-structures-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A dispatch table of procedure pointers</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>calculator</code>, a type <code>op_t</code> has a one-character <code>symbol</code> and a <strong>procedure-pointer component</strong> <code>f</code> with the abstract interface <code>binop</code> (two <code>real(dp)</code> arguments, <code>real(dp)</code> result). Because the component is called as <code>table(i)%f(a, b)</code> with no passed object, declare it with <code>nopass</code>. Write:</p>
+<ul>
+<li><code>make_table()</code>: returns an array of four <code>op_t</code> for <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>, pointing to four module functions;</li>
+<li><code>evaluate(table, symbol, a, b, ok)</code>: finds the entry with that symbol and returns <code>f(a, b)</code>; if no entry matches, or if the operation is <code>/</code> with <code>b == 0</code>, it sets <code>ok = .false.</code> and returns 0.</li>
+</ul></div><textarea class="ex-starter" hidden>module calculator
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, op_t, make_table, evaluate
+
+    abstract interface
+        pure real(dp) function binop(a, b)
+            import :: dp
+            real(dp), intent(in) :: a, b
+        end function binop
+    end interface
+
+    type :: op_t
+        character(len=1) :: symbol = &#x27; &#x27;
+    end type op_t
+
+contains
+    function make_table() result(table)
+        type(op_t) :: table(4)
+        table%symbol = [&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;]
+    end function make_table
+
+    real(dp) function evaluate(table, symbol, a, b, ok)
+        type(op_t), intent(in) :: table(:)
+        character(len=1), intent(in) :: symbol
+        real(dp), intent(in) :: a, b
+        logical, intent(out) :: ok
+        ok = size(table) &gt; 0 .and. symbol /= &#x27; &#x27;
+        evaluate = a + b
+    end function evaluate
+end module calculator</textarea><textarea class="ex-tests" hidden>program test_calculator
+    use calculator
+    use check_mod
+    implicit none
+    type(op_t) :: t(4)
+    logical :: ok
+    real(dp) :: r
+    t = make_table()
+    call check_eq(&#x27;table has four entries&#x27;, size(t), 4)
+    call check_close(&#x27;7 + 5&#x27;, evaluate(t, &#x27;+&#x27;, 7.0_dp, 5.0_dp, ok), 12.0_dp, 0.0_dp)
+    call check_close(&#x27;7 - 5&#x27;, evaluate(t, &#x27;-&#x27;, 7.0_dp, 5.0_dp, ok), 2.0_dp, 0.0_dp)
+    call check_close(&#x27;7 * 5&#x27;, evaluate(t, &#x27;*&#x27;, 7.0_dp, 5.0_dp, ok), 35.0_dp, 0.0_dp)
+    call check_close(&#x27;7 / 5&#x27;, evaluate(t, &#x27;/&#x27;, 7.0_dp, 5.0_dp, ok), 1.4_dp, 1.0e-15_dp)
+    call check(&#x27;7 / 5 ok&#x27;, ok)
+    r = evaluate(t, &#x27;/&#x27;, 1.0_dp, 0.0_dp, ok)
+    call check(&#x27;division by zero is refused&#x27;, .not. ok)
+    r = evaluate(t, &#x27;^&#x27;, 2.0_dp, 3.0_dp, ok)
+    call check(&#x27;unknown operator is refused&#x27;, .not. ok)
+    call check_close(&#x27;refused result is 0&#x27;, r, 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_calculator</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 9 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;table has four entries&#x27;, size(t), 4)</code></li><li><code>call check_close(&#x27;7 + 5&#x27;, evaluate(t, &#x27;+&#x27;, 7.0_dp, 5.0_dp, ok), 12.0_dp, 0.0_dp)</code></li><li><code>call check_close(&#x27;7 - 5&#x27;, evaluate(t, &#x27;-&#x27;, 7.0_dp, 5.0_dp, ok), 2.0_dp, 0.0_dp)</code></li><li><code>call check_close(&#x27;7 * 5&#x27;, evaluate(t, &#x27;*&#x27;, 7.0_dp, 5.0_dp, ok), 35.0_dp, 0.0_dp)</code></li><li><code>call check_close(&#x27;7 / 5&#x27;, evaluate(t, &#x27;/&#x27;, 7.0_dp, 5.0_dp, ok), 1.4_dp, 1.0e-15_dp)</code></li><li><code>call check(&#x27;7 / 5 ok&#x27;, ok)</code></li><li><code>call check(&#x27;division by zero is refused&#x27;, .not. ok)</code></li><li><code>call check(&#x27;unknown operator is refused&#x27;, .not. ok)</code></li><li><code>call check_close(&#x27;refused result is 0&#x27;, r, 0.0_dp, 0.0_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_calculator</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">calculator</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">op_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_table</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'table has four entries'</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">t</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'7 + 5'</span><span class="p">,</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'+'</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'7 - 5'</span><span class="p">,</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'-'</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'7 * 5'</span><span class="p">,</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'*'</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'7 / 5'</span><span class="p">,</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">),</span><span class="w"> </span><span class="mf">1.4_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'7 / 5 ok'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'division by zero is refused'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">'^'</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'unknown operator is refused'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'refused result is 0'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_calculator</span>
+</span></code></pre><textarea class="raw" hidden>program test_calculator
+    use calculator
+    use check_mod
+    implicit none
+    type(op_t) :: t(4)
+    logical :: ok
+    real(dp) :: r
+    t = make_table()
+    call check_eq(&#x27;table has four entries&#x27;, size(t), 4)
+    call check_close(&#x27;7 + 5&#x27;, evaluate(t, &#x27;+&#x27;, 7.0_dp, 5.0_dp, ok), 12.0_dp, 0.0_dp)
+    call check_close(&#x27;7 - 5&#x27;, evaluate(t, &#x27;-&#x27;, 7.0_dp, 5.0_dp, ok), 2.0_dp, 0.0_dp)
+    call check_close(&#x27;7 * 5&#x27;, evaluate(t, &#x27;*&#x27;, 7.0_dp, 5.0_dp, ok), 35.0_dp, 0.0_dp)
+    call check_close(&#x27;7 / 5&#x27;, evaluate(t, &#x27;/&#x27;, 7.0_dp, 5.0_dp, ok), 1.4_dp, 1.0e-15_dp)
+    call check(&#x27;7 / 5 ok&#x27;, ok)
+    r = evaluate(t, &#x27;/&#x27;, 1.0_dp, 0.0_dp, ok)
+    call check(&#x27;division by zero is refused&#x27;, .not. ok)
+    r = evaluate(t, &#x27;^&#x27;, 2.0_dp, 3.0_dp, ok)
+    call check(&#x27;unknown operator is refused&#x27;, .not. ok)
+    call check_close(&#x27;refused result is 0&#x27;, r, 0.0_dp, 0.0_dp)
+    call check_done()
+end program test_calculator</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">calculator</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">op_t</span><span class="p">,</span><span class="w"> </span><span class="n">make_table</span><span class="p">,</span><span class="w"> </span><span class="n">evaluate</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">abstract interface</span>
+</span><span class="ln"><span class="k">        pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">binop</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">binop</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">op_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">symbol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">' '</span>
+</span><span class="ln"><span class="w">        </span><span class="k">procedure</span><span class="p">(</span><span class="n">binop</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">nopass</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">op_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">plus</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="n">plus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">plus</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">minus</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="n">minus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">minus</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">times</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="n">times</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">times</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="n">divide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">divide</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">make_table</span><span class="p">()</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">op_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">table</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">op_t</span><span class="p">(</span><span class="s1">'+'</span><span class="p">,</span><span class="w"> </span><span class="n">plus</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">op_t</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span><span class="w"> </span><span class="n">minus</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">op_t</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">table</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">op_t</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="n">divide</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">make_table</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">evaluate</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="n">symbol</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">op_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">table</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">symbol</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">evaluate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">symbol</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'/'</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">     </span><span class="c">! b is zero</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">table</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">symbol</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">symbol</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">table</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">f</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">evaluate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">table</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">evaluate</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">calculator</span>
+</span></code></pre><textarea class="raw" hidden>module calculator
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, op_t, make_table, evaluate
+
+    abstract interface
+        pure real(dp) function binop(a, b)
+            import :: dp
+            real(dp), intent(in) :: a, b
+        end function binop
+    end interface
+
+    type :: op_t
+        character(len=1) :: symbol = &#x27; &#x27;
+        procedure(binop), pointer, nopass :: f =&gt; null()
+    end type op_t
+
+contains
+    pure real(dp) function plus(a, b)
+        real(dp), intent(in) :: a, b
+        plus = a + b
+    end function plus
+    pure real(dp) function minus(a, b)
+        real(dp), intent(in) :: a, b
+        minus = a - b
+    end function minus
+    pure real(dp) function times(a, b)
+        real(dp), intent(in) :: a, b
+        times = a * b
+    end function times
+    pure real(dp) function divide(a, b)
+        real(dp), intent(in) :: a, b
+        divide = a / b
+    end function divide
+
+    function make_table() result(table)
+        type(op_t) :: table(4)
+        table(1) = op_t(&#x27;+&#x27;, plus)
+        table(2) = op_t(&#x27;-&#x27;, minus)
+        table(3) = op_t(&#x27;*&#x27;, times)
+        table(4) = op_t(&#x27;/&#x27;, divide)
+    end function make_table
+
+    real(dp) function evaluate(table, symbol, a, b, ok)
+        type(op_t), intent(in) :: table(:)
+        character(len=1), intent(in) :: symbol
+        real(dp), intent(in) :: a, b
+        logical, intent(out) :: ok
+        integer :: i
+        evaluate = 0.0_dp
+        ok = .false.
+        if (symbol == &#x27;/&#x27; .and. .not. abs(b) &gt; 0.0_dp) return     ! b is zero
+        do i = 1, size(table)
+            if (table(i)%symbol == symbol .and. associated(table(i)%f)) then
+                evaluate = table(i)%f(a, b)
+                ok = .true.
+                return
+            end if
+        end do
+    end function evaluate
+end module calculator</textarea></div><p><strong>Line by line.</strong> <code>procedure(binop), pointer, nopass :: f</code> declares a component that can point to any procedure with the <code>binop</code> interface; <code>nopass</code> says the object isn't passed automatically, so <code>table(i)%f(a, b)</code> calls it with just <code>a</code> and <code>b</code>. The structure constructor <code>op_t('+', plus)</code> sets the symbol and points <code>f</code> at <code>plus</code>. Looking up by symbol and calling through the pointer replaces a <code>select case</code> with a table that could be extended at run time. The zero test is written <code>.not. abs(b) &gt; 0.0_dp</code> because gfortran's <code>-Wcompare-reals</code> warns about any <code>==</code> between reals, even this harmless exact comparison with zero.</p></div></details></div>
+<h2 id="11-6-trees-and-recursion"><a class="anchor" href="#11-6-trees-and-recursion">#</a>11.6 Trees and recursion</h2>
+<p>A tree node with pointers to its children is naturally processed with <strong>recursive</strong> procedures: the code mirrors the structure. The module project builds a binary search tree; the key ideas:</p>
+<ul>
+<li><strong>Insertion</strong> walks left or right by comparing keys until it finds an empty slot.</li>
+<li><strong>In-order traversal</strong> (left subtree, node, right subtree) visits keys in sorted order.</li>
+<li><strong>Freeing</strong> must be <strong>post-order</strong> (children first, then the node), or the children become unreachable leaks.</li>
+<li>A tree built from sorted input degenerates into a list (height n), making operations O(n) instead of O(log n); self-balancing trees (AVL, red-black) fix this.</li>
+</ul>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Why does Fortran require the <code>target</code> attribute on variables that pointers point to? What would the compiler lose if any variable could be pointed to?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Without <code>target</code>, the compiler knows that a variable can only be accessed under its own name, so it can keep it in a register, reorder loads and stores, and vectorise loops assuming no overlap with other arrays. If any variable could be the target of a pointer, every write through any pointer might change any variable, forcing the compiler to reload values from memory and forbidding many optimisations. This is the "aliasing problem" that makes C slower than Fortran for array code unless the programmer adds <code>restrict</code>. <code>target</code> confines possible aliasing to declared variables.</p></div></details>
+<p><strong>2.</strong> <code>subroutine s(p); real, pointer :: p(:)</code> is called as <code>call s(x(1:10:2))</code> where <code>x</code> is a plain array. Why is this an error, and how should <code>s</code> be written if it only reads the values?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A pointer dummy argument requires a pointer actual argument (or, with <code>intent(in)</code>, a <code>target</code>), and a plain array section is neither. If <code>s</code> only reads the values, it shouldn't take a pointer at all: declare <code>real, intent(in) :: p(:)</code>, an assumed-shape array, which accepts any array or section, pointer or not. Pointer dummies are only needed when the procedure changes the pointer's association or needs to know it.</p></div></details>
+<p><strong>3.</strong> A binary tree is freed with a recursive subroutine that does <code>deallocate (node)</code> and then calls itself on <code>node%left</code> and <code>node%right</code>. What's wrong?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>After <code>deallocate (node)</code>, the components <code>node%left</code> and <code>node%right</code> no longer exist; reading them is undefined behaviour (often a crash, or freeing garbage). Free in post-order: recurse on the left child, recurse on the right child, then deallocate the node. Alternatively, copy the child pointers into local variables before deallocating.</p></div></details>
+<h2 id="module-project-word-frequencies-with-a-binary-search-tree"><a class="anchor" href="#module-project-word-frequencies-with-a-binary-search-tree">#</a>Module project: word frequencies with a binary search tree</h2>
+<p><strong>Goal.</strong> Read text from standard input, split it into lower-case words, and count each word's occurrences in a binary search tree keyed by the word. Then print the words in alphabetical order with their counts, the ten most frequent words, the number of distinct words and the tree height, and free all nodes.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">word_tree</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tree_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node_t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">word</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">(),</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">node_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tree_t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">private</span>
+</span><span class="ln"><span class="k">        type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_distinct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">add</span><span class="p">,</span><span class="w"> </span><span class="n">lookup</span><span class="p">,</span><span class="w"> </span><span class="n">print_sorted</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="n">distinct</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="p">,</span><span class="w"> </span><span class="n">clear</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">tree_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">add</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">word</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">insert</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_distinct</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">add</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">recursive subroutine </span><span class="n">insert</span><span class="p">(</span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="n">n_new</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">word</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_new</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">then</span><span class="w">          </span><span class="c">! empty slot: create the node here</span>
+</span><span class="ln"><span class="w">            </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">node</span><span class="p">%</span><span class="n">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">word</span>
+</span><span class="ln"><span class="w">            </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_new</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">word</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="n">word</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">insert</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="n">n_new</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">word</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="n">word</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">insert</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="n">n_new</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">insert</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">lookup</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">word</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cur</span>
+</span><span class="ln"><span class="w">        </span><span class="n">lookup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">root</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span><span class="w">                </span><span class="c">! iterative search: no recursion needed</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">word</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">word</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">left</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">word</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">word</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">cur</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="n">right</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">lookup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cur</span><span class="p">%</span><span class="nb">count</span>
+</span><span class="ln"><span class="nb">                </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">lookup</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">print_sorted</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">min_count</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">min_count</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">in_order</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">root</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        recursive subroutine </span><span class="n">in_order</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">in_order</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">left</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="nb">count</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">min_count</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a15, i5)'</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span>
+</span><span class="ln"><span class="nb">            </span><span class="k">call </span><span class="n">in_order</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">right</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">in_order</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">print_sorted</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">height</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node_height</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">root</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">height</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">recursive </span><span class="kt">integer </span><span class="k">function </span><span class="n">node_height</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">node_height</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">left</span><span class="p">),</span><span class="w"> </span><span class="n">node_height</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">right</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">node_height</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">distinct</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="n">distinct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">n_distinct</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">distinct</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; The k most frequent words (ties broken alphabetically), by one traversal into a small sorted buffer.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">top</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">counts</span><span class="p">,</span><span class="w"> </span><span class="n">n_found</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">words</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">n_found</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">visit</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">root</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">contains</span>
+</span><span class="ln"><span class="k">        recursive subroutine </span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">left</span><span class="p">)</span><span class="w">                      </span><span class="c">! in order, so equal counts arrive alphabetically</span>
+</span><span class="ln"><span class="w">            </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_found</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">                         </span><span class="c">! find the insertion position</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">counts</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">                </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">n_found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">n_found</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">counts</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_found</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span><span class="n">n_found</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">words</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_found</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">words</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span><span class="n">n_found</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">counts</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="nb">count</span>
+</span><span class="ln"><span class="nb">                </span><span class="n">words</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="p">%</span><span class="n">word</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            call </span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">right</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">visit</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">top</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">clear</span><span class="p">(</span><span class="n">self</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">class</span><span class="p">(</span><span class="n">tree_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">free_node</span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">root</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">self</span><span class="p">%</span><span class="n">n_distinct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">clear</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">recursive subroutine </span><span class="n">free_node</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">node_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">free_node</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">left</span><span class="p">)</span><span class="w">                      </span><span class="c">! post-order: children first</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">free_node</span><span class="p">(</span><span class="n">node</span><span class="p">%</span><span class="n">right</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="w">                              </span><span class="c">! also frees the allocatable word</span>
+</span><span class="ln"><span class="w">        </span><span class="n">node</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">free_node</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">word_tree</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">word_frequencies</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">input_unit</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">word_tree</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    type</span><span class="p">(</span><span class="n">tree_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tree</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">best</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="n">n_top</span><span class="p">,</span><span class="w"> </span><span class="n">n_words</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">in_word</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">n_words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do</span>
+</span><span class="ln"><span class="k">        read</span><span class="w"> </span><span class="p">(</span><span class="n">input_unit</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span><span class="w"> </span><span class="n">line</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">        </span><span class="n">in_word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len_trim</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                  </span><span class="c">! one extra position to close a final word</span>
+</span><span class="ln"><span class="w">            </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">len_trim</span><span class="p">(</span><span class="n">line</span><span class="p">))</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'Z'</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">line</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w">          </span><span class="c">! lower-case in place</span>
+</span><span class="ln"><span class="w">                </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">32</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            if</span><span class="w"> </span><span class="p">((</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'z'</span><span class="p">))</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">iachar</span><span class="p">(</span><span class="s2">"'"</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">in_word</span><span class="p">)</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">                </span><span class="n">in_word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">in_word</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                call </span><span class="n">tree</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="p">:</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                </span><span class="n">n_words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_words</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="n">in_word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'words occurring at least 3 times, alphabetically:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tree</span><span class="p">%</span><span class="n">print_sorted</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tree</span><span class="p">%</span><span class="n">top</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">best</span><span class="p">,</span><span class="w"> </span><span class="n">counts</span><span class="p">,</span><span class="w"> </span><span class="n">n_top</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ten most frequent:'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_top</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(i3, 2x, a15, i5)'</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">best</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">counts</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a, i0, a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'total words: '</span><span class="p">,</span><span class="w"> </span><span class="n">n_words</span><span class="p">,</span><span class="w"> </span><span class="s1">', distinct: '</span><span class="p">,</span><span class="w"> </span><span class="n">tree</span><span class="p">%</span><span class="n">distinct</span><span class="p">(),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">          </span><span class="s1">', tree height: '</span><span class="p">,</span><span class="w"> </span><span class="n">tree</span><span class="p">%</span><span class="n">height</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'occurrences of "the": '</span><span class="p">,</span><span class="w"> </span><span class="n">tree</span><span class="p">%</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'the'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tree</span><span class="p">%</span><span class="n">clear</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'after clear, distinct = '</span><span class="p">,</span><span class="w"> </span><span class="n">tree</span><span class="p">%</span><span class="n">distinct</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">word_frequencies</span>
+</span></code></pre><textarea class="raw" hidden>module word_tree
+    implicit none
+    private
+    public :: tree_t
+
+    type :: node_t
+        character(len=:), allocatable :: word
+        integer :: count = 0
+        type(node_t), pointer :: left =&gt; null(), right =&gt; null()
+    end type node_t
+
+    type :: tree_t
+        private
+        type(node_t), pointer :: root =&gt; null()
+        integer :: n_distinct = 0
+    contains
+        procedure :: add, lookup, print_sorted, height, distinct, top, clear
+    end type tree_t
+
+contains
+
+    subroutine add(self, word)
+        class(tree_t), intent(inout) :: self
+        character(len=*), intent(in) :: word
+        call insert(self%root, word, self%n_distinct)
+    end subroutine add
+
+    recursive subroutine insert(node, word, n_new)
+        type(node_t), pointer, intent(inout) :: node
+        character(len=*), intent(in) :: word
+        integer, intent(inout) :: n_new
+        if (.not. associated(node)) then          ! empty slot: create the node here
+            allocate (node)
+            node%word = word
+            node%count = 1
+            n_new = n_new + 1
+        else if (word &lt; node%word) then
+            call insert(node%left, word, n_new)
+        else if (word &gt; node%word) then
+            call insert(node%right, word, n_new)
+        else
+            node%count = node%count + 1
+        end if
+    end subroutine insert
+
+    integer function lookup(self, word)
+        class(tree_t), intent(in) :: self
+        character(len=*), intent(in) :: word
+        type(node_t), pointer :: cur
+        lookup = 0
+        cur =&gt; self%root
+        do while (associated(cur))                ! iterative search: no recursion needed
+            if (word &lt; cur%word) then
+                cur =&gt; cur%left
+            else if (word &gt; cur%word) then
+                cur =&gt; cur%right
+            else
+                lookup = cur%count
+                return
+            end if
+        end do
+    end function lookup
+
+    subroutine print_sorted(self, min_count)
+        class(tree_t), intent(in) :: self
+        integer, intent(in) :: min_count
+        call in_order(self%root)
+    contains
+        recursive subroutine in_order(node)
+            type(node_t), pointer, intent(in) :: node
+            if (.not. associated(node)) return
+            call in_order(node%left)
+            if (node%count &gt;= min_count) print &#x27;(a15, i5)&#x27;, node%word, node%count
+            call in_order(node%right)
+        end subroutine in_order
+    end subroutine print_sorted
+
+    integer function height(self)
+        class(tree_t), intent(in) :: self
+        height = node_height(self%root)
+    end function height
+
+    recursive integer function node_height(node) result(h)
+        type(node_t), pointer, intent(in) :: node
+        if (.not. associated(node)) then
+            h = 0
+        else
+            h = 1 + max(node_height(node%left), node_height(node%right))
+        end if
+    end function node_height
+
+    integer function distinct(self)
+        class(tree_t), intent(in) :: self
+        distinct = self%n_distinct
+    end function distinct
+
+    !&gt; The k most frequent words (ties broken alphabetically), by one traversal into a small sorted buffer.
+    subroutine top(self, k, words, counts, n_found)
+        class(tree_t), intent(in) :: self
+        integer, intent(in) :: k
+        character(len=*), intent(out) :: words(k)
+        integer, intent(out) :: counts(k), n_found
+        n_found = 0
+        counts = 0
+        words = &#x27;&#x27;
+        call visit(self%root)
+    contains
+        recursive subroutine visit(node)
+            type(node_t), pointer, intent(in) :: node
+            integer :: pos
+            if (.not. associated(node)) return
+            call visit(node%left)                      ! in order, so equal counts arrive alphabetically
+            pos = n_found + 1
+            do while (pos &gt; 1)                         ! find the insertion position
+                if (counts(pos - 1) &gt;= node%count) exit
+                pos = pos - 1
+            end do
+            if (pos &lt;= k) then
+                n_found = min(n_found + 1, k)
+                counts(pos + 1:n_found) = counts(pos:n_found - 1)
+                words(pos + 1:n_found) = words(pos:n_found - 1)
+                counts(pos) = node%count
+                words(pos) = node%word
+            end if
+            call visit(node%right)
+        end subroutine visit
+    end subroutine top
+
+    subroutine clear(self)
+        class(tree_t), intent(inout) :: self
+        call free_node(self%root)
+        self%n_distinct = 0
+    end subroutine clear
+
+    recursive subroutine free_node(node)
+        type(node_t), pointer, intent(inout) :: node
+        if (.not. associated(node)) return
+        call free_node(node%left)                      ! post-order: children first
+        call free_node(node%right)
+        deallocate (node)                              ! also frees the allocatable word
+        node =&gt; null()
+    end subroutine free_node
+
+end module word_tree
+
+program word_frequencies
+    use, intrinsic :: iso_fortran_env, only: input_unit
+    use word_tree
+    implicit none
+    type(tree_t) :: tree
+    character(len=1024) :: line
+    character(len=15) :: best(10)
+    integer :: ios, i, start, code, counts(10), n_top, n_words
+    logical :: in_word
+
+    n_words = 0
+    do
+        read (input_unit, &#x27;(a)&#x27;, iostat=ios) line
+        if (ios /= 0) exit
+        in_word = .false.
+        start = 1
+        do i = 1, len_trim(line) + 1                  ! one extra position to close a final word
+            code = 0
+            if (i &lt;= len_trim(line)) code = iachar(line(i:i))
+            if (code &gt;= iachar(&#x27;A&#x27;) .and. code &lt;= iachar(&#x27;Z&#x27;)) then
+                line(i:i) = achar(code + 32)          ! lower-case in place
+                code = code + 32
+            end if
+            if ((code &gt;= iachar(&#x27;a&#x27;) .and. code &lt;= iachar(&#x27;z&#x27;)) .or. code == iachar(&quot;&#x27;&quot;)) then
+                if (.not. in_word) start = i
+                in_word = .true.
+            else if (in_word) then
+                call tree%add(line(start:i - 1))
+                n_words = n_words + 1
+                in_word = .false.
+            end if
+        end do
+    end do
+
+    print &#x27;(a)&#x27;, &#x27;words occurring at least 3 times, alphabetically:&#x27;
+    call tree%print_sorted(3)
+    call tree%top(10, best, counts, n_top)
+    print &#x27;(/, a)&#x27;, &#x27;ten most frequent:&#x27;
+    do i = 1, n_top
+        print &#x27;(i3, 2x, a15, i5)&#x27;, i, best(i), counts(i)
+    end do
+    print &#x27;(/, a, i0, a, i0, a, i0)&#x27;, &#x27;total words: &#x27;, n_words, &#x27;, distinct: &#x27;, tree%distinct(), &amp;
+          &#x27;, tree height: &#x27;, tree%height()
+    print &#x27;(a, i0)&#x27;, &#x27;occurrences of &quot;the&quot;: &#x27;, tree%lookup(&#x27;the&#x27;)
+    call tree%clear()
+    print &#x27;(a, i0)&#x27;, &#x27;after clear, distinct = &#x27;, tree%distinct()
+end program word_frequencies</textarea><textarea class="stdin-default" hidden>The particle moves in the field. The field acts on the particle, and the particle
+responds to the field: a charged particle in a magnetic field moves on a circle,
+while in an electric field it accelerates along the field. If the fields are crossed,
+the particle drifts; the drift does not depend on the charge of the particle.
+</textarea></div>
+<p><strong>Nodes.</strong> Each node owns its word as a deferred-length allocatable component (exactly the length of the word) and has pointer children. All pointers start as <code>null()</code>.</p>
+<p><strong>Insertion.</strong> <code>insert</code> takes the pointer itself (<code>type(node_t), pointer, intent(inout) :: node</code>), so when it reaches an empty slot it can <code>allocate (node)</code>, which creates the node <em>in that slot</em> of the parent: no special case for the root. Fortran string comparison gives alphabetical order (after lower-casing).</p>
+<p><strong>Traversals.</strong> <code>print_sorted</code> uses an internal recursive procedure, which can see <code>min_count</code> from its host. <code>top</code> makes one in-order pass and maintains the k best counts in a small array kept sorted by insertion, like the insertion sort of Module 5; because in-order traversal visits words alphabetically and insertion stops before equal counts, ties end up in alphabetical order.</p>
+<p><strong>Cleanup.</strong> <code>free_node</code> is post-order: both children are freed before the node itself. Deallocating a node also deallocates its allocatable <code>word</code> component automatically. After <code>clear</code>, the tree is empty and reusable.</p>
+<p><strong>Parsing.</strong> The program lower-cases letters in place, treats letters and apostrophes as word characters and everything else as separators, and closes a word at the end of each line by running the scan one position past the end.</p>
+<p><strong>Extensions.</strong> Make the tree self-balancing (AVL rotations) and compare heights on a sorted word list; store the line numbers where each word occurs in a linked list hanging from each node (a concordance); replace the tree with a hash table (Module 12) and compare speed on a large text.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="11-pointers-and-dynamic-data-structures">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="10-object-oriented-fortran.html">← 10. Object-Oriented Fortran</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
