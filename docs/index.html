@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pygments.css">
+
+</head>
+<body data-page="home" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="playground.html">Playground</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<section class="hero">
+  <h1>Fortran Mastery</h1>
+  <p class="lede">Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing. 1 modules, 3 quizzes, 2 auto-graded exercises,
+  0 step-by-step memory diagrams, and an ambitious project with a line-by-line solution after every module.
+  Compile and run every example in your browser.</p>
+  <div class="hero-cta">
+    <a class="btn big" id="continue-btn" href="modules/01-how-fortran-works.html">Start the course →</a>
+    <a class="btn ghost big" href="playground.html">Open the playground</a>
+  </div>
+  <div class="hero-stats" id="hero-stats"></div>
+</section>
+<section class="features">
+  <div><b>▶ Compile & run</b><span>Real gfortran 15 with run-time checks: edit any example and run it.</span></div>
+  <div><b>🧠 See memory</b><span>Column-major arrays, allocatables, pointers and derived types, step by step.</span></div>
+  <div><b>✅ Quiz + exercise per concept</b><span>Single- and multiple-answer quizzes, auto-graded coding exercises.</span></div>
+  <div><b>🛠 Ambitious projects</b><span>A real program at the end of every module, explained line by line.</span></div>
+</section>
+<h2 class="section-title">The modules</h2>
+<div class="cards"><h3 class="part-title">Part I · Foundations</h3><a class="card" href="modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><div class="card-top"><span class="cnum">01</span><span class="pill focus">★★★ Core</span></div><h3>How Fortran Works</h3><p>What Fortran is and why it still powers weather forecasts, climate models, physics and chemistry codes and the world&#x27;s fastest computers; the journey from FORTRAN (1957) to Fortran 2023; your first program; how gfortran turns source code into an executable (compiling, modules, linking); free-form source rules; implicit none and why it is non-negotiable; list-directed output and input; stop and error stop; compile-time versus run-time errors and the compiler flags that catch mistakes early. Project: a projectile-motion table printer that compares a numerical trajectory with the exact one.</p><div class="card-foot"><span>3 quizzes · 2 exercises · 7 h</span><span class="ring" data-mod="01-how-fortran-works"></span></div></a></div>
+<section id="plan" class="plan"><h2>Study plan and how the course is weighted</h2>
+<p>The course runs to about <strong>260 hours</strong> and is deliberately <strong>unequal</strong>. Fortran exists to turn mathematics into fast programs, so the heaviest weight goes to what makes a Fortran programmer effective in science and engineering: <strong>whole-array programming and memory layout, modules and derived types, numerical accuracy and numerical methods, and performance and parallel computing</strong>. Parts II, III and V together make up more than 60% of the course.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Modules</th>
+<th>Level</th>
+<th>Hours</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I · Foundations</td>
+<td>01–05</td>
+<td>Beginner</td>
+<td>38 h</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>II · Modern Fortran ★</td>
+<td>06–12</td>
+<td>Intermediate</td>
+<td>62 h</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>III · I/O and Numerical Methods ★</td>
+<td>13–18</td>
+<td>Intermediate–Advanced</td>
+<td>54 h</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>IV · Software Engineering</td>
+<td>19–21</td>
+<td>Advanced</td>
+<td>24 h</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>V · Performance and Parallel Computing ★</td>
+<td>22–25</td>
+<td>Expert</td>
+<td>40 h</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>VI · Capstones and Practice</td>
+<td>26–29</td>
+<td>Expert</td>
+<td>42 h</td>
+<td>16%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choose a pace</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pace</th>
+<th>Daily time</th>
+<th>Finishes in</th>
+<th>Suggested rhythm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady</td>
+<td>1 h/day</td>
+<td>about 9 months</td>
+<td>one section a day, the module project at the weekend</td>
+</tr>
+<tr>
+<td>Focused</td>
+<td>2 h/day</td>
+<td>about 18 weeks</td>
+<td>one module per 4–5 days</td>
+</tr>
+<tr>
+<td>Intensive</td>
+<td>5 h/day</td>
+<td>about 7 weeks</td>
+<td>one module per 2 days, project included</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The method that works</strong></p>
+<ol>
+<li><strong>Predict, then run.</strong> Before pressing ▶ Run, write down what you expect the program to print. Wrong predictions are where learning happens.</li>
+<li><strong>Break things on purpose.</strong> Go one past the end of an array, divide by zero, mix kinds, call a procedure with the wrong arguments, and read the compiler's message or the run-time error. Every example is compiled with <code>-fcheck=all</code>, so mistakes are caught and reported with a line number.</li>
+<li><strong>Step through every 🧠 memory diagram and every array widget</strong> until column-major order, array sections, allocatable arrays and pointers are second nature.</li>
+<li><strong>Solve every auto-graded exercise</strong> (one per concept): press ▶ Run tests until all pass, then read the line-by-line walkthrough even if you passed.</li>
+<li><strong>Quizzes are not optional.</strong> Retry until you are correct <em>and</em> can explain why each wrong option is wrong.</li>
+<li><strong>Build each module project yourself first.</strong> Open the solution only to compare, then type it in and run it.</li>
+<li><strong>Install a compiler too.</strong> gfortran (part of GCC) is free on every platform; also try Intel <code>ifx</code> and LLVM <code>flang</code>, and build multi-file projects with the Fortran Package Manager (<code>fpm</code>) from Module 19 on.</li>
+<li><strong>Spaced repetition:</strong> once a week, do 20 questions in the <a href="arena.html">Practice Arena</a>, drawn from your review deck.</li>
+</ol>
+<p><strong>Prerequisites:</strong> none for Part I; school algebra helps. Part III assumes basic calculus and linear algebra (each method is explained from scratch). Parts IV–VI assume Parts I–III.</p>
+<p><strong>About the code in this course.</strong> Examples are <strong>modern, standard Fortran</strong> (Fortran 2018, with a few 2023 features marked). They are compiled with <code>gfortran -std=f2018 -Wall -Wextra -fcheck=all</code>, which rejects non-standard extensions, warns about suspicious code and checks array bounds at run time. Every example is a single file: modules come first, then the main program.</p></section>
+</main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/memviz.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

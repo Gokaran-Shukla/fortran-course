@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Fortran Works · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class="active"><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="01-how-fortran-works">
+  <div class="module-hero">
+    <div class="kicker">Module 01 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 7 h</span><span class="pill">3 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>How Fortran Works</h1>
+    <p class="lede">What Fortran is and why it still powers weather forecasts, climate models, physics and chemistry codes and the world&#x27;s fastest computers; the journey from FORTRAN (1957) to Fortran 2023; your first program; how gfortran turns source code into an executable (compiling, modules, linking); free-form source rules; implicit none and why it is non-negotiable; list-directed output and input; stop and error stop; compile-time versus run-time errors and the compiler flags that catch mistakes early. Project: a projectile-motion table printer that compares a numerical trajectory with the exact one.</p>
+    <div class="mod-score" data-mod="01-how-fortran-works"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#1-1-a-short-history">1.1 A short history</a></li><li><a href="#1-2-your-first-program">1.2 Your first program</a></li><li><a href="#1-3-from-source-code-to-a-running-program">1.3 From source code to a running program</a></li><li><a href="#1-4-free-form-source-code">1.4 Free-form source code</a></li><li><a href="#1-5-implicit-none">1.5 implicit none</a></li><li><a href="#1-6-output-and-input">1.6 Output and input</a></li><li><a href="#1-7-stopping-and-failing">1.7 Stopping and failing</a></li><li><a href="#1-8-compile-time-and-run-time-errors">1.8 Compile-time and run-time errors</a></li><li><a href="#1-9-your-first-module-and-function">1.9 Your first module and function</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-projectile-motion-table">Module project: a projectile-motion table</a></li></ol></details>
+  <p><strong>Fortran</strong> (from <em>FORmula TRANslation</em>) was the first widely used high-level programming language, created at IBM by John Backus's team in 1957 so that scientists could write <code>y = a*x**2 + b</code> instead of machine code. Almost seventy years later it is still the language of much of the world's large-scale scientific computing: weather and climate models (the UK Met Office Unified Model, ECMWF's IFS, WRF, CESM), materials and quantum chemistry (VASP, Quantum ESPRESSO, CP2K, CASTEP, NWChem), computational fluid dynamics, nuclear and plasma physics, and the LAPACK and BLAS libraries that sit under NumPy, MATLAB and R.</p>
+<p>It survived because it does one thing extremely well: <strong>turning array mathematics into fast machine code</strong>. Modern Fortran is not the FORTRAN 77 of punched cards. It has whole-array operations, modules, dynamic memory, derived types, object-oriented programming, generic programming, C interoperability, and parallelism built into the language. This course teaches that modern language, and shows you enough of the old one to read and modernise legacy code.</p>
+<h2 id="1-1-a-short-history"><a class="anchor" href="#1-1-a-short-history">#</a>1.1 A short history</h2>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Year</th>
+<th>What it added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FORTRAN</td>
+<td>1957</td>
+<td>the first optimising compiler: formulas, <code>DO</code> loops, arrays</td>
+</tr>
+<tr>
+<td>FORTRAN 66</td>
+<td>1966</td>
+<td>the first standard</td>
+</tr>
+<tr>
+<td>FORTRAN 77</td>
+<td>1978</td>
+<td><code>IF … THEN … ELSE</code>, <code>CHARACTER</code> type; fixed-form source in columns 7–72</td>
+</tr>
+<tr>
+<td><strong>Fortran 90</strong></td>
+<td>1991</td>
+<td>the modern language: free-form source, <strong>modules</strong>, <strong>whole-array operations</strong>, allocatable arrays, derived types, <code>implicit none</code>, recursion, pointers</td>
+</tr>
+<tr>
+<td>Fortran 95</td>
+<td>1997</td>
+<td><code>pure</code>/<code>elemental</code> procedures, <code>forall</code>, default initialisation</td>
+</tr>
+<tr>
+<td><strong>Fortran 2003</strong></td>
+<td>2004</td>
+<td><strong>object-oriented programming</strong>, <strong>C interoperability</strong> (<code>iso_c_binding</code>), IEEE arithmetic, stream I/O, allocatable improvements</td>
+</tr>
+<tr>
+<td><strong>Fortran 2008</strong></td>
+<td>2010</td>
+<td><strong>coarrays</strong> (parallel programming), <strong>submodules</strong>, <code>do concurrent</code>, <code>block</code>, <code>contiguous</code></td>
+</tr>
+<tr>
+<td>Fortran 2018</td>
+<td>2018</td>
+<td>teams and collectives for coarrays, better C interop, more IEEE support</td>
+</tr>
+<tr>
+<td>Fortran 2023</td>
+<td>2023</td>
+<td>conditional expressions, enumeration types, <code>typeof</code>, more intrinsics</td>
+</tr>
+</tbody>
+</table>
+<p>Each standard kept almost all of the previous one, so a 1978 program usually still compiles today. That backward compatibility is why fifty-year-old physics codes still run, and also why Fortran has some odd corners you'll learn to avoid.</p>
+<aside class="callout note"><div class="callout-title">Note</div><p><strong>Fortran is case-insensitive.</strong> <code>PRINT</code>, <code>Print</code> and <code>print</code> are the same statement, and <code>Velocity</code> and <code>VELOCITY</code> are the same variable. Old code is often all capitals; modern style uses lower case for keywords. This course writes everything in lower case.</p></aside>
+<h2 id="1-2-your-first-program"><a class="anchor" href="#1-2-your-first-program">#</a>1.2 Your first program</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">hello</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello, world!'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'Two plus two is'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'The square root of two is'</span><span class="p">,</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">hello</span>
+</span></code></pre><textarea class="raw" hidden>program hello
+    implicit none
+
+    print *, &#x27;Hello, world!&#x27;
+    print *, &#x27;Two plus two is&#x27;, 2 + 2
+    print *, &#x27;The square root of two is&#x27;, sqrt(2.0)
+end program hello</textarea></div>
+<p>Press <strong>▶ Run</strong>. Line by line:</p>
+<ul>
+<li><code>program hello</code> starts the <strong>main program</strong> and gives it a name. Every executable has exactly one main program; <code>end program hello</code> ends it.</li>
+<li><code>implicit none</code> switches off implicit typing (section 1.5). Put it in <strong>every</strong> program unit you write.</li>
+<li><code>print *, …</code> writes the listed values to the screen. The <code>*</code> means <strong>list-directed</strong> formatting: the compiler chooses a reasonable layout. That's why <code>4</code> appears with leading spaces and <code>sqrt(2.0)</code> prints in a default format.</li>
+<li><code>'Hello, world!'</code> is a <strong>character constant</strong>. Single and double quotes both work.</li>
+<li><code>sqrt</code> is an <strong>intrinsic function</strong>, built into the language like <code>sin</code>, <code>exp</code>, <code>abs</code>, <code>max</code> and about 150 others.</li>
+</ul>
+<p>Change the program: print your name, compute <code>2.0**10</code> (<code>**</code> is exponentiation), and print <code>sin(3.14159/2)</code>.</p>
+<h2 id="1-3-from-source-code-to-a-running-program"><a class="anchor" href="#1-3-from-source-code-to-a-running-program">#</a>1.3 From source code to a running program</h2>
+<p>The computer can't run Fortran directly. A <strong>compiler</strong> translates the source into machine code. This course uses <strong>gfortran</strong>, the Fortran compiler of the GNU Compiler Collection, free on Linux, macOS and Windows. Others include Intel <code>ifx</code>, LLVM <code>flang</code>, NVIDIA <code>nvfortran</code>, Cray <code>ftn</code> and NAG <code>nagfor</code>.</p>
+<figure class="diagram dg-flow"><div class="svgbox"><svg class="dg" viewBox="0 0 858 170" width="858" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><rect class="ffile" x="10" y="10" width="100" height="38" rx="6"/><text class="ffile-t" x="60" y="34" text-anchor="middle">hello.f90</text><line class="farrow" x1="113" y1="29" x2="137" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="141.8" y="10" width="313" height="38" rx="20"/><text class="fproc-t" x="298" y="34" text-anchor="middle">gfortran -c: parse, check, optimise</text><line class="farrow" x1="458" y1="29" x2="482" y2="29" marker-end="url(#ah)"/><rect class="ffile" x="486.8" y="10" width="206" height="38" rx="6"/><text class="ffile-t" x="590" y="34" text-anchor="middle">hello.o (machine code)</text><rect class="ffile" x="10" y="66" width="206" height="38" rx="6"/><text class="ffile-t" x="113" y="90" text-anchor="middle">physics.f90 (a module)</text><line class="farrow" x1="219" y1="85" x2="243" y2="85" marker-end="url(#ah)"/><rect class="fproc" x="248.39999999999998" y="66" width="116" height="38" rx="20"/><text class="fproc-t" x="306" y="90" text-anchor="middle">gfortran -c</text><line class="farrow" x1="368" y1="85" x2="392" y2="85" marker-end="url(#ah)"/><rect class="ffile" x="396.59999999999997" y="66" width="420" height="38" rx="6"/><text class="ffile-t" x="606" y="90" text-anchor="middle">physics.o + physics.mod (the module&#x27;s interface)</text><rect class="ffile" x="10" y="122" width="280" height="38" rx="6"/><text class="ffile-t" x="150" y="146" text-anchor="middle">hello.o + physics.o + libraries</text><line class="farrow" x1="293" y1="141" x2="317" y2="141" marker-end="url(#ah)"/><rect class="fproc" x="322.2" y="122" width="75" height="38" rx="20"/><text class="fproc-t" x="360" y="146" text-anchor="middle">linker</text><line class="farrow" x1="400" y1="141" x2="424" y2="141" marker-end="url(#ah)"/><rect class="ffile" x="429.4" y="122" width="174" height="38" rx="6"/><text class="ffile-t" x="516" y="146" text-anchor="middle">hello (executable)</text><line class="farrow" x1="606" y1="141" x2="630" y2="141" marker-end="url(#ah)"/><rect class="fproc" x="635.0" y="122" width="83" height="38" rx="20"/><text class="fproc-t" x="677" y="146" text-anchor="middle">./hello</text><line class="farrow" x1="721" y1="141" x2="745" y2="141" marker-end="url(#ah)"/><rect class="ffile" x="750.4" y="122" width="75" height="38" rx="6"/><text class="ffile-t" x="788" y="146" text-anchor="middle">output</text></svg></div><figcaption>What happens when you build a Fortran program</figcaption></figure>
+<div class="code" data-lang="bash" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Shell</span><span class="code-actions"></span></div><pre><code><span class="ln">gfortran<span class="w"> </span>-std<span class="o">=</span>f2018<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-fcheck<span class="o">=</span>all<span class="w"> </span>-g<span class="w"> </span>hello.f90<span class="w"> </span>-o<span class="w"> </span>hello<span class="w">    </span><span class="c1"># compile and link in one step</span>
+</span><span class="ln">./hello<span class="w">                                                                 </span><span class="c1"># run it</span>
+</span><span class="ln">
+</span><span class="ln">gfortran<span class="w"> </span>-c<span class="w"> </span>physics.f90<span class="w">          </span><span class="c1"># compile a module: produces physics.o and physics.mod</span>
+</span><span class="ln">gfortran<span class="w"> </span>-c<span class="w"> </span>main.f90<span class="w">             </span><span class="c1"># main.f90 says "use physics", so physics.mod must exist first</span>
+</span><span class="ln">gfortran<span class="w"> </span>physics.o<span class="w"> </span>main.o<span class="w"> </span>-o<span class="w"> </span>sim<span class="w"> </span><span class="c1"># link the object files into one executable</span>
+</span></code></pre><textarea class="raw" hidden>gfortran -std=f2018 -Wall -Wextra -fcheck=all -g hello.f90 -o hello    # compile and link in one step
+./hello                                                                 # run it
+
+gfortran -c physics.f90          # compile a module: produces physics.o and physics.mod
+gfortran -c main.f90             # main.f90 says &quot;use physics&quot;, so physics.mod must exist first
+gfortran physics.o main.o -o sim # link the object files into one executable</textarea></div>
+<p>Two facts about Fortran builds matter from the start:</p>
+<ol>
+<li><strong>Modules must be compiled before the code that uses them</strong>, because the compiler reads the <code>.mod</code> file to check every call. In a single file, put modules first. (Module 8 covers modules; Module 19 covers build tools that work out the order for you.)</li>
+<li>The compiler <strong>checks types across procedure calls</strong> through modules. Passing a real where an integer is expected is a compile-time error, not a silent bug, if you use modules, which you always will.</li>
+</ol>
+<p><strong>The flags used throughout this course:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-std=f2018</code></td>
+<td>accept only standard Fortran 2018; reject compiler extensions</td>
+</tr>
+<tr>
+<td><code>-Wall -Wextra</code></td>
+<td>warn about suspicious code: unused variables, real equality tests, implicit conversions, …</td>
+</tr>
+<tr>
+<td><code>-fcheck=all</code></td>
+<td>add run-time checks: array bounds, unallocated arrays, invalid arguments, …</td>
+</tr>
+<tr>
+<td><code>-fbacktrace -g</code></td>
+<td>on a crash, print where it happened (file and line)</td>
+</tr>
+<tr>
+<td><code>-O0</code> / <code>-O2</code> / <code>-O3</code></td>
+<td>optimisation level: none (for debugging) up to aggressive (Module 22)</td>
+</tr>
+</tbody>
+</table>
+<p>Use the checking flags while developing; switch to <code>-O2</code> or <code>-O3</code> without <code>-fcheck=all</code> for production runs.</p>
+<div class="quiz" data-qid="01-how-fortran-works-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>You have <code>main.f90</code> containing <code>use physics</code> and <code>physics.f90</code> containing <code>module physics</code>. Which order works?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q1"><span class="opt-text"><code>gfortran -c main.f90</code> then <code>gfortran -c physics.f90</code></span></label><label class="opt" data-correct="1"><input type="radio" name="01-how-fortran-works-q1"><span class="opt-text"><code>gfortran -c physics.f90</code> then <code>gfortran -c main.f90</code>, then link both <code>.o</code> files</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q1"><span class="opt-text">Either order, because the linker sorts it out</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q1"><span class="opt-text">Only <code>gfortran main.f90</code>; the compiler finds <code>physics.f90</code> automatically</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Compiling a module produces its <code>.mod</code> file, which the compiler needs when it meets <code>use physics</code>. Linking happens later and can't help a compile step that has already failed.</p></div></div>
+<h2 id="1-4-free-form-source-code"><a class="anchor" href="#1-4-free-form-source-code">#</a>1.4 Free-form source code</h2>
+<p>Modern Fortran is written in <strong>free form</strong> (files ending <code>.f90</code>; the number means "free form", not "Fortran 90 only"):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">layout</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="n">tax_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="w">   </span><span class="c">! several variables in one declaration</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! A comment starts with an exclamation mark and runs to the end of the line.</span>
+</span><span class="ln"><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">&amp;</span><span class="w">      </span><span class="c">! an ampersand continues a statement on the next line</span>
+</span><span class="ln"><span class="w">            </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tax_rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'total ='</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">;</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'done'</span><span class="w">   </span><span class="c">! a semicolon separates two statements on one line</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">layout</span>
+</span></code></pre><textarea class="raw" hidden>program layout
+    implicit none
+    real :: total, price = 2.5, tax_rate = 0.2   ! several variables in one declaration
+    integer :: count = 4
+
+    ! A comment starts with an exclamation mark and runs to the end of the line.
+    total = count * price * &amp;      ! an ampersand continues a statement on the next line
+            (1 + tax_rate)
+    print *, &#x27;total =&#x27;, total; print *, &#x27;done&#x27;   ! a semicolon separates two statements on one line
+end program layout</textarea></div>
+<p>The rules:</p>
+<ul>
+<li><strong>Comments</strong> start with <code>!</code>.</li>
+<li>A line can hold up to <strong>132 characters</strong>; end a line with <code>&amp;</code> to continue a statement on the next one.</li>
+<li>Names start with a letter and contain letters, digits and underscores, up to 63 characters: <code>velocity_x</code>, <code>n_atoms</code>, <code>dt2</code>.</li>
+<li>Blank lines and indentation are free; use them for readability.</li>
+<li><strong>Declarations come first</strong>, before any executable statement (the <em>specification part</em>, then the <em>execution part</em>).</li>
+</ul>
+<p>Old code in <strong>fixed form</strong> (<code>.f</code> files, FORTRAN 77 style) follows column rules from the punched-card era: comment lines start with <code>C</code> in column 1, statements live in columns 7–72, and a character in column 6 marks a continuation. Module 21 shows how to read and convert it.</p>
+<h2 id="1-5-implicit-none"><a class="anchor" href="#1-5-implicit-none">#</a>1.5 implicit none</h2>
+<p>Without <code>implicit none</code>, Fortran declares variables for you the first time you use them: names starting with <code>i</code>, <code>j</code>, <code>k</code>, <code>l</code>, <code>m</code> or <code>n</code> become integers and all others become reals. (Hence the old joke "GOD is REAL, unless declared INTEGER.") This saved typing in 1957 and has cost countless hours of debugging since. Watch a one-letter typo produce a wrong answer <strong>without any error</strong>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="warn" data-flags=""><div class="code-head"><span class="code-label">Fortran · triggers a warning on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">typo</span>
+</span><span class="ln"><span class="w">    </span><span class="c">! no "implicit none": implicit typing is on</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">velocity</span><span class="p">,</span><span class="w"> </span><span class="nb">time</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span>
+</span><span class="ln"><span class="w">    </span><span class="n">velocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">2.5</span>
+</span><span class="ln"><span class="w">    </span><span class="nb">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tme</span><span class="w">      </span><span class="c">! typo: "tme" is silently a new, uninitialised real</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'distance ='</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">typo</span>
+</span></code></pre><textarea class="raw" hidden>program typo
+    ! no &quot;implicit none&quot;: implicit typing is on
+    real :: velocity, time, distance
+    velocity = 12.5
+    time = 4.0
+    distance = velocity * tme      ! typo: &quot;tme&quot; is silently a new, uninitialised real
+    print *, &#x27;distance =&#x27;, distance
+end program typo</textarea></div>
+<p>The program compiles and runs, and the result is <code>0.0</code> or garbage, depending on what happens to be in memory. Here <code>-Wall</code> happens to notice that <code>tme</code> may be used before it has a value, but you can't rely on that: the warning depends on the optimiser's analysis and disappears as soon as the misspelt variable is assigned somewhere else, read from a file or passed to a procedure. Now the same program with <code>implicit none</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="error" data-flags=""><div class="code-head"><span class="code-label">Fortran · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">typo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">velocity</span><span class="p">,</span><span class="w"> </span><span class="nb">time</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span>
+</span><span class="ln"><span class="w">    </span><span class="n">velocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">2.5</span>
+</span><span class="ln"><span class="w">    </span><span class="nb">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tme</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'distance ='</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">typo</span>
+</span></code></pre><textarea class="raw" hidden>program typo
+    implicit none
+    real :: velocity, time, distance
+    velocity = 12.5
+    time = 4.0
+    distance = velocity * tme
+    print *, &#x27;distance =&#x27;, distance
+end program typo</textarea></div>
+<p>The compiler refuses: <code>Symbol 'tme' at (1) has no IMPLICIT type</code>. <strong>Always write <code>implicit none</code></strong> in every program, module and (to be safe) every procedure interface. With it, every variable must be declared, and typos become compile errors.</p>
+<div class="quiz" data-qid="01-how-fortran-works-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Without <code>implicit none</code>, which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-how-fortran-works-q2"><span class="opt-text">An undeclared variable named <code>nstep</code> is an integer</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-fortran-works-q2"><span class="opt-text">An undeclared variable named <code>energy</code> is a real</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-fortran-works-q2"><span class="opt-text">The compiler reports every undeclared variable as an error</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-fortran-works-q2"><span class="opt-text">A misspelt variable name silently creates a new variable</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-fortran-works-q2"><span class="opt-text">Implicit typing was removed from the language in Fortran 90</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Names starting with I–N default to integer, everything else to real. Implicit typing is still legal (for backward compatibility), which is exactly why you must switch it off.</p></div></div>
+<h2 id="1-6-output-and-input"><a class="anchor" href="#1-6-output-and-input">#</a>1.6 Output and input</h2>
+<p>List-directed <code>print *</code> is quick; for control over layout, give a <strong>format</strong> (Module 13 covers formats fully):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">output</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.81</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'list-directed:'</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'fixed, 3 decimals: '</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="w">          </span><span class="c">! a = character, f6.3 = real in 6 columns, 3 decimals</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'scientific:       '</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0e6</span><span class="w">   </span><span class="c">! es = scientific notation</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'integer, no padding: '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">           </span><span class="c">! i0 = integer in as few columns as needed</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i5, a, i5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'two integers:'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">' and'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'write(*, fmt) is the general form of print'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">output</span>
+</span></code></pre><textarea class="raw" hidden>program output
+    implicit none
+    real :: g = 9.81
+    integer :: n = 42
+
+    print *, &#x27;list-directed:&#x27;, g, n
+    print &#x27;(a, f6.3)&#x27;, &#x27;fixed, 3 decimals: &#x27;, g          ! a = character, f6.3 = real in 6 columns, 3 decimals
+    print &#x27;(a, es12.4)&#x27;, &#x27;scientific:       &#x27;, g * 1.0e6   ! es = scientific notation
+    print &#x27;(a, i0)&#x27;, &#x27;integer, no padding: &#x27;, n           ! i0 = integer in as few columns as needed
+    print &#x27;(a, i5, a, i5)&#x27;, &#x27;two integers:&#x27;, n, &#x27; and&#x27;, 2 * n
+    write (*, &#x27;(a)&#x27;) &#x27;write(*, fmt) is the general form of print&#x27;
+end program output</textarea></div>
+<p>Reading works the same way. The program below reads values from standard input; this one comes with input already typed in the box under it:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">read_values</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_atoms</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">box_length</span><span class="p">,</span><span class="w"> </span><span class="n">density</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">n_atoms</span>
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">box_length</span>
+</span><span class="ln"><span class="w">    </span><span class="n">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_atoms</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">box_length</span><span class="o">**</span><span class="mi">3</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a, f0.3, a, f7.5)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'N = '</span><span class="p">,</span><span class="w"> </span><span class="n">n_atoms</span><span class="p">,</span><span class="w"> </span><span class="s1">', L = '</span><span class="p">,</span><span class="w"> </span><span class="n">box_length</span><span class="p">,</span><span class="w"> </span><span class="s1">', density = '</span><span class="p">,</span><span class="w"> </span><span class="n">density</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">read_values</span>
+</span></code></pre><textarea class="raw" hidden>program read_values
+    implicit none
+    integer :: n_atoms
+    real :: box_length, density
+
+    read *, n_atoms
+    read *, box_length
+    density = n_atoms / box_length**3
+    print &#x27;(a, i0, a, f0.3, a, f7.5)&#x27;, &#x27;N = &#x27;, n_atoms, &#x27;, L = &#x27;, box_length, &#x27;, density = &#x27;, density
+end program read_values</textarea><textarea class="stdin-default" hidden>500
+8.5
+</textarea></div>
+<p><code>read *</code> reads list-directed input: numbers separated by spaces, commas or new lines. Change the input and run it again.</p>
+<aside class="callout note"><div class="callout-title">Note</div><p><strong>Integer division.</strong> In <code>n_atoms / box_length**3</code>, an integer is divided by a real, so the integer is converted to real first and the result is real. But <code>7 / 2</code> is <strong>3</strong> (both integers: the fraction is discarded), and <code>1 / 3</code> is <strong>0</strong>. Module 2 covers these rules; for now, write <code>7.0 / 2</code> or <code>real(7) / 2</code> when you want a fraction.</p></aside>
+<h2 id="1-7-stopping-and-failing"><a class="anchor" href="#1-7-stopping-and-failing">#</a>1.7 Stopping and failing</h2>
+<p>A program ends normally when it reaches <code>end program</code>. You can also stop early:</p>
+<ul>
+<li><code>stop</code> ends the program normally (exit status 0). <code>stop 'message'</code> prints a message first.</li>
+<li><code>error stop</code> ends it <strong>abnormally</strong>: a non-zero exit status that scripts and job schedulers can detect. <code>error stop 'message'</code> or <code>error stop 3</code> (exit status 3).</li>
+</ul>
+<div class="code runnable" data-lang="fortran" data-mode="exit" data-flags=""><div class="code-head"><span class="code-label">Fortran · exits with an error status on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">check_input</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">30</span><span class="mf">0.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperature</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="mi">27</span><span class="mf">3.15</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        error stop</span><span class="w"> </span><span class="s1">'temperature below absolute zero: check the input file'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'temperature is fine'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">check_input</span>
+</span></code></pre><textarea class="raw" hidden>program check_input
+    implicit none
+    real :: temperature = -300.0
+
+    if (temperature &lt; -273.15) then
+        error stop &#x27;temperature below absolute zero: check the input file&#x27;
+    end if
+    print *, &#x27;temperature is fine&#x27;
+end program check_input</textarea></div>
+<p>Use <code>error stop</code> for impossible situations and bad input. A simulation that quietly carries on with nonsense values can waste days of computer time; one that stops immediately with a clear message costs seconds.</p>
+<h2 id="1-8-compile-time-and-run-time-errors"><a class="anchor" href="#1-8-compile-time-and-run-time-errors">#</a>1.8 Compile-time and run-time errors</h2>
+<p>Errors come in two kinds:</p>
+<ul>
+<li><strong>Compile-time errors</strong>: the compiler rejects the program. Syntax errors, undeclared variables, type mismatches, wrong number of arguments to a module procedure. These are the cheap ones: you can't even run the wrong program.</li>
+<li><strong>Run-time errors</strong>: the program compiles but fails or misbehaves while running. With <code>-fcheck=all</code>, many are caught and reported with a line number instead of silently corrupting memory:</li>
+</ul>
+<div class="code runnable" data-lang="fortran" data-mode="error" data-flags=""><div class="code-head"><span class="code-label">Fortran · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">out_of_bounds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">squares</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="w">                </span><span class="c">! one iteration too many</span>
+</span><span class="ln"><span class="w">        </span><span class="n">squares</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">squares</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">out_of_bounds</span>
+</span></code></pre><textarea class="raw" hidden>program out_of_bounds
+    implicit none
+    integer :: squares(5), i
+
+    do i = 1, 6                ! one iteration too many
+        squares(i) = i * i
+    end do
+    print *, squares
+end program out_of_bounds</textarea></div>
+<p>The run stops with <code>Fortran runtime error: Index '6' of dimension 1 of array 'squares' above upper bound of 5</code>, and the backtrace points at the line. <strong>Without</strong> <code>-fcheck=bounds</code>, the program would write past the end of the array into whatever memory follows, and might crash later somewhere unrelated, or worse, print plausible wrong numbers. This is why the checks stay on while you develop.</p>
+<div class="quiz" data-qid="01-how-fortran-works-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why compile with <code>-fcheck=all</code> during development but often not for production runs?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q3"><span class="opt-text">Because the checks change the results of floating-point arithmetic</span></label><label class="opt" data-correct="1"><input type="radio" name="01-how-fortran-works-q3"><span class="opt-text">Because the run-time checks cost time; once the code is tested, the fastest build is used for long runs</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q3"><span class="opt-text">Because <code>-fcheck=all</code> is not allowed together with <code>-O2</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-fortran-works-q3"><span class="opt-text">Because production compilers don't support it</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The checks add a test to every array access and more. They don't change correct results, and they can be combined with optimisation; production builds usually drop them only for speed. Many groups run their test suite with checks on and production jobs with them off.</p></div></div>
+<h2 id="1-9-your-first-module-and-function"><a class="anchor" href="#1-9-your-first-module-and-function">#</a>1.9 Your first module and function</h2>
+<p>Real programs are split into <strong>procedures</strong> (functions and subroutines, Module 4) collected in <strong>modules</strong> (Module 8). Here's the shape you'll use for every exercise in this course: a module with the code, and a main program that uses it.</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">geometry</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span><span class="w">                       </span><span class="c">! everything is hidden unless listed as public</span>
+</span><span class="ln"><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">circle_area</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.14159265</span><span class="w">     </span><span class="c">! a named constant</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">circle_area</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">area</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">radius</span><span class="w">     </span><span class="c">! intent(in): the function only reads its argument</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">area</span>
+</span><span class="ln"><span class="w">        </span><span class="n">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">radius</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">circle_area</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">geometry</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_geometry</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">geometry</span><span class="w">                  </span><span class="c">! makes the module's public names available</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'area of a circle of radius 2:'</span><span class="p">,</span><span class="w"> </span><span class="n">circle_area</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'pi ='</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_geometry</span>
+</span></code></pre><textarea class="raw" hidden>module geometry
+    implicit none
+    private                       ! everything is hidden unless listed as public
+    public :: circle_area, pi
+
+    real, parameter :: pi = 3.14159265     ! a named constant
+
+contains
+
+    function circle_area(radius) result(area)
+        real, intent(in) :: radius     ! intent(in): the function only reads its argument
+        real :: area
+        area = pi * radius**2
+    end function circle_area
+
+end module geometry
+
+program use_geometry
+    use geometry                  ! makes the module&#x27;s public names available
+    implicit none
+
+    print *, &#x27;area of a circle of radius 2:&#x27;, circle_area(2.0)
+    print *, &#x27;pi =&#x27;, pi
+end program use_geometry</textarea></div>
+<ul>
+<li><code>module geometry … contains … end module</code> holds named constants, variables and procedures.</li>
+<li><code>parameter</code> makes a <strong>named constant</strong>: it can't be changed, and the compiler can use its value directly.</li>
+<li><code>function circle_area(radius) result(area)</code> declares a function whose result variable is called <code>area</code>; assigning to <code>area</code> sets the return value.</li>
+<li><code>intent(in)</code> promises the function won't modify <code>radius</code>; the compiler enforces it.</li>
+<li>In the main program, <code>use geometry</code> imports the public names, and the compiler checks every call against the function's interface.</li>
+</ul>
+<div class="exercise" data-eid="01-how-fortran-works-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Temperature conversion</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>temperature</code>, write two functions: <code>celsius_to_fahrenheit(c)</code> returning <code>c × 9/5 + 32</code>, and <code>fahrenheit_to_kelvin(f)</code> returning <code>(f − 32) × 5/9 + 273.15</code>. Arguments and results are default <code>real</code>. Watch out for integer division.</p></div><textarea class="ex-starter" hidden>module temperature
+    implicit none
+contains
+    function celsius_to_fahrenheit(c) result(f)
+        real, intent(in) :: c
+        real :: f
+        f = 0.0
+    end function celsius_to_fahrenheit
+
+    function fahrenheit_to_kelvin(f) result(k)
+        real, intent(in) :: f
+        real :: k
+        k = 0.0
+    end function fahrenheit_to_kelvin
+end module temperature</textarea><textarea class="ex-tests" hidden>program test_temperature
+    use temperature
+    use check_mod
+    implicit none
+    call check_close(&#x27;water freezes: 0 C = 32 F&#x27;, celsius_to_fahrenheit(0.0), 32.0, 1.0e-5)
+    call check_close(&#x27;water boils: 100 C = 212 F&#x27;, celsius_to_fahrenheit(100.0), 212.0, 1.0e-4)
+    call check_close(&#x27;-40 C = -40 F&#x27;, celsius_to_fahrenheit(-40.0), -40.0, 1.0e-4)
+    call check_close(&#x27;body temperature 37 C&#x27;, celsius_to_fahrenheit(37.0), 98.6, 1.0e-4)
+    call check_close(&#x27;32 F = 273.15 K&#x27;, fahrenheit_to_kelvin(32.0), 273.15, 1.0e-3)
+    call check_close(&#x27;absolute zero: -459.67 F = 0 K&#x27;, fahrenheit_to_kelvin(-459.67), 0.0, 1.0e-3)
+    call check_done()
+end program test_temperature</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;water freezes: 0 C = 32 F&#x27;, celsius_to_fahrenheit(0.0), 32.0, 1.0e-5)</code></li><li><code>call check_close(&#x27;water boils: 100 C = 212 F&#x27;, celsius_to_fahrenheit(100.0), 212.0, 1.0e-4)</code></li><li><code>call check_close(&#x27;-40 C = -40 F&#x27;, celsius_to_fahrenheit(-40.0), -40.0, 1.0e-4)</code></li><li><code>call check_close(&#x27;body temperature 37 C&#x27;, celsius_to_fahrenheit(37.0), 98.6, 1.0e-4)</code></li><li><code>call check_close(&#x27;32 F = 273.15 K&#x27;, fahrenheit_to_kelvin(32.0), 273.15, 1.0e-3)</code></li><li><code>call check_close(&#x27;absolute zero: -459.67 F = 0 K&#x27;, fahrenheit_to_kelvin(-459.67), 0.0, 1.0e-3)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_temperature</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">temperature</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'water freezes: 0 C = 32 F'</span><span class="p">,</span><span class="w"> </span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-5</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'water boils: 100 C = 212 F'</span><span class="p">,</span><span class="w"> </span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="mi">10</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mi">21</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'-40 C = -40 F'</span><span class="p">,</span><span class="w"> </span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mi">4</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'body temperature 37 C'</span><span class="p">,</span><span class="w"> </span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="mi">3</span><span class="mf">7.0</span><span class="p">),</span><span class="w"> </span><span class="mi">9</span><span class="mf">8.6</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'32 F = 273.15 K'</span><span class="p">,</span><span class="w"> </span><span class="n">fahrenheit_to_kelvin</span><span class="p">(</span><span class="mi">3</span><span class="mf">2.0</span><span class="p">),</span><span class="w"> </span><span class="mi">27</span><span class="mf">3.15</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'absolute zero: -459.67 F = 0 K'</span><span class="p">,</span><span class="w"> </span><span class="n">fahrenheit_to_kelvin</span><span class="p">(</span><span class="o">-</span><span class="mi">45</span><span class="mf">9.67</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_temperature</span>
+</span></code></pre><textarea class="raw" hidden>program test_temperature
+    use temperature
+    use check_mod
+    implicit none
+    call check_close(&#x27;water freezes: 0 C = 32 F&#x27;, celsius_to_fahrenheit(0.0), 32.0, 1.0e-5)
+    call check_close(&#x27;water boils: 100 C = 212 F&#x27;, celsius_to_fahrenheit(100.0), 212.0, 1.0e-4)
+    call check_close(&#x27;-40 C = -40 F&#x27;, celsius_to_fahrenheit(-40.0), -40.0, 1.0e-4)
+    call check_close(&#x27;body temperature 37 C&#x27;, celsius_to_fahrenheit(37.0), 98.6, 1.0e-4)
+    call check_close(&#x27;32 F = 273.15 K&#x27;, fahrenheit_to_kelvin(32.0), 273.15, 1.0e-3)
+    call check_close(&#x27;absolute zero: -459.67 F = 0 K&#x27;, fahrenheit_to_kelvin(-459.67), 0.0, 1.0e-3)
+    call check_done()
+end program test_temperature</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">temperature</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">9.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">5.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">celsius_to_fahrenheit</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">fahrenheit_to_kelvin</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">5.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">9.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">27</span><span class="mf">3.15</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">fahrenheit_to_kelvin</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">temperature</span>
+</span></code></pre><textarea class="raw" hidden>module temperature
+    implicit none
+contains
+    function celsius_to_fahrenheit(c) result(f)
+        real, intent(in) :: c
+        real :: f
+        f = c * 9.0 / 5.0 + 32.0
+    end function celsius_to_fahrenheit
+
+    function fahrenheit_to_kelvin(f) result(k)
+        real, intent(in) :: f
+        real :: k
+        k = (f - 32.0) * 5.0 / 9.0 + 273.15
+    end function fahrenheit_to_kelvin
+end module temperature</textarea></div><p><strong>Line by line.</strong> The formulas are typed almost exactly as in mathematics; that's the <em>formula translation</em> in Fortran's name. Writing the constants as reals (<code>9.0</code>, <code>5.0</code>, <code>32.0</code>) keeps every operation in real arithmetic. A tempting mistake is <code>c * (9 / 5)</code>: <code>9 / 5</code> is an integer division equal to <code>1</code>, so the result would be <code>c + 32</code>. (Written as <code>c * 9 / 5</code> it happens to work, because evaluation goes left to right and <code>c * 9</code> is already real; relying on that is fragile.) The tests compare reals with a tolerance, because single-precision reals carry only about seven significant digits (Module 2).</p></div></details></div>
+<div class="exercise" data-eid="01-how-fortran-works-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Leap years and day counts</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>calendar</code>, write <code>is_leap(year)</code> returning a <code>logical</code>: a year is a leap year if it is divisible by 4, except century years, which must be divisible by 400. Then write <code>days_in_year(year)</code> returning 365 or 366. Use the intrinsic <code>mod(a, b)</code> (remainder of a divided by b).</p></div><textarea class="ex-starter" hidden>module calendar
+    implicit none
+contains
+    function is_leap(year) result(leap)
+        integer, intent(in) :: year
+        logical :: leap
+        leap = .false.
+    end function is_leap
+
+    function days_in_year(year) result(days)
+        integer, intent(in) :: year
+        integer :: days
+        days = 0
+    end function days_in_year
+end module calendar</textarea><textarea class="ex-tests" hidden>program test_calendar
+    use calendar
+    use check_mod
+    implicit none
+    call check_eq(&#x27;2024 is a leap year&#x27;, is_leap(2024), .true.)
+    call check_eq(&#x27;2023 is not&#x27;, is_leap(2023), .false.)
+    call check_eq(&#x27;1900 is not (century)&#x27;, is_leap(1900), .false.)
+    call check_eq(&#x27;2000 is (divisible by 400)&#x27;, is_leap(2000), .true.)
+    call check_eq(&#x27;days in 2024&#x27;, days_in_year(2024), 366)
+    call check_eq(&#x27;days in 2100&#x27;, days_in_year(2100), 365)
+    call check_done()
+end program test_calendar</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 6 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;2024 is a leap year&#x27;, is_leap(2024), .true.)</code></li><li><code>call check_eq(&#x27;2023 is not&#x27;, is_leap(2023), .false.)</code></li><li><code>call check_eq(&#x27;1900 is not (century)&#x27;, is_leap(1900), .false.)</code></li><li><code>call check_eq(&#x27;2000 is (divisible by 400)&#x27;, is_leap(2000), .true.)</code></li><li><code>call check_eq(&#x27;days in 2024&#x27;, days_in_year(2024), 366)</code></li><li><code>call check_eq(&#x27;days in 2100&#x27;, days_in_year(2100), 365)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_calendar</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">calendar</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'2024 is a leap year'</span><span class="p">,</span><span class="w"> </span><span class="n">is_leap</span><span class="p">(</span><span class="mi">2024</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'2023 is not'</span><span class="p">,</span><span class="w"> </span><span class="n">is_leap</span><span class="p">(</span><span class="mi">2023</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'1900 is not (century)'</span><span class="p">,</span><span class="w"> </span><span class="n">is_leap</span><span class="p">(</span><span class="mi">1900</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'2000 is (divisible by 400)'</span><span class="p">,</span><span class="w"> </span><span class="n">is_leap</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'days in 2024'</span><span class="p">,</span><span class="w"> </span><span class="n">days_in_year</span><span class="p">(</span><span class="mi">2024</span><span class="p">),</span><span class="w"> </span><span class="mi">366</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'days in 2100'</span><span class="p">,</span><span class="w"> </span><span class="n">days_in_year</span><span class="p">(</span><span class="mi">2100</span><span class="p">),</span><span class="w"> </span><span class="mi">365</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_calendar</span>
+</span></code></pre><textarea class="raw" hidden>program test_calendar
+    use calendar
+    use check_mod
+    implicit none
+    call check_eq(&#x27;2024 is a leap year&#x27;, is_leap(2024), .true.)
+    call check_eq(&#x27;2023 is not&#x27;, is_leap(2023), .false.)
+    call check_eq(&#x27;1900 is not (century)&#x27;, is_leap(1900), .false.)
+    call check_eq(&#x27;2000 is (divisible by 400)&#x27;, is_leap(2000), .true.)
+    call check_eq(&#x27;days in 2024&#x27;, days_in_year(2024), 366)
+    call check_eq(&#x27;days in 2100&#x27;, days_in_year(2100), 365)
+    call check_done()
+end program test_calendar</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">calendar</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">is_leap</span><span class="p">(</span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">leap</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">year</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">leap</span>
+</span><span class="ln"><span class="w">        </span><span class="n">leap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">is_leap</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">days_in_year</span><span class="p">(</span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">days</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">year</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">days</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_leap</span><span class="p">(</span><span class="n">year</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">days</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">366</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">days</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">365</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">days_in_year</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">calendar</span>
+</span></code></pre><textarea class="raw" hidden>module calendar
+    implicit none
+contains
+    function is_leap(year) result(leap)
+        integer, intent(in) :: year
+        logical :: leap
+        leap = (mod(year, 4) == 0 .and. mod(year, 100) /= 0) .or. mod(year, 400) == 0
+    end function is_leap
+
+    function days_in_year(year) result(days)
+        integer, intent(in) :: year
+        integer :: days
+        if (is_leap(year)) then
+            days = 366
+        else
+            days = 365
+        end if
+    end function days_in_year
+end module calendar</textarea></div><p><strong>Line by line.</strong> Fortran's logical operators are <code>.and.</code>, <code>.or.</code> and <code>.not.</code>, and its logical constants are <code>.true.</code> and <code>.false.</code>; <code>==</code> and <code>/=</code> (not equal) compare numbers. The leap-year rule is one logical expression: divisible by 4 but not by 100, or divisible by 400. <code>days_in_year</code> reuses <code>is_leap</code> rather than repeating the rule, so if the rule were wrong, there'd be one place to fix. Note that a function from the same module can be called directly.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A colleague's program prints <code>0.0</code> for a velocity that should be 15. The program has no <code>implicit none</code>. What is the most likely cause, and how do you prevent it permanently?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A misspelt variable name: with implicit typing, <code>velocty</code> (say) is silently a new, uninitialised real, so a computation reads it and gets zero or garbage. Prevention: put <code>implicit none</code> in every program unit (main program, module, and interface blocks), so every variable must be declared and a typo becomes a compile-time error. Many teams also compile with <code>-fimplicit-none</code> (gfortran), which applies it everywhere.</p></div></details>
+<p><strong>2.</strong> Why does Fortran need modules to be compiled before the files that use them, when C can compile files in any order?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>use mod</code> makes the compiler read the module's compiled interface (the <code>.mod</code> file) so that it can check every type, argument and call against the actual declarations, and so that it knows about generic names, derived types, operators and constants. C instead relies on header files that are textually included and doesn't need the other source compiled first. Fortran's approach gives stronger checking across files, at the price of a compilation order, which build tools (fpm, CMake, Make with dependency generation) work out automatically.</p></div></details>
+<p><strong>3.</strong> Your simulation ran for a day and produced results, and only later you find an array index went out of bounds. Which flag would have caught it, and why might it not have been on?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>-fcheck=bounds</code> (part of <code>-fcheck=all</code>) checks every array index at run time and stops with the variable name and line. It is often left off in production builds because it slows array-heavy loops. A good practice is to always run the test suite, and short versions of real cases, with <code>-fcheck=all -g -fbacktrace</code>, and only switch to the optimised, unchecked build for long production runs.</p></div></details>
+<h2 id="module-project-a-projectile-motion-table"><a class="anchor" href="#module-project-a-projectile-motion-table">#</a>Module project: a projectile-motion table</h2>
+<p><strong>Goal.</strong> Write a program that:</p>
+<ul>
+<li>reads the launch speed (m/s), launch angle (degrees) and time step (s) from standard input, and stops with <code>error stop</code> if any is unreasonable;</li>
+<li>steps the motion forward in time with the simple update <code>x ← x + vx·dt</code>, <code>vy ← vy − g·dt</code>, <code>y ← y + vy·dt</code> until the projectile lands;</li>
+<li>prints a formatted table of time, position and the exact height <code>y(t) = v₀ sin θ · t − g t²/2</code>;</li>
+<li>reports the flight time, maximum height and range, and their errors compared with the exact formulas.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">projectile</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">,</span><span class="w"> </span><span class="n">exact_height</span><span class="p">,</span><span class="w"> </span><span class="n">exact_range</span><span class="p">,</span><span class="w"> </span><span class="n">exact_max_height</span><span class="p">,</span><span class="w"> </span><span class="n">exact_flight_time</span><span class="p">,</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.81</span><span class="w">            </span><span class="c">! gravitational acceleration, m/s^2</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.14159265</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    function </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">radians</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">degrees</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">radians</span>
+</span><span class="ln"><span class="w">        </span><span class="n">radians</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">degrees</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">18</span><span class="mf">0.0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">deg_to_rad</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">exact_height</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">,</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">exact_height</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">exact_flight_time</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">exact_flight_time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">exact_range</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v0</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">exact_range</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">exact_max_height</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">h</span>
+</span><span class="ln"><span class="w">        </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">v0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">exact_max_height</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">projectile</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">trajectory</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">projectile</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">angle_deg</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="n">y_max</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">print_every</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">read</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">angle_deg</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v0</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">200</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'launch speed must be in (0, 2000] m/s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">angle_deg</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">angle_deg</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">9</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'angle must be strictly between 0 and 90 degrees'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'time step must be in (0, 1] s'</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">theta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">angle_deg</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">vx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">vy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w"> </span><span class="n">y_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">print_every</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">nint</span><span class="p">(</span><span class="mf">0.25</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">))</span><span class="w">    </span><span class="c">! print about every 0.25 s</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'     t (s)      x (m)      y (m)  exact y (m)'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">' ---------  ---------  ---------  -----------'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">print_every</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            print</span><span class="w"> </span><span class="s1">'(f10.3, 2f11.3, f13.3)'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">exact_height</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">vy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dt</span>
+</span><span class="ln"><span class="w">        </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">y_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">y_max</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span><span class="w">                        </span><span class="c">! landed</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Summary          numerical      exact     error'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f11.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'flight time (s) '</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">exact_flight_time</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact_flight_time</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f11.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max height (m)  '</span><span class="p">,</span><span class="w"> </span><span class="n">y_max</span><span class="p">,</span><span class="w"> </span><span class="n">exact_max_height</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="n">y_max</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact_max_height</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 3f11.3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'range (m)       '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">exact_range</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact_range</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'('</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="s1">' time steps)'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">trajectory</span>
+</span></code></pre><textarea class="raw" hidden>module projectile
+    implicit none
+    private
+    public :: deg_to_rad, exact_height, exact_range, exact_max_height, exact_flight_time, g
+
+    real, parameter :: g = 9.81            ! gravitational acceleration, m/s^2
+    real, parameter :: pi = 3.14159265
+
+contains
+
+    function deg_to_rad(degrees) result(radians)
+        real, intent(in) :: degrees
+        real :: radians
+        radians = degrees * pi / 180.0
+    end function deg_to_rad
+
+    function exact_height(v0, theta, t) result(y)
+        real, intent(in) :: v0, theta, t
+        real :: y
+        y = v0 * sin(theta) * t - 0.5 * g * t**2
+    end function exact_height
+
+    function exact_flight_time(v0, theta) result(t)
+        real, intent(in) :: v0, theta
+        real :: t
+        t = 2.0 * v0 * sin(theta) / g
+    end function exact_flight_time
+
+    function exact_range(v0, theta) result(r)
+        real, intent(in) :: v0, theta
+        real :: r
+        r = v0**2 * sin(2.0 * theta) / g
+    end function exact_range
+
+    function exact_max_height(v0, theta) result(h)
+        real, intent(in) :: v0, theta
+        real :: h
+        h = (v0 * sin(theta))**2 / (2.0 * g)
+    end function exact_max_height
+
+end module projectile
+
+program trajectory
+    use projectile
+    implicit none
+    real :: v0, angle_deg, dt, theta
+    real :: t, x, y, vx, vy, y_max
+    integer :: step, print_every
+
+    read *, v0, angle_deg, dt
+    if (v0 &lt;= 0.0 .or. v0 &gt; 2000.0) error stop &#x27;launch speed must be in (0, 2000] m/s&#x27;
+    if (angle_deg &lt;= 0.0 .or. angle_deg &gt;= 90.0) error stop &#x27;angle must be strictly between 0 and 90 degrees&#x27;
+    if (dt &lt;= 0.0 .or. dt &gt; 1.0) error stop &#x27;time step must be in (0, 1] s&#x27;
+
+    theta = deg_to_rad(angle_deg)
+    vx = v0 * cos(theta)
+    vy = v0 * sin(theta)
+    t = 0.0; x = 0.0; y = 0.0; y_max = 0.0
+    step = 0
+    print_every = max(1, nint(0.25 / dt))    ! print about every 0.25 s
+
+    print &#x27;(a)&#x27;, &#x27;     t (s)      x (m)      y (m)  exact y (m)&#x27;
+    print &#x27;(a)&#x27;, &#x27; ---------  ---------  ---------  -----------&#x27;
+    do
+        if (mod(step, print_every) == 0) then
+            print &#x27;(f10.3, 2f11.3, f13.3)&#x27;, t, x, y, exact_height(v0, theta, t)
+        end if
+        x = x + vx * dt
+        vy = vy - g * dt
+        y = y + vy * dt
+        t = t + dt
+        step = step + 1
+        y_max = max(y_max, y)
+        if (y &lt; 0.0) exit                        ! landed
+    end do
+
+    print &#x27;(/, a)&#x27;, &#x27;Summary          numerical      exact     error&#x27;
+    print &#x27;(a, 3f11.3)&#x27;, &#x27;flight time (s) &#x27;, t, exact_flight_time(v0, theta), t - exact_flight_time(v0, theta)
+    print &#x27;(a, 3f11.3)&#x27;, &#x27;max height (m)  &#x27;, y_max, exact_max_height(v0, theta), y_max - exact_max_height(v0, theta)
+    print &#x27;(a, 3f11.3)&#x27;, &#x27;range (m)       &#x27;, x, exact_range(v0, theta), x - exact_range(v0, theta)
+    print &#x27;(a, i0, a)&#x27;, &#x27;(&#x27;, step, &#x27; time steps)&#x27;
+end program trajectory</textarea><textarea class="stdin-default" hidden>20.0 45.0 0.01
+</textarea></div>
+<p><strong>The module</strong> collects the physics: named constants <code>g</code> and <code>pi</code> (as <code>parameter</code>s, so they can't be changed by accident), a degrees-to-radians converter (Fortran's trigonometric functions work in radians), and the exact formulas from kinematics. Only the names listed as <code>public</code> are visible to the main program.</p>
+<p><strong>Input checking.</strong> The program reads three values with one list-directed <code>read</code> (they can be on one line or several), then validates each with <code>error stop</code>. A negative time step would loop forever; an angle of 90° would never move horizontally. Rejecting bad input in the first lines saves hours later.</p>
+<p><strong>The time loop</strong> is an unbounded <code>do … end do</code> that leaves with <code>exit</code> when the projectile drops below the ground. The update order (velocity first, then position using the new velocity) is the <strong>semi-implicit Euler</strong> method. For orbits and oscillations, it is far more stable over long runs than updating the position with the old velocity; Module 16 explains why.</p>
+<p><strong>Output.</strong> Format strings such as <code>'(f10.3, 2f11.3, f13.3)'</code> line the columns up: <code>f10.3</code> is a real in 10 columns with 3 decimals, and <code>2f11.3</code> repeats a descriptor twice. Printing only every <code>print_every</code> steps keeps the table short whatever the time step.</p>
+<p><strong>Errors.</strong> Run it with <code>dt = 0.01</code>, then <code>0.005</code> and <code>0.0025</code>. The maximum-height error halves each time (about −0.071, −0.035, −0.018 m): the signature of a <strong>first-order</strong> method, whose error is proportional to <code>dt</code>. The trajectory is slightly too low, because each step moves with the velocity at the <em>end</em> of the step. The flight-time and range errors behave less tidily, because two errors compete: the low trajectory makes the projectile land early, while the loop only notices the landing at the first step <em>below</em> the ground, up to one <code>dt</code> late. Depending on where the landing falls between two steps, the errors partly cancel or add up. The cure is to interpolate the landing point between the last two steps (try it as an extension). Module 16 introduces methods whose error falls as <code>dt²</code> or <code>dt⁴</code>.</p>
+<p><strong>Extensions.</strong> Interpolate the landing time; add air resistance <code>−k|v|v</code> (no exact solution, so compare different <code>dt</code>); find the angle that maximises the range with drag by scanning angles; switch from default <code>real</code> to double precision (Module 2) and see how much the results change.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="01-how-fortran-works">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><span></span><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
