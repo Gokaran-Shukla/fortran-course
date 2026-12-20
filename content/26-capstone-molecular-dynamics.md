@@ -112,6 +112,15 @@ For each pair within the cutoff, with r⃗ = r⃗ᵢ − r⃗ⱼ (minimum image)
 
 Everything is expressed through r⁻² so no square roots are needed (Module 22).
 
+:::quiz single
+In reduced units the time unit for argon is τ = σ√(m/ε) ≈ 2.16 ps. A run of 10⁶ steps with Δt* = 0.005 covers how much physical time?
+- [ ] About 2 ps
+- [ ] About 0.5 ns
+- [x] About 11 ns
+- [ ] About 2 µs
+> 10⁶ × 0.005 τ = 5000 τ ≈ 5000 × 2.16 ps ≈ 10.8 ns. Even a million steps reach only nanoseconds, which is why slow processes (crystallisation, protein folding) need special techniques.
+:::
+
 ## 26.4 Integration and thermostats
 
 **Velocity Verlet** (Modules 10 and 16) advances positions and velocities with one force evaluation per step and keeps the energy error bounded:
