@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Flow · Fortran Mastery</title>
+<meta name="description" content="An interactive C programming course from beginner to systems level, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run C in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class="active"><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="03-control-flow">
+  <div class="module-hero">
+    <div class="kicker">Module 03 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 7 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Control Flow</h1>
+    <p class="lede">Making decisions with if, else if and else; select case for integers, characters and ranges; counted do loops, steps, negative steps and zero-trip loops; the rules for loop variables; do while and unbounded loops with exit; cycle; named constructs to leave nested loops; the block construct for local variables; convergence loops with iteration limits and tolerances; why real-valued loop counters were removed. Project: a logistic-map explorer that classifies long-term behaviour (fixed points, cycles, chaos) across a range of growth rates.</p>
+    <div class="mod-score" data-mod="03-control-flow"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#3-1-if-else-if-else">3.1 if, else if, else</a></li><li><a href="#3-2-select-case">3.2 select case</a></li><li><a href="#3-3-counted-do-loops">3.3 Counted do loops</a></li><li><a href="#3-4-loops-that-end-on-a-condition">3.4 Loops that end on a condition</a></li><li><a href="#3-5-exit-cycle-and-named-loops">3.5 exit, cycle and named loops</a></li><li><a href="#3-6-the-block-construct">3.6 The block construct</a></li><li><a href="#3-7-fortran-2023-conditional-expressions">3.7 Fortran 2023: conditional expressions</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-logistic-map-explorer">Module project: a logistic-map explorer</a></li></ol></details>
+  <p>Programs become interesting when they decide and repeat. Fortran's control constructs are simple and readable: every block construct has an explicit <code>end</code>, and constructs can be named so that the code says exactly which loop it is leaving. This module covers all of them, with an eye on the loop that matters most in scientific computing: iterate until converged, but never forever.</p>
+<h2 id="3-1-if-else-if-else"><a class="anchor" href="#3-1-if-else-if-else">#</a>3.1 if, else if, else</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">classify_reynolds</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">density</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">viscosity</span><span class="p">,</span><span class="w"> </span><span class="n">re</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="mf">0.0_dp</span><span class="w">      </span><span class="c">! water, kg/m^3</span>
+</span><span class="ln"><span class="w">    </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05_dp</span><span class="w">          </span><span class="c">! m/s</span>
+</span><span class="ln"><span class="w">    </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.02_dp</span><span class="w">         </span><span class="c">! pipe diameter, m</span>
+</span><span class="ln"><span class="w">    </span><span class="n">viscosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-3_dp</span><span class="w">    </span><span class="c">! Pa s</span>
+</span><span class="ln"><span class="w">    </span><span class="n">re</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">density</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">viscosity</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">re</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">230</span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, f0.1, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Re = '</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="s1">': laminar flow'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">re</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">400</span><span class="mf">0.0_dp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, f0.1, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Re = '</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="s1">': transitional flow'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">else</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, f0.1, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Re = '</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="s1">': turbulent flow'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    if</span><span class="w"> </span><span class="p">(</span><span class="n">re</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0e5_dp</span><span class="p">)</span><span class="w"> </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'very high Reynolds number'</span><span class="w">   </span><span class="c">! one-line form: a single statement, no then/end if</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">classify_reynolds</span>
+</span></code></pre><textarea class="raw" hidden>program classify_reynolds
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: density, speed, length, viscosity, re
+
+    density = 1000.0_dp      ! water, kg/m^3
+    speed = 0.05_dp          ! m/s
+    length = 0.02_dp         ! pipe diameter, m
+    viscosity = 1.0e-3_dp    ! Pa s
+    re = density * speed * length / viscosity
+
+    if (re &lt; 2300.0_dp) then
+        print &#x27;(a, f0.1, a)&#x27;, &#x27;Re = &#x27;, re, &#x27;: laminar flow&#x27;
+    else if (re &lt; 4000.0_dp) then
+        print &#x27;(a, f0.1, a)&#x27;, &#x27;Re = &#x27;, re, &#x27;: transitional flow&#x27;
+    else
+        print &#x27;(a, f0.1, a)&#x27;, &#x27;Re = &#x27;, re, &#x27;: turbulent flow&#x27;
+    end if
+
+    if (re &gt; 1.0e5_dp) print *, &#x27;very high Reynolds number&#x27;   ! one-line form: a single statement, no then/end if
+end program classify_reynolds</textarea></div>
+<p>The conditions are tested in order and the first true one wins. Change <code>speed</code> to <code>0.15</code> and <code>0.5</code> and run again.</p>
+<h2 id="3-2-select-case"><a class="anchor" href="#3-2-select-case">#</a>3.2 select case</h2>
+<p>When one integer, character or logical expression chooses between many branches, <code>select case</code> is clearer than a chain of <code>else if</code>s:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">grades</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">score</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">command</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">73</span>
+</span><span class="ln"><span class="w">    </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">90</span><span class="p">:)</span><span class="w">            </span><span class="c">! 90 or more</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'A'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">80</span><span class="p">:</span><span class="mi">89</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'B'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">70</span><span class="p">:</span><span class="mi">79</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'C'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">69</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'below C'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case </span><span class="n">default</span><span class="w">          </span><span class="c">! anything else (negative scores)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'invalid score'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end select</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'q'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span><span class="w"> </span><span class="s1">'R'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'run'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'a'</span><span class="p">:</span><span class="s1">'p'</span><span class="p">)</span><span class="w">        </span><span class="c">! a range of characters</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'some other command'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">'q'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Q'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'quit'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case </span><span class="n">default</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown command'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end select</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">grades</span>
+</span></code></pre><textarea class="raw" hidden>program grades
+    implicit none
+    integer :: score
+    character(len=1) :: command
+
+    score = 73
+    select case (score)
+    case (90:)            ! 90 or more
+        print *, &#x27;A&#x27;
+    case (80:89)
+        print *, &#x27;B&#x27;
+    case (70:79)
+        print *, &#x27;C&#x27;
+    case (0:69)
+        print *, &#x27;below C&#x27;
+    case default          ! anything else (negative scores)
+        print *, &#x27;invalid score&#x27;
+    end select
+
+    command = &#x27;q&#x27;
+    select case (command)
+    case (&#x27;r&#x27;, &#x27;R&#x27;)
+        print *, &#x27;run&#x27;
+    case (&#x27;a&#x27;:&#x27;p&#x27;)        ! a range of characters
+        print *, &#x27;some other command&#x27;
+    case (&#x27;q&#x27;, &#x27;Q&#x27;)
+        print *, &#x27;quit&#x27;
+    case default
+        print *, &#x27;unknown command&#x27;
+    end select
+end program grades</textarea></div>
+<p>Each case lists values or ranges (<code>lo:hi</code>, <code>:hi</code>, <code>lo:</code>), the ranges must not overlap, and at most one branch runs. Unlike C's <code>switch</code>, there is no fall-through. <code>select case</code> works only with integers, characters and logicals, not reals: classify reals with <code>if</code>.</p>
+<div class="quiz" data-qid="03-control-flow-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>select case (n)</code> with <code>case (:0)</code>, <code>case (1:9)</code> and <code>case default</code> print branches for, when <code>n = 10</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>case (:0)</code>, because 10 ends in 0</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>case (1:9)</code>, because ranges include the next value</span></label><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>case default</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text">Nothing: it's an error to have no matching range</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>:0</code> means "0 or less" and <code>1:9</code> means 1 to 9 inclusive, so 10 matches neither and goes to <code>case default</code>. Without a default, no branch would run, which is legal.</p></div></div>
+<h2 id="3-3-counted-do-loops"><a class="anchor" href="#3-3-counted-do-loops">#</a>3.3 Counted do loops</h2>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">counted_loops</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">total</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="w">                    </span><span class="c">! i = 1, 2, 3, 4, 5</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(i3)'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="w">               </span><span class="c">! a step: 10, 7, 4, 1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(i3)'</span><span class="p">,</span><span class="w"> </span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="o">*</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w">                    </span><span class="c">! start &gt; end with a positive step: zero iterations</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'never printed'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span>
+</span><span class="ln"><span class="w">        </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sum 1..100 = '</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="s1">';  after the loop, i = '</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w">   </span><span class="c">! 101</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">counted_loops</span>
+</span></code></pre><textarea class="raw" hidden>program counted_loops
+    implicit none
+    integer :: i, total
+
+    do i = 1, 5                    ! i = 1, 2, 3, 4, 5
+        write (*, &#x27;(i3)&#x27;, advance=&#x27;no&#x27;) i
+    end do
+    print *
+
+    do i = 10, 1, -3               ! a step: 10, 7, 4, 1
+        write (*, &#x27;(i3)&#x27;, advance=&#x27;no&#x27;) i
+    end do
+    print *
+
+    do i = 5, 1                    ! start &gt; end with a positive step: zero iterations
+        print *, &#x27;never printed&#x27;
+    end do
+
+    total = 0
+    do i = 1, 100
+        total = total + i
+    end do
+    print &#x27;(a, i0, a, i0)&#x27;, &#x27;sum 1..100 = &#x27;, total, &#x27;;  after the loop, i = &#x27;, i   ! 101
+end program counted_loops</textarea></div>
+<p><code>do i = start, end, step</code> computes the <strong>number of iterations once, before the loop starts</strong>: <code>max(0, (end − start + step) / step)</code>. Rules worth knowing:</p>
+<ul>
+<li>You <strong>must not change</strong> the loop variable inside the loop (the compiler rejects it).</li>
+<li>Changing <code>end</code> or <code>step</code> variables inside the loop doesn't change the number of iterations.</li>
+<li>After a loop that completes normally, the loop variable holds the first value that was <em>not</em> used (101 above).</li>
+<li>The loop variable must be an integer. <strong>Real loop counters</strong> (<code>do x = 0.0, 1.0, 0.1</code>) were deleted from the language in Fortran 95, because rounding made the number of iterations unpredictable. Loop over an integer and compute the real: <code>x = i * dx</code>.</li>
+</ul>
+<p><code>write (*, '(i3)', advance='no')</code> prints without starting a new line; <code>print *</code> with nothing after it ends the line.</p>
+<h2 id="3-4-loops-that-end-on-a-condition"><a class="anchor" href="#3-4-loops-that-end-on-a-condition">#</a>3.4 Loops that end on a condition</h2>
+<p>Many scientific loops run "until converged". Fortran has two forms:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">babylonian_sqrt</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-14_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">max_iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iter</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! Form 1: do while (condition)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">    </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">max_iter</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f18.15, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'do while: sqrt(2) = '</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s1">' after '</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="p">,</span><span class="w"> </span><span class="s1">' iterations'</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! Form 2 (preferred): a counted loop with an exit, so it can never run forever</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">max_iter</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="p">))</span><span class="w"> </span><span class="k">exit</span><span class="w">     </span><span class="c">! converged: leave the loop</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_new</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    if</span><span class="w"> </span><span class="p">(</span><span class="n">iter</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">max_iter</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'WARNING: did not converge'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">else</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a, f18.15, a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'do + exit: sqrt(2) = '</span><span class="p">,</span><span class="w"> </span><span class="n">x_new</span><span class="p">,</span><span class="w"> </span><span class="s1">' after '</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="p">,</span><span class="w"> </span><span class="s1">' iterations'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, es10.2)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'error: '</span><span class="p">,</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">babylonian_sqrt</span>
+</span></code></pre><textarea class="raw" hidden>program babylonian_sqrt
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: a = 2.0_dp, tol = 1.0e-14_dp
+    integer, parameter :: max_iter = 50
+    real(dp) :: x, x_new
+    integer :: iter
+
+    ! Form 1: do while (condition)
+    x = a
+    iter = 0
+    do while (abs(x * x - a) &gt; tol * a .and. iter &lt; max_iter)
+        x = 0.5_dp * (x + a / x)
+        iter = iter + 1
+    end do
+    print &#x27;(a, f18.15, a, i0, a)&#x27;, &#x27;do while: sqrt(2) = &#x27;, x, &#x27; after &#x27;, iter, &#x27; iterations&#x27;
+
+    ! Form 2 (preferred): a counted loop with an exit, so it can never run forever
+    x = a
+    do iter = 1, max_iter
+        x_new = 0.5_dp * (x + a / x)
+        if (abs(x_new - x) &lt;= tol * abs(x_new)) exit     ! converged: leave the loop
+        x = x_new
+    end do
+    if (iter &gt; max_iter) then
+        print *, &#x27;WARNING: did not converge&#x27;
+    else
+        print &#x27;(a, f18.15, a, i0, a)&#x27;, &#x27;do + exit: sqrt(2) = &#x27;, x_new, &#x27; after &#x27;, iter, &#x27; iterations&#x27;
+    end if
+    print &#x27;(a, es10.2)&#x27;, &#x27;error: &#x27;, abs(x_new - sqrt(a))
+end program babylonian_sqrt</textarea></div>
+<p>The second form is the robust pattern for iterative methods:</p>
+<ol>
+<li>a <strong>counted</strong> loop with a maximum number of iterations, so a method that diverges or oscillates can't hang the program;</li>
+<li>a <strong>relative</strong> convergence test (<code>|xₙ₊₁ − xₙ| ≤ tol·|xₙ₊₁|</code>), which works whatever the scale of the answer;</li>
+<li>a check <strong>after</strong> the loop: if the counter went past the limit, the method didn't converge, and you must say so rather than silently return the last guess.</li>
+</ol>
+<p>Newton's method for √a (the Babylonian method) doubles the number of correct digits per iteration, which is why it converges in 5 steps.</p>
+<p>An <strong>unbounded</strong> <code>do … end do</code> with an <code>exit</code> is also common, for example when reading input until the end of a file (Module 13). Use it only when the loop is guaranteed to end.</p>
+<h2 id="3-5-exit-cycle-and-named-loops"><a class="anchor" href="#3-5-exit-cycle-and-named-loops">#</a>3.5 exit, cycle and named loops</h2>
+<p><code>exit</code> leaves the innermost loop; <code>cycle</code> skips to its next iteration. With <strong>names</strong>, you can leave or continue an outer loop directly:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">named_loops</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n_found</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! Find the first pair (i, j) with i^2 + j^2 = 125 and i &lt; j</span>
+</span><span class="ln"><span class="w">    </span><span class="n">search</span><span class="p">:</span><span class="w"> </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">125</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                print</span><span class="w"> </span><span class="s1">'(a, i0, a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'found '</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s1">'^2 + '</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">                </span><span class="k">exit </span><span class="n">search</span><span class="w">                 </span><span class="c">! leaves BOTH loops</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end do </span><span class="n">search</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! Count numbers in 1..30 that are not multiples of 2 or 3</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="n">numbers</span><span class="p">:</span><span class="w"> </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle </span><span class="n">numbers</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle </span><span class="n">numbers</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_found</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do </span><span class="n">numbers</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'not divisible by 2 or 3: '</span><span class="p">,</span><span class="w"> </span><span class="n">n_found</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">named_loops</span>
+</span></code></pre><textarea class="raw" hidden>program named_loops
+    implicit none
+    integer :: i, j, n_found
+
+    ! Find the first pair (i, j) with i^2 + j^2 = 125 and i &lt; j
+    search: do i = 1, 20
+        do j = i + 1, 20
+            if (i**2 + j**2 == 125) then
+                print &#x27;(a, i0, a, i0)&#x27;, &#x27;found &#x27;, i, &#x27;^2 + &#x27;, j
+                exit search                 ! leaves BOTH loops
+            end if
+        end do
+    end do search
+
+    ! Count numbers in 1..30 that are not multiples of 2 or 3
+    n_found = 0
+    numbers: do i = 1, 30
+        if (mod(i, 2) == 0) cycle numbers
+        if (mod(i, 3) == 0) cycle numbers
+        n_found = n_found + 1
+    end do numbers
+    print &#x27;(a, i0)&#x27;, &#x27;not divisible by 2 or 3: &#x27;, n_found
+end program named_loops</textarea></div>
+<p>Name the outer loop whenever you exit or cycle across more than one level; it documents intent and avoids the bug of leaving only the inner loop. <code>if</code> and <code>select case</code> constructs can be named too, which helps in long nested code.</p>
+<div class="exercise" data-eid="03-control-flow-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Collatz sequences</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>collatz</code>, write <code>collatz_steps(n)</code> returning the number of steps to reach 1 starting from <code>n ≥ 1</code> with the rule: if n is even, n ← n/2, otherwise n ← 3n + 1 (<code>collatz_steps(1)</code> is 0). Use <code>integer(int64)</code> for the running value, because sequences climb high. Then write <code>longest_below(limit)</code> returning the starting value below <code>limit</code> (i.e. in 1..limit−1) with the most steps (the smallest one in case of ties).</p></div><textarea class="ex-starter" hidden>module collatz
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+contains
+    function collatz_steps(n) result(steps)
+        integer, intent(in) :: n
+        integer :: steps
+        steps = n
+    end function collatz_steps
+
+    function longest_below(limit) result(best_start)
+        integer, intent(in) :: limit
+        integer :: best_start
+        best_start = limit
+    end function longest_below
+end module collatz</textarea><textarea class="ex-tests" hidden>program test_collatz
+    use collatz
+    use check_mod
+    implicit none
+    call check_eq(&#x27;steps(1) = 0&#x27;, collatz_steps(1), 0)
+    call check_eq(&#x27;steps(2) = 1&#x27;, collatz_steps(2), 1)
+    call check_eq(&#x27;steps(6) = 8&#x27;, collatz_steps(6), 8)
+    call check_eq(&#x27;steps(27) = 111&#x27;, collatz_steps(27), 111)
+    call check_eq(&#x27;steps(837799) = 524&#x27;, collatz_steps(837799), 524)
+    call check_eq(&#x27;longest below 10 starts at 9&#x27;, longest_below(10), 9)
+    call check_eq(&#x27;longest below 1000 starts at 871&#x27;, longest_below(1000), 871)
+    call check_done()
+end program test_collatz</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;steps(1) = 0&#x27;, collatz_steps(1), 0)</code></li><li><code>call check_eq(&#x27;steps(2) = 1&#x27;, collatz_steps(2), 1)</code></li><li><code>call check_eq(&#x27;steps(6) = 8&#x27;, collatz_steps(6), 8)</code></li><li><code>call check_eq(&#x27;steps(27) = 111&#x27;, collatz_steps(27), 111)</code></li><li><code>call check_eq(&#x27;steps(837799) = 524&#x27;, collatz_steps(837799), 524)</code></li><li><code>call check_eq(&#x27;longest below 10 starts at 9&#x27;, longest_below(10), 9)</code></li><li><code>call check_eq(&#x27;longest below 1000 starts at 871&#x27;, longest_below(1000), 871)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_collatz</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">collatz</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'steps(1) = 0'</span><span class="p">,</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'steps(2) = 1'</span><span class="p">,</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'steps(6) = 8'</span><span class="p">,</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'steps(27) = 111'</span><span class="p">,</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="mi">27</span><span class="p">),</span><span class="w"> </span><span class="mi">111</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'steps(837799) = 524'</span><span class="p">,</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="mi">837799</span><span class="p">),</span><span class="w"> </span><span class="mi">524</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'longest below 10 starts at 9'</span><span class="p">,</span><span class="w"> </span><span class="n">longest_below</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'longest below 1000 starts at 871'</span><span class="p">,</span><span class="w"> </span><span class="n">longest_below</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="mi">871</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_collatz</span>
+</span></code></pre><textarea class="raw" hidden>program test_collatz
+    use collatz
+    use check_mod
+    implicit none
+    call check_eq(&#x27;steps(1) = 0&#x27;, collatz_steps(1), 0)
+    call check_eq(&#x27;steps(2) = 1&#x27;, collatz_steps(2), 1)
+    call check_eq(&#x27;steps(6) = 8&#x27;, collatz_steps(6), 8)
+    call check_eq(&#x27;steps(27) = 111&#x27;, collatz_steps(27), 111)
+    call check_eq(&#x27;steps(837799) = 524&#x27;, collatz_steps(837799), 524)
+    call check_eq(&#x27;longest below 10 starts at 9&#x27;, longest_below(10), 9)
+    call check_eq(&#x27;longest below 1000 starts at 871&#x27;, longest_below(1000), 871)
+    call check_done()
+end program test_collatz</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">collatz</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">collatz_steps</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">steps</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2_int64</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="k">else</span>
+</span><span class="ln"><span class="k">                </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">collatz_steps</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">longest_below</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">best_start</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">limit</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">best_start</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">best_steps</span>
+</span><span class="ln"><span class="w">        </span><span class="n">best_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">best_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">collatz_steps</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">best_steps</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">best_steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">                </span><span class="n">best_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">longest_below</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">collatz</span>
+</span></code></pre><textarea class="raw" hidden>module collatz
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+contains
+    function collatz_steps(n) result(steps)
+        integer, intent(in) :: n
+        integer :: steps
+        integer(int64) :: x
+        x = n
+        steps = 0
+        do while (x /= 1)
+            if (mod(x, 2_int64) == 0) then
+                x = x / 2
+            else
+                x = 3 * x + 1
+            end if
+            steps = steps + 1
+        end do
+    end function collatz_steps
+
+    function longest_below(limit) result(best_start)
+        integer, intent(in) :: limit
+        integer :: best_start, n, s, best_steps
+        best_start = 1
+        best_steps = 0
+        do n = 1, limit - 1
+            s = collatz_steps(n)
+            if (s &gt; best_steps) then
+                best_steps = s
+                best_start = n
+            end if
+        end do
+    end function longest_below
+end module collatz</textarea></div><p><strong>Line by line.</strong> <code>x</code> is <code>int64</code> because, for example, starting at 837 799 the sequence climbs past 2.97×10⁹, beyond <code>huge(int32)</code>. <code>mod(x, 2_int64)</code> keeps both arguments the same kind (the standard requires it). <code>do while (x /= 1)</code> is fine here because every tested starting value is known to reach 1 (the Collatz conjecture is unproven in general, which is exactly why a production code would add an iteration limit). <code>longest_below</code> keeps the best so far and replaces it only on a strictly larger step count, so ties keep the smallest start.</p></div></details></div>
+<h2 id="3-6-the-block-construct"><a class="anchor" href="#3-6-the-block-construct">#</a>3.6 The block construct</h2>
+<p><code>block … end block</code> opens a nested scope with its own declarations, in the middle of executable code. It keeps temporary variables close to where they're used and stops them from leaking into the rest of the program:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">block_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">data</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0_dp</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">std_dev</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="k">data</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">block</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sum_sq</span><span class="w">          </span><span class="c">! exists only inside this block</span>
+</span><span class="ln"><span class="w">        </span><span class="n">sum_sq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">sum_sq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_sq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="k">data</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">std_dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">sum_sq</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="k">data</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end block</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a, f0.4, a, f0.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mean = '</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="s1">', sample standard deviation = '</span><span class="p">,</span><span class="w"> </span><span class="n">std_dev</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">block_demo</span>
+</span></code></pre><textarea class="raw" hidden>program block_demo
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp) :: data(6) = [2.0_dp, 4.0_dp, 4.0_dp, 4.0_dp, 5.0_dp, 7.0_dp]
+    real(dp) :: mean, std_dev
+    integer :: i
+
+    mean = sum(data) / size(data)
+    block
+        real(dp) :: sum_sq          ! exists only inside this block
+        sum_sq = 0.0_dp
+        do i = 1, size(data)
+            sum_sq = sum_sq + (data(i) - mean)**2
+        end do
+        std_dev = sqrt(sum_sq / (size(data) - 1))
+    end block
+    print &#x27;(a, f0.4, a, f0.4)&#x27;, &#x27;mean = &#x27;, mean, &#x27;, sample standard deviation = &#x27;, std_dev
+end program block_demo</textarea></div>
+<p>(<code>sum(data)</code> and <code>size(data)</code> are array intrinsics from Module 5.)</p>
+<div class="exercise" data-eid="03-control-flow-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Primes by trial division</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>In a module <code>primes</code>, write <code>is_prime(n)</code> (logical; <code>n ≤ 1</code> is not prime) testing divisors <code>d</code> only while <code>d*d ≤ n</code>, skipping even divisors after 2, and <code>count_primes(limit)</code> returning how many primes are ≤ <code>limit</code>. Use <code>exit</code> as soon as a divisor is found.</p></div><textarea class="ex-starter" hidden>module primes
+    implicit none
+contains
+    function is_prime(n) result(p)
+        integer, intent(in) :: n
+        logical :: p
+        p = mod(n, 2) == 1
+    end function is_prime
+
+    function count_primes(limit) result(c)
+        integer, intent(in) :: limit
+        integer :: c
+        c = limit / 2
+    end function count_primes
+end module primes</textarea><textarea class="ex-tests" hidden>program test_primes
+    use primes
+    use check_mod
+    implicit none
+    call check_eq(&#x27;1 is not prime&#x27;, is_prime(1), .false.)
+    call check_eq(&#x27;2 is prime&#x27;, is_prime(2), .true.)
+    call check_eq(&#x27;9 is not prime&#x27;, is_prime(9), .false.)
+    call check_eq(&#x27;97 is prime&#x27;, is_prime(97), .true.)
+    call check_eq(&#x27;7919 (the 1000th prime)&#x27;, is_prime(7919), .true.)
+    call check_eq(&#x27;7921 = 89^2 is not prime&#x27;, is_prime(7921), .false.)
+    call check_eq(&#x27;primes &lt;= 100&#x27;, count_primes(100), 25)
+    call check_eq(&#x27;primes &lt;= 10000&#x27;, count_primes(10000), 1229)
+    call check_done()
+end program test_primes</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 8 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_eq(&#x27;1 is not prime&#x27;, is_prime(1), .false.)</code></li><li><code>call check_eq(&#x27;2 is prime&#x27;, is_prime(2), .true.)</code></li><li><code>call check_eq(&#x27;9 is not prime&#x27;, is_prime(9), .false.)</code></li><li><code>call check_eq(&#x27;97 is prime&#x27;, is_prime(97), .true.)</code></li><li><code>call check_eq(&#x27;7919 (the 1000th prime)&#x27;, is_prime(7919), .true.)</code></li><li><code>call check_eq(&#x27;7921 = 89^2 is not prime&#x27;, is_prime(7921), .false.)</code></li><li><code>call check_eq(&#x27;primes &lt;= 100&#x27;, count_primes(100), 25)</code></li><li><code>call check_eq(&#x27;primes &lt;= 10000&#x27;, count_primes(10000), 1229)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_primes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">primes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'1 is not prime'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'2 is prime'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'9 is not prime'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'97 is prime'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">97</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'7919 (the 1000th prime)'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">7919</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'7921 = 89^2 is not prime'</span><span class="p">,</span><span class="w"> </span><span class="n">is_prime</span><span class="p">(</span><span class="mi">7921</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'primes &lt;= 100'</span><span class="p">,</span><span class="w"> </span><span class="n">count_primes</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="mi">25</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'primes &lt;= 10000'</span><span class="p">,</span><span class="w"> </span><span class="n">count_primes</span><span class="p">(</span><span class="mi">10000</span><span class="p">),</span><span class="w"> </span><span class="mi">1229</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_primes</span>
+</span></code></pre><textarea class="raw" hidden>program test_primes
+    use primes
+    use check_mod
+    implicit none
+    call check_eq(&#x27;1 is not prime&#x27;, is_prime(1), .false.)
+    call check_eq(&#x27;2 is prime&#x27;, is_prime(2), .true.)
+    call check_eq(&#x27;9 is not prime&#x27;, is_prime(9), .false.)
+    call check_eq(&#x27;97 is prime&#x27;, is_prime(97), .true.)
+    call check_eq(&#x27;7919 (the 1000th prime)&#x27;, is_prime(7919), .true.)
+    call check_eq(&#x27;7921 = 89^2 is not prime&#x27;, is_prime(7921), .false.)
+    call check_eq(&#x27;primes &lt;= 100&#x27;, count_primes(100), 25)
+    call check_eq(&#x27;primes &lt;= 10000&#x27;, count_primes(10000), 1229)
+    call check_done()
+end program test_primes</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">primes</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    function </span><span class="n">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+</span><span class="ln"><span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+</span><span class="ln"><span class="w">                </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">            </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">is_prime</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">count_primes</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">limit</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">count_primes</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">primes</span>
+</span></code></pre><textarea class="raw" hidden>module primes
+    implicit none
+contains
+    function is_prime(n) result(p)
+        integer, intent(in) :: n
+        logical :: p
+        integer :: d
+        if (n &lt; 2) then
+            p = .false.
+            return
+        end if
+        if (n &lt; 4) then
+            p = .true.
+            return
+        end if
+        if (mod(n, 2) == 0) then
+            p = .false.
+            return
+        end if
+        p = .true.
+        d = 3
+        do while (d * d &lt;= n)
+            if (mod(n, d) == 0) then
+                p = .false.
+                exit
+            end if
+            d = d + 2
+        end do
+    end function is_prime
+
+    function count_primes(limit) result(c)
+        integer, intent(in) :: limit
+        integer :: c, n
+        c = 0
+        do n = 2, limit
+            if (is_prime(n)) c = c + 1
+        end do
+    end function count_primes
+end module primes</textarea></div><p><strong>Line by line.</strong> Small cases are dealt with first, each with <code>return</code> (which leaves the function immediately). After that, <code>n</code> is odd and at least 5, so only odd divisors are needed. A composite <code>n</code> always has a divisor no larger than √n, so the loop stops once <code>d*d &gt; n</code>; testing <code>d*d &lt;= n</code> avoids computing a square root and any rounding doubts. <code>exit</code> stops at the first divisor found. <code>7921 = 89²</code> checks that the loop includes <code>d*d == n</code>. Module 5 shows the much faster <em>sieve of Eratosthenes</em> using arrays.</p></div></details></div>
+<h2 id="3-7-fortran-2023-conditional-expressions"><a class="anchor" href="#3-7-fortran-2023-conditional-expressions">#</a>3.7 Fortran 2023: conditional expressions</h2>
+<p>Fortran 2023 adds a conditional <em>expression</em>, similar to C's <code>? :</code>, which also <strong>guarantees</strong> that only the selected operand is evaluated:</p>
+<div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="nb">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="w"> </span><span class="p">)</span><span class="w">           </span><span class="c">! log is not evaluated when x &lt;= 0</span>
+</span><span class="ln"><span class="k">call </span><span class="n">solve</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">1.0e-8_dp</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>y = ( x &gt; 0.0_dp ? log(x) : 0.0_dp )           ! log is not evaluated when x &lt;= 0
+call solve(a, b, (present(tol) ? tol : 1.0e-8_dp))</textarea></div>
+<p>Compiler support is arriving (check your compiler's release notes); until then, use an <code>if</code> statement or the <code>merge(tsource, fsource, mask)</code> intrinsic, which returns <code>tsource</code> where <code>mask</code> is true. Be aware that <code>merge</code> evaluates <strong>both</strong> arguments, so <code>merge(log(x), 0.0_dp, x &gt; 0)</code> still computes <code>log(x)</code> for negative <code>x</code>.</p>
+<div class="quiz" data-qid="03-control-flow-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which loops are guaranteed to terminate?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q2"><span class="opt-text"><code>do i = 1, n</code> (with <code>n</code> a variable that the loop body modifies)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="03-control-flow-q2"><span class="opt-text"><code>do while (abs(err) &gt; tol)</code> for an iteration that may diverge</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q2"><span class="opt-text"><code>do iter = 1, max_iter … if (converged) exit … end do</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="03-control-flow-q2"><span class="opt-text"><code>do … end do</code> whose only <code>exit</code> is inside an <code>if</code> that may never be true</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q2"><span class="opt-text"><code>do i = 10, 1</code> (positive step, start &gt; end)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A counted loop's trip count is fixed when it starts, even if <code>n</code> changes later, and a zero-trip loop ends immediately. Loops that only stop on a condition terminate only if the condition is eventually met.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> In <code>do i = 1, n; ...; n = n / 2; end do</code>, how many iterations run if <code>n</code> is 100 when the loop starts?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><ol start="100">
+<li>The iteration count is computed once, when the loop starts, from the values of <code>start</code>, <code>end</code> and <code>step</code> at that moment. Changing <code>n</code> inside the loop has no effect on the number of iterations (but changing it is confusing; don't do it). Changing <code>i</code> itself is not allowed at all.</li>
+</ol></div></details>
+<p><strong>2.</strong> Why were real-valued <code>do</code> loop variables deleted from the language?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The trip count <code>(end − start + step)/step</code> is computed in floating point, so rounding can add or lose an iteration: <code>do x = 0.0, 1.0, 0.1</code> might run 10 or 11 times depending on how 0.1 and the division round on a given machine and compiler. Programs became non-portable in subtle ways. Use an integer counter and compute the real value from it (<code>x = x0 + i*dx</code>), which also avoids accumulating rounding error by repeated addition.</p></div></details>
+<p><strong>3.</strong> An iterative solver is written as <code>do while (residual &gt; tol)</code>. In production it sometimes hangs a cluster job for 48 hours. What two changes make it robust?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>(1) Bound the loop: <code>do iter = 1, max_iter</code> with <code>if (residual &lt;= tol) exit</code>, and after the loop check whether <code>iter &gt; max_iter</code>; if so, report non-convergence (with <code>error stop</code>, a warning, or a status flag returned to the caller), so the job fails fast. (2) Make the test robust: use a relative tolerance (<code>residual &lt;= tol * norm_of_rhs</code>), and also stop if <code>residual</code> becomes NaN (<code>ieee_is_nan</code>, Module 14) or grows by orders of magnitude, which signals divergence.</p></div></details>
+<h2 id="module-project-a-logistic-map-explorer"><a class="anchor" href="#module-project-a-logistic-map-explorer">#</a>Module project: a logistic-map explorer</h2>
+<p><strong>Goal.</strong> The logistic map <code>xₙ₊₁ = r xₙ (1 − xₙ)</code> is a famous model of population growth whose long-term behaviour changes with <code>r</code>: a single fixed point, then a cycle of period 2, 4, 8, … and then chaos. Write a program that, for <code>r</code> from 2.8 to 4.0 in steps of 0.02:</p>
+<ul>
+<li>iterates from <code>x₀ = 0.5</code>, discarding a transient of 2000 steps;</li>
+<li>detects the period <code>p</code> (1 to 64) of the cycle the orbit settles on, by checking whether <code>x</code> returns to within a tolerance after <code>p</code> steps;</li>
+<li>classifies the behaviour with <code>select case</code> (fixed point, period 2, period 4, …, chaos);</li>
+<li>prints a table, and finally the approximate <code>r</code> where each period first appears.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">logistic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">settle</span><span class="p">,</span><span class="w"> </span><span class="n">find_period</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Iterate the map n times from x and return the final value.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">settle</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x0</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">settle</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Smallest p in 1..max_period with x(n+p) ~ x(n), or 0 if none (chaos or very long cycle).</span>
+</span><span class="ln"><span class="w">    </span><span class="k">function </span><span class="n">find_period</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x_settled</span><span class="p">,</span><span class="w"> </span><span class="n">max_period</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">period</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x_settled</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">max_period</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">period</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">        </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_settled</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">max_period</span>
+</span><span class="ln"><span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x_settled</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">                </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">            end if</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">find_period</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">logistic</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">logistic_explorer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">logistic</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_transient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="n">max_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-9_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">period</span><span class="p">,</span><span class="w"> </span><span class="n">last_period</span><span class="p">,</span><span class="w"> </span><span class="n">n_chaotic</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">label</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'    r     period  behaviour'</span>
+</span><span class="ln"><span class="w">    </span><span class="n">last_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n_chaotic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="w">                                  </span><span class="c">! r = 2.80, 2.82, ..., 4.00 (integer counter!)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.8_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.02_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="n">n_transient</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_period</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">max_period</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">period</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'chaos (no short cycle)'</span>
+</span><span class="ln"><span class="w">            </span><span class="n">n_chaotic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_chaotic</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fixed point'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'period-doubling cycle'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">case </span><span class="n">default</span>
+</span><span class="ln"><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'periodic window'</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end select</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">period</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">last_period</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w">          </span><span class="c">! print only where the behaviour changes, plus r = 4</span>
+</span><span class="ln"><span class="w">            </span><span class="k">print</span><span class="w"> </span><span class="s1">'(f7.2, i8, 3x, a)'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">period</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">last_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">period</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            print</span><span class="w"> </span><span class="s1">'(f7.2, i8, 3x, a)'</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">period</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(/, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="n">n_chaotic</span><span class="p">,</span><span class="w"> </span><span class="s1">' of 61 values of r show no cycle of period &lt;= 64'</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Fine scan: where does each period first appear?'</span>
+</span><span class="ln"><span class="w">    </span><span class="n">last_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span>
+</span><span class="ln"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.9_dp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0002_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">,</span><span class="w"> </span><span class="mi">20000</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_period</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">max_period</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-7_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">period</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">last_period</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            print</span><span class="w"> </span><span class="s1">'(a, i0, a, f8.4)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'  period '</span><span class="p">,</span><span class="w"> </span><span class="n">period</span><span class="p">,</span><span class="w"> </span><span class="s1">' first seen near r = '</span><span class="p">,</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">            </span><span class="n">last_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">period</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">period</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">        end if</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">logistic_explorer</span>
+</span></code></pre><textarea class="raw" hidden>module logistic
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    private
+    public :: dp, settle, find_period
+
+contains
+
+    !&gt; Iterate the map n times from x and return the final value.
+    function settle(r, x0, n) result(x)
+        real(dp), intent(in) :: r, x0
+        integer, intent(in) :: n
+        real(dp) :: x
+        integer :: i
+        x = x0
+        do i = 1, n
+            x = r * x * (1.0_dp - x)
+        end do
+    end function settle
+
+    !&gt; Smallest p in 1..max_period with x(n+p) ~ x(n), or 0 if none (chaos or very long cycle).
+    function find_period(r, x_settled, max_period, tol) result(period)
+        real(dp), intent(in) :: r, x_settled, tol
+        integer, intent(in) :: max_period
+        integer :: period
+        real(dp) :: x
+        integer :: p
+        period = 0
+        x = x_settled
+        do p = 1, max_period
+            x = r * x * (1.0_dp - x)
+            if (abs(x - x_settled) &lt; tol) then
+                period = p
+                exit
+            end if
+        end do
+    end function find_period
+
+end module logistic
+
+program logistic_explorer
+    use logistic
+    implicit none
+    integer, parameter :: n_transient = 2000, max_period = 64
+    real(dp), parameter :: tol = 1.0e-9_dp
+    real(dp) :: r, x
+    integer :: k, period, last_period, n_chaotic
+    character(len=24) :: label
+
+    print &#x27;(a)&#x27;, &#x27;    r     period  behaviour&#x27;
+    last_period = -1
+    n_chaotic = 0
+    do k = 0, 60                                  ! r = 2.80, 2.82, ..., 4.00 (integer counter!)
+        r = 2.8_dp + 0.02_dp * k
+        x = settle(r, 0.5_dp, n_transient)
+        period = find_period(r, x, max_period, tol)
+
+        select case (period)
+        case (0)
+            label = &#x27;chaos (no short cycle)&#x27;
+            n_chaotic = n_chaotic + 1
+        case (1)
+            label = &#x27;fixed point&#x27;
+        case (2, 4, 8, 16, 32, 64)
+            label = &#x27;period-doubling cycle&#x27;
+        case default
+            label = &#x27;periodic window&#x27;
+        end select
+
+        if (period /= last_period) then          ! print only where the behaviour changes, plus r = 4
+            print &#x27;(f7.2, i8, 3x, a)&#x27;, r, period, trim(label)
+            last_period = period
+        else if (k == 60) then
+            print &#x27;(f7.2, i8, 3x, a)&#x27;, r, period, trim(label)
+        end if
+    end do
+    print &#x27;(/, i0, a)&#x27;, n_chaotic, &#x27; of 61 values of r show no cycle of period &lt;= 64&#x27;
+
+    print &#x27;(/, a)&#x27;, &#x27;Fine scan: where does each period first appear?&#x27;
+    last_period = 1
+    do k = 0, 3000
+        r = 2.9_dp + 0.0002_dp * k
+        x = settle(r, 0.5_dp, 20000)
+        period = find_period(r, x, max_period, 1.0e-7_dp)
+        if (period == 2 * last_period) then
+            print &#x27;(a, i0, a, f8.4)&#x27;, &#x27;  period &#x27;, period, &#x27; first seen near r = &#x27;, r
+            last_period = period
+            if (period == 16) exit
+        end if
+    end do
+end program logistic_explorer</textarea></div>
+<p><strong>The module</strong> separates the mathematics from the reporting. <code>settle</code> runs the transient: after a few thousand iterations the orbit is on its attractor (except very close to a bifurcation, where convergence is slow, which is why the fine scan uses 20 000 steps). <code>find_period</code> iterates from the settled value and stops at the first <code>p</code> where the orbit returns within <code>tol</code>; it returns 0 if no period up to <code>max_period</code> is found.</p>
+<p><strong>The scan</strong> uses an integer <code>k</code> and computes <code>r = 2.8 + 0.02k</code>, the standard way to loop over real values: no accumulated rounding, and exactly 61 values. <code>select case</code> turns the period into a description, grouping powers of two (the period-doubling cascade) separately from other periods, such as the famous period-3 window near r ≈ 3.83.</p>
+<p><strong>Printing only changes</strong> keeps the table short and makes the structure visible: fixed point up to r = 3, period 2, period 4 from about 3.45, period 8 near 3.54, then chaos from about 3.57, interrupted by windows of order.</p>
+<p><strong>The fine scan</strong> finds where each period first appears: about 3.0, 3.449, 3.544 and 3.564. The gaps shrink by a factor that approaches <strong>Feigenbaum's constant δ ≈ 4.669</strong>, a universal number that appears in many systems on the route to chaos. (With a step of 0.0002 the estimates are rough; refine the scan near each bifurcation for more digits.)</p>
+<p><strong>Extensions.</strong> Estimate δ from the bifurcation points; compute the Lyapunov exponent <code>λ = lim (1/n) Σ ln|r(1 − 2xᵢ)|</code>, which is positive exactly in the chaotic regime; write <code>(r, x)</code> pairs for the last 200 iterations to a file and plot the bifurcation diagram.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="03-control-flow">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="02-types-kinds-and-numbers.html">← 02. Types, Kinds and Numbers</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
