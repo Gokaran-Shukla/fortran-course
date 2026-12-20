@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Engineering · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class=""><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li><li class=""><a href="../modules/21-legacy-fortran-and-modernisation.html" data-mod="21-legacy-fortran-and-modernisation"><span class="mnum">21</span><span class="mtitle">Legacy Fortran and Modernisation</span><span class="mprog" data-mod="21-legacy-fortran-and-modernisation"></span></a></li><li class="side-part">Part V · Performance and Parallel Computing</li><li class="active"><a href="../modules/22-performance-engineering.html" data-mod="22-performance-engineering"><span class="mnum">22</span><span class="mtitle">Performance Engineering</span><span class="mprog" data-mod="22-performance-engineering"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="22-performance-engineering">
+  <div class="module-hero">
+    <div class="kicker">Module 22 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 10 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Performance Engineering</h1>
+    <p class="lede">Measuring before optimising (system_clock, cpu_time, profilers such as gprof and perf); the memory hierarchy, cache lines and why memory, not arithmetic, usually limits speed; the roofline model and arithmetic intensity; loop order, blocking and tiling; vectorisation (SIMD) and what prevents it; compiler optimisation flags and reports (-O2, -O3, -march=native, -fopt-info-vec) and the dangers of -ffast-math; array temporaries, allocation in loops, expensive operations and precomputation; data layout (array of structures versus structure of arrays). Project: speeding up a Lennard-Jones force calculation from an all-pairs O(N²) loop to an O(N) cell-list algorithm, with timings and a correctness check at every step.</p>
+    <div class="mod-score" data-mod="22-performance-engineering"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#22-1-measure-first">22.1 Measure first</a></li><li><a href="#22-2-the-memory-hierarchy">22.2 The memory hierarchy</a></li><li><a href="#22-3-the-roofline-model">22.3 The roofline model</a></li><li><a href="#22-4-blocking-and-tiling">22.4 Blocking and tiling</a></li><li><a href="#22-5-vectorisation">22.5 Vectorisation</a></li><li><a href="#22-6-hidden-costs">22.6 Hidden costs</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-from-on²-to-on-forces">Module project: from O(N²) to O(N) forces</a></li></ol></details>
+  <p>Fortran's reputation rests on speed, but speed isn't automatic: the same algorithm can run 100 times faster or slower depending on how it uses memory, how well the compiler can vectorise it, and whether a better algorithm exists. Performance engineering is an empirical discipline: <strong>measure</strong>, find the bottleneck, understand why it's slow, change one thing, measure again. This module gives you the mental model and the techniques. Examples here use the <code>fast</code> flag (compiled with <code>-O2</code>, no run-time checks), because timing unoptimised code is meaningless.</p>
+<h2 id="22-1-measure-first"><a class="anchor" href="#22-1-measure-first">#</a>22.1 Measure first</h2>
+<p>Programmers are notoriously bad at guessing where time goes. Measure:</p>
+<ul>
+<li><strong>Wall-clock time</strong> with <code>system_clock</code> (use an <code>int64</code> count for resolution), the time a user waits; <strong>CPU time</strong> with <code>cpu_time</code>, which for parallel programs sums over threads.</li>
+<li>A <strong>profiler</strong> shows where the time is spent: <code>gprof</code> (compile with <code>-pg</code>), <code>perf record</code>/<code>perf report</code> on Linux (no recompilation, just <code>-g</code>), Intel VTune, or AMD uProf. Look at the few routines that dominate; optimising anything else is wasted effort (<strong>Amdahl's law</strong>: if a routine takes 10% of the time, making it infinitely fast saves only 10%).</li>
+</ul>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="fast"><div class="code-head"><span class="code-label">Fortran · optimised -O2</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">timer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">),</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t_start</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">tic</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t_start</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">tic</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">toc</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">toc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_start</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">toc</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">timer</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">measure</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">timer</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t_row</span><span class="p">,</span><span class="w"> </span><span class="n">t_col</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tic</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                     </span><span class="c">! outer loop over rows: inner loop jumps n elements (stride n)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">t_row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">toc</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.4, f8.4, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'row order    sum = '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t_row</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">tic</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                     </span><span class="c">! inner loop down a column: stride 1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    </span><span class="n">t_col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">toc</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es12.4, f8.4, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'column order sum = '</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t_col</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f6.1, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'speed-up from loop order: '</span><span class="p">,</span><span class="w"> </span><span class="n">t_row</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_col</span><span class="p">,</span><span class="w"> </span><span class="s1">'x'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">measure</span>
+</span></code></pre><textarea class="raw" hidden>module timer
+    use, intrinsic :: iso_fortran_env, only: int64, dp =&gt; real64
+    implicit none
+    integer(int64), private :: t_start, rate
+contains
+    subroutine tic()
+        call system_clock(t_start, rate)
+    end subroutine tic
+    real(dp) function toc()
+        integer(int64) :: t
+        call system_clock(t)
+        toc = real(t - t_start, dp) / real(rate, dp)
+    end function toc
+end module timer
+
+program measure
+    use timer
+    implicit none
+    integer, parameter :: n = 2000
+    real(dp), allocatable :: a(:, :)
+    real(dp) :: s, t_row, t_col
+    integer :: i, j
+    allocate (a(n, n))
+    call random_number(a)
+    call tic()
+    s = 0.0_dp
+    do i = 1, n                     ! outer loop over rows: inner loop jumps n elements (stride n)
+        do j = 1, n
+            s = s + a(i, j)
+        end do
+    end do
+    t_row = toc()
+    print &#x27;(a, es12.4, f8.4, a)&#x27;, &#x27;row order    sum = &#x27;, s, t_row, &#x27; s&#x27;
+    call tic()
+    s = 0.0_dp
+    do j = 1, n                     ! inner loop down a column: stride 1
+        do i = 1, n
+            s = s + a(i, j)
+        end do
+    end do
+    t_col = toc()
+    print &#x27;(a, es12.4, f8.4, a)&#x27;, &#x27;column order sum = &#x27;, s, t_col, &#x27; s&#x27;
+    print &#x27;(a, f6.1, a)&#x27;, &#x27;speed-up from loop order: &#x27;, t_row / t_col, &#x27;x&#x27;
+end program measure</textarea></div>
+<p>The two loops do identical arithmetic on 32 MB of data, yet the column-order loop is several times faster. (The two sums may differ in the last digits: the additions happen in a different order.)</p>
+<h2 id="22-2-the-memory-hierarchy"><a class="anchor" href="#22-2-the-memory-hierarchy">#</a>22.2 The memory hierarchy</h2>
+<p>A modern core can perform tens of floating-point operations per nanosecond, but fetching a value from main memory takes about 100 ns. Caches bridge the gap:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Typical size</th>
+<th>Latency</th>
+<th>Bandwidth per core</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registers</td>
+<td>~1 KB</td>
+<td>0 cycles</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L1 cache</td>
+<td>32–64 KB</td>
+<td>~4 cycles</td>
+<td>~100–200 GB/s</td>
+</tr>
+<tr>
+<td>L2 cache</td>
+<td>0.5–2 MB</td>
+<td>~12 cycles</td>
+<td>~50–100 GB/s</td>
+</tr>
+<tr>
+<td>L3 cache (shared)</td>
+<td>10–100 MB</td>
+<td>~40 cycles</td>
+<td>~20–50 GB/s</td>
+</tr>
+<tr>
+<td>Main memory</td>
+<td>GBs</td>
+<td>~100 ns (300 cycles)</td>
+<td>~5–20 GB/s</td>
+</tr>
+</tbody>
+</table>
+<p>Memory moves in <strong>cache lines</strong> of 64 bytes (8 doubles). Reading one double loads its seven neighbours too; if the code uses them next (<strong>spatial locality</strong>), they're free. Reusing data while it's still in cache (<strong>temporal locality</strong>) avoids reloading it. Hardware <strong>prefetchers</strong> recognise sequential access patterns and fetch ahead. Hence the rules:</p>
+<ol>
+<li>Access arrays with <strong>stride 1</strong>: in Fortran, the <strong>first index varies fastest</strong> in the innermost loop.</li>
+<li><strong>Reuse</strong> data while it's in cache: block loops so that working sets fit (section 22.4).</li>
+<li>Prefer <strong>contiguous</strong> data structures (arrays, structure of arrays) over pointer-linked ones.</li>
+</ol>
+<div class="widget" data-widget="cachesim" data-args=""><div class="widget-loading muted">Loading interactive widget…</div></div>
+<h2 id="22-3-the-roofline-model"><a class="anchor" href="#22-3-the-roofline-model">#</a>22.3 The roofline model</h2>
+<p>How fast <em>can</em> a loop run? Each kernel has an <strong>arithmetic intensity</strong> I = (floating-point operations) / (bytes moved from memory). A machine with peak compute P (flop/s) and memory bandwidth B (bytes/s) can reach at most</p>
+<p>performance ≤ min(P, I × B).</p>
+<ul>
+<li><strong>Memory-bound</strong> kernels (I small) are limited by bandwidth: vector updates like <code>y = a*x + y</code> (2 flops per 24 bytes, I ≈ 0.08), stencils, sparse matrix-vector products. Most scientific code is here. Optimising the arithmetic does nothing; reduce data movement instead (fewer passes over the data, smaller types, better reuse).</li>
+<li><strong>Compute-bound</strong> kernels (I large) can approach peak: dense matrix multiplication (I grows with the block size), N-body force calculations, special functions. For these, vectorisation and instruction-level parallelism matter.</li>
+</ul>
+<p>The ridge point I = P/B is typically 5–20 flops/byte on current CPUs: below it, a kernel is memory-bound.</p>
+<div class="quiz" data-qid="22-performance-engineering-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A loop computes <code>y(i) = y(i) + a * x(i)</code> for 10⁸ double-precision elements on a machine with 20 GB/s memory bandwidth and 100 Gflop/s peak. Roughly how long will it take at best?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="22-performance-engineering-q1"><span class="opt-text">2 ms: 2 × 10⁸ flops at 100 Gflop/s</span></label><label class="opt" data-correct="1"><input type="radio" name="22-performance-engineering-q1"><span class="opt-text">About 0.12 s: 2.4 GB of traffic at 20 GB/s</span></label><label class="opt" data-correct="0"><input type="radio" name="22-performance-engineering-q1"><span class="opt-text">0.012 s: the data fit in cache</span></label><label class="opt" data-correct="0"><input type="radio" name="22-performance-engineering-q1"><span class="opt-text">It depends only on the clock frequency</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Each element moves 24 bytes (read x and y, write y), so 2.4 × 10⁹ bytes at 2 × 10¹⁰ bytes/s takes 0.12 s, while the arithmetic needs only 2 ms. The loop is memory-bound by a factor of 60; 800 MB of arrays don't fit in any cache.</p></div></div>
+<h2 id="22-4-blocking-and-tiling"><a class="anchor" href="#22-4-blocking-and-tiling">#</a>22.4 Blocking and tiling</h2>
+<p>When an algorithm touches data with two different strides, no single loop order is cache-friendly. Transposing a matrix reads <code>a</code> by columns and writes <code>b</code> by rows (or vice versa). <strong>Blocking</strong> (tiling) processes the matrix in small tiles that fit in cache, so both the reads and the writes within a tile hit cached lines:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags="fast"><div class="code-head"><span class="code-label">Fortran · optimised -O2</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">blocked_transpose</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span><span class="p">,</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">jj</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                                     </span><span class="c">! naive: reads a down columns, writes b across rows</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">            </span><span class="n">b</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.4, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'naive transpose  : '</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">jj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span><span class="w">                                </span><span class="c">! blocked: one bs x bs tile at a time</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jj</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">jj</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">ii</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">b</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f8.4, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'blocked transpose: '</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'correct: '</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">a</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">blocked_transpose</span>
+</span></code></pre><textarea class="raw" hidden>program blocked_transpose
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64, int64
+    implicit none
+    integer, parameter :: n = 4096, bs = 32
+    real(dp), allocatable :: a(:, :), b(:, :)
+    integer :: i, j, ii, jj
+    integer(int64) :: t0, t1, rate
+    allocate (a(n, n), b(n, n))
+    call random_number(a)
+
+    call system_clock(t0, rate)
+    do j = 1, n                                     ! naive: reads a down columns, writes b across rows
+        do i = 1, n
+            b(j, i) = a(i, j)
+        end do
+    end do
+    call system_clock(t1)
+    print &#x27;(a, f8.4, a)&#x27;, &#x27;naive transpose  : &#x27;, real(t1 - t0, dp) / rate, &#x27; s&#x27;
+
+    call system_clock(t0)
+    do jj = 1, n, bs                                ! blocked: one bs x bs tile at a time
+        do ii = 1, n, bs
+            do j = jj, min(jj + bs - 1, n)
+                do i = ii, min(ii + bs - 1, n)
+                    b(j, i) = a(i, j)
+                end do
+            end do
+        end do
+    end do
+    call system_clock(t1)
+    print &#x27;(a, f8.4, a)&#x27;, &#x27;blocked transpose: &#x27;, real(t1 - t0, dp) / rate, &#x27; s&#x27;
+    print &#x27;(a, l1)&#x27;, &#x27;correct: &#x27;, all(abs(b - transpose(a)) &lt;= 0.0_dp)
+end program blocked_transpose</textarea></div>
+<p>The 32 × 32 tile of <code>b</code> (8 KB) stays in L1 cache while it's written, so each of its cache lines is loaded once instead of up to 8 times. The same idea, applied at several cache levels and combined with register blocking, is how optimised BLAS reaches 80–90% of peak on matrix multiplication.</p>
+<div class="exercise" data-eid="22-performance-engineering-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A cache-blocked transpose</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>subroutine transpose_blocked(a, b, bs)</code> in a module <code>tiling</code> that sets b = aᵀ for a rectangular <code>a(m, n)</code> and <code>b(n, m)</code> by processing <code>bs × bs</code> tiles, handling dimensions that aren't multiples of <code>bs</code> (the last tiles are smaller). The tests check the result against the intrinsic <code>transpose</code> for several shapes and block sizes.</p></div><textarea class="ex-starter" hidden>module tiling
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine transpose_blocked(a, b, bs)
+        real(dp), intent(in) :: a(:, :)
+        real(dp), intent(out) :: b(:, :)
+        integer, intent(in) :: bs
+        integer :: i, j
+        do j = 1, size(a, 2), bs
+            do i = 1, size(a, 1), bs
+                b(j, i) = a(i, j)
+            end do
+        end do
+    end subroutine transpose_blocked
+end module tiling</textarea><textarea class="ex-tests" hidden>program test_tiling
+    use tiling
+    use check_mod
+    implicit none
+    real(dp), allocatable :: a(:, :), b(:, :)
+    integer :: shapes(2, 4), k
+    shapes = reshape([64, 64, 100, 37, 5, 200, 1, 1], [2, 4])
+    do k = 1, 4
+        allocate (a(shapes(1, k), shapes(2, k)), b(shapes(2, k), shapes(1, k)))
+        call random_number(a)
+        call transpose_blocked(a, b, 16)
+        call check_close(&#x27;bs = 16, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)
+        call transpose_blocked(a, b, 7)
+        call check_close(&#x27;bs = 7, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)
+        deallocate (a, b)
+    end do
+    call check_done()
+end program test_tiling</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 2 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;bs = 16, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)</code></li><li><code>call check_close(&#x27;bs = 7, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_tiling</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">tiling</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">shapes</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">k</span>
+</span><span class="ln"><span class="w">    </span><span class="n">shapes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">37</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">(</span><span class="n">shapes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">shapes</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)),</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">shapes</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">shapes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">transpose_blocked</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'bs = 16, shape #'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">transpose_blocked</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'bs = 7, shape #'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">achar</span><span class="p">(</span><span class="nb">iachar</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_tiling</span>
+</span></code></pre><textarea class="raw" hidden>program test_tiling
+    use tiling
+    use check_mod
+    implicit none
+    real(dp), allocatable :: a(:, :), b(:, :)
+    integer :: shapes(2, 4), k
+    shapes = reshape([64, 64, 100, 37, 5, 200, 1, 1], [2, 4])
+    do k = 1, 4
+        allocate (a(shapes(1, k), shapes(2, k)), b(shapes(2, k), shapes(1, k)))
+        call random_number(a)
+        call transpose_blocked(a, b, 16)
+        call check_close(&#x27;bs = 16, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)
+        call transpose_blocked(a, b, 7)
+        call check_close(&#x27;bs = 7, shape #&#x27; // achar(iachar(&#x27;0&#x27;) + k), b, transpose(a), 0.0_dp)
+        deallocate (a, b)
+    end do
+    call check_done()
+end program test_tiling</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">tiling</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">transpose_blocked</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">jj</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">jj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">bs</span>
+</span><span class="ln"><span class="w">                </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jj</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">jj</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">           </span><span class="c">! min() clips the last, partial tiles</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">ii</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">b</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">                end do</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">transpose_blocked</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">tiling</span>
+</span></code></pre><textarea class="raw" hidden>module tiling
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine transpose_blocked(a, b, bs)
+        real(dp), intent(in) :: a(:, :)
+        real(dp), intent(out) :: b(:, :)
+        integer, intent(in) :: bs
+        integer :: i, j, ii, jj, m, n
+        m = size(a, 1)
+        n = size(a, 2)
+        do jj = 1, n, bs
+            do ii = 1, m, bs
+                do j = jj, min(jj + bs - 1, n)           ! min() clips the last, partial tiles
+                    do i = ii, min(ii + bs - 1, m)
+                        b(j, i) = a(i, j)
+                    end do
+                end do
+            end do
+        end do
+    end subroutine transpose_blocked
+end module tiling</textarea></div><p><strong>Line by line.</strong> The two outer loops step through tile corners (<code>jj</code>, <code>ii</code>) with stride <code>bs</code>; the two inner loops cover one tile, with <code>min(…)</code> clipping tiles at the right and bottom edges, so any shape works, including 1 × 1 and shapes smaller than a tile. The innermost loop runs over <code>i</code>, the first index of <code>a</code>, so reads are stride-1 within each tile column; the writes to <code>b(j, i)</code> have stride n, but they stay within a tile that fits in cache. The test compares with exact equality: a transpose copies values, so there is no rounding.</p></div></details></div>
+<h2 id="22-5-vectorisation"><a class="anchor" href="#22-5-vectorisation">#</a>22.5 Vectorisation</h2>
+<p>Modern CPUs have <strong>SIMD</strong> (single instruction, multiple data) units: one AVX2 instruction processes 4 doubles, AVX-512 processes 8. Compilers <strong>auto-vectorise</strong> simple loops, which can give a 2–8× speed-up for compute-bound code. They succeed when:</p>
+<ul>
+<li>the trip count is known on entry and iterations are <strong>independent</strong>;</li>
+<li>access is <strong>contiguous</strong> (stride 1), ideally to <code>contiguous</code> arrays;</li>
+<li>there's no <strong>aliasing</strong> doubt (Fortran's rules help: dummy arguments may be assumed not to overlap, a big advantage over C);</li>
+<li>the body has no calls to non-inlined procedures, no I/O, and simple or no branches (<code>merge</code> and masked operations vectorise; <code>if</code> often can, via masking).</li>
+</ul>
+<p>Things that prevent vectorisation: loop-carried dependencies (<code>a(i) = a(i-1) + …</code>), indirect addressing (<code>x(idx(i))</code>, which needs gathers), function calls, early exits. Ask the compiler what it did:</p>
+<div class="code" data-lang="text" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">gfortran -O3 -march=native -fopt-info-vec-optimized   kernel.f90    # loops it vectorised
+</span><span class="ln">gfortran -O3 -march=native -fopt-info-vec-missed      kernel.f90    # and why it didn't
+</span></code></pre><textarea class="raw" hidden>gfortran -O3 -march=native -fopt-info-vec-optimized   kernel.f90    # loops it vectorised
+gfortran -O3 -march=native -fopt-info-vec-missed      kernel.f90    # and why it didn&#x27;t</textarea></div>
+<p><strong>Compiler flags.</strong> <code>-O2</code> is a safe default; <code>-O3</code> adds more aggressive loop transformations; <code>-march=native</code> uses every instruction set of the machine you compile on (so the binary may not run on older CPUs). <strong><code>-ffast-math</code></strong> lets the compiler reorder floating-point operations as if they were associative, use reciprocal approximations, and assume no NaNs or infinities exist. It often speeds up reductions considerably, but it breaks compensated summation (Module 14), NaN checks and the reproducibility of results. Use it only where you have verified that it's harmless, never globally by default.</p>
+<div class="quiz" data-qid="22-performance-engineering-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which loops can a compiler readily vectorise?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="22-performance-engineering-q2"><span class="opt-text"><code>do i = 1, n; c(i) = a(i) * b(i) + d; end do</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="22-performance-engineering-q2"><span class="opt-text"><code>do i = 2, n; a(i) = a(i - 1) * 0.5 + b(i); end do</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="22-performance-engineering-q2"><span class="opt-text"><code>do i = 1, n; y(i) = merge(x(i), 0.0, x(i) &gt; 0.0); end do</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="22-performance-engineering-q2"><span class="opt-text"><code>do i = 1, n; if (x(i) &lt; 0) exit; s = s + x(i); end do</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="22-performance-engineering-q2"><span class="opt-text"><code>s = sum(x(1:n)**2)</code>, a reduction</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The second has a loop-carried dependency (each iteration needs the previous result); the fourth has an early exit. Reductions vectorise with several partial sums.</p></div></div>
+<h2 id="22-6-hidden-costs"><a class="anchor" href="#22-6-hidden-costs">#</a>22.6 Hidden costs</h2>
+<ul>
+<li><strong>Array temporaries</strong>: expressions with overlapping sections (<code>a(2:n) = a(1:n-1) + …</code>), non-contiguous actual arguments passed to explicit-shape or <code>contiguous</code> dummies, and some intrinsics allocate hidden copies. <code>-Warray-temporaries</code> lists them (Module 6).</li>
+<li><strong>Allocation inside loops</strong>: allocating and freeing a work array every iteration (including automatic arrays in a frequently called routine, and allocatable function results) costs time; hoist the allocation out, or pass a work array in.</li>
+<li><strong>Expensive operations</strong> in inner loops: a division costs 10–20 times an addition; <code>exp</code>, <code>log</code>, <code>sin</code> and <code>**</code> with a real exponent cost 20–100. Multiply by a precomputed reciprocal; write <code>x**2</code> and <code>x**3</code> with integer exponents (compiled into multiplications); precompute tables when arguments repeat; avoid <code>sqrt</code> when comparing distances (compare squares).</li>
+<li><strong>I/O</strong>: formatted output of large arrays is slow; write binary (Module 13), and never print inside a hot loop.</li>
+<li><strong>Data layout</strong>: an array of structures wastes bandwidth when a loop uses only some components; a structure of arrays streams exactly the data needed (Module 9).</li>
+</ul>
+<div class="exercise" data-eid="22-performance-engineering-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Halve the work with Newton&#x27;s third law</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The force on each of N particles from a pairwise central force can be computed by looping over all ordered pairs (i, j), j ≠ i, which evaluates every interaction twice. Write <code>subroutine forces_half(x, f)</code> in a module <code>pairforce</code> that computes the same forces for the pair force <strong>F</strong>ᵢⱼ = (<strong>r</strong>ᵢ − <strong>r</strong>ⱼ)/|<strong>r</strong>ᵢ − <strong>r</strong>ⱼ|³ (a repulsive inverse-square force, positions <code>x(3, n)</code>, forces <code>f(3, n)</code>) visiting each <strong>unordered</strong> pair once (j &gt; i) and adding the force to particle i and its negative to particle j. Avoid <code>sqrt</code> and division in favour of one <code>sqrt</code> and multiplications by the reciprocal where possible.</p></div><textarea class="ex-starter" hidden>module pairforce
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine forces_half(x, f)
+        real(dp), intent(in) :: x(:, :)
+        real(dp), intent(out) :: f(:, :)
+        f = 0.0_dp * x
+    end subroutine forces_half
+
+    subroutine forces_full(x, f)                  ! reference: every ordered pair, used by the tests
+        real(dp), intent(in) :: x(:, :)
+        real(dp), intent(out) :: f(:, :)
+        real(dp) :: d(3)
+        integer :: i, j
+        f = 0.0_dp
+        do i = 1, size(x, 2)
+            do j = 1, size(x, 2)
+                if (j == i) cycle
+                d = x(:, i) - x(:, j)
+                f(:, i) = f(:, i) + d / norm2(d)**3
+            end do
+        end do
+    end subroutine forces_full
+end module pairforce</textarea><textarea class="ex-tests" hidden>program test_pairforce
+    use pairforce
+    use check_mod
+    implicit none
+    real(dp) :: x(3, 50), f_half(3, 50), f_full(3, 50), x2(3, 2), f2(3, 2)
+    call random_number(x)
+    x = 10.0_dp * x
+    call forces_half(x, f_half)
+    call forces_full(x, f_full)
+    call check_close(&#x27;same forces as the all-pairs loop&#x27;, f_half, f_full, 1.0e-10_dp)
+    call check_close(&#x27;total force is zero (momentum conservation)&#x27;, sum(f_half, dim=2), &amp;
+                     [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-10_dp)
+    x2 = reshape([0.0_dp, 0.0_dp, 0.0_dp, 2.0_dp, 0.0_dp, 0.0_dp], [3, 2])
+    call forces_half(x2, f2)
+    call check_close(&#x27;two particles 2 apart: force 1/4&#x27;, f2(:, 2), [0.25_dp, 0.0_dp, 0.0_dp], 1.0e-15_dp)
+    call check_done()
+end program test_pairforce</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;same forces as the all-pairs loop&#x27;, f_half, f_full, 1.0e-10_dp)</code></li><li><code>call check_close(&#x27;total force is zero (momentum conservation)&#x27;, sum(f_half, dim=2), &amp;</code></li><li><code>call check_close(&#x27;two particles 2 apart: force 1/4&#x27;, f2(:, 2), [0.25_dp, 0.0_dp, 0.0_dp], 1.0e-15_dp)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_pairforce</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">pairforce</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">),</span><span class="w"> </span><span class="n">f_half</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">),</span><span class="w"> </span><span class="n">f_full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">),</span><span class="w"> </span><span class="n">x2</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">f2</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">forces_half</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f_half</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">forces_full</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f_full</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'same forces as the all-pairs loop'</span><span class="p">,</span><span class="w"> </span><span class="n">f_half</span><span class="p">,</span><span class="w"> </span><span class="n">f_full</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'total force is zero (momentum conservation)'</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">f_half</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                     </span><span class="p">[</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-10_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">forces_half</span><span class="p">(</span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">f2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'two particles 2 apart: force 1/4'</span><span class="p">,</span><span class="w"> </span><span class="n">f2</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mf">0.25_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_dp</span><span class="p">],</span><span class="w"> </span><span class="mf">1.0e-15_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_pairforce</span>
+</span></code></pre><textarea class="raw" hidden>program test_pairforce
+    use pairforce
+    use check_mod
+    implicit none
+    real(dp) :: x(3, 50), f_half(3, 50), f_full(3, 50), x2(3, 2), f2(3, 2)
+    call random_number(x)
+    x = 10.0_dp * x
+    call forces_half(x, f_half)
+    call forces_full(x, f_full)
+    call check_close(&#x27;same forces as the all-pairs loop&#x27;, f_half, f_full, 1.0e-10_dp)
+    call check_close(&#x27;total force is zero (momentum conservation)&#x27;, sum(f_half, dim=2), &amp;
+                     [0.0_dp, 0.0_dp, 0.0_dp], 1.0e-10_dp)
+    x2 = reshape([0.0_dp, 0.0_dp, 0.0_dp, 2.0_dp, 0.0_dp, 0.0_dp], [3, 2])
+    call forces_half(x2, f2)
+    call check_close(&#x27;two particles 2 apart: force 1/4&#x27;, f2(:, 2), [0.25_dp, 0.0_dp, 0.0_dp], 1.0e-15_dp)
+    call check_done()
+end program test_pairforce</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">pairforce</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">forces_half</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">inv_r</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                       </span><span class="c">! each unordered pair once</span>
+</span><span class="ln"><span class="w">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">                </span><span class="n">inv_r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">r2</span><span class="p">)</span><span class="w">         </span><span class="c">! one sqrt and one division per pair</span>
+</span><span class="ln"><span class="w">                </span><span class="n">fij</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">inv_r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inv_r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inv_r</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fij</span>
+</span><span class="ln"><span class="w">                </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fij</span><span class="w">           </span><span class="c">! Newton's third law</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">forces_half</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">forces_full</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w">                  </span><span class="c">! reference: every ordered pair, used by the tests</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+</span><span class="ln"><span class="k">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">norm2</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">**</span><span class="mi">3</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">forces_full</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">pairforce</span>
+</span></code></pre><textarea class="raw" hidden>module pairforce
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+contains
+    subroutine forces_half(x, f)
+        real(dp), intent(in) :: x(:, :)
+        real(dp), intent(out) :: f(:, :)
+        real(dp) :: d(3), r2, inv_r, fij(3)
+        integer :: i, j, n
+        n = size(x, 2)
+        f = 0.0_dp
+        do i = 1, n - 1
+            do j = i + 1, n                       ! each unordered pair once
+                d = x(:, i) - x(:, j)
+                r2 = d(1)**2 + d(2)**2 + d(3)**2
+                inv_r = 1.0_dp / sqrt(r2)         ! one sqrt and one division per pair
+                fij = d * (inv_r * inv_r * inv_r)
+                f(:, i) = f(:, i) + fij
+                f(:, j) = f(:, j) - fij           ! Newton&#x27;s third law
+            end do
+        end do
+    end subroutine forces_half
+
+    subroutine forces_full(x, f)                  ! reference: every ordered pair, used by the tests
+        real(dp), intent(in) :: x(:, :)
+        real(dp), intent(out) :: f(:, :)
+        real(dp) :: d(3)
+        integer :: i, j
+        f = 0.0_dp
+        do i = 1, size(x, 2)
+            do j = 1, size(x, 2)
+                if (j == i) cycle
+                d = x(:, i) - x(:, j)
+                f(:, i) = f(:, i) + d / norm2(d)**3
+            end do
+        end do
+    end subroutine forces_full
+end module pairforce</textarea></div><p><strong>Line by line.</strong> Visiting each unordered pair once halves the number of distance and force evaluations, the most expensive part, at the cost of writing to two particles per pair. The reciprocal distance is computed once with one <code>sqrt</code> and one division; r⁻³ is then two multiplications, compared with <code>norm2(d)**3</code> (a square root plus a real power) in the reference. The tests compare with the all-pairs version, check that the forces sum to zero (Newton's third law makes total momentum conserved exactly, up to rounding), and verify one case by hand.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> After vectorising and tuning, a stencil code runs at 5% of the CPU's peak flop rate. Is it badly optimised?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Not necessarily. A typical stencil does a handful of flops per grid point while moving tens of bytes, an arithmetic intensity well below 1 flop/byte, so the roofline bound is memory bandwidth × intensity, often just a few per cent of peak. The right question is how close it comes to the <em>memory-bandwidth</em> bound (measure bytes moved per second and compare with a STREAM benchmark). To go faster, reduce data movement: fuse loops so that each array is read once per step, use temporal blocking (several time steps per cache tile), or use smaller data types where accuracy allows.</p></div></details>
+<p><strong>2.</strong> A routine called 10⁶ times declares an automatic array <code>real(dp) :: work(n)</code> with n = 10⁵. Profiling shows much of the time in memory allocation and page faults. What can you do?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Each call allocates 800 KB on the stack (or the heap, with some compiler flags), and touching fresh memory pages costs page faults; doing it 10⁶ times dominates. Allocate the work array once, outside the hot path: pass it in from the caller, keep it in a derived-type object that persists between calls, or use a module-level allocatable that is allocated once and reused (with care for thread safety). Large automatic arrays also risk stack overflow (Module 6).</p></div></details>
+<p><strong>3.</strong> Why can Fortran compilers often vectorise loops that a C compiler would not, given identical source logic?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Aliasing. In C, two pointer arguments <code>double *a, double *b</code> may point to overlapping memory, so writing <code>a[i]</code> might change <code>b[i+1]</code>; unless it can prove otherwise (or the programmer adds <code>restrict</code>), the compiler must preserve the sequential order and often can't vectorise. Fortran's rules forbid modifying a dummy argument through another argument that overlaps it (unless they're pointers or targets), so the compiler may assume array arguments don't alias, reorder memory operations freely, and vectorise. This is one of the historical reasons Fortran numerical code is fast.</p></div></details>
+<h2 id="module-project-from-on²-to-on-forces"><a class="anchor" href="#module-project-from-on²-to-on-forces">#</a>Module project: from O(N²) to O(N) forces</h2>
+<p><strong>Goal.</strong> In molecular dynamics, the Lennard-Jones force is cut off at r_c = 2.5σ, so each particle interacts with only a few dozen neighbours, yet a naive code checks all N(N − 1)/2 pairs. Starting from that naive version, apply three optimisations, measuring the time and checking that the forces stay the same each time:</p>
+<ol>
+<li><strong>all pairs</strong>, comparing distances with <code>sqrt</code> and computing r⁻¹² with real powers;</li>
+<li><strong>all pairs, optimised arithmetic</strong>: compare squared distances with r_c², compute r⁻⁶ by multiplication;</li>
+<li><strong>cell lists</strong>: divide the box into cells of side ≥ r_c, bin the particles, and only check pairs in the same or neighbouring cells, which makes the work O(N);</li>
+<li>compare the timings for N = 2 000, 8 000 and 32 000 particles at liquid density, with periodic boundaries.</li>
+</ol>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags="fast"><div class="code-head"><span class="code-label">Fortran · optimised -O2</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">lj_forces</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5_dp</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Version 1: all pairs, straightforward arithmetic.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">forces_naive</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">epot</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">box</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">epot</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">fr</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">anint</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">box</span><span class="p">)</span><span class="w">                       </span><span class="c">! minimum image convention</span>
+</span><span class="ln"><span class="w">                </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rc</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">epot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="mf">2.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mf">6.0_dp</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">fr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="mf">3.0_dp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mf">7.0_dp</span><span class="p">))</span><span class="w">   </span><span class="c">! -dV/dr</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">forces_naive</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; The force between a pair given its separation d and squared distance r2 &lt; rc^2.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">pure subroutine </span><span class="n">pair</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">r2</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fij</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ir2</span><span class="p">,</span><span class="w"> </span><span class="n">ir6</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ir2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r2</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ir6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir2</span>
+</span><span class="ln"><span class="w">        </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">ir6</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">fij</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="mf">4.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ir6</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w">   </span><span class="c">! (-dV/dr)/r times d</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">pair</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Version 2: all pairs, squared distances, no sqrt and no real powers.</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">forces_squared</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">epot</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">box</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">epot</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">inv_box</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">inv_box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">box</span>
+</span><span class="ln"><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">anint</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inv_box</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r2</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rc</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                    call </span><span class="n">pair</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">epot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fij</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fij</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    end subroutine </span><span class="n">forces_squared</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; Version 3: cell lists. Cells of side &gt;= rc; each particle interacts only with its own cell</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; and the 26 neighbouring cells (13 of them, to count each pair once).</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">forces_cells</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">epot</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">box</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">epot</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">head</span><span class="p">(:,</span><span class="w"> </span><span class="p">:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">next</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nc</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">cn</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">ix</span><span class="p">,</span><span class="w"> </span><span class="n">iy</span><span class="p">,</span><span class="w"> </span><span class="n">iz</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">half</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">reshape</span><span class="p">([</span><span class="w"> </span><span class="p">&amp;</span><span class="w">        </span><span class="c">! 13 of the 26 neighbour offsets</span>
+</span><span class="ln"><span class="w">            </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">            </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">])</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">cell_size</span><span class="p">,</span><span class="w"> </span><span class="n">inv_box</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">nc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">box</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rc</span><span class="p">))</span><span class="w">                            </span><span class="c">! at least 3 cells per side</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cell_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nc</span>
+</span><span class="ln"><span class="w">        </span><span class="n">inv_box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">box</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w">                                           </span><span class="c">! build linked lists of particles per cell</span>
+</span><span class="ln"><span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">modulo</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">floor</span><span class="p">(</span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">cell_size</span><span class="p">)),</span><span class="w"> </span><span class="n">nc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">next</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">(</span><span class="n">c</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="w">            </span><span class="n">head</span><span class="p">(</span><span class="n">c</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">iz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">iy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="k">do </span><span class="n">ix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">nc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span><span class="w"> </span><span class="n">iy</span><span class="p">,</span><span class="w"> </span><span class="n">iz</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">                          </span><span class="c">! pairs within the same cell</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                            </span><span class="k">call </span><span class="n">add_pair</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">                    do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="w">                              </span><span class="c">! pairs with 13 neighbouring cells</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">cn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">modulo</span><span class="p">([</span><span class="n">ix</span><span class="p">,</span><span class="w"> </span><span class="n">iy</span><span class="p">,</span><span class="w"> </span><span class="n">iz</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">half</span><span class="p">(:,</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">nc</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span><span class="w"> </span><span class="n">iy</span><span class="p">,</span><span class="w"> </span><span class="n">iz</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">(</span><span class="n">cn</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">cn</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">cn</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                                </span><span class="k">call </span><span class="n">add_pair</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                                </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                            </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">                            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">                    end do</span>
+</span><span class="ln"><span class="k">                end do</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">    contains</span>
+</span><span class="ln"><span class="k">        subroutine </span><span class="n">add_pair</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln"><span class="w">            </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">anint</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inv_box</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r2</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rc</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">                call </span><span class="n">pair</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">,</span><span class="w"> </span><span class="n">fij</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="w">                </span><span class="n">epot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">epot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span>
+</span><span class="ln"><span class="w">                </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fij</span>
+</span><span class="ln"><span class="w">                </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(:,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fij</span>
+</span><span class="ln"><span class="w">            </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        end subroutine </span><span class="n">add_pair</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">forces_cells</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">lj_forces</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">force_optimisation</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">lj_forces</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">int64</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sizes</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span><span class="w"> </span><span class="mi">16000</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8_dp</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">f1</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">f2</span><span class="p">(:,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="n">f3</span><span class="p">(:,</span><span class="w"> </span><span class="p">:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">,</span><span class="w"> </span><span class="n">e3</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">int64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'      N    naive (s)   squared (s)   cells (s)    max |F2-F1|  max |F3-F2|'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">density</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">ceiling</span><span class="p">(</span><span class="kt">real</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mf">1.0_dp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0_dp</span><span class="p">))</span><span class="w">           </span><span class="c">! start on a cubic lattice (no overlaps)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">f1</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">f2</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">f3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+</span><span class="ln"><span class="k">                    </span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">([</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m</span>
+</span><span class="ln"><span class="w">                </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">            end do</span>
+</span><span class="ln"><span class="k">        end do</span>
+</span><span class="ln"><span class="k">        call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span><span class="w">                               </span><span class="c">! displace randomly by up to 0.1</span>
+</span><span class="ln"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.2_dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">f1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5_dp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0_dp</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="n">forces_cells</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f3</span><span class="p">,</span><span class="w"> </span><span class="n">e3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">t</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">4000</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w">                                  </span><span class="c">! the O(N^2) versions are too slow beyond</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">forces_naive</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f1</span><span class="p">,</span><span class="w"> </span><span class="n">e1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">t</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="n">forces_squared</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">f2</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">call </span><span class="nb">system_clock</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">t</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f3</span><span class="w">                                          </span><span class="c">! nothing to compare with</span>
+</span><span class="ln"><span class="w">            </span><span class="n">f2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f3</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(i7, 3f13.4, 2es14.2)'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">f2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f1</span><span class="p">)),</span><span class="w"> </span><span class="nb">maxval</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">f3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f2</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">deallocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f1</span><span class="p">,</span><span class="w"> </span><span class="n">f2</span><span class="p">,</span><span class="w"> </span><span class="n">f3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">    print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'(-1: not run, too slow)'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">force_optimisation</span>
+</span></code></pre><textarea class="raw" hidden>module lj_forces
+    use, intrinsic :: iso_fortran_env, only: dp =&gt; real64
+    implicit none
+    real(dp), parameter :: rc = 2.5_dp
+contains
+    !&gt; Version 1: all pairs, straightforward arithmetic.
+    subroutine forces_naive(x, box, f, epot)
+        real(dp), intent(in) :: x(:, :), box
+        real(dp), intent(out) :: f(:, :), epot
+        real(dp) :: d(3), r, fr
+        integer :: i, j, n
+        n = size(x, 2)
+        f = 0.0_dp
+        epot = 0.0_dp
+        do i = 1, n - 1
+            do j = i + 1, n
+                d = x(:, i) - x(:, j)
+                d = d - box * anint(d / box)                       ! minimum image convention
+                r = sqrt(sum(d**2))
+                if (r &lt; rc) then
+                    epot = epot + 4.0_dp * (r**(-12.0_dp) - r**(-6.0_dp))
+                    fr = 24.0_dp * (2.0_dp * r**(-13.0_dp) - r**(-7.0_dp))   ! -dV/dr
+                    f(:, i) = f(:, i) + fr * d / r
+                    f(:, j) = f(:, j) - fr * d / r
+                end if
+            end do
+        end do
+    end subroutine forces_naive
+
+    !&gt; The force between a pair given its separation d and squared distance r2 &lt; rc^2.
+    pure subroutine pair(d, r2, fij, e)
+        real(dp), intent(in) :: d(3), r2
+        real(dp), intent(out) :: fij(3), e
+        real(dp) :: ir2, ir6
+        ir2 = 1.0_dp / r2
+        ir6 = ir2 * ir2 * ir2
+        e = 4.0_dp * ir6 * (ir6 - 1.0_dp)
+        fij = (24.0_dp * ir2 * ir6 * (2.0_dp * ir6 - 1.0_dp)) * d   ! (-dV/dr)/r times d
+    end subroutine pair
+
+    !&gt; Version 2: all pairs, squared distances, no sqrt and no real powers.
+    subroutine forces_squared(x, box, f, epot)
+        real(dp), intent(in) :: x(:, :), box
+        real(dp), intent(out) :: f(:, :), epot
+        real(dp) :: d(3), r2, fij(3), e, inv_box
+        integer :: i, j, n
+        n = size(x, 2)
+        inv_box = 1.0_dp / box
+        f = 0.0_dp
+        epot = 0.0_dp
+        do i = 1, n - 1
+            do j = i + 1, n
+                d = x(:, i) - x(:, j)
+                d = d - box * anint(d * inv_box)
+                r2 = d(1)**2 + d(2)**2 + d(3)**2
+                if (r2 &lt; rc * rc) then
+                    call pair(d, r2, fij, e)
+                    epot = epot + e
+                    f(:, i) = f(:, i) + fij
+                    f(:, j) = f(:, j) - fij
+                end if
+            end do
+        end do
+    end subroutine forces_squared
+
+    !&gt; Version 3: cell lists. Cells of side &gt;= rc; each particle interacts only with its own cell
+    !&gt; and the 26 neighbouring cells (13 of them, to count each pair once).
+    subroutine forces_cells(x, box, f, epot)
+        real(dp), intent(in) :: x(:, :), box
+        real(dp), intent(out) :: f(:, :), epot
+        integer, allocatable :: head(:, :, :), next(:)
+        integer :: nc, n, i, j, c(3), cn(3), k, ix, iy, iz
+        integer, parameter :: half(3, 13) = reshape([ &amp;        ! 13 of the 26 neighbour offsets
+            1, 0, 0,  1, 1, 0,  0, 1, 0,  -1, 1, 0, &amp;
+            1, 0, 1,  1, 1, 1,  0, 1, 1,  -1, 1, 1,  -1, 0, 1,  -1, -1, 1,  0, -1, 1,  1, -1, 1,  0, 0, 1], [3, 13])
+        real(dp) :: d(3), r2, fij(3), e, cell_size, inv_box
+        n = size(x, 2)
+        nc = max(3, int(box / rc))                            ! at least 3 cells per side
+        cell_size = box / nc
+        inv_box = 1.0_dp / box
+        allocate (head(0:nc - 1, 0:nc - 1, 0:nc - 1), next(n))
+        head = 0
+        do i = 1, n                                           ! build linked lists of particles per cell
+            c = modulo(int(floor(x(:, i) / cell_size)), nc)
+            next(i) = head(c(1), c(2), c(3))
+            head(c(1), c(2), c(3)) = i
+        end do
+        f = 0.0_dp
+        epot = 0.0_dp
+        do iz = 0, nc - 1
+            do iy = 0, nc - 1
+                do ix = 0, nc - 1
+                    i = head(ix, iy, iz)
+                    do while (i &gt; 0)                          ! pairs within the same cell
+                        j = next(i)
+                        do while (j &gt; 0)
+                            call add_pair(i, j)
+                            j = next(j)
+                        end do
+                        i = next(i)
+                    end do
+                    do k = 1, 13                              ! pairs with 13 neighbouring cells
+                        cn = modulo([ix, iy, iz] + half(:, k), nc)
+                        i = head(ix, iy, iz)
+                        do while (i &gt; 0)
+                            j = head(cn(1), cn(2), cn(3))
+                            do while (j &gt; 0)
+                                call add_pair(i, j)
+                                j = next(j)
+                            end do
+                            i = next(i)
+                        end do
+                    end do
+                end do
+            end do
+        end do
+    contains
+        subroutine add_pair(p, q)
+            integer, intent(in) :: p, q
+            d = x(:, p) - x(:, q)
+            d = d - box * anint(d * inv_box)
+            r2 = d(1)**2 + d(2)**2 + d(3)**2
+            if (r2 &lt; rc * rc) then
+                call pair(d, r2, fij, e)
+                epot = epot + e
+                f(:, p) = f(:, p) + fij
+                f(:, q) = f(:, q) - fij
+            end if
+        end subroutine add_pair
+    end subroutine forces_cells
+end module lj_forces
+
+program force_optimisation
+    use lj_forces
+    use, intrinsic :: iso_fortran_env, only: int64
+    implicit none
+    integer, parameter :: sizes(3) = [1000, 4000, 16000]
+    real(dp), parameter :: density = 0.8_dp
+    real(dp), allocatable :: x(:, :), f1(:, :), f2(:, :), f3(:, :)
+    real(dp) :: box, e1, e2, e3, t(3)
+    integer :: k, n, m, i, j, l, p
+    integer(int64) :: t0, t1, rate
+
+    print &#x27;(a)&#x27;, &#x27;      N    naive (s)   squared (s)   cells (s)    max |F2-F1|  max |F3-F2|&#x27;
+    do k = 1, size(sizes)
+        n = sizes(k)
+        box = (n / density)**(1.0_dp / 3.0_dp)
+        m = ceiling(real(n, dp)**(1.0_dp / 3.0_dp))           ! start on a cubic lattice (no overlaps)
+        allocate (x(3, n), f1(3, n), f2(3, n), f3(3, n))
+        p = 0
+        do l = 0, m - 1
+            do j = 0, m - 1
+                do i = 0, m - 1
+                    p = p + 1
+                    if (p &gt; n) exit
+                    x(:, p) = ([i, j, l] + 0.5_dp) * box / m
+                end do
+            end do
+        end do
+        call random_number(f1)                               ! displace randomly by up to 0.1
+        x = x + 0.2_dp * (f1 - 0.5_dp)
+
+        t = -1.0_dp
+        call system_clock(t0, rate)
+        call forces_cells(x, box, f3, e3)
+        call system_clock(t1)
+        t(3) = real(t1 - t0, dp) / rate
+        if (n &lt;= 4000) then                                  ! the O(N^2) versions are too slow beyond
+            call system_clock(t0)
+            call forces_naive(x, box, f1, e1)
+            call system_clock(t1)
+            t(1) = real(t1 - t0, dp) / rate
+            call system_clock(t0)
+            call forces_squared(x, box, f2, e2)
+            call system_clock(t1)
+            t(2) = real(t1 - t0, dp) / rate
+        else
+            f1 = f3                                          ! nothing to compare with
+            f2 = f3
+        end if
+        print &#x27;(i7, 3f13.4, 2es14.2)&#x27;, n, t, maxval(abs(f2 - f1)), maxval(abs(f3 - f2))
+        deallocate (x, f1, f2, f3)
+    end do
+    print &#x27;(a)&#x27;, &#x27;(-1: not run, too slow)&#x27;
+end program force_optimisation</textarea></div>
+<p><strong>The physics.</strong> Particles start on a cubic lattice (so no two overlap, which would give huge forces) and are displaced randomly; the box is periodic, and each pair uses the <strong>minimum image</strong> of the separation, d − box·anint(d/box). The potential is cut off at r_c = 2.5σ, the standard choice for simulating argon.</p>
+<p><strong>Version 2: cheaper arithmetic.</strong> Comparing r² with r_c² avoids the square root for the majority of pairs outside the cutoff; r⁻⁶ = (r⁻²)³ needs one division and two multiplications instead of calls to the general power function, and the force factor (−dV/dr)/r is written in terms of r⁻² and r⁻⁶ so no square root is needed at all. The minimum image uses a multiplication by the precomputed 1/box. The forces agree with version 1 to rounding error. The gain is modest, typically 10–50% depending on the compiler and CPU: most pairs lie outside the cutoff, so the loop is dominated by computing distances and the unpredictable branch, not by the expensive arithmetic inside it. Measuring tells you this; guessing would have suggested a big win.</p>
+<p><strong>Version 3: a better algorithm.</strong> Divide the box into nc³ cells of side ≥ r_c. Every interaction partner of a particle lies in its own cell or one of the 26 neighbours, so only those pairs are checked. Each cell keeps a <strong>linked list</strong> stored in two integer arrays: <code>head(cell)</code> is the first particle in the cell, <code>next(i)</code> the next particle after i (0 ends the list), built in O(N) with no allocation per cell. To count each pair once, a cell is paired with itself (j after i in its list) and with 13 of its 26 neighbours (the other 13 pairings happen from the other side). At this density each particle checks about 27 × 0.8 × r_c³ ≈ 340 candidates instead of N, so the work grows linearly with N.</p>
+<p><strong>Results.</strong> The all-pairs versions examine N(N − 1)/2 pairs, so quadrupling N from 1 000 to 4 000 multiplies their time by about 16. The cell version's time grows only about 4× (linear in N); already at N = 4 000 it's about six times faster, and at N = 16 000, where the all-pairs code would need about 16 times its N = 4 000 time (a couple of seconds), it takes a few hundredths of a second. The gap keeps widening: at a million particles, all pairs would take hours per step, cells a few seconds. All versions give the same forces to within rounding error (about 10⁻¹³; the differences come from the different order of summation). The lesson is the usual one: tuning the arithmetic gave tens of per cent; the algorithm gave orders of magnitude.</p>
+<p><strong>Extensions.</strong> Sort the particles by cell (so that particles in the same cell are adjacent in memory) and measure the extra gain from better locality; build a Verlet neighbour list with a skin distance that is reused for several time steps (Module 26); parallelise the cell loop with OpenMP (Module 23), taking care that two threads never update the same particle's force at the same time.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="22-performance-engineering">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="21-legacy-fortran-and-modernisation.html">← 21. Legacy Fortran and Modernisation</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
