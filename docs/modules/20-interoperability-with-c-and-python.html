@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interoperability with C and Python · Fortran Mastery</title>
+<meta name="description" content="An interactive modern Fortran course for science and engineering, from beginner to parallel computing, with tutorials, diagrams and step-by-step memory visualizations, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Fortran in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Modern Fortran for science and engineering: arrays, numerics, object-oriented design and parallel computing">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232856b6'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>F</text></svg>">
+<script>try{var t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">F</span> <span>Fortran Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-fortran-works.html" data-mod="01-how-fortran-works"><span class="mnum">1</span><span class="mtitle">How Fortran Works</span><span class="mprog" data-mod="01-how-fortran-works"></span></a></li><li class=""><a href="../modules/02-types-kinds-and-numbers.html" data-mod="02-types-kinds-and-numbers"><span class="mnum">2</span><span class="mtitle">Types, Kinds and Numbers</span><span class="mprog" data-mod="02-types-kinds-and-numbers"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-procedures.html" data-mod="04-procedures"><span class="mnum">4</span><span class="mtitle">Procedures: Functions and Subroutines</span><span class="mprog" data-mod="04-procedures"></span></a></li><li class=""><a href="../modules/05-arrays-whole-array-programming.html" data-mod="05-arrays-whole-array-programming"><span class="mnum">5</span><span class="mtitle">Arrays I: Whole-Array Programming</span><span class="mprog" data-mod="05-arrays-whole-array-programming"></span></a></li><li class="side-part">Part II · Modern Fortran</li><li class=""><a href="../modules/06-arrays-dynamic-and-performance.html" data-mod="06-arrays-dynamic-and-performance"><span class="mnum">6</span><span class="mtitle">Arrays II: Allocatable Arrays, Array Arguments and Performance</span><span class="mprog" data-mod="06-arrays-dynamic-and-performance"></span></a></li><li class=""><a href="../modules/07-characters-and-strings.html" data-mod="07-characters-and-strings"><span class="mnum">7</span><span class="mtitle">Characters and Strings</span><span class="mprog" data-mod="07-characters-and-strings"></span></a></li><li class=""><a href="../modules/08-modules-and-program-organisation.html" data-mod="08-modules-and-program-organisation"><span class="mnum">8</span><span class="mtitle">Modules and Program Organisation</span><span class="mprog" data-mod="08-modules-and-program-organisation"></span></a></li><li class=""><a href="../modules/09-derived-types-and-operator-overloading.html" data-mod="09-derived-types-and-operator-overloading"><span class="mnum">9</span><span class="mtitle">Derived Types and Operator Overloading</span><span class="mprog" data-mod="09-derived-types-and-operator-overloading"></span></a></li><li class=""><a href="../modules/10-object-oriented-fortran.html" data-mod="10-object-oriented-fortran"><span class="mnum">10</span><span class="mtitle">Object-Oriented Fortran</span><span class="mprog" data-mod="10-object-oriented-fortran"></span></a></li><li class=""><a href="../modules/11-pointers-and-dynamic-data-structures.html" data-mod="11-pointers-and-dynamic-data-structures"><span class="mnum">11</span><span class="mtitle">Pointers and Dynamic Data Structures</span><span class="mprog" data-mod="11-pointers-and-dynamic-data-structures"></span></a></li><li class=""><a href="../modules/12-generic-programming.html" data-mod="12-generic-programming"><span class="mnum">12</span><span class="mtitle">Generic Programming</span><span class="mprog" data-mod="12-generic-programming"></span></a></li><li class=""><a href="../modules/13-input-and-output.html" data-mod="13-input-and-output"><span class="mnum">13</span><span class="mtitle">Input and Output</span><span class="mprog" data-mod="13-input-and-output"></span></a></li><li class="side-part">Part III · I/O and Numerical Methods</li><li class=""><a href="../modules/14-floating-point-and-numerical-accuracy.html" data-mod="14-floating-point-and-numerical-accuracy"><span class="mnum">14</span><span class="mtitle">Floating Point and Numerical Accuracy</span><span class="mprog" data-mod="14-floating-point-and-numerical-accuracy"></span></a></li><li class=""><a href="../modules/15-numerical-linear-algebra.html" data-mod="15-numerical-linear-algebra"><span class="mnum">15</span><span class="mtitle">Numerical Linear Algebra</span><span class="mprog" data-mod="15-numerical-linear-algebra"></span></a></li><li class=""><a href="../modules/16-differential-equations-and-integration.html" data-mod="16-differential-equations-and-integration"><span class="mnum">16</span><span class="mtitle">Differential Equations and Integration</span><span class="mprog" data-mod="16-differential-equations-and-integration"></span></a></li><li class=""><a href="../modules/17-roots-optimisation-interpolation-fft.html" data-mod="17-roots-optimisation-interpolation-fft"><span class="mnum">17</span><span class="mtitle">Roots, Optimisation, Interpolation and FFT</span><span class="mprog" data-mod="17-roots-optimisation-interpolation-fft"></span></a></li><li class=""><a href="../modules/18-random-numbers-and-monte-carlo.html" data-mod="18-random-numbers-and-monte-carlo"><span class="mnum">18</span><span class="mtitle">Random Numbers and Monte Carlo</span><span class="mprog" data-mod="18-random-numbers-and-monte-carlo"></span></a></li><li class="side-part">Part IV · Software Engineering</li><li class=""><a href="../modules/19-testing-debugging-and-build-tools.html" data-mod="19-testing-debugging-and-build-tools"><span class="mnum">19</span><span class="mtitle">Testing, Debugging and Build Tools</span><span class="mprog" data-mod="19-testing-debugging-and-build-tools"></span></a></li><li class="active"><a href="../modules/20-interoperability-with-c-and-python.html" data-mod="20-interoperability-with-c-and-python"><span class="mnum">20</span><span class="mtitle">Interoperability with C and Python</span><span class="mprog" data-mod="20-interoperability-with-c-and-python"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="20-interoperability-with-c-and-python">
+  <div class="module-hero">
+    <div class="kicker">Module 20 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Interoperability with C and Python</h1>
+    <p class="lede">The iso_c_binding module and the bind(c) attribute; interoperable kinds (c_int, c_double, c_char, …) and the value attribute; calling C library functions from Fortran (expm1, strlen, getenv, rename); strings across the boundary; C pointers, c_f_pointer and c_loc; callbacks with c_funloc, demonstrated with the C library&#x27;s qsort; derived types that match C structs; exposing Fortran procedures to C with bind(c, name=…); arrays, row-major versus column-major, and the ISO_Fortran_binding.h descriptors; calling Fortran from Python with ctypes, f2py and NumPy. Project: a C-interop utility module (atomic file rename, strtod-based parsing, generic qsort, elapsed-time clock) and a bind(c) numerical library ready to be called from C and Python.</p>
+    <div class="mod-score" data-mod="20-interoperability-with-c-and-python"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#20-1-iso_c_binding-and-bindc">20.1 iso_c_binding and bind(c)</a></li><li><a href="#20-2-strings">20.2 Strings</a></li><li><a href="#20-3-pointers-callbacks-and-qsort">20.3 Pointers, callbacks and qsort</a></li><li><a href="#20-4-calling-fortran-from-c">20.4 Calling Fortran from C</a></li><li><a href="#20-5-fortran-from-python">20.5 Fortran from Python</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-c-interop-utility-toolkit">Module project: a C-interop utility toolkit</a></li></ol></details>
+  <p>Fortran rarely lives alone. Numerical kernels written in Fortran are called from Python notebooks, C++ frameworks and Julia; Fortran programs call C libraries for file systems, networking, GPUs and graphics. Since Fortran 2003 this is <strong>standardised</strong>: the <code>iso_c_binding</code> module and the <code>bind(c)</code> attribute let Fortran and C call each other portably, with no compiler-specific name mangling or underscore guessing. And since almost every language can call C, C interoperability is also the route to Python, R and Julia.</p>
+<h2 id="20-1-iso_c_binding-and-bindc"><a class="anchor" href="#20-1-iso_c_binding-and-bindc">#</a>20.1 iso_c_binding and bind(c)</h2>
+<p>The intrinsic module <code>iso_c_binding</code> provides kind parameters that match C types, and <code>bind(c)</code> gives a procedure the C calling convention and a C-visible name:</p>
+<table>
+<thead>
+<tr>
+<th>Fortran</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>integer(c_int)</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>integer(c_long)</code>, <code>integer(c_size_t)</code>, <code>integer(c_int64_t)</code></td>
+<td><code>long</code>, <code>size_t</code>, <code>int64_t</code></td>
+</tr>
+<tr>
+<td><code>real(c_float)</code>, <code>real(c_double)</code></td>
+<td><code>float</code>, <code>double</code></td>
+</tr>
+<tr>
+<td><code>complex(c_double_complex)</code></td>
+<td><code>double _Complex</code></td>
+</tr>
+<tr>
+<td><code>logical(c_bool)</code></td>
+<td><code>_Bool</code></td>
+</tr>
+<tr>
+<td><code>character(kind=c_char)</code></td>
+<td><code>char</code></td>
+</tr>
+<tr>
+<td><code>type(c_ptr)</code>, <code>type(c_funptr)</code></td>
+<td><code>void *</code>, a function pointer</td>
+</tr>
+<tr>
+<td><code>integer(c_int), value :: n</code></td>
+<td><code>int n</code> (passed by value)</td>
+</tr>
+<tr>
+<td><code>integer(c_int) :: n</code></td>
+<td><code>int *n</code> (passed by reference: Fortran's default)</td>
+</tr>
+</tbody>
+</table>
+<p>Calling a C library function only needs an <strong>interface block</strong> that describes it. The C maths library has functions Fortran lacks, such as <code>expm1</code> and <code>log1p</code> (Module 14's accurate eˣ − 1 and log(1 + x)):</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">libm</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span>
+</span><span class="ln"><span class="k">        pure function </span><span class="n">expm1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'expm1'</span><span class="p">)</span><span class="w">      </span><span class="c">! double expm1(double x);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">            real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">expm1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">expm1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">pure function </span><span class="n">log1p</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'log1p'</span><span class="p">)</span><span class="w">      </span><span class="c">! double log1p(double x);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">            real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">log1p</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">log1p</span>
+</span><span class="ln"><span class="w">        </span><span class="k">pure function </span><span class="n">c_hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'hypot'</span><span class="p">)</span><span class="w"> </span><span class="c">! sqrt(x^2 + y^2) without overflow</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">            real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_hypot</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">c_hypot</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">libm</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">call_libm</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">    </span><span class="k">use </span><span class="n">libm</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-10_c_double</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es24.16)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'exp(x) - 1   = '</span><span class="p">,</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0_c_double</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es24.16)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'expm1(x)     = '</span><span class="p">,</span><span class="w"> </span><span class="n">expm1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es24.16)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'log(1 + x)   = '</span><span class="p">,</span><span class="w"> </span><span class="nb">log</span><span class="p">(</span><span class="mf">1.0_c_double</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es24.16)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'log1p(x)     = '</span><span class="p">,</span><span class="w"> </span><span class="n">log1p</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, es24.16e3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hypot(3e200, 4e200) = '</span><span class="p">,</span><span class="w"> </span><span class="n">c_hypot</span><span class="p">(</span><span class="mf">3.0e200_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0e200_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">call_libm</span>
+</span></code></pre><textarea class="raw" hidden>module libm
+    use, intrinsic :: iso_c_binding, only: c_double
+    implicit none
+    interface
+        pure function expm1(x) bind(c, name=&#x27;expm1&#x27;)      ! double expm1(double x);
+            import :: c_double
+            real(c_double), value :: x
+            real(c_double) :: expm1
+        end function expm1
+        pure function log1p(x) bind(c, name=&#x27;log1p&#x27;)      ! double log1p(double x);
+            import :: c_double
+            real(c_double), value :: x
+            real(c_double) :: log1p
+        end function log1p
+        pure function c_hypot(x, y) bind(c, name=&#x27;hypot&#x27;) ! sqrt(x^2 + y^2) without overflow
+            import :: c_double
+            real(c_double), value :: x, y
+            real(c_double) :: c_hypot
+        end function c_hypot
+    end interface
+end module libm
+
+program call_libm
+    use, intrinsic :: iso_c_binding, only: c_double
+    use libm
+    implicit none
+    real(c_double) :: x
+    x = 1.0e-10_c_double
+    print &#x27;(a, es24.16)&#x27;, &#x27;exp(x) - 1   = &#x27;, exp(x) - 1.0_c_double
+    print &#x27;(a, es24.16)&#x27;, &#x27;expm1(x)     = &#x27;, expm1(x)
+    print &#x27;(a, es24.16)&#x27;, &#x27;log(1 + x)   = &#x27;, log(1.0_c_double + x)
+    print &#x27;(a, es24.16)&#x27;, &#x27;log1p(x)     = &#x27;, log1p(x)
+    print &#x27;(a, es24.16e3)&#x27;, &#x27;hypot(3e200, 4e200) = &#x27;, c_hypot(3.0e200_c_double, 4.0e200_c_double)
+end program call_libm</textarea></div>
+<p>The exact values are 1.00000000005 × 10⁻¹⁰ and 9.9999999995 × 10⁻¹¹; the naive formulas keep only about 7 correct digits. <code>hypot</code> is also a Fortran 2008 intrinsic, so the interface gives the C function the Fortran name <code>c_hypot</code> (the <code>name=</code> decides the C symbol, the function name is what Fortran code calls); declaring a procedure called <code>hypot</code> would shadow the intrinsic, and gfortran warns about that. Points to notice:</p>
+<ul>
+<li><code>value</code> makes the argument pass by value, as C expects for <code>double x</code>. Without it, Fortran would pass the address.</li>
+<li><code>name='expm1'</code> gives the exact C symbol; it's case-sensitive.</li>
+<li>Declaring the interface <code>pure</code> is a promise you make about the C function; the compiler can't check it.</li>
+<li>The C library is linked automatically; other libraries need <code>-l</code> flags at link time.</li>
+</ul>
+<h2 id="20-2-strings"><a class="anchor" href="#20-2-strings">#</a>20.2 Strings</h2>
+<p>C strings are arrays of <code>char</code> terminated by a null character; Fortran strings carry their length and are blank-padded. Crossing the boundary means adding or finding the terminator:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">c_strings</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_char</span><span class="p">,</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">,</span><span class="w"> </span><span class="kt">c_size_t</span><span class="p">,</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="kt">c_ptr</span><span class="p">,</span><span class="w"> </span><span class="nb">c_associated</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                            </span><span class="nb">c_f_pointer</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span>
+</span><span class="ln"><span class="k">        function </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'strlen'</span><span class="p">)</span><span class="w">                </span><span class="c">! size_t strlen(const char *s);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_char</span><span class="p">,</span><span class="w"> </span><span class="kt">c_size_t</span>
+</span><span class="ln"><span class="kt">            character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_size_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">strlen</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">strlen</span>
+</span><span class="ln"><span class="w">        </span><span class="k">function </span><span class="n">getenv_c</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'getenv'</span><span class="p">)</span><span class="w">           </span><span class="c">! char *getenv(const char *name);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_char</span><span class="p">,</span><span class="w"> </span><span class="kt">c_ptr</span>
+</span><span class="ln"><span class="kt">            character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">getenv_c</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">getenv_c</span>
+</span><span class="ln"><span class="w">        </span><span class="k">function </span><span class="n">abs_c</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'abs'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_int</span>
+</span><span class="ln"><span class="kt">            integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">abs_c</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">abs_c</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chars</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Fortran'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">c_null_char</span><span class="w">                                 </span><span class="c">! terminate before passing to C</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'strlen("Fortran") = '</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'abs(-42) = '</span><span class="p">,</span><span class="w"> </span><span class="n">abs_c</span><span class="p">(</span><span class="o">-</span><span class="mi">42_c_int</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getenv_c</span><span class="p">(</span><span class="s1">'HOME'</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">c_associated</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="w"> </span><span class="k">then</span><span class="w">                                    </span><span class="c">! NULL if the variable isn't set</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">4096</span><span class="p">])</span><span class="w">                       </span><span class="c">! view the C string as a char array</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="nb">transfer</span><span class="p">(</span><span class="n">chars</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">4096</span><span class="p">),</span><span class="w"> </span><span class="nb">repeat</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">)),</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">print</span><span class="w"> </span><span class="s1">'(2a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'HOME = '</span><span class="p">,</span><span class="w"> </span><span class="nb">transfer</span><span class="p">(</span><span class="n">chars</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="nb">repeat</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">else</span>
+</span><span class="ln"><span class="k">        print</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'HOME is not set'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">c_strings</span>
+</span></code></pre><textarea class="raw" hidden>program c_strings
+    use, intrinsic :: iso_c_binding, only: c_char, c_null_char, c_size_t, c_int, c_ptr, c_associated, &amp;
+                                            c_f_pointer
+    implicit none
+    interface
+        function strlen(s) bind(c, name=&#x27;strlen&#x27;)                ! size_t strlen(const char *s);
+            import :: c_char, c_size_t
+            character(kind=c_char), intent(in) :: s(*)
+            integer(c_size_t) :: strlen
+        end function strlen
+        function getenv_c(name) bind(c, name=&#x27;getenv&#x27;)           ! char *getenv(const char *name);
+            import :: c_char, c_ptr
+            character(kind=c_char), intent(in) :: name(*)
+            type(c_ptr) :: getenv_c
+        end function getenv_c
+        function abs_c(i) bind(c, name=&#x27;abs&#x27;)
+            import :: c_int
+            integer(c_int), value :: i
+            integer(c_int) :: abs_c
+        end function abs_c
+    end interface
+    character(len=:, kind=c_char), allocatable :: s
+    type(c_ptr) :: p
+    character(kind=c_char), pointer :: chars(:)
+    integer :: n
+
+    s = &#x27;Fortran&#x27; // c_null_char                                 ! terminate before passing to C
+    print &#x27;(a, i0)&#x27;, &#x27;strlen(&quot;Fortran&quot;) = &#x27;, strlen(s)
+    print &#x27;(a, i0)&#x27;, &#x27;abs(-42) = &#x27;, abs_c(-42_c_int)
+
+    p = getenv_c(&#x27;HOME&#x27; // c_null_char)
+    if (c_associated(p)) then                                    ! NULL if the variable isn&#x27;t set
+        call c_f_pointer(p, chars, [4096])                       ! view the C string as a char array
+        n = index(transfer(chars(1:4096), repeat(&#x27; &#x27;, 4096)), c_null_char) - 1
+        print &#x27;(2a)&#x27;, &#x27;HOME = &#x27;, transfer(chars(1:n), repeat(&#x27; &#x27;, n))
+    else
+        print &#x27;(a)&#x27;, &#x27;HOME is not set&#x27;
+    end if
+end program c_strings</textarea></div>
+<p>A <code>character(len=*)</code> actual argument may be passed to a <code>character(kind=c_char) :: s(*)</code> dummy (a sequence of single characters): that special rule makes string passing easy. Getting a string <em>back</em> from C is harder: C returns a pointer, which <code>c_f_pointer</code> turns into a Fortran array pointer of characters; you then search for the terminator. (For environment variables specifically, the Fortran intrinsic <code>get_environment_variable</code> is simpler and portable; <code>getenv</code> is used here to demonstrate the technique. The 4096-character view is an assumption about the maximum length, which is the kind of unchecked promise C interfaces require.)</p>
+<div class="quiz" data-qid="20-interoperability-with-c-and-python-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>The C prototype is <code>void update(double *x, int n);</code>. Which Fortran interface matches it?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="20-interoperability-with-c-and-python-q1"><span class="opt-text"><code>real(c_double), value :: x</code> and <code>integer(c_int) :: n</code></span></label><label class="opt" data-correct="1"><input type="radio" name="20-interoperability-with-c-and-python-q1"><span class="opt-text"><code>real(c_double) :: x(*)</code> and <code>integer(c_int), value :: n</code></span></label><label class="opt" data-correct="0"><input type="radio" name="20-interoperability-with-c-and-python-q1"><span class="opt-text"><code>real(c_double) :: x(:)</code> and <code>integer(c_int) :: n</code>, both by reference</span></label><label class="opt" data-correct="0"><input type="radio" name="20-interoperability-with-c-and-python-q1"><span class="opt-text"><code>type(c_ptr), value :: x</code> and <code>integer, value :: n</code>, with default kinds</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>double *x</code> is an address, which a Fortran array dummy passed by reference provides; <code>int n</code> is passed by value, so it needs <code>value</code> and the interoperable kind <code>c_int</code>. (<code>type(c_ptr), value</code> would also work for x, but <code>integer</code> must still be <code>c_int</code>; and an assumed-shape <code>x(:)</code> would make C receive a descriptor, not a plain pointer.)</p></div></div>
+<h2 id="20-3-pointers-callbacks-and-qsort"><a class="anchor" href="#20-3-pointers-callbacks-and-qsort">#</a>20.3 Pointers, callbacks and qsort</h2>
+<p><code>type(c_ptr)</code> holds a C address. <code>c_loc(x)</code> takes the address of a Fortran <code>target</code>; <code>c_f_pointer(cptr, fptr, shape)</code> turns a C address into a typed Fortran pointer; <code>c_funloc(proc)</code> gives the address of a <code>bind(c)</code> procedure, so Fortran procedures can be passed to C as <strong>callbacks</strong>. The C library's <code>qsort</code> sorts arrays of anything, calling a comparison function that receives two <code>const void *</code>:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">sorting_c</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span>
+</span><span class="ln"><span class="k">        subroutine </span><span class="n">qsort</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">nmemb</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">compar</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'qsort'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">c_size_t</span><span class="p">,</span><span class="w"> </span><span class="kt">c_funptr</span>
+</span><span class="ln"><span class="kt">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">base</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nmemb</span><span class="p">,</span><span class="w"> </span><span class="n">size</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_funptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">compar</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">qsort</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    type</span><span class="p">,</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">atom_t</span><span class="w">                        </span><span class="c">! interoperable: matches a C struct</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">z</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">zpos</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">atom_t</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">compare_doubles</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">compare_doubles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="o">-</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">compare_doubles</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">compare_atoms_by_x</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">atom_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">compare_atoms_by_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="o">-</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">compare_atoms_by_x</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">sorting_c</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">qsort_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">sorting_c</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">atom_t</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">atoms</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">3.5_c_double</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">9.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">         </span><span class="o">-</span><span class="mf">7.5_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_c_double</span><span class="p">]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">qsort</span><span class="p">(</span><span class="nb">c_loc</span><span class="p">(</span><span class="n">v</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="nb">c_sizeof</span><span class="p">(</span><span class="n">v</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="nb">c_funloc</span><span class="p">(</span><span class="n">compare_doubles</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 8f6.1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sorted: '</span><span class="p">,</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">atoms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">atom_t</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">),</span><span class="w"> </span><span class="n">atom_t</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.5_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">             </span><span class="n">atom_t</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2_c_double</span><span class="p">),</span><span class="w"> </span><span class="n">atom_t</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">qsort</span><span class="p">(</span><span class="nb">c_loc</span><span class="p">(</span><span class="n">atoms</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">atoms</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="nb">c_sizeof</span><span class="p">(</span><span class="n">atoms</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="nb">c_funloc</span><span class="p">(</span><span class="n">compare_atoms_by_x</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, 4i3)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'atomic numbers ordered by x: '</span><span class="p">,</span><span class="w"> </span><span class="n">atoms</span><span class="p">%</span><span class="n">z</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, i0, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sizeof(atom_t) = '</span><span class="p">,</span><span class="w"> </span><span class="nb">c_sizeof</span><span class="p">(</span><span class="n">atoms</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="s1">' bytes (4 + padding 4 + 3 x 8)'</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">qsort_demo</span>
+</span></code></pre><textarea class="raw" hidden>module sorting_c
+    use, intrinsic :: iso_c_binding
+    implicit none
+    interface
+        subroutine qsort(base, nmemb, size, compar) bind(c, name=&#x27;qsort&#x27;)
+            import :: c_ptr, c_size_t, c_funptr
+            type(c_ptr), value :: base
+            integer(c_size_t), value :: nmemb, size
+            type(c_funptr), value :: compar
+        end subroutine qsort
+    end interface
+
+    type, bind(c) :: atom_t                        ! interoperable: matches a C struct
+        integer(c_int) :: z
+        real(c_double) :: x, y, zpos
+    end type atom_t
+contains
+    integer(c_int) function compare_doubles(a, b) bind(c)
+        type(c_ptr), value :: a, b
+        real(c_double), pointer :: x, y
+        call c_f_pointer(a, x)
+        call c_f_pointer(b, y)
+        compare_doubles = merge(-1_c_int, merge(1_c_int, 0_c_int, x &gt; y), x &lt; y)
+    end function compare_doubles
+
+    integer(c_int) function compare_atoms_by_x(a, b) bind(c)
+        type(c_ptr), value :: a, b
+        type(atom_t), pointer :: p, q
+        call c_f_pointer(a, p)
+        call c_f_pointer(b, q)
+        compare_atoms_by_x = merge(-1_c_int, merge(1_c_int, 0_c_int, p%x &gt; q%x), p%x &lt; q%x)
+    end function compare_atoms_by_x
+end module sorting_c
+
+program qsort_demo
+    use sorting_c
+    implicit none
+    real(c_double), target :: v(8)
+    type(atom_t), target :: atoms(4)
+    v = [3.5_c_double, -1.0_c_double, 2.0_c_double, 9.0_c_double, 0.0_c_double, 2.0_c_double, &amp;
+         -7.5_c_double, 4.0_c_double]
+    call qsort(c_loc(v), size(v, kind=c_size_t), c_sizeof(v(1)), c_funloc(compare_doubles))
+    print &#x27;(a, 8f6.1)&#x27;, &#x27;sorted: &#x27;, v
+
+    atoms = [atom_t(8, 1.2_c_double, 0.0_c_double, 0.0_c_double), atom_t(1, -0.5_c_double, 0.1_c_double, 0.0_c_double), &amp;
+             atom_t(6, 0.3_c_double, 0.0_c_double, 0.2_c_double), atom_t(1, 2.0_c_double, 0.0_c_double, 0.0_c_double)]
+    call qsort(c_loc(atoms), size(atoms, kind=c_size_t), c_sizeof(atoms(1)), c_funloc(compare_atoms_by_x))
+    print &#x27;(a, 4i3)&#x27;, &#x27;atomic numbers ordered by x: &#x27;, atoms%z
+    print &#x27;(a, i0, a)&#x27;, &#x27;sizeof(atom_t) = &#x27;, c_sizeof(atoms(1)), &#x27; bytes (4 + padding 4 + 3 x 8)&#x27;
+end program qsort_demo</textarea></div>
+<p><code>qsort</code> knows nothing about the elements except their size: it moves bytes and asks the callback which of two elements is smaller. The callback gets two <code>void *</code>, converts them to typed Fortran pointers with <code>c_f_pointer</code>, and returns −1, 0 or +1. The type <code>atom_t</code> has <code>bind(c)</code>, so its layout (including the 4 bytes of padding after the integer, to align the doubles) matches the C struct <code>struct { int z; double x, y, zpos; }</code>.</p>
+<h2 id="20-4-calling-fortran-from-c"><a class="anchor" href="#20-4-calling-fortran-from-c">#</a>20.4 Calling Fortran from C</h2>
+<p>Give a Fortran procedure <code>bind(c, name='…')</code> and it becomes an ordinary C function. Arrays are passed as a pointer plus explicit sizes:</p>
+<div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">numlib</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; C prototype: double trapz(int n, const double *x, const double *y);</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">trapz</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'trapz'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w">              </span><span class="c">! explicit shape: just a pointer in C</span>
+</span><span class="ln"><span class="w">        </span><span class="n">trapz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="mf">0.5_c_double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">trapz</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">!&gt; C prototype: void scale_matrix(int rows, int cols, double *a, double s);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">scale_matrix</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'scale_matrix'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="w">        </span><span class="c">! note the swapped dimensions!</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+</span><span class="ln"><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">scale_matrix</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">numlib</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">use_numlib_from_fortran</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">numlib</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">101</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="mi">101</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="mf">0.01_c_double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)]</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f10.6)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'trapz(x^2, 0..1) = '</span><span class="p">,</span><span class="w"> </span><span class="n">trapz</span><span class="p">(</span><span class="mi">101_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">use_numlib_from_fortran</span>
+</span></code></pre><textarea class="raw" hidden>module numlib
+    use, intrinsic :: iso_c_binding, only: c_int, c_double
+    implicit none
+contains
+    !&gt; C prototype: double trapz(int n, const double *x, const double *y);
+    real(c_double) function trapz(n, x, y) bind(c, name=&#x27;trapz&#x27;)
+        integer(c_int), value :: n
+        real(c_double), intent(in) :: x(n), y(n)              ! explicit shape: just a pointer in C
+        trapz = sum(0.5_c_double * (y(2:n) + y(1:n - 1)) * (x(2:n) - x(1:n - 1)))
+    end function trapz
+
+    !&gt; C prototype: void scale_matrix(int rows, int cols, double *a, double s);
+    subroutine scale_matrix(rows, cols, a, s) bind(c, name=&#x27;scale_matrix&#x27;)
+        integer(c_int), value :: rows, cols
+        real(c_double), intent(inout) :: a(cols, rows)        ! note the swapped dimensions!
+        real(c_double), value :: s
+        a = s * a
+    end subroutine scale_matrix
+end module numlib
+
+program use_numlib_from_fortran
+    use numlib
+    implicit none
+    real(c_double) :: x(101), y(101)
+    integer :: i
+    x = [(0.01_c_double * i, i = 0, 100)]
+    y = x**2
+    print &#x27;(a, f10.6)&#x27;, &#x27;trapz(x^2, 0..1) = &#x27;, trapz(101_c_int, x, y)
+end program use_numlib_from_fortran</textarea></div>
+<p>From C, after <code>gfortran -c numlib.f90</code> and <code>gcc main.c numlib.o -lgfortran</code>:</p>
+<div class="code" data-lang="c" data-mode="" data-flags=""><div class="code-head"><span class="code-label">C</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span class="ln"><span class="kt">double</span><span class="w"> </span><span class="nf">trapz</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">);</span>
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">scale_matrix</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">},</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">};</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">}};</span><span class="w">          </span><span class="cm">/* row-major: a[row][col] */</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">trapz</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="n">scale_matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]);</span><span class="w">                           </span><span class="cm">/* 60.0 */</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>#include &lt;stdio.h&gt;
+double trapz(int n, const double *x, const double *y);
+void scale_matrix(int rows, int cols, double *a, double s);
+
+int main(void) {
+    double x[3] = {0.0, 0.5, 1.0}, y[3] = {0.0, 0.25, 1.0};
+    double a[2][3] = {{1, 2, 3}, {4, 5, 6}};          /* row-major: a[row][col] */
+    printf(&quot;%f\n&quot;, trapz(3, x, y));
+    scale_matrix(2, 3, &amp;a[0][0], 10.0);
+    printf(&quot;%f\n&quot;, a[1][2]);                           /* 60.0 */
+    return 0;
+}</textarea></div>
+<p><strong>Row-major versus column-major.</strong> C stores <code>a[2][3]</code> row by row; Fortran stores arrays column by column. The same block of memory seen from Fortran is therefore the <strong>transpose</strong>: declare it as <code>a(cols, rows)</code>, and C's <code>a[i][j]</code> is Fortran's <code>a(j+1, i+1)</code>. Swapping the dimension order (rather than copying or transposing the data) is the standard solution. NumPy arrays can be either: <code>order='F'</code> (Fortran) or the default <code>order='C'</code>.</p>
+<p><strong>Assumed-shape arrays and descriptors.</strong> Since Fortran 2018, a <code>bind(c)</code> procedure can also take assumed-shape (<code>x(:)</code>), assumed-rank (<code>x(..)</code>), allocatable and pointer dummies; C then receives a <code>CFI_cdesc_t *</code> descriptor, defined in the header <code>ISO_Fortran_binding.h</code>, carrying the address, rank, extents and strides. That's how C code can work with Fortran array sections without copying.</p>
+<div class="exercise" data-eid="20-interoperability-with-c-and-python-ex1" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A C-callable routine for a row-major matrix</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a <code>bind(c, name='row_sums')</code> subroutine in a module <code>cmatrix</code> with the C prototype</p>
+<div class="code" data-lang="c" data-mode="" data-flags=""><div class="code-head"><span class="code-label">C</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">row_sums</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">sums</span><span class="p">);</span>
+</span></code></pre><textarea class="raw" hidden>void row_sums(int rows, int cols, const double *a, double *sums);</textarea></div>
+<p>where <code>a</code> is a C (row-major) matrix <code>double a[rows][cols]</code> and <code>sums[i]</code> must receive the sum of row i. Declare the Fortran dummy array so that the memory layout matches, and compute the sums with one whole-array intrinsic. The test calls it exactly as C would: it stores the C matrix [[1, 2, 3], [4, 5, 6]] in memory row by row.</p></div><textarea class="ex-starter" hidden>module cmatrix
+    use, intrinsic :: iso_c_binding, only: c_int, c_double
+    implicit none
+contains
+    subroutine row_sums(rows, cols, a, sums) bind(c, name=&#x27;row_sums&#x27;)
+        integer(c_int), value :: rows, cols
+        real(c_double), intent(in) :: a(rows, cols)
+        real(c_double), intent(out) :: sums(rows)
+        sums = sum(a, dim=2)
+    end subroutine row_sums
+end module cmatrix</textarea><textarea class="ex-tests" hidden>program test_cmatrix
+    use cmatrix
+    use check_mod
+    implicit none
+    real(c_double) :: mem(6), s(2), big(12), s3(3)
+    mem = [1.0_c_double, 2.0_c_double, 3.0_c_double, 4.0_c_double, 5.0_c_double, 6.0_c_double]  ! row by row
+    call row_sums(2_c_int, 3_c_int, mem, s)
+    call check_close(&#x27;row sums of [[1,2,3],[4,5,6]]&#x27;, s, [6.0_c_double, 15.0_c_double], 0.0_c_double)
+    big = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3] * 1.0_c_double                  ! 3 rows of 4
+    call row_sums(3_c_int, 4_c_int, big, s3)
+    call check_close(&#x27;3 x 4 matrix&#x27;, s3, [4.0_c_double, 8.0_c_double, 12.0_c_double], 0.0_c_double)
+    call check_done()
+end program test_cmatrix</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 2 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check_close(&#x27;row sums of [[1,2,3],[4,5,6]]&#x27;, s, [6.0_c_double, 15.0_c_double], 0.0_c_double)</code></li><li><code>call check_close(&#x27;3 x 4 matrix&#x27;, s3, [4.0_c_double, 8.0_c_double, 12.0_c_double], 0.0_c_double)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_cmatrix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">cmatrix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mem</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">big</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="n">s3</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0_c_double</span><span class="p">]</span><span class="w">  </span><span class="c">! row by row</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">row_sums</span><span class="p">(</span><span class="mi">2_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">3_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">mem</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'row sums of [[1,2,3],[4,5,6]]'</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">6.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0_c_double</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">big</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0_c_double</span><span class="w">                  </span><span class="c">! 3 rows of 4</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">row_sums</span><span class="p">(</span><span class="mi">3_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">4_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">big</span><span class="p">,</span><span class="w"> </span><span class="n">s3</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'3 x 4 matrix'</span><span class="p">,</span><span class="w"> </span><span class="n">s3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">4.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">8.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="mf">2.0_c_double</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_cmatrix</span>
+</span></code></pre><textarea class="raw" hidden>program test_cmatrix
+    use cmatrix
+    use check_mod
+    implicit none
+    real(c_double) :: mem(6), s(2), big(12), s3(3)
+    mem = [1.0_c_double, 2.0_c_double, 3.0_c_double, 4.0_c_double, 5.0_c_double, 6.0_c_double]  ! row by row
+    call row_sums(2_c_int, 3_c_int, mem, s)
+    call check_close(&#x27;row sums of [[1,2,3],[4,5,6]]&#x27;, s, [6.0_c_double, 15.0_c_double], 0.0_c_double)
+    big = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3] * 1.0_c_double                  ! 3 rows of 4
+    call row_sums(3_c_int, 4_c_int, big, s3)
+    call check_close(&#x27;3 x 4 matrix&#x27;, s3, [4.0_c_double, 8.0_c_double, 12.0_c_double], 0.0_c_double)
+    call check_done()
+end program test_cmatrix</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">cmatrix</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">row_sums</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">sums</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'row_sums'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="w">      </span><span class="c">! C's a[i][j] is Fortran's a(j+1, i+1)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sums</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">sums</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="nb">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">                             </span><span class="c">! a C row is a Fortran column</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">row_sums</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">cmatrix</span>
+</span></code></pre><textarea class="raw" hidden>module cmatrix
+    use, intrinsic :: iso_c_binding, only: c_int, c_double
+    implicit none
+contains
+    subroutine row_sums(rows, cols, a, sums) bind(c, name=&#x27;row_sums&#x27;)
+        integer(c_int), value :: rows, cols
+        real(c_double), intent(in) :: a(cols, rows)      ! C&#x27;s a[i][j] is Fortran&#x27;s a(j+1, i+1)
+        real(c_double), intent(out) :: sums(rows)
+        sums = sum(a, dim=1)                             ! a C row is a Fortran column
+    end subroutine row_sums
+end module cmatrix</textarea></div><p><strong>Line by line.</strong> A C matrix <code>a[rows][cols]</code> stores each row contiguously. Fortran stores each <em>column</em> contiguously, so the same memory is a Fortran array with <code>cols</code> elements per column and <code>rows</code> columns: <code>a(cols, rows)</code>. Each C row is then a Fortran column, and summing over the first dimension (<code>dim=1</code>) adds up the elements of each C row. The starter declares <code>a(rows, cols)</code>, which reinterprets the memory column-major and silently mixes up the rows. No data are copied or transposed in either direction; only the declaration changes. The test passes a plain 1-D array as the actual argument, which is allowed for an explicit-shape dummy (sequence association), exactly as C passes a pointer to the first element.</p></div></details></div>
+<h2 id="20-5-fortran-from-python"><a class="anchor" href="#20-5-fortran-from-python">#</a>20.5 Fortran from Python</h2>
+<p>Python (with NumPy) is now the most common front end to Fortran numerical code. Three routes:</p>
+<ul>
+<li><strong>ctypes / cffi</strong>: load the shared library of a <code>bind(c)</code> module (<code>gfortran -shared -fPIC numlib.f90 -o libnumlib.so</code>) and call it, declaring the C prototypes in Python. No build tools beyond the compiler.</li>
+<li><strong>f2py</strong> (part of NumPy): reads Fortran source (even without <code>bind(c)</code>), generates a Python extension module, and handles NumPy arrays, including memory order, automatically. <code>python -m numpy.f2py -c numlib.f90 -m numlib</code> and then <code>import numlib</code>.</li>
+<li><strong>Cython</strong>, <strong>pybind11</strong> (through C++) or <strong>Fortran-Python bridges</strong> in larger projects.</li>
+</ul>
+<div class="code" data-lang="python" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">lib</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CDLL</span><span class="p">(</span><span class="s2">"./libnumlib.so"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">lib</span><span class="o">.</span><span class="n">trapz</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span>
+</span><span class="ln"><span class="n">lib</span><span class="o">.</span><span class="n">trapz</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>
+</span><span class="ln">                      <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">ndpointer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="s2">"C_CONTIGUOUS"</span><span class="p">),</span>
+</span><span class="ln">                      <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">ndpointer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="s2">"C_CONTIGUOUS"</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">lib</span><span class="o">.</span><span class="n">trapz</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>            <span class="c1"># 0.33335</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">6.0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>             <span class="c1"># C order, 2 rows x 3 columns</span>
+</span><span class="ln"><span class="n">lib</span><span class="o">.</span><span class="n">scale_matrix</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>
+</span><span class="ln">                             <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">ndpointer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="s2">"C_CONTIGUOUS"</span><span class="p">),</span>
+</span><span class="ln">                             <span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span><span class="p">]</span>
+</span><span class="ln"><span class="n">lib</span><span class="o">.</span><span class="n">scale_matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span>              <span class="c1"># scales in place</span>
+</span></code></pre><textarea class="raw" hidden>import ctypes
+import numpy as np
+
+lib = ctypes.CDLL(&quot;./libnumlib.so&quot;)
+lib.trapz.restype = ctypes.c_double
+lib.trapz.argtypes = [ctypes.c_int,
+                      np.ctypeslib.ndpointer(np.float64, flags=&quot;C_CONTIGUOUS&quot;),
+                      np.ctypeslib.ndpointer(np.float64, flags=&quot;C_CONTIGUOUS&quot;)]
+
+x = np.linspace(0.0, 1.0, 101)
+print(lib.trapz(x.size, x, x**2))            # 0.33335
+
+a = np.arange(6.0).reshape(2, 3)             # C order, 2 rows x 3 columns
+lib.scale_matrix.argtypes = [ctypes.c_int, ctypes.c_int,
+                             np.ctypeslib.ndpointer(np.float64, flags=&quot;C_CONTIGUOUS&quot;),
+                             ctypes.c_double]
+lib.scale_matrix(2, 3, a, 10.0)              # scales in place</textarea></div>
+<p>The runner in this course compiles Fortran only, so the C and Python snippets above are for your own machine.</p>
+<div class="quiz" data-qid="20-interoperability-with-c-and-python-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Fortran–C interoperability are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="20-interoperability-with-c-and-python-q2"><span class="opt-text">Without the <code>value</code> attribute, a <code>bind(c)</code> dummy argument corresponds to a C pointer argument</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-interoperability-with-c-and-python-q2"><span class="opt-text">A C array <code>double a[3][4]</code> should be declared in Fortran as <code>real(c_double) :: a(4, 3)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="20-interoperability-with-c-and-python-q2"><span class="opt-text">Fortran strings passed to C are automatically null-terminated</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-interoperability-with-c-and-python-q2"><span class="opt-text">A Fortran procedure passed to <code>qsort</code> as a callback must have the <code>bind(c)</code> attribute</span></label><label class="opt" data-correct="0"><input type="checkbox" name="20-interoperability-with-c-and-python-q2"><span class="opt-text"><code>c_loc</code> can be applied to any Fortran variable, even without <code>target</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>You must append <code>c_null_char</code> yourself. <code>c_loc</code> needs a variable with the <code>target</code> (or <code>pointer</code>) attribute, like Fortran pointers do.</p></div></div>
+<div class="exercise" data-eid="20-interoperability-with-c-and-python-ex2" data-flags=""><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Wrap a C function safely</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The C library function <code>strtod</code> converts the start of a string to a double and reports, through its second argument, where the conversion stopped:</p>
+<div class="code" data-lang="c" data-mode="" data-flags=""><div class="code-head"><span class="code-label">C</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kt">double</span><span class="w"> </span><span class="nf">strtod</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">endptr</span><span class="p">);</span>
+</span></code></pre><textarea class="raw" hidden>double strtod(const char *str, char **endptr);</textarea></div>
+<p>In a module <code>cparse</code>, write an interface for <code>strtod</code> (<code>endptr</code> is a <code>type(c_ptr)</code> passed by reference, i.e. without <code>value</code>), and a Fortran function <code>parse_double(text, value, n_used)</code> that returns <code>.true.</code> if a number could be read, puts the number in <code>value</code>, and returns in <code>n_used</code> how many characters <code>strtod</code> consumed. Compute <code>n_used</code> from the addresses: convert <code>c_loc</code> of the first character and the returned <code>endptr</code> to integers with <code>transfer(…, 0_c_intptr_t)</code> and subtract. Pass <code>strtod</code> a null-terminated <code>target</code> copy of <code>text</code>.</p></div><textarea class="ex-starter" hidden>module cparse
+    use, intrinsic :: iso_c_binding
+    implicit none
+contains
+    logical function parse_double(text, value, n_used)
+        character(len=*), intent(in) :: text
+        real(c_double), intent(out) :: value
+        integer, intent(out) :: n_used
+        value = 0.0_c_double
+        n_used = len(text)
+        parse_double = .false.
+    end function parse_double
+end module cparse</textarea><textarea class="ex-tests" hidden>program test_cparse
+    use cparse
+    use check_mod
+    implicit none
+    real(c_double) :: v
+    integer :: n
+    call check(&#x27;plain number&#x27;, parse_double(&#x27;3.25&#x27;, v, n))
+    call check_close(&#x27;value 3.25&#x27;, v, 3.25_c_double, 0.0_c_double)
+    call check_eq(&#x27;4 characters used&#x27;, n, 4)
+    call check(&#x27;number followed by units&#x27;, parse_double(&#x27;  -1.5e3 K&#x27;, v, n))
+    call check_close(&#x27;value -1500&#x27;, v, -1500.0_c_double, 0.0_c_double)
+    call check_eq(&#x27;leading blanks and number consumed&#x27;, n, 8)
+    call check(&#x27;no number at all&#x27;, .not. parse_double(&#x27;kelvin&#x27;, v, n))
+    call check_eq(&#x27;nothing used&#x27;, n, 0)
+    call check(&#x27;C also understands hex floats&#x27;, parse_double(&#x27;0x1.8p1&#x27;, v, n))
+    call check_close(&#x27;0x1.8p1 = 3&#x27;, v, 3.0_c_double, 0.0_c_double)
+    call check_done()
+end program test_cparse</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled with gfortran 15 (run-time checks on) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 10 checks your code must pass</summary><div class="answer-body"><ul><li><code>call check(&#x27;plain number&#x27;, parse_double(&#x27;3.25&#x27;, v, n))</code></li><li><code>call check_close(&#x27;value 3.25&#x27;, v, 3.25_c_double, 0.0_c_double)</code></li><li><code>call check_eq(&#x27;4 characters used&#x27;, n, 4)</code></li><li><code>call check(&#x27;number followed by units&#x27;, parse_double(&#x27;  -1.5e3 K&#x27;, v, n))</code></li><li><code>call check_close(&#x27;value -1500&#x27;, v, -1500.0_c_double, 0.0_c_double)</code></li><li><code>call check_eq(&#x27;leading blanks and number consumed&#x27;, n, 8)</code></li><li><code>call check(&#x27;no number at all&#x27;, .not. parse_double(&#x27;kelvin&#x27;, v, n))</code></li><li><code>call check_eq(&#x27;nothing used&#x27;, n, 0)</code></li><li><code>call check(&#x27;C also understands hex floats&#x27;, parse_double(&#x27;0x1.8p1&#x27;, v, n))</code></li><li><code>call check_close(&#x27;0x1.8p1 = 3&#x27;, v, 3.0_c_double, 0.0_c_double)</code></li></ul><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">program </span><span class="n">test_cparse</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">cparse</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use </span><span class="n">check_mod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'plain number'</span><span class="p">,</span><span class="w"> </span><span class="n">parse_double</span><span class="p">(</span><span class="s1">'3.25'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'value 3.25'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mf">3.25_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'4 characters used'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'number followed by units'</span><span class="p">,</span><span class="w"> </span><span class="n">parse_double</span><span class="p">(</span><span class="s1">'  -1.5e3 K'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'value -1500'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">150</span><span class="mf">0.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'leading blanks and number consumed'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'no number at all'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">parse_double</span><span class="p">(</span><span class="s1">'kelvin'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_eq</span><span class="p">(</span><span class="s1">'nothing used'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check</span><span class="p">(</span><span class="s1">'C also understands hex floats'</span><span class="p">,</span><span class="w"> </span><span class="n">parse_double</span><span class="p">(</span><span class="s1">'0x1.8p1'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_close</span><span class="p">(</span><span class="s1">'0x1.8p1 = 3'</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_c_double</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">check_done</span><span class="p">()</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">test_cparse</span>
+</span></code></pre><textarea class="raw" hidden>program test_cparse
+    use cparse
+    use check_mod
+    implicit none
+    real(c_double) :: v
+    integer :: n
+    call check(&#x27;plain number&#x27;, parse_double(&#x27;3.25&#x27;, v, n))
+    call check_close(&#x27;value 3.25&#x27;, v, 3.25_c_double, 0.0_c_double)
+    call check_eq(&#x27;4 characters used&#x27;, n, 4)
+    call check(&#x27;number followed by units&#x27;, parse_double(&#x27;  -1.5e3 K&#x27;, v, n))
+    call check_close(&#x27;value -1500&#x27;, v, -1500.0_c_double, 0.0_c_double)
+    call check_eq(&#x27;leading blanks and number consumed&#x27;, n, 8)
+    call check(&#x27;no number at all&#x27;, .not. parse_double(&#x27;kelvin&#x27;, v, n))
+    call check_eq(&#x27;nothing used&#x27;, n, 0)
+    call check(&#x27;C also understands hex floats&#x27;, parse_double(&#x27;0x1.8p1&#x27;, v, n))
+    call check_close(&#x27;0x1.8p1 = 3&#x27;, v, 3.0_c_double, 0.0_c_double)
+    call check_done()
+end program test_cparse</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="fortran" data-mode="norun" data-flags=""><div class="code-head"><span class="code-label">Fortran · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">cparse</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    interface</span>
+</span><span class="ln"><span class="k">        function </span><span class="n">strtod</span><span class="p">(</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">endptr</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'strtod'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_char</span><span class="p">,</span><span class="w"> </span><span class="kt">c_ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">            character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">str</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">endptr</span><span class="w">                       </span><span class="c">! char **endptr: a pointer passed by reference</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">strtod</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">strtod</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">parse_double</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">,</span><span class="w"> </span><span class="n">n_used</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_used</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buf</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">endptr</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">buf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        </span><span class="n">buf</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">c_null_char</span>
+</span><span class="ln"><span class="nb">        </span><span class="k">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtod</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">endptr</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">n_used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">transfer</span><span class="p">(</span><span class="n">endptr</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_intptr_t</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">transfer</span><span class="p">(</span><span class="nb">c_loc</span><span class="p">(</span><span class="n">buf</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="mi">0_c_intptr_t</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">parse_double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_used</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w">                       </span><span class="c">! endptr == str means nothing was converted</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">parse_double</span>
+</span><span class="ln"><span class="k">end module </span><span class="n">cparse</span>
+</span></code></pre><textarea class="raw" hidden>module cparse
+    use, intrinsic :: iso_c_binding
+    implicit none
+    interface
+        function strtod(str, endptr) bind(c, name=&#x27;strtod&#x27;)
+            import :: c_char, c_ptr, c_double
+            character(kind=c_char), intent(in) :: str(*)
+            type(c_ptr) :: endptr                       ! char **endptr: a pointer passed by reference
+            real(c_double) :: strtod
+        end function strtod
+    end interface
+contains
+    logical function parse_double(text, value, n_used)
+        character(len=*), intent(in) :: text
+        real(c_double), intent(out) :: value
+        integer, intent(out) :: n_used
+        character(kind=c_char), target, allocatable :: buf(:)
+        type(c_ptr) :: endptr
+        integer :: i
+        allocate (buf(len(text) + 1))
+        do i = 1, len(text)
+            buf(i) = text(i:i)
+        end do
+        buf(len(text) + 1) = c_null_char
+        value = strtod(buf, endptr)
+        n_used = int(transfer(endptr, 0_c_intptr_t) - transfer(c_loc(buf(1)), 0_c_intptr_t))
+        parse_double = n_used &gt; 0                       ! endptr == str means nothing was converted
+    end function parse_double
+end module cparse</textarea></div><p><strong>Line by line.</strong> <code>char **endptr</code> is a pointer to a <code>char *</code>: in Fortran, a <code>type(c_ptr)</code> passed by reference (no <code>value</code>), so <code>strtod</code> can write the address where it stopped into our variable. The text is copied into a <code>target</code> array of <code>c_char</code> with a terminating null, so <code>c_loc(buf(1))</code> is a valid address and the string is properly terminated. Subtracting the two addresses, converted to integers of kind <code>c_intptr_t</code> with <code>transfer</code>, gives the number of characters consumed: if it's zero, <code>strtod</code> found no number. Unlike Fortran's list-directed <code>read</code>, <code>strtod</code> tells you exactly where the number ends, which is what a tokenizer needs (here, to know that " K" follows the value), and it accepts C syntax such as hexadecimal floats.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> A Fortran subroutine <code>subroutine f(n, x)</code> without <code>bind(c)</code> works when called from C on one compiler as <code>f_(&amp;n, x)</code> but not on another. Why, and what's the portable solution?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Without <code>bind(c)</code>, the linker name of a Fortran procedure is compiler-specific: gfortran appends an underscore (<code>f_</code>), some compilers use upper case (<code>F</code>) or two underscores, and module procedures get mangled names like <code>__mymod_MOD_f</code>. Hidden arguments (string lengths, for example) also differ. Adding <code>bind(c, name='f')</code> fixes the symbol name and the calling convention in a standard way, and using interoperable kinds (<code>c_int</code>, <code>c_double</code>) and <code>value</code> where appropriate makes the argument passing match the C prototype exactly on every compiler.</p></div></details>
+<p><strong>2.</strong> A Python user passes a 2-D NumPy array created with <code>np.zeros((100, 3))</code> to a Fortran routine expecting <code>x(100, 3)</code>, and the results are scrambled. What happened, and what are two fixes?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>NumPy arrays are row-major (C order) by default: the 3 values of each row are adjacent in memory. Fortran interprets the same memory column-major, so it sees a 3 × 100 array laid out differently: the values are permuted. Fixes: create or convert the array in Fortran order (<code>np.asfortranarray(x)</code> or <code>np.zeros((100, 3), order='F')</code>), which makes the layouts agree; or declare the Fortran dummy as <code>x(3, 100)</code> and work with the transposed indexing. f2py does the first automatically (copying if needed, which costs memory and time for large arrays).</p></div></details>
+<p><strong>3.</strong> Why must a Fortran callback passed to <code>qsort</code> be declared <code>bind(c)</code>, and why can't <code>qsort</code> sort a Fortran array of a type with allocatable components?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p><code>qsort</code> calls the comparator with the C calling convention, passing two <code>const void *</code> by value; only a <code>bind(c)</code> procedure with <code>type(c_ptr), value</code> arguments is guaranteed to match that convention. As for the second part, <code>qsort</code> moves elements by copying their bytes. A type with allocatable components contains descriptors pointing to separately allocated memory; byte copies would duplicate and swap descriptors without Fortran's knowledge, which can corrupt memory management (double frees, leaks). Only interoperable (<code>bind(c)</code>) types, whose values are plain bytes, are safe to hand to C this way.</p></div></details>
+<h2 id="module-project-a-c-interop-utility-toolkit"><a class="anchor" href="#module-project-a-c-interop-utility-toolkit">#</a>Module project: a C-interop utility toolkit</h2>
+<p><strong>Goal.</strong> Collect the useful C library functions a Fortran simulation needs into one module, <code>posix_utils</code>, with clean Fortran interfaces that hide the C details:</p>
+<ul>
+<li><code>atomic_rename(from, to, ok)</code>: POSIX <code>rename</code>, which atomically replaces the target (the safe checkpoint pattern of Module 13);</li>
+<li><code>remove_file(name, ok)</code>;</li>
+<li><code>wall_seconds()</code>: a high-resolution wall clock from <code>clock_gettime</code>, using an interoperable <code>struct timespec</code>;</li>
+<li><code>sort_reals(x)</code> and <code>sort_index(x, idx)</code> built on <code>qsort</code>, the latter sorting an array of (value, index) records;</li>
+<li>a driver that writes a checkpoint safely, times a large sort, and checks the results.</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="fortran" data-mode="" data-flags=""><div class="code-head"><span class="code-label">Fortran</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module </span><span class="n">posix_utils</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span>
+</span><span class="ln"><span class="nb">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    private</span>
+</span><span class="ln"><span class="k">    public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">atomic_rename</span><span class="p">,</span><span class="w"> </span><span class="n">remove_file</span><span class="p">,</span><span class="w"> </span><span class="n">wall_seconds</span><span class="p">,</span><span class="w"> </span><span class="n">sort_reals</span><span class="p">,</span><span class="w"> </span><span class="n">sort_index</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">timespec_t</span><span class="w">                      </span><span class="c">! struct timespec { time_t tv_sec; long tv_nsec; };</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int64_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tv_sec</span><span class="w">                 </span><span class="c">! time_t is 64-bit on current Linux and macOS</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_long</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tv_nsec</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">timespec_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">keyed_t</span><span class="w">                         </span><span class="c">! a (value, original index) record for qsort</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">idx</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end type </span><span class="n">keyed_t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clock_monotonic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="c">! CLOCK_MONOTONIC on Linux</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">interface</span>
+</span><span class="ln"><span class="k">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">c_rename</span><span class="p">(</span><span class="n">old</span><span class="p">,</span><span class="w"> </span><span class="n">new</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'rename'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="kt">c_char</span>
+</span><span class="ln"><span class="kt">            character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">old</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">new</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">c_rename</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">c_remove</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'remove'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="kt">c_char</span>
+</span><span class="ln"><span class="kt">            character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_char</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">path</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">c_remove</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">c_clock_gettime</span><span class="p">(</span><span class="n">clk</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'clock_gettime'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_int</span><span class="p">,</span><span class="w"> </span><span class="n">timespec_t</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clk</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">timespec_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ts</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end function </span><span class="n">c_clock_gettime</span>
+</span><span class="ln"><span class="w">        </span><span class="k">subroutine </span><span class="n">c_qsort</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">nmemb</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">compar</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'qsort'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="kt">c_ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">c_size_t</span><span class="p">,</span><span class="w"> </span><span class="kt">c_funptr</span>
+</span><span class="ln"><span class="kt">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">base</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nmemb</span><span class="p">,</span><span class="w"> </span><span class="n">size</span>
+</span><span class="ln"><span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="kt">c_funptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">compar</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end subroutine </span><span class="n">c_qsort</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end interface</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">contains</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">    subroutine </span><span class="n">atomic_rename</span><span class="p">(</span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="n">to</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c_rename</span><span class="p">(</span><span class="n">from</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">atomic_rename</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">remove_file</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c_remove</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="nb">c_null_char</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">remove_file</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">wall_seconds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">timespec_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ts</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c_clock_gettime</span><span class="p">(</span><span class="n">clock_monotonic</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">'clock_gettime failed'</span>
+</span><span class="ln"><span class="w">        </span><span class="n">wall_seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">ts</span><span class="p">%</span><span class="n">tv_sec</span><span class="p">,</span><span class="w"> </span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0e-9_c_double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">ts</span><span class="p">%</span><span class="n">tv_nsec</span><span class="p">,</span><span class="w"> </span><span class="kt">c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">wall_seconds</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">cmp_double</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="n">cmp_double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="o">-</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end function </span><span class="n">cmp_double</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="k">function </span><span class="n">cmp_keyed</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">bind</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w">  </span><span class="c">! ties broken by original index: a stable order</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">),</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">keyed_t</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">call </span><span class="nb">c_f_pointer</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">key</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">cmp_keyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">key</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+</span><span class="ln"><span class="k">            </span><span class="n">cmp_keyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="ln"><span class="w">        </span><span class="k">else</span>
+</span><span class="ln"><span class="k">            </span><span class="n">cmp_keyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="o">-</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="mi">1_c_int</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_int</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">idx</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">idx</span><span class="p">),</span><span class="w"> </span><span class="n">p</span><span class="p">%</span><span class="n">idx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q</span><span class="p">%</span><span class="n">idx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end if</span>
+</span><span class="ln"><span class="k">    end function </span><span class="n">cmp_keyed</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">sort_reals</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="k">contiguous</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+</span><span class="ln"><span class="k">        call </span><span class="n">c_qsort</span><span class="p">(</span><span class="nb">c_loc</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="nb">c_sizeof</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="nb">c_funloc</span><span class="p">(</span><span class="n">cmp_double</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">sort_reals</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">subroutine </span><span class="n">sort_index</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">idx</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">keyed_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rec</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
+</span><span class="ln"><span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">rec</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">            </span><span class="n">rec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">keyed_t</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">c_int</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="k">end do</span>
+</span><span class="ln"><span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">c_qsort</span><span class="p">(</span><span class="nb">c_loc</span><span class="p">(</span><span class="n">rec</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">rec</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_size_t</span><span class="p">),</span><span class="w"> </span><span class="nb">c_sizeof</span><span class="p">(</span><span class="n">rec</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span class="ln"><span class="w">                                      </span><span class="nb">c_funloc</span><span class="p">(</span><span class="n">cmp_keyed</span><span class="p">))</span>
+</span><span class="ln"><span class="w">        </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rec</span><span class="p">%</span><span class="n">idx</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end subroutine </span><span class="n">sort_index</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">end module </span><span class="n">posix_utils</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">program </span><span class="n">toolkit_demo</span>
+</span><span class="ln"><span class="w">    </span><span class="k">use</span><span class="p">,</span><span class="w"> </span><span class="k">intrinsic</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">iso_c_binding</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="kt">c_double</span>
+</span><span class="ln"><span class="kt">    </span><span class="k">use </span><span class="n">posix_utils</span>
+</span><span class="ln"><span class="w">    </span><span class="k">implicit none</span>
+</span><span class="ln"><span class="k">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:),</span><span class="w"> </span><span class="n">y</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">idx</span><span class="p">(:)</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="kt">c_double</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="n">exists</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- safe checkpointing: write to a temporary file, then rename over the old one</span>
+</span><span class="ln"><span class="w">    </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="o">=</span><span class="s1">'state.chk.tmp'</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="s1">'replace'</span><span class="p">,</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="s1">'write'</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">write</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="s1">'(a)'</span><span class="p">)</span><span class="w"> </span><span class="s1">'step 1000, everything consistent'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">close</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">atomic_rename</span><span class="p">(</span><span class="s1">'state.chk.tmp'</span><span class="p">,</span><span class="w"> </span><span class="s1">'state.chk'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">inquire</span><span class="w"> </span><span class="p">(</span><span class="k">file</span><span class="o">=</span><span class="s1">'state.chk'</span><span class="p">,</span><span class="w"> </span><span class="n">exist</span><span class="o">=</span><span class="n">exists</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1, a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'rename ok: '</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="s1">', checkpoint exists: '</span><span class="p">,</span><span class="w"> </span><span class="n">exists</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">atomic_rename</span><span class="p">(</span><span class="s1">'no_such_file'</span><span class="p">,</span><span class="w"> </span><span class="s1">'x'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'renaming a missing file fails cleanly: '</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">remove_file</span><span class="p">(</span><span class="s1">'state.chk'</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'removed: '</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="c">! --- sorting with qsort, timed with clock_gettime</span>
+</span><span class="ln"><span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000000</span>
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="nb">random_number</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wall_seconds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">sort_reals</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wall_seconds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(/, a, i0, a, f7.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'qsort of '</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s1">' doubles: '</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sorted: '</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="n">y</span><span class="p">(</span><span class="mi">2</span><span class="p">:)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">y</span><span class="p">(:</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">idx</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wall_seconds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">call </span><span class="n">sort_index</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wall_seconds</span><span class="p">()</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, f7.3, a)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'index sort:            '</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="s1">' s'</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'x(idx) equals the sorted copy: '</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_c_double</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">print</span><span class="w"> </span><span class="s1">'(a, l1)'</span><span class="p">,</span><span class="w"> </span><span class="s1">'stable on ties: '</span><span class="p">,</span><span class="w"> </span><span class="k">all</span><span class="p">([(</span><span class="n">idx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">idx</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">idx</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">idx</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)])</span>
+</span><span class="ln"><span class="k">end program </span><span class="n">toolkit_demo</span>
+</span></code></pre><textarea class="raw" hidden>module posix_utils
+    use, intrinsic :: iso_c_binding
+    implicit none
+    private
+    public :: atomic_rename, remove_file, wall_seconds, sort_reals, sort_index
+
+    type, bind(c) :: timespec_t                      ! struct timespec { time_t tv_sec; long tv_nsec; };
+        integer(c_int64_t) :: tv_sec                 ! time_t is 64-bit on current Linux and macOS
+        integer(c_long) :: tv_nsec
+    end type timespec_t
+
+    type, bind(c) :: keyed_t                         ! a (value, original index) record for qsort
+        real(c_double) :: key
+        integer(c_int) :: idx
+    end type keyed_t
+
+    integer(c_int), parameter :: clock_monotonic = 1  ! CLOCK_MONOTONIC on Linux
+
+    interface
+        integer(c_int) function c_rename(old, new) bind(c, name=&#x27;rename&#x27;)
+            import :: c_int, c_char
+            character(kind=c_char), intent(in) :: old(*), new(*)
+        end function c_rename
+        integer(c_int) function c_remove(path) bind(c, name=&#x27;remove&#x27;)
+            import :: c_int, c_char
+            character(kind=c_char), intent(in) :: path(*)
+        end function c_remove
+        integer(c_int) function c_clock_gettime(clk, ts) bind(c, name=&#x27;clock_gettime&#x27;)
+            import :: c_int, timespec_t
+            integer(c_int), value :: clk
+            type(timespec_t), intent(out) :: ts
+        end function c_clock_gettime
+        subroutine c_qsort(base, nmemb, size, compar) bind(c, name=&#x27;qsort&#x27;)
+            import :: c_ptr, c_size_t, c_funptr
+            type(c_ptr), value :: base
+            integer(c_size_t), value :: nmemb, size
+            type(c_funptr), value :: compar
+        end subroutine c_qsort
+    end interface
+
+contains
+
+    subroutine atomic_rename(from, to, ok)
+        character(len=*), intent(in) :: from, to
+        logical, intent(out) :: ok
+        ok = c_rename(from // c_null_char, to // c_null_char) == 0
+    end subroutine atomic_rename
+
+    subroutine remove_file(name, ok)
+        character(len=*), intent(in) :: name
+        logical, intent(out) :: ok
+        ok = c_remove(name // c_null_char) == 0
+    end subroutine remove_file
+
+    real(c_double) function wall_seconds()
+        type(timespec_t) :: ts
+        if (c_clock_gettime(clock_monotonic, ts) /= 0) error stop &#x27;clock_gettime failed&#x27;
+        wall_seconds = real(ts%tv_sec, c_double) + 1.0e-9_c_double * real(ts%tv_nsec, c_double)
+    end function wall_seconds
+
+    integer(c_int) function cmp_double(a, b) bind(c)
+        type(c_ptr), value :: a, b
+        real(c_double), pointer :: x, y
+        call c_f_pointer(a, x)
+        call c_f_pointer(b, y)
+        cmp_double = merge(-1_c_int, merge(1_c_int, 0_c_int, x &gt; y), x &lt; y)
+    end function cmp_double
+
+    integer(c_int) function cmp_keyed(a, b) bind(c)  ! ties broken by original index: a stable order
+        type(c_ptr), value :: a, b
+        type(keyed_t), pointer :: p, q
+        call c_f_pointer(a, p)
+        call c_f_pointer(b, q)
+        if (p%key &lt; q%key) then
+            cmp_keyed = -1
+        else if (p%key &gt; q%key) then
+            cmp_keyed = 1
+        else
+            cmp_keyed = merge(-1_c_int, merge(1_c_int, 0_c_int, p%idx &gt; q%idx), p%idx &lt; q%idx)
+        end if
+    end function cmp_keyed
+
+    subroutine sort_reals(x)
+        real(c_double), intent(inout), target, contiguous :: x(:)
+        if (size(x) &lt; 2) return
+        call c_qsort(c_loc(x), size(x, kind=c_size_t), c_sizeof(x(1)), c_funloc(cmp_double))
+    end subroutine sort_reals
+
+    subroutine sort_index(x, idx)
+        real(c_double), intent(in) :: x(:)
+        integer, intent(out) :: idx(:)
+        type(keyed_t), allocatable, target :: rec(:)
+        integer :: i
+        allocate (rec(size(x)))
+        do i = 1, size(x)
+            rec(i) = keyed_t(x(i), int(i, c_int))
+        end do
+        if (size(x) &gt; 1) call c_qsort(c_loc(rec), size(rec, kind=c_size_t), c_sizeof(rec(1)), &amp;
+                                      c_funloc(cmp_keyed))
+        idx = rec%idx
+    end subroutine sort_index
+
+end module posix_utils
+
+program toolkit_demo
+    use, intrinsic :: iso_c_binding, only: c_double
+    use posix_utils
+    implicit none
+    real(c_double), allocatable :: x(:), y(:)
+    integer, allocatable :: idx(:)
+    real(c_double) :: t0, t1
+    logical :: ok, exists
+    integer :: u, i, n
+
+    ! --- safe checkpointing: write to a temporary file, then rename over the old one
+    open (newunit=u, file=&#x27;state.chk.tmp&#x27;, status=&#x27;replace&#x27;, action=&#x27;write&#x27;)
+    write (u, &#x27;(a)&#x27;) &#x27;step 1000, everything consistent&#x27;
+    close (u)
+    call atomic_rename(&#x27;state.chk.tmp&#x27;, &#x27;state.chk&#x27;, ok)
+    inquire (file=&#x27;state.chk&#x27;, exist=exists)
+    print &#x27;(a, l1, a, l1)&#x27;, &#x27;rename ok: &#x27;, ok, &#x27;, checkpoint exists: &#x27;, exists
+    call atomic_rename(&#x27;no_such_file&#x27;, &#x27;x&#x27;, ok)
+    print &#x27;(a, l1)&#x27;, &#x27;renaming a missing file fails cleanly: &#x27;, .not. ok
+    call remove_file(&#x27;state.chk&#x27;, ok)
+    print &#x27;(a, l1)&#x27;, &#x27;removed: &#x27;, ok
+
+    ! --- sorting with qsort, timed with clock_gettime
+    n = 2000000
+    allocate (x(n))
+    call random_number(x)
+    y = x
+    t0 = wall_seconds()
+    call sort_reals(y)
+    t1 = wall_seconds()
+    print &#x27;(/, a, i0, a, f7.3, a)&#x27;, &#x27;qsort of &#x27;, n, &#x27; doubles: &#x27;, t1 - t0, &#x27; s&#x27;
+    print &#x27;(a, l1)&#x27;, &#x27;sorted: &#x27;, all(y(2:) &gt;= y(:n - 1))
+
+    allocate (idx(n))
+    t0 = wall_seconds()
+    call sort_index(x, idx)
+    t1 = wall_seconds()
+    print &#x27;(a, f7.3, a)&#x27;, &#x27;index sort:            &#x27;, t1 - t0, &#x27; s&#x27;
+    print &#x27;(a, l1)&#x27;, &#x27;x(idx) equals the sorted copy: &#x27;, all(abs(x(idx) - y) &lt;= 0.0_c_double)
+    print &#x27;(a, l1)&#x27;, &#x27;stable on ties: &#x27;, all([(idx(i) &lt; idx(i + 1) .or. x(idx(i)) &lt; x(idx(i + 1)), i = 1, 1000)])
+end program toolkit_demo</textarea></div>
+<p><strong>Hiding C.</strong> Callers see ordinary Fortran: <code>call atomic_rename('a', 'b', ok)</code>. The C names are renamed (<code>c_rename</code>, <code>c_qsort</code>) and kept private, and null-terminated copies of the strings are made inside the wrappers with <code>// c_null_char</code>.</p>
+<p><strong>rename.</strong> POSIX <code>rename</code> atomically replaces the destination if it exists: other processes see either the complete old checkpoint or the complete new one, never a half-written file. This is the safe-save pattern that Module 13 had to emulate by copying bytes. It returns 0 on success and −1 on failure (the reason is in C's <code>errno</code>).</p>
+<p><strong>clock_gettime.</strong> The C function fills a <code>struct timespec</code>, matched by the interoperable type <code>timespec_t</code>. Its layout is platform-specific: <code>time_t</code> is a 64-bit integer on current Linux and macOS systems, which is an assumption to check on other platforms. <code>CLOCK_MONOTONIC</code> (value 1 on Linux) never jumps backwards, unlike the time of day, so it's the right clock for measuring intervals. (Fortran's <code>system_clock</code> with an <code>int64</code> count is the portable alternative.)</p>
+<p><strong>qsort-based sorting.</strong> <code>sort_reals</code> sorts in place: the dummy is <code>contiguous</code> and <code>target</code>, so <code>c_loc</code> gives the address of the whole array (a non-contiguous section passed by the caller is copied into a contiguous temporary by the compiler). <code>sort_index</code> builds an array of interoperable <code>(key, idx)</code> records, sorts the records, and reads off the indices. Since <code>qsort</code> isn't stable, the comparator breaks ties by the original index, which makes the result stable and deterministic.</p>
+<p><strong>Extensions.</strong> Wrap <code>errno</code> and <code>strerror</code> to report why a <code>rename</code> failed; add <code>mkdir</code> (<code>int mkdir(const char *, mode_t)</code>) to create output directories; write a C header file declaring the <code>bind(c)</code> procedures of Module 20.4 and compile a C program against them on your own machine; load the same functions from Python with ctypes and compare the speed of the qsort-based sort with <code>numpy.sort</code>.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="20-interoperability-with-c-and-python">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="19-testing-debugging-and-build-tools.html">← 19. Testing, Debugging and Build Tools</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
